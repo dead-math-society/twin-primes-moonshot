@@ -1,0 +1,78 @@
+%% sexy-sidebars.sty -- procedurally generated title-page sidebars, drawn by Lua.
+%%
+%% LuaLaTeX only. Each design is a Lua module (lua/design_<name>.lua) drawn on
+%% the FIRST page that is shipped, behind the text. A band design paints a
+%% full-height band at the left edge. A frame design sets frame = true in its
+%% module, draws on the whole white page, paints no ground, and frames the
+%% text with hairlines and thin motifs along the edges. The geometry is
+%% computed in Lua and written as raw PDF path operators. Labels are set by
+%% TeX as TikZ nodes.
+%% Technique after kevinraymond/florilegium (MIT), see NOTICE.
+%%
+%% Usage
+%%   \usepackage[design=circuit,seed=7]{sexy-sidebars}
+%%   \usepackage[design=cascade,width=62mm]{sexy-sidebars}
+%%   \sexysidebarwidth       the band width, a length: the text of the cover
+%%                           must start to the right of it. A frame design
+%%                           gives it the width of its left edge motif.
+%%                           Without width= it takes the design's own value.
+%%   lualatex "\def\sexysidebardesign{circuit}\def\sexysidebarseed{7}\input{doc}"
+%%                           the same choice from the command line
+%% Band designs:  cascade circuit transformer neuron mycelium network database hilbert
+%% Frame designs: see M.frames in lua/sexy_sidebars.lua
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sexy-sidebars}[2026/10/30 v0.1 procedural title-page sidebars, Lua-drawn]
+\ifdefined\directlua\else
+  \PackageError{sexy-sidebars}{sexy-sidebars needs LuaLaTeX}{Compile with lualatex.}\fi
+
+\RequirePackage{kvoptions}
+\RequirePackage{xcolor}
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+\RequirePackage{eso-pic}
+
+\SetupKeyvalOptions{family=sexy,prefix=sexy@}
+\DeclareStringOption[circuit]{design}
+\DeclareStringOption[1]{seed}
+\DeclareStringOption{width}
+\ProcessKeyvalOptions*
+\ifdefined\sexysidebardesign\edef\sexy@design{\sexysidebardesign}\fi
+\ifdefined\sexysidebarseed\edef\sexy@seed{\sexysidebarseed}\fi
+
+\newlength\sexysidebarwidth
+
+%% the label face: a monospaced caps face, set tracked
+\newfontfamily\sexylabelfont[LetterSpace=6]{Latin Modern Mono Caps}
+
+%% Lua modules sit in lua/ beside this file. Found with kpathsea, loaded by a
+%% searcher so that no search path needs to be edited.
+\directlua{
+  local sty = kpse.find_file("sexy-sidebars.sty", "tex")
+  if not sty then tex.error("sexy-sidebars: cannot locate sexy-sidebars.sty") end
+  local dir = sty:gsub("[^/]*$", "")
+  table.insert(package.searchers, 2, function(name)
+    local f = dir .. "lua/" .. name .. ".lua"
+    if lfs.isfile(f) then return loadfile(f) end
+    return "no file " .. f
+  end)
+  sexysb = require("sexy_sidebars")
+}
+
+%% the width: the option when given, else the design's own
+\ifx\sexy@width\@empty
+  \edef\sexy@width{\directlua{tex.sprint(sexysb.default_width("\sexy@design"))}}\fi
+\setlength\sexysidebarwidth{\sexy@width}
+
+%% the sidebar of the first shipped page. \value{page} is no test: a title
+%% page may reset the counter, so the second physical page would count as 1.
+\newif\ifsexy@pending \sexy@pendingtrue
+\newcommand\sexy@picture{%
+  \begin{tikzpicture}[overlay]
+    \directlua{sexysb.draw("\sexy@design", \sexy@seed, \number\sexysidebarwidth, \number\dimexpr\paperheight\relax, \number\dimexpr\paperwidth\relax)}%
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{%
+  \ifsexy@pending
+    \global\sexy@pendingfalse
+    \AtPageLowerLeft{\sexy@picture}%
+  \fi}
+\endinput

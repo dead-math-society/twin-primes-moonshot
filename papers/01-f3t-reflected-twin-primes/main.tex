@@ -1,0 +1,832 @@
+\documentclass{deadmath-paper}
+
+\title{Infinite Families and Parity-Free Sieving of Reflected Twin Primes over $\mathbb{F}_3[T]$}
+\shorttitle{Reflected Twin Primes over $\mathbb{F}_3[T]$}
+\author{Dead Math Society Conference Collective}
+\affiliation{Dead Math Society, Twin Primes Moonshot Working Group}
+\date{December 15, 2026}
+\dmsseries{Dead Math Society: Twin Primes Moonshot}
+\dmsnumber{DMS-2026-01}
+\dmsmsc{11T55, 11N36, 11T06, 11P32}
+\dmskeywords{twin primes, function fields, characteristic three, parity barrier, linear sieve, Kummer towers, Lean 4}
+\dmshash{auto}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\resinf}{\operatorname{res}_{\infty}}
+
+\begin{document}
+
+\maketitle
+
+\begin{dmsabstract}
+Over $\F_3[T]$, the twin of $f(T) = 1 + T h(T^2)$ is its reflection. Indeed, $f(T) + 1 = -f(-T)$, so the two polynomials are irreducible together. Their primality reduces to that of $F(X) = X h(X)^2 - 1$ by an isomorphism of quotient rings.
+
+We study the box $\B_d$ defined by $h(X) = U(X)^6 + X V(X)^3$, where $U$ is monic of degree $d \ge 1$ and $\deg V < 2d$. Only $U$ affects the derivative $f'(T) = U(T^2)^6$. Pellet's discriminant theorem gives $\mu(F) = \mu(f) = -1$ for every squarefree member. Thus all even factor counts vanish ($N_{2k} = 0$), including the semiprime case $P_2$. Our census for $d = 1, 2$ finds no squarefree exception among $756$ polynomials.
+
+Two Kummer constructions give genuine twins in sparse sets of degrees. The tower $1 + T^{13M} - T^{9M}$ ($M = 797161^j$) lies in $\B_{d_j}$. A branching tree gives at least $3^{a+b}$ distinct monic twin pairs at each degree $n = 9 \cdot 13^a \cdot 757^b$. Ratios of consecutive degrees in this set tend to $1$.
+
+For every sufficiently large degree $12d + 1$, we obtain almost-primes without using composition. Our dispersion bound on the $3^{3d}$ elements of $\B_d$ reaches level $r < 5d/2$ ($|D| < |\B_d|^{5/6}$). At cutoff $z = 3^{1.24 d}$, the Jurkat--Richert linear lower-bound sieve ($\kappa = 1$) yields $\gg 3^{3d}/d$ squarefree reflected pairs $(f, f+1)$. All prime factors have degree exceeding $1.24 d$, and $\Omega(f) = \Omega(f+1) \in \{1, 3, 5, 7, 9\}$. The bound leaves all four odd composite counts possible.
+
+We also give a bijection between monic twin-prime pairs $(f, f+1)$ of degree $n > 1$ and unordered monic binary Goldbach representations $P + Q = 2 T^n$ of the same degree. The identity $X H^2 \Delta = F(h)$ relates the conic Fourier transform on regular derivative fibers to the sieve polynomial. We describe the Lean 4 formalization of the underlying algebra.
+\end{dmsabstract}
+
+%% ==================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A sieve for twin primes over $\Z$ faces two difficulties. Sieving $n$ and $n + 2$ simultaneously raises the sifting dimension from $\kappa = 1$ to $\kappa = 2$. Even for a single form, short divisor sums alone cannot distinguish odd from even numbers of prime factors. This is Selberg's parity barrier. It leaves room for semiprimes even when the level of distribution is strong enough to give $P_2$.
+
+Over $\F_3[T]$ we can impose two conditions on a thin family. Reflection makes the two primality tests equivalent. A restriction on the derivative then fixes the parity of the factor count for squarefree members. To see why the relevant shift is $1$, consider the smallest primes in each ring.
+
+\subsection{Why \texorpdfstring{$(f, f + 1)$}{(f, f + 1)} is a twin-prime pair over \texorpdfstring{$\F_3[T]$}{F3[T]}}
+\label{subsec:terminology}
+
+If $n > 2$, the pair $(n, n + 1)$ contains a composite integer. The residues $\{0, 1\}$ exhaust the classes modulo the prime $2$ of norm $2$, so $2 \mid n(n + 1)$. The smallest admissible positive shift is therefore $2$. For $(p, p + 2)$ the class $1 \pmod 2$ remains available.
+
+In $\F_3[T]$, both $1$ and $2 = -1$ are degree-$0$ units of norm $1$. The smallest monic primes are $T$, $T + 1$, and $T + 2$, each of norm $3$. For any $c \in \F_3^{\times}$, the condition $P \mid f(f + c)$ excludes just two classes of $f$ modulo a monic irreducible $P \in \F_3[T]$. At least $|P| - 2 \ge 1$ classes remain. Every such shift is locally admissible and has a strictly positive singular series.
+
+Moreover, because $1 + 2 = 0$ in $\F_3[T]$, there is no distinction between shift $1$ and shift $2$ for unordered pairs. Given any monic polynomials $f$ and $g = f + 1$, we have
+\[
+  g + 2 = f + 1 + 2 = f \quad \text{in } \F_3[T].
+\]
+Thus $\{f, f + 1\}$ and $\{g, g + 2\}$ are the exact same unordered pair of polynomials. Throughout this paper, a \emph{monic twin-prime pair} of degree $n$ in $\F_3[T]$ means a pair $(f, f + 1)$ in which $f \in \F_3[T]$ is monic of degree $n$ and both $f$ and $f + 1$ are irreducible over $\F_3$.
+
+\subsection{Twin primes over a fixed field}
+\label{subsec:prior-art}
+
+The distinction between infinitely many degrees and every sufficiently large degree is central here.
+
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Sparse families.}
+  Hall~\cite{Hall2006} constructed infinitely many twin-prime pairs $(f, f + 1)$ over fixed $\F_q[T]$ for $q > 3$. Pollack~\cite{Pollack2008} treated all $q \ge 3$, including $q = 3$. These constructions use composition and Kummer lifts. The resulting degrees have natural density zero.
+
+  \item \emph{Large fields.}
+  Sawin and Shusterman~\cite{SawinShusterman2022} proved a quantitative twin-prime theorem in every sufficiently large degree over $\F_q[T]$ for $q > 685090 p^2$, where $p$ is the characteristic. They also proved $k$-point Chowla correlations for sufficiently large fields. Their method uses $\ell$-adic cohomology and Deligne's weight bounds on high-dimensional hyperplane complements. The growth of the Betti numbers prevents a direct specialization to $q = 3$.
+
+  \item \emph{The fixed field $\F_3$.}
+  It remains open whether $\F_3[T]$ contains twins $(f, f + 1)$ in every sufficiently large degree $n$. Even the progression $n = 12d + 1$ remains open.
+\end{enumerate}
+
+Our Kummer tree gives $3^{a+b}$ distinct pairs at degrees $n = 9 \cdot 13^a \cdot 757^b$ with consecutive degree ratios tending to $1$. For the progression $n = 12d + 1$ we use a different construction. In the two-parameter box $\B_d$, every squarefree member has M\"obius value $\mu(F) = -1$. Conrad, Conrad, and Gross~\cite{CCG2008} studied the opposite sign, $+1$, which rules out irreducibles. Here the sign forces $\Omega(F)$ to be odd but does not force primality. Both reflection and the derivative argument depend on characteristic $3$. We claim no transfer to $\Z$.
+
+\subsection{Main results}
+\label{subsec:overview}
+
+Section~\ref{sec:reflection} explains why one polynomial suffices. Reflection pairs $f(T) = 1 + T h(T^2)$ with its twin. Reversal identifies monic twins of degree $n > 1$ with unordered monic binary Goldbach decompositions of $2 T^n$ of degree $n$ (Proposition~\ref{prop:goldbach}). Theorem~\ref{thm:ring-iso} gives $\F_3[T]/(f(T)) \cong \F_3[X]/(F(X))$ for $F(X) = X h(X)^2 - 1$.
+
+Section~\ref{sec:parity} specializes to $h(X) = U(X)^6 + X V(X)^3$ on the box $\B_d$ of size $3^{3d}$. Here $f'(T) = U(T^2)^6$, so $f$ and $F$ are squarefree exactly when $\gcd(F(X), U(X)) = 1$. In that case Pellet's theorem gives $\mu(F) = \mu(f) = -1$ (Theorem~\ref{thm:parity-lock}). Table~\ref{tab:census} records all $756$ pairs in $\B_1$ and $\B_2$. None of the squarefree members has even $\Omega$.
+
+Section~\ref{sec:towers} starts from two trinomials over $\F_3[T]$. One generates the tower $1 + T^{13M} - T^{9M}$ ($M = 797161^j$) inside $\B_{d_j}$ (Theorem~\ref{thm:sparse-tower}). The other generates the branching $3^{a+b}$ tree at degrees $n = 9 \cdot 13^a \cdot 757^b$ (Theorem~\ref{thm:branching-tree}).
+
+In Section~\ref{sec:sieve} we count divisibility by squarefree moduli $D$ across the whole box $\B_d$. Theorem~\ref{thm:dispersion} bounds the total error at degree $r$ by
+\[
+  \sum_{\substack{\deg D = r \\ D \text{ sqfree},\, (D, X) = 1}} \bigl|N_D - c_D 3^{3d - r}\bigr| \le 3^{r + d/2 + o(d)} \qquad (2d < r \le 4d)
+\]
+and gives level of distribution $r < 5d/2$ ($|D| < |\B_d|^{5/6}$). We apply the Jurkat--Richert linear lower-bound sieve ($\kappa = 1$) at cutoff $z = 3^{1.24 d}$. Theorem~\ref{thm:p9-twins} gives $\gg 3^{3d}/d$ squarefree reflected pairs $(f, f+1)$ of degree $12d + 1$ with all factors of degree exceeding $1.24 d$. The possible counts are $\Omega(f) = \Omega(f+1) \in \{1, 3, 5, 7, 9\}$. We explain what remains to isolate $\Omega = 1$.
+
+Section~\ref{sec:conic-lean} proves the smooth-conic identity $X H^2 \Delta = F(h)$ (Theorem~\ref{thm:conic-identity}). Over a domain, the cancellation requires $H \neq 0$. We describe how the Lean 4 formalization records this condition and summarize the proofs in \texttt{ConferenceNotes.Common.Char3} and \texttt{ConferenceNotes.Round06.Island1}.
+
+\medskip
+\noindent\textbf{Notation.}
+Write $\F_3 = \Z/3\Z$ and $|G| = 3^{\deg G}$ for the norm of a nonzero polynomial $G \in \F_3[X]$. For an integer $j \ge 0$, let $\V_j = \{W \in \F_3[X] : \deg W < j\}$. We take $\deg 0 = -\infty$, so $|\V_j| = 3^j$.
+
+The functions $\Omega(G)$ and $\omega(G)$ count monic irreducible factors with and without multiplicity, respectively. The M\"obius function on $\F_3[X]$ satisfies $\mu(G) = (-1)^{\omega(G)}$ for squarefree $G$ and vanishes otherwise. We write $\tau(G)$ for the number of monic divisors of $G$ in $\F_3[X]$.
+
+%% ==================================================================
+\section{Reflection and the binary Goldbach equation}
+\label{sec:reflection}
+
+The substitution $T \mapsto -T$ fixes even powers and negates odd powers. Negating the result restores the odd terms. If the only even term is the constant $1$, this operation replaces it by $-1 = 2$. In $\F_3[T]$ that is exactly what adding $1$ does.
+
+\begin{definition}[Reflected polynomial and reduced target]
+\label{def:reflected}
+Let $h \in \F_3[X]$ be a monic polynomial of degree $m \ge 1$. Its \emph{reflected polynomial} $f \in \F_3[T]$ and \emph{reduced one-variable target} $F \in \F_3[X]$ are defined by
+\[
+  f(T) = 1 + T h(T^2), \qquad F(X) = X h(X)^2 - 1.
+\]
+Both $f$ and $F$ are monic polynomials of odd degree $n = 2m + 1$.
+\end{definition}
+
+Definition~\ref{def:reflected} singles out a family in which the entire factorization of one partner determines that of the other.
+
+\begin{proposition}[Characteristic-$3$ reflection symmetry]
+\label{prop:reflection}
+For every polynomial $h \in \F_3[X]$, the reflected polynomial $f(T) = 1 + T h(T^2)$ satisfies
+\[
+  f(T) + 1 = -f(-T) \quad \text{in } \F_3[T].
+\]
+Thus $f$ and $f + 1$ have identical factorization patterns. They are irreducible together and squarefree together. In particular, $\Omega(f + 1) = \Omega(f)$, $\omega(f + 1) = \omega(f)$, and $\mu(f + 1) = \mu(f)$.
+\end{proposition}
+
+\begin{proof}
+Since $(-T)^2 = T^2$, substituting $-T$ into $f$ yields $f(-T) = 1 - T h(T^2)$. Negating in characteristic $3$, where $-1 = 2$, gives
+\[
+  -f(-T) = -1 + T h(T^2) = 2 + T h(T^2) = f(T) + 1.
+\]
+The map $\sigma \colon \F_3[T] \to \F_3[T]$ given by $\sigma(g(T)) = g(-T)$ is a ring automorphism. Since $-1$ is a unit in $\F_3[T]$, we have $f(T) = \prod_i P_i(T)^{e_i}$ if and only if $f(T) + 1 = -\prod_i P_i(-T)^{e_i}$. The degrees and multiplicities of the irreducible factors agree.
+\end{proof}
+
+Reversing coefficients turns the constant difference between twins into a leading term. With one sign change, we obtain a binary Goldbach equation. This correspondence applies to all monic twins of degree greater than one.
+
+\begin{proposition}[Exact Binary Goldbach equivalence for $2 T^n$]
+\label{prop:goldbach}
+Let $n > 1$ be an integer. The map
+\[
+  (f, f + 1) \longmapsto \bigl\{P, Q\bigr\}, \qquad P(T) = T^n f(1/T), \qquad Q(T) = -T^n \bigl(f(1/T) + 1\bigr),
+\]
+is a bijection between monic twin-prime pairs $(f, f + 1)$ of degree $n$ in $\F_3[T]$ and unordered pairs $\{P, Q\}$ of monic irreducible polynomials of degree $n$ in $\F_3[T]$ satisfying the Binary Goldbach equation
+\[
+  P(T) + Q(T) = 2 T^n.
+\]
+Under this bijection, the reflected twin-prime pairs $f(T) = 1 + T h(T^2)$ of odd degree $n = 2m + 1$ correspond precisely to the reflection-symmetric Goldbach pairs satisfying $Q(T) = -P(-T)$.
+\end{proposition}
+
+\begin{proof}
+Let $(f, f + 1)$ be a monic twin-prime pair of degree $n > 1$. Because $n > 1$ and both $f$ and $f + 1$ are irreducible, neither is divisible by $T$. Hence $f(0) \neq 0$ and $f(0) + 1 \neq 0$ in $\F_3$, which uniquely forces $f(0) = 1$ and $(f + 1)(0) = 2 = -1$.
+
+Define $P(T) = T^n f(1/T)$ and $Q(T) = -T^n (f(1/T) + 1)$. Reversal preserves degree and irreducibility when the constant term is nonzero. The leading coefficients of $P$ and $Q$ are $f(0) = 1$ and $-(f(0) + 1) = -2 = 1$, respectively. Thus both are monic irreducibles of degree $n$. Their sum is
+\[
+  P(T) + Q(T) = T^n f(1/T) - T^n f(1/T) - T^n = -T^n = 2 T^n.
+\]
+Moreover, $P(0) = 1$ (the leading coefficient of $f$) while $Q(0) = -1$ (the negated leading coefficient of $f + 1$), so $P \neq Q$.
+
+Conversely, suppose $\{P, Q\}$ is an unordered pair of monic irreducibles of degree $n > 1$ with $P + Q = 2 T^n$. At $T = 0$ we have $P(0) + Q(0) = 0$. Neither constant vanishes, so $\{P(0), Q(0)\} = \{1, -1\}$. This determines a unique labeling with $P(0) = 1$ and $Q(0) = -1$.
+
+Set $f(T) = T^n P(1/T)$. Then $f$ is monic and irreducible of degree $n$. Reversing $P(T) + Q(T) = -T^n$ gives $T^n P(1/T) + T^n Q(1/T) = -1$. Hence
+\[
+  f(T) + 1 = T^n P(1/T) + 1 = -T^n Q(1/T).
+\]
+Since $Q$ is irreducible with $Q(0) = -1$, the polynomial $f + 1 = -T^n Q(1/T)$ is monic irreducible of degree $n$. These two maps are plainly mutually inverse.
+
+Finally, when $n = 2m + 1$ is odd and $f(T) = 1 + T h(T^2)$, Proposition~\ref{prop:reflection} gives $f(1/T) + 1 = -f(-1/T)$, whence
+\[
+  Q(T) = -T^n \bigl(-f(-1/T)\bigr) = T^n f(-1/T) = -(-T)^n f(-1/T) = -P(-T).
+\]
+Conversely, suppose $P + Q = 2 T^n$ with $P(0) = 1$ and $Q(T) = -P(-T)$. For $f(T) = T^n P(1/T)$ we obtain
+\[
+  f(T) + 1 = -T^n Q(1/T) = T^n P(-1/T) = -(-T)^n P(-1/T) = -f(-T).
+\]
+Comparing coefficients shows that every even-degree term of $f$ vanishes except the constant $1$. Thus $f(T) = 1 + T h(T^2)$ for a unique monic $h$ of degree $m$.
+\end{proof}
+
+For example, Section~\ref{sec:towers} starts from $A(T) = 1 + T^{13} - T^9$ and $A(T) + 1 = -1 + T^{13} - T^9$. Proposition~\ref{prop:goldbach} sends this degree-$13$ pair to
+\[
+  P(T) = T^{13} - T^4 + 1, \qquad Q(T) = T^{13} + T^4 - 1, \qquad P(T) + Q(T) = 2 T^{13}.
+\]
+
+Return to $f(T) = 1 + T h(T^2)$. At a root, $X = T^2$ determines $T$ because $T h(X) = -1$. Eliminating $T$ gives $F(X) = X h(X)^2 - 1$ of the same degree $2m + 1$. The inverse substitution works even in the presence of repeated roots.
+
+\begin{theorem}[Quotient-ring isomorphism]
+\label{thm:ring-iso}
+Let $h \in \F_3[X]$ be monic of degree $m \ge 1$, and set $f(T) = 1 + T h(T^2)$ and $F(X) = X h(X)^2 - 1$. The $\F_3$-algebra homomorphisms
+\[
+  \bar{\phi} \colon \F_3[X]/(F(X)) \longrightarrow \F_3[T]/(f(T)), \qquad X \longmapsto T^2 \bmod f(T),
+\]
+and
+\[
+  \bar{\psi} \colon \F_3[T]/(f(T)) \longrightarrow \F_3[X]/(F(X)), \qquad T \longmapsto -X h(X) \bmod F(X),
+\]
+are well-defined and mutually inverse. Thus $f$ and $F$ have identical factorization types. In particular, $f$ is irreducible (respectively squarefree) if and only if $F$ is irreducible (respectively squarefree). We also have $\Omega(f) = \Omega(F)$, $\omega(f) = \omega(F)$, and $\mu(f) = \mu(F)$.
+\end{theorem}
+
+\begin{proof}
+To check that $\bar{\phi}$ is well-defined, evaluate $F$ at $T^2$:
+\[
+  F(T^2) = T^2 h(T^2)^2 - 1 = \bigl(1 + T h(T^2)\bigr)\bigl(T h(T^2) - 1\bigr) = f(T)\bigl(T h(T^2) - 1\bigr) \equiv 0 \pmod{f(T)}.
+\]
+Thus $X \mapsto T^2 \bmod f(T)$ descends to an $\F_3$-algebra homomorphism $\bar{\phi}$.
+
+For the inverse, use $X h(X)^2 \equiv 1 \pmod{F(X)}$. Thus $h(X)$ is a unit in $\F_3[X]/(F(X))$ with inverse $X h(X)$, and $-X h(X) \equiv -h(X)^{-1} \pmod{F(X)}$. Set $t_0 = -X h(X) \in \F_3[X]$. Then
+\[
+  t_0^2 = X^2 h(X)^2 = X \bigl(X h(X)^2\bigr) \equiv X \pmod{F(X)}.
+\]
+Substituting $t_0$ into $f$ therefore gives
+\[
+  f(t_0) = 1 + t_0 h(t_0^2) \equiv 1 - X h(X) h(X) = -F(X) \equiv 0 \pmod{F(X)},
+\]
+so $T \mapsto -X h(X) \bmod F(X)$ descends to a well-defined $\F_3$-algebra homomorphism $\bar{\psi}$.
+
+We verify that $\bar{\phi}$ and $\bar{\psi}$ are inverses on generators. First,
+\[
+  \bar{\psi}\bigl(\bar{\phi}(X)\bigr) = \bar{\psi}(T^2) = t_0^2 \equiv X \pmod{F(X)}.
+\]
+Second, because $T h(T^2) \equiv -1 \pmod{f(T)}$,
+\[
+  \bar{\phi}\bigl(\bar{\psi}(T)\bigr) = \bar{\phi}\bigl(-X h(X)\bigr) = -T^2 h(T^2) = -T \bigl(T h(T^2)\bigr) \equiv T \pmod{f(T)}.
+\]
+Thus $\bar{\phi}$ and $\bar{\psi}$ are mutually inverse $\F_3$-algebra isomorphisms. For $g = \prod_i P_i^{e_i}$, the Chinese remainder theorem splits $\F_3[Y]/(g(Y))$ into its primary factors. In each factor the residue field has degree $\deg P_i$ and the maximal ideal has nilpotency index $e_i$. Hence the algebra determines the multiset of pairs $(e_i, \deg P_i)$, and conversely. This proves the factorization claims.
+\end{proof}
+
+%% ==================================================================
+\section{Parity from the derivative and a finite census}
+\label{sec:parity}
+
+Proposition~\ref{prop:reflection} and Theorem~\ref{thm:ring-iso} reduce twin primality for $f(T) = 1 + T h(T^2)$ to irreducibility of $F(X) = X h(X)^2 - 1$. A sieve for this single polynomial still faces the parity barrier. In particular, it must distinguish primes from products of two or more irreducibles.
+
+We can rule out all even counts ($P_2, P_4, P_6, \dots$) among squarefree members by making $f'(T)$ a sixth power. The freedom to vary $f$ comes from the vanishing derivative of every cube in characteristic $3$. Adding $T^3 V(T^2)^3 = (T V(T^2))^3$ changes $f(T)$ while preserving its derivative.
+
+\begin{definition}[Moving-derivative reflected box $\B_d$]
+\label{def:box}
+Fix an integer $d \ge 1$. Let $\B_d$ denote the finite set of pairs $(U, V) \in \F_3[X]^2$ where $U$ is monic of degree $d$ and $V \in \V_{2d}$ (that is, $\deg V < 2d$). Thus $|\B_d| = 3^d \cdot 3^{2d} = 3^{3d}$. To each $(U, V) \in \B_d$ we associate
+\[
+  h(X) = U(X)^6 + X V(X)^3, \qquad f(T) = 1 + T h(T^2), \qquad F(X) = X h(X)^2 - 1.
+\]
+\end{definition}
+
+Since $\deg(U^6) = 6d$ and $\deg(X V^3) \le 1 + 3(2d - 1) = 6d - 2 < 6d$, the polynomial $h(X)$ is always monic of degree $m = 6d$, and both $f(T)$ and $F(X)$ are monic of degree
+\[
+  n = 12d + 1.
+\]
+Setting $U(X) = X^d$ recovers the fixed-derivative slice $f(T) = 1 + T^{12d+1} + T^3 V(T^6)$ (since $V(T^2)^3 = V(T^6)$ over $\F_3$). Allowing $U$ to vary over all monic polynomials of degree $d$ is what will supply the extra averaging needed for the dispersion bound in Section~\ref{sec:sieve}.
+
+\begin{theorem}[Derivative parity lock: $N_{2k} = 0$]
+\label{thm:parity-lock}
+Let $d \ge 1$ and $(U, V) \in \B_d$, with $h, f, F$ as in Definition~\ref{def:box}. The following statements hold.
+\begin{enumerate}[label=(\roman*)]
+  \item $f'(T) = U(T^2)^6$ in $\F_3[T]$.
+  \item The polynomial $f$ (equivalently $F$) is squarefree if and only if $\gcd(F(X), U(X)) = 1$.
+  \item Whenever $\gcd(F(X), U(X)) = 1$, we have $\disc(f) = 1 \in \F_3^{\times}$ and
+  \[
+    \mu(F) = \mu(f) = \mu(f + 1) = -1.
+  \]
+  In particular, $\Omega(F) = \Omega(f) = \Omega(f + 1)$ is strictly odd, so the count $N_{2k}$ of squarefree pairs in $\B_d$ with $\Omega(F) = 2k$ vanishes identically for every $k \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), expand $f(T)$ using $h(T^2) = U(T^2)^6 + T^2 V(T^2)^3$:
+\[
+  f(T) = 1 + T U(T^2)^6 + T^3 V(T^2)^3 = 1 + T U(T^2)^6 + \bigl(T V(T^2)\bigr)^3.
+\]
+In characteristic $3$, the derivative of every cube vanishes, and $U(T^2)^6 = (U(T^2)^2)^3$ is itself a cube. Differentiating term by term via the product rule leaves $f'(T) = U(T^2)^6$.
+
+For (ii), recall that $f \in \F_3[T]$ is squarefree exactly when $\gcd(f(T), f'(T)) = 1$. Part (i) turns the criterion into $\gcd(f(T), U(T^2)) = 1$. Equivalently, the class $U(T^2) \bmod f(T)$ must be a unit in $\F_3[T]/(f(T))$.
+
+To test this condition in the variable $X$, use the isomorphism of Theorem~\ref{thm:ring-iso},
+\[
+  \bar{\phi} \colon \F_3[X]/(F(X)) \xrightarrow{\sim} \F_3[T]/(f(T)).
+\]
+It sends $U(X) \bmod F(X)$ to $U(T^2) \bmod f(T)$. The two classes are units together, so the criterion becomes $\gcd(F(X), U(X)) = 1$.
+
+For (iii), assume $\gcd(F(X), U(X)) = 1$, so $f$ is monic and squarefree of degree $n = 12d + 1$. By definition of the discriminant of a monic polynomial of degree $n$,
+\[
+  \disc(f) = (-1)^{n(n - 1)/2} \Res(f, f').
+\]
+Because $n = 12d + 1$, the integer $n(n - 1)/2 = 6d(12d + 1)$ is even, so $(-1)^{n(n - 1)/2} = +1$. By (i) and multiplicativity of the resultant,
+\[
+  \disc(f) = \Res\bigl(f, U(T^2)^6\bigr) = \Res\bigl(f, U(T^2)\bigr)^6.
+\]
+Since $\gcd(f(T), U(T^2)) = 1$, the resultant $\Res(f, U(T^2))$ lies in $\F_3^{\times} = \{1, -1\}$. Either value has sixth power $1$. Thus $\disc(f) = 1$ is a square in $\F_3^{\times}$.
+
+Recall Pellet's discriminant theorem over a finite field $\F_q$ of odd characteristic (see, for instance,~\cite{CCG2008,Rosen2002}): for any monic squarefree $f \in \F_q[T]$ of degree $n$,
+\[
+  \mu(f) = (-1)^n \chi\bigl(\disc(f)\bigr),
+\]
+where $\chi \colon \F_q^{\times} \to \{\pm 1\}$ is the quadratic character (equivalently, $\chi(\disc(f)) = (-1)^{n - \omega(f)}$ is the sign of the Frobenius permutation on the roots of $f$). Substituting $n = 12d + 1$ and $\chi(\disc(f)) = \chi(1) = +1$ yields $\mu(f) = (-1)^{12d + 1} = -1$. By Proposition~\ref{prop:reflection} and Theorem~\ref{thm:ring-iso}, $\mu(F) = \mu(f) = \mu(f + 1) = -1$. Since $F$ is squarefree, $(-1)^{\Omega(F)} = \mu(F) = -1$, so $\Omega(F)$ is odd.
+\end{proof}
+
+We enumerated all $(U, V) \in \B_d$ for $d = 1$ ($27$ pairs, degree $13$) and $d = 2$ ($729$ pairs, degree $25$). The criterion $\gcd(F, U) = 1$ agreed with squarefreeness in $756/756$ cases. No squarefree member had even $\Omega$. Table~\ref{tab:census} gives the distribution of $\Omega(F)$.
+
+\begin{table}[ht]
+\centering
+\caption{The census covers all of $\B_d$ for $d = 1$ and $d = 2$. Every squarefree member has odd $\Omega(F) = \Omega(f) = \Omega(f + 1)$, so $N_{2k} = 0$. The reference density $1/n$ is $7.69\%$ at $n = 13$ and $4.00\%$ at $n = 25$.}
+\label{tab:census}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$d$ & $n = 12d + 1$ & $|\B_d|$ & Sqfree & Non-sqf & $\Omega = 1$ (Twins) & $\Omega = 3$ & $\Omega = 5$ & $\Omega = 7$ & Even $\Omega$ \\
+\midrule
+$1$ & $13$ & $27$  & $21$  & $6$   & $7$ ($25.93\%$)  & $13$  & $1$  & $0$ & $0$ \\
+$2$ & $25$ & $729$ & $549$ & $180$ & $67$ ($9.19\%$)  & $403$ & $78$ & $1$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Twins account for $25.93\%$ of $\B_d$ at $d = 1$ and $9.19\%$ at $d = 2$. Both proportions exceed twice the single-prime benchmark $1/n$. Reflection removes the need for a second primality test, and parity confines the squarefree counts to odd $\Omega$.
+
+%% ==================================================================
+\section{Infinite twin families by Kummer lifting}
+\label{sec:towers}
+
+A Kummer lift multiplies the degree of an irreducible polynomial by a prime. To repeat the lift, we must preserve a condition on its roots. The norm will do this for us. We first use one prime to construct twins inside $\B_d$, then use two primes and translations to build a branching tree.
+
+\begin{lemma}[Finite-field Kummer lift]
+\label{lem:kummer-lift}
+Let $K$ be a finite field of characteristic $3$, and let $\alpha \in K^{\times}$ satisfy $K = \F_3(\alpha)$. Let $\ell$ be an odd prime dividing $|K| - 1$. If $\alpha$ is not an $\ell$-th power in $K^{\times}$, the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+  \item The polynomial $Y^{\ell} - \alpha$ is irreducible over $K$.
+  \item For any root $\beta$ of $Y^{\ell} - \alpha$ in an algebraic closure of $K$, the extension $L = K(\beta)$ satisfies $L = \F_3(\beta)$ and $[L : K] = \ell$, with $\ell \mid (|L| - 1)$.
+  \item The field norm satisfies $N_{L/K}(\beta) = \alpha$, and consequently $\beta$ is not an $\ell$-th power in $L^{\times}$.
+  \item If $g \in \F_3[T]$ is the minimal polynomial of $\alpha$ over $\F_3$, then $g(T^{\ell})$ is irreducible over $\F_3$ and is the minimal polynomial of $\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The group $K^{\times}$ is cyclic of order $|K| - 1$. Since $\ell \mid (|K| - 1)$, it contains a primitive $\ell$-th root of unity $\zeta$. An element $x \in K^{\times}$ is an $\ell$-th power exactly when $x^{(|K| - 1)/\ell} = 1$. Thus $\xi = \alpha^{(|K| - 1)/\ell}$ is a nontrivial $\ell$-th root of unity in $K^{\times}$. Its order is $\ell$ because $\ell$ is prime.
+
+Let $\beta$ be a root of $Y^{\ell} - \alpha$. The Frobenius automorphism $\operatorname{Frob}_K(x) = x^{|K|}$ acts on $\beta$ by
+\[
+  \beta^{|K|} = \beta \cdot (\beta^{\ell})^{(|K| - 1)/\ell} = \xi \beta.
+\]
+Iterating $\operatorname{Frob}_K$ therefore cycles transitively through all $\ell$ distinct roots $\xi^j \beta$ ($0 \le j < \ell$) of $Y^{\ell} - \alpha$. Hence $Y^{\ell} - \alpha$ is irreducible over $K$, proving (i).
+
+For (ii), the identities $\beta^{\ell} = \alpha$ and $K = \F_3(\alpha)$ give $K \subseteq \F_3(\beta) \subseteq K(\beta) = L$. Hence $L = \F_3(\beta)$ and $[L : K] = \ell$. Now $|L| = |K|^{\ell} \equiv 1^{\ell} = 1 \pmod{\ell}$, so $\ell \mid (|L| - 1)$.
+
+For (iii), since $Y^{\ell} - \alpha$ is the minimal polynomial of $\beta$ over $K$ and $\ell$ is odd,
+\[
+  N_{L/K}(\beta) = (-1)^{\ell}(-\alpha) = \alpha.
+\]
+If $\beta = \gamma^{\ell}$ for some $\gamma \in L^{\times}$, applying $N_{L/K}$ would give $\alpha = N_{L/K}(\gamma)^{\ell}$, contradicting that $\alpha$ is not an $\ell$-th power in $K^{\times}$.
+
+For (iv), $g(\beta^{\ell}) = g(\alpha) = 0$, while $\deg g(T^{\ell}) = \ell \deg g = \ell [K : \F_3] = [L : \F_3]$. Because $g(T^{\ell})$ is monic and vanishes at a generator $\beta$ of $L$ over $\F_3$, it is the minimal polynomial of $\beta$, hence irreducible over $\F_3$.
+\end{proof}
+
+\subsection{An explicit sparse tower inside the moving-derivative box \texorpdfstring{$\B_d$}{Bd}}
+\label{subsec:sparse-tower}
+
+Inside the smallest box $\B_1$ ($d = 1$, $n = 13$), taking $U(X) = X$ and $V(X) = -X$ gives the trinomial
+\[
+  A(T) = 1 + T^{13} - T^9 = 1 + T\bigl(T^{12} - T^8\bigr).
+\]
+The factorization $3^{13} - 1 = 2 \cdot 797161$ supplies the prime $\ell = 797161 \equiv 1 \pmod{12}$. This congruence keeps every lift in Lemma~\ref{lem:kummer-lift} on the fixed-derivative slice $U(X) = X^{d_j}$ of $\B_{d_j}$.
+
+\begin{theorem}[Explicit reflected twin tower inside $\B_d$]
+\label{thm:sparse-tower}
+Set $\ell = 797161$. For every integer $j \ge 0$, let $M = \ell^j$ and define
+\[
+  f_j(T) = 1 + T^{13 M} - T^{9 M} \in \F_3[T].
+\]
+Then $(f_j, f_j + 1)$ is a monic twin-prime pair of degree $13 M$ over $\F_3$, and $f_j$ belongs to the box $\B_{d_j}$ of Definition~\ref{def:box} with
+\[
+  d_j = \frac{13 M - 1}{12} \in \Z_{\ge 1}, \qquad U_j(X) = X^{d_j}, \qquad V_j(X) = -X^{(3 M - 1)/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+We first verify that the seed $A(T) = f_0(T) = 1 + T^{13} - T^9$ is irreducible over $\F_3$. Evaluating at $T \in \{0, 1, -1\}$ gives $A(0) = A(1) = A(-1) = 1$, so $A$ has no linear factors. Thirteen repeated cubings modulo $A$ (using $T^{13} \equiv T^9 - 1 \pmod{A}$) yield $T^{3^{13}} \equiv T \pmod{A}$. Every irreducible factor of $A$ therefore divides $T^{3^{13}} - T$, so its degree divides the prime $13$. Ruling out degree $1$ leaves only degree $13$, proving that $A$ is irreducible over $\F_3$.
+
+Next, factor $3^{13} - 1 = 1594322 = 2 \cdot 797161$. Every prime divisor $p$ of $(3^{13} - 1)/2$ is odd and satisfies $3^{13} \equiv 1 \pmod p$ with $p \neq 2$, so $p \equiv 1 \pmod{26}$. Trial division by primes $p \equiv 1 \pmod{26}$ up to $\lfloor \sqrt{797161} \rfloor = 892$ confirms that $\ell = 797161$ is prime.
+
+Let $\alpha$ be a root of $A$ in $K_0 = \F_{3^{13}}$. In the cyclic group $K_0^{\times}$ of order $2 \ell$, the subgroup of $\ell$-th powers has order $2$ and consists solely of $\{-1, 1\} \subset \F_3^{\times}$. Since $\alpha$ has degree $13 > 1$ over $\F_3$, we have $\alpha \notin \{-1, 1\}$, so $\alpha$ is not an $\ell$-th power in $K_0^{\times}$. Applying Lemma~\ref{lem:kummer-lift} inductively $j$ times with prime $\ell$ shows that $f_j(T) = A(T^{\ell^j}) = 1 + T^{13 M} - T^{9 M}$ is irreducible over $\F_3$ for every $j \ge 0$.
+
+Because $797161 \equiv 1 \pmod{12}$, every power $M = \ell^j$ satisfies $M \equiv 1 \pmod{12}$. Writing $M = 12 r + 1$ with $r \ge 0$, we obtain $d_j = (13 M - 1)/12 = 13 r + 1 \in \Z_{\ge 1}$ and $(3 M - 1)/2 = 18 r + 1 < 26 r + 2 = 2 d_j$. With $U_j(X) = X^{d_j}$ and $V_j(X) = -X^{18 r + 1}$, we have $h_j(X) = U_j(X)^6 + X V_j(X)^3 = X^{6 d_j} - X^{54 r + 4}$ and
+\[
+  1 + T h_j(T^2) = 1 + T^{12 d_j + 1} - T^{108 r + 9} = 1 + T^{13 M} - T^{9 M} = f_j(T).
+\]
+Thus $f_j$ belongs to $\B_{d_j}$. By Proposition~\ref{prop:reflection}, $f_j(T) + 1 = -f_j(-T)$ is also irreducible, so $(f_j, f_j + 1)$ is a monic twin-prime pair.
+\end{proof}
+
+\subsection{A branching tree from a degree-nine seed}
+\label{subsec:branching-tree}
+
+Theorem~\ref{thm:sparse-tower} uses one prime $\ell = 797161$ and gives one pair per degree in the tower. The degree-$9$ seed $B(T) = 1 + T^9 - T^5$ offers two choices of prime, since $3^9 - 1 = 2 \cdot 13 \cdot 757$.
+
+The branching comes from translations. At each lift we replace $T \mapsto T^{\ell}$ by $T \mapsto (T + c)^{\ell}$ with $c \in \F_3$. To keep all three choices available at the next lift, we impose the power condition on every translate $\alpha + t$ ($t \in \F_3$) of each root.
+
+\begin{theorem}[Branching $3^{a+b}$ infinite twin trees]
+\label{thm:branching-tree}
+For integers $a, b \ge 0$, set $n = 9 \cdot 13^a \cdot 757^b$. There are at least $3^{a + b}$ distinct monic twin-prime pairs $(f, f + 1)$ of degree $n$ in $\F_3[T]$. By Proposition~\ref{prop:goldbach}, this gives at least $3^{a + b}$ unordered monic binary Goldbach representations of $2 T^n$. List the degrees $9 \cdot 13^a \cdot 757^b$ ($a, b \ge 0$) in increasing order as $n_1 < n_2 < n_3 < \cdots$. Then
+\[
+  \lim_{k \to \infty} \frac{n_{k+1}}{n_k} = 1.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1. Verify the seed.}
+Start with $B(T) = 1 + T^9 - T^5 = 1 + T(T^8 - T^4)$ and its twin $B(T) + 1 = -B(-T)$. Repeated cubing with $T^9 \equiv T^5 - 1 \pmod B$ gives
+\[
+  T^{27} \equiv T^7 - T^6 - T^2 - 1 \pmod B.
+\]
+The Euclidean algorithm gives $\gcd(B, T^{27} - T) = 1$. Further cubing yields $T^{3^9} \equiv T \pmod B$, so $B \mid (T^{3^9} - T)$. Every irreducible factor therefore has degree dividing $9$. The only proper divisors are $1$ and $3$, and factors of either degree would divide $T^{3^3} - T = T^{27} - T$. The gcd excludes both. Thus $B$ is irreducible of degree $9$ over $\F_3$, as is $B + 1$ by Proposition~\ref{prop:reflection}.
+
+\medskip\noindent\textbf{Step 2. Test all translates of the two roots.}
+We have $3^9 - 1 = 19682 = 2 \cdot 13 \cdot 757$, with both $13$ and $757$ prime. For a finite extension $K$ of $\F_3$ with $13 \cdot 757 \mid (|K| - 1)$, we impose the following condition on $\alpha \in K$.
+\begin{equation}
+\label{eq:branch-inv}
+  \text{for every } t \in \F_3, \text{ the translate } \alpha + t \text{ is neither a } 13\text{-th power nor a } 757\text{-th power in } K^{\times}.
+\end{equation}
+Let $\alpha$ be a root of $B$ in $K_0 = \F_{3^9}$. We check~\eqref{eq:branch-inv} for $\alpha$ and for the root $-\alpha$ of $B + 1$.
+\begin{itemize}
+  \item The subgroup of $757$-th powers in $K_0^{\times}$ has order $(3^9 - 1)/757 = 26 = 3^3 - 1$. It is therefore $\F_{27}^{\times}$. Each $\alpha + t$ with $t \in \F_3$ has degree $9$ over $\F_3$, just as $\alpha$ does. Hence $\alpha + t \notin \F_{27}$, which excludes $757$-th powers.
+  \item An element $x \in K_0^{\times}$ is a $13$-th power exactly when $x^{(3^9 - 1)/13} = x^{2 \cdot 757} = 1$, or equivalently $x^{757} \in \{-1, 1\}$. Exponentiation modulo $B$ gives
+  \begin{align*}
+    T^{757} &\equiv T^8 + T^7 - T^6 + T^5 - T^4 + T^3 + T^2 - T + 1 \pmod B, \\
+    (T + 1)^{757} &\equiv T^6 - T^3 - T + 1 \pmod B, \\
+    (T - 1)^{757} &\equiv -T^8 - T^7 - T^6 - T^5 + T^4 + T^3 - T^2 + 1 \pmod B.
+  \end{align*}
+  None of these three residues lies in $\{-1, 1\}$, so $\alpha + t$ is not a $13$-th power for any $t \in \F_3$.
+  \item Both exponents are odd, so $-1 = (-1)^{13} = (-1)^{757}$ in $\F_3^{\times}$. For $\ell \in \{13, 757\}$, the translate $-\alpha + t = -(\alpha - t)$ is an $\ell$-th power exactly when $\alpha - t$ is. We have excluded this for all $t \in \F_3$.
+\end{itemize}
+
+\medskip\noindent\textbf{Step 3. Lift both partners and preserve the condition.}
+Let $(g, g + 1)$ be a monic twin-prime pair of degree $m$ with $13 \cdot 757 \mid (3^m - 1)$. Choose roots $\alpha$ of $g$ and $\alpha'$ of $g + 1$ in $K = \F_{3^m}$. Assume both satisfy~\eqref{eq:branch-inv}.
+
+Fix $\ell \in \{13, 757\}$ and $c \in \F_3$. Set $g_{\ell, c}(T) = g((T + c)^{\ell})$. Since $\alpha$ is not an $\ell$-th power in $K^{\times}$, Lemma~\ref{lem:kummer-lift} gives irreducibility of $g(T^{\ell})$ over $\F_3$. Translation $T \mapsto T + c$ preserves irreducibility, so $g_{\ell, c}$ is irreducible of degree $\ell m$. Applying the same argument to $\alpha'$ proves that $g_{\ell, c}(T) + 1 = (g + 1)((T + c)^{\ell})$ is irreducible.
+
+The norm explains why we tested every translate. Take a root $\beta$ of $g_{\ell, c}$ in $L = \F_{3^{\ell m}}$ with $(\beta + c)^{\ell} = \alpha$. For any $t \in \F_3$, the translate $\beta + t = (\beta + c) + (t - c)$ has minimal polynomial $(Y - (t - c))^{\ell} - \alpha$ over $K$. Since $\ell$ is odd, $(t - c)^{\ell} = t - c$ in $\F_3$. Hence
+\[
+  N_{L/K}(\beta + t) = (-1)^{\ell}\bigl((-(t - c))^{\ell} - \alpha\bigr) = \alpha + t - c.
+\]
+A $13$-th or $757$-th power in $L^{\times}$ maps to the same kind of power in $K^{\times}$. But $N_{L/K}(\beta + t) = \alpha + (t - c)$ satisfies neither power condition by~\eqref{eq:branch-inv}. The same calculation applies to a root of $g_{\ell, c} + 1$. Since $13 \cdot 757 \mid (3^{\ell m} - 1)$, we may repeat the lift with either prime and any shift.
+
+\medskip\noindent\textbf{Step 4. Distinguish the branches.}
+Fix an ordering $(\ell_1, \dots, \ell_{a+b})$ of $a$ lifts by $13$ and $b$ lifts by $757$. Each shift word $\mathbf{c} = (c_1, \dots, c_{a+b}) \in \F_3^{a+b}$ defines a polynomial
+\[
+  h_{\mathbf{c}}(T) = \phi_{\ell_1, c_1} \circ \cdots \circ \phi_{\ell_{a+b}, c_{a+b}}(T), \qquad \phi_{\ell, c}(T) = (T + c)^{\ell}.
+\]
+It is monic of odd degree $M = 13^a \cdot 757^b$. Step 3 gives a monic twin-prime pair $(B(h_{\mathbf{c}}), B(h_{\mathbf{c}}) + 1)$ of degree $n = 9 M$.
+
+First we show that composition with $B$ keeps different inputs distinct. Take monic $h, \tilde{h} \in \F_3[T]$ of odd degree $M$ with $h \neq \tilde{h}$. Write $\delta = h - \tilde{h} \neq 0$, so $\deg \delta < M$. In characteristic $3$ we have $(h - \tilde{h})^9 = h^9 - \tilde{h}^9$. In the expansion of $h^5 - \tilde{h}^5 = (\tilde{h} + \delta)^5 - \tilde{h}^5$, the term of highest degree is $5 \tilde{h}^4 \delta = -\tilde{h}^4 \delta$. Its degree is $4 M + \deg \delta$.
+
+Equality $9 \deg \delta = 4 M + \deg \delta$ would imply $\deg \delta = M/2 \notin \Z$, since $M$ is odd. Thus the leading terms in
+\[
+  B(h) - B(\tilde{h}) = (h - \tilde{h})^9 - (h^5 - \tilde{h}^5)
+\]
+cannot cancel. We obtain $\deg(B(h) - B(\tilde{h})) = \max(9 \deg \delta, 4 M + \deg \delta) \ge 4 M > 0$. In particular, $B(h) - B(\tilde{h}) \notin \{0, 1\}$. The difference is nonconstant, so the unordered pairs $\{B(h), B(h) + 1\} \neq \{B(\tilde{h}), B(\tilde{h}) + 1\}$ are disjoint.
+
+It remains to recover $\mathbf{c}$ from $h_{\mathbf{c}}$. The empty word is unique. For a nonempty word write $h_{\mathbf{c}}(T) = \tilde{h}((T + c)^{\ell})$, where $\tilde{h}$ is monic of degree $M/\ell$ and $c = c_{a+b}$, $\ell = \ell_{a+b} \ge 13$. Lower terms of $\tilde{h}$ contribute at most degree $M - \ell \le M - 13 < M - 1$. Thus the coefficient of $T^{M - 1}$ comes entirely from $(T + c)^M$ and equals $M c \in \F_3$. Since $13 \equiv 757 \equiv 1 \pmod 3$, we have $M \equiv 1 \pmod 3$. Hence $[T^{M - 1}] h_{\mathbf{c}} = c$.
+
+Substitute $T \mapsto T - c$ to obtain $\tilde{h}(T^\ell)$. Reading the coefficients at multiples of $\ell$ recovers $\tilde{h}$. Induction on $a + b$ now recovers the entire word $\mathbf{c}$, so all $3^{a+b}$ pairs are distinct.
+
+\medskip\noindent\textbf{Step 5. Bound the gaps on a logarithmic scale.}
+Since $13$ and $757$ are distinct primes, $\theta = \log 13 / \log 757$ is irrational. Given $\varepsilon > 0$, Kronecker's approximation theorem supplies $N \ge 1$ such that the fractional parts $\{a \theta \bmod 1 : 0 \le a \le N\}$ form an $\varepsilon$-dense net in $[0, 1)$. We take the net fine enough that every interval of length $\varepsilon$ on the circle meets it.
+
+Fix $x \ge \log 9 + N \log 13$. Choose $a \in \{0, \dots, N\}$ so that $(a \log 13 - (x - \log 9)) \bmod \log 757$ lies in $[0, \varepsilon \log 757]$. Since $x - \log 9 - a \log 13 \ge 0$, there exists an integer $b \ge 0$ with
+\[
+  x \le \log 9 + a \log 13 + b \log 757 \le x + \varepsilon \log 757.
+\]
+Thus every interval $[Y, 757^{\varepsilon} Y]$ with $Y \ge 9 \cdot 13^N$ contains a degree $n = 9 \cdot 13^a \cdot 757^b$. Taking $Y$ just above $n_k$ and letting $\varepsilon$ tend to zero gives $n_{k+1}/n_k \to 1$.
+\end{proof}
+
+\begin{remark}[Density of the degrees in Theorem~\ref{thm:branching-tree}]
+The ratios tend to $1$, yet only $O((\log X)^2)$ degrees in $\{9 \cdot 13^a \cdot 757^b\}$ lie below $X$. The set has natural density zero. As in the constructions of Hall~\cite{Hall2006} and Pollack~\cite{Pollack2008}, composition multiplies degrees. To address every sufficiently large degree in the progression $12d + 1$, we return to $\B_d$ and ask how few factors a sieve can guarantee.
+\end{remark}
+
+%% ==================================================================
+\section{A one-variable sieve for reflected pairs}
+\label{sec:sieve}
+
+In the box $\B_d$ of Definition~\ref{def:box}, $U \in \F_3[X]$ is monic of degree $d$ and $V \in \V_{2d}$. Each of the $|\B_d| = 3^{3d}$ pairs gives a polynomial
+\[
+  F(X) = X \bigl(U(X)^6 + X V(X)^3\bigr)^2 - 1
+\]
+of degree $n = 12d + 1$. Since $F(0) = -1 \neq 0$, the prime $X$ never divides $F(X)$.
+
+We sift $\{F(X) : (U, V) \in \B_d\}$ by monic irreducibles $P \neq X$ up to a norm cutoff $z$. For a squarefree monic $D \in \F_3[X]$ of degree $r = \deg D$ coprime to $X$, define
+\[
+  N_D = \#\bigl\{(U, V) \in \B_d : D \mid F(X)\bigr\}, \qquad c_D = \#\bigl\{\tilde{c} \bmod D : \tilde{c}^2 \equiv X^{-1} \pmod D\bigr\}.
+\]
+The ring $\F_3[X]/(D) \cong \prod_{P \mid D} \F_{3^{\deg P}}$ is a product of fields. Frobenius $z \mapsto z^3$ is therefore invertible. Taking cube roots turns $D \mid F(X)$ into a linear congruence in $V$ for each choice of square root.
+
+\begin{lemma}[Linearization in $V$ and zero-error range $r \le 2d$]
+\label{lem:linearization}
+Let $D \in \F_3[X]$ be squarefree and monic of degree $r$ with $\gcd(D, X) = 1$. Let $t \in (\F_3[X]/(D))^{\times}$ be the unique cube root of $-X^{-1} \bmod D$, so $t^3 \equiv -X^{-1} \pmod D$. Then the congruence $D \mid F(X)$ holds if and only if
+\begin{equation}
+\label{eq:V-linear}
+  V \equiv t U^2 + c \pmod D
+\end{equation}
+for one of the $c_D$ distinct residue classes $c \in \F_3[X]/(D)$ satisfying $c^2 \equiv -t^3 \pmod D$. In particular, whenever $r \le 2d$, the exact identity
+\[
+  N_D = c_D 3^{3d - r}
+\]
+holds with zero error term.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(D, X) = 1$, the condition $D \mid (X h^2 - 1)$ is equivalent to $h^2 \equiv X^{-1} \pmod D$, meaning $h \equiv \tilde{c} \pmod D$ for one of the $c_D$ solutions $\tilde{c}$ to $\tilde{c}^2 \equiv X^{-1} \pmod D$. Substituting $h = U^6 + X V^3$ gives
+\[
+  V^3 \equiv -X^{-1} U^6 + X^{-1} \tilde{c} \pmod D.
+\]
+Cubing is an automorphism of $\F_3[X]/(D)$ because $D$ is squarefree. Thus there is a unique $t \in (\F_3[X]/(D))^{\times}$ with $t^3 \equiv -X^{-1} \pmod D$. To each solution $\tilde{c}$ of $\tilde{c}^2 \equiv X^{-1} \pmod D$ assign the unique $c \in \F_3[X]/(D)$ with $c^3 \equiv X^{-1} \tilde{c} \pmod D$. Squaring gives
+\[
+  c^6 \equiv X^{-2} \tilde{c}^2 \equiv X^{-3} = (-t^3)^3 = -t^9 \pmod D.
+\]
+Taking cube roots gives $c^2 \equiv -t^3 \pmod D$. Conversely, $c^2 \equiv -t^3$ implies $(X c^3)^2 = X^2 c^6 \equiv X^{-1}$. Hence the correspondence is bijective.
+
+Now $V^3 \equiv t^3 (U^2)^3 + c^3 = (t U^2 + c)^3 \pmod D$. Taking cube roots proves~\eqref{eq:V-linear}.
+
+Suppose $r = \deg D \le 2d$. Each of the $3^d$ monic choices of $U$ of degree $d$ and each of the $c_D$ roots $c$ determine one class of $V \bmod D$ by~\eqref{eq:V-linear}. Each class contains $3^{2d - r}$ elements of $\V_{2d}$. Thus $N_D = c_D 3^d \cdot 3^{2d - r} = c_D 3^{3d - r}$.
+\end{proof}
+
+\subsection{Level of distribution \texorpdfstring{$r < 5d/2$}{r < 5d/2}}
+\label{subsec:dispersion}
+
+Once $r = \deg D$ exceeds $2d$, a prescribed residue need no longer occur among $V \in \V_{2d}$. Its top $r-2d$ coefficients must vanish. Fourier inversion tests those coefficients with frequencies $a \in \V_{r - 2d} \setminus \{0\}$ in addition to the constant term.
+
+Averaging over $U$ gives a quadratic sum. We bound its square by counting short solutions of $y \equiv a t w \pmod D$. The useful change of order is to fix the short polynomials first. Cubing eliminates $t$, so for $a w \ne 0$ every possible $D$ divides the same nonzero polynomial $X y^3 + (a w)^3$.
+
+\begin{theorem}[Dispersion bound reaching level $5d/2$]
+\label{thm:dispersion}
+For every integer $d \ge 1$ and every integer $r$ in the range $2d < r \le 4d$,
+\[
+  \sum_{\substack{\deg D = r \\ D \text{ monic sqfree},\, (D, X) = 1}} \bigl|N_D - c_D 3^{3d - r}\bigr| \le 3^{r + d/2 + o(d)} \qquad (d \to \infty).
+\]
+In particular, for every fixed $\varepsilon > 0$, setting $D_{\max} = 3^{(5/2 - \varepsilon) d}$ yields
+\[
+  \sum_{\substack{\deg D \le (5/2 - \varepsilon) d \\ D \text{ monic sqfree},\, (D, X) = 1}} \bigl|N_D - c_D 3^{3d - \deg D}\bigr| \ll_{\varepsilon} 3^{(3 - \varepsilon/2) d} = |\B_d|^{1 - \varepsilon/6}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $2d < r \le 4d$ and put $m = r - 2d \in \{1, \dots, 2d\}$. For $z \in \F_3((X^{-1}))$, write $\resinf(z) \in \F_3$ for the coefficient of $X^{-1}$. We use the additive character $\psi(z) = \exp(2 \pi i \resinf(z) / 3)$.
+
+\medskip\noindent\textbf{Step 1. Detect the short residues.}
+
+Take $W \in \V_r$, so $\deg W < r = \deg D$ with $D$ monic. If $W \in \V_{2d}$, every $a \in \V_m$ satisfies $\deg(a W) \le (m - 1) + (2d - 1) = r - 2$. Thus $a W / D = O(X^{-2})$ and $\resinf(a W / D) = 0$.
+
+Conversely, suppose $2d \le \deg W = s < r$. The monomial $a_0 = X^{r - 1 - s}$ belongs to $\V_m$ since $r - 1 - s \le m - 1$. It gives $\deg(a_0 W) = r - 1$, hence $\resinf(a_0 W / D) = \lc(W) \neq 0$. Character orthogonality on the $m$-dimensional $\F_3$-space $\V_m$ now gives
+\[
+  \mathbf{1}_{W \in \V_{2d}} = 3^{-m} \sum_{a \in \V_m} \psi\!\left(\frac{a W}{D}\right) \qquad (W \in \V_r).
+\]
+
+Apply this indicator to the unique $W \in \V_r$ congruent to $t U^2 + c \pmod D$ in Lemma~\ref{lem:linearization}. Summing over monic $U$ of degree $d$ and the $c_D$ roots $c$ gives
+\[
+  N_D = 3^{-m} \sum_{\substack{c \bmod D \\ c^2 \equiv -t^3}} \sum_{a \in \V_m} \psi\!\left(\frac{a c}{D}\right) \sum_{\substack{U \text{ monic} \\ \deg U = d}} \psi\!\left(\frac{a t U^2}{D}\right).
+\]
+The zero frequency $a = 0$ contributes $3^{-m} c_D 3^d = c_D 3^{3d - r}$. Subtract it and use the triangle inequality. Since $\psi(a c / D)$ has modulus $1$, we obtain
+\begin{equation}
+\label{eq:fourier-err}
+  \bigl|N_D - c_D 3^{3d - r}\bigr| \le c_D 3^{-m} \sum_{\substack{a \in \V_m \\ a \neq 0}} \left| \sum_{\substack{U \text{ monic} \\ \deg U = d}} \psi\!\left(\frac{a t U^2}{D}\right) \right|.
+\end{equation}
+
+\medskip\noindent\textbf{Step 2. Reduce the quadratic sum to a count.}
+Write $U = X^d + u$ with $u \in \V_d$. In the squared absolute value, write the two indices as $u_1 = u + w$ and $u$, with $u, w \in \V_d$. The difference $(X^d + u + w)^2 - (X^d + u)^2 = 2 w u + 2 X^d w + w^2$ is linear in $u$ up to a constant. Thus Weyl squaring gives
+\[
+  \left| \sum_{\substack{U \text{ monic} \\ \deg U = d}} \psi\!\left(\frac{a t U^2}{D}\right) \right|^2
+  = \sum_{w \in \V_d} \psi\!\left(\frac{a t (2 X^d w + w^2)}{D}\right) \sum_{u \in \V_d} \psi\!\left(\frac{2 a t w \cdot u}{D}\right).
+\]
+Let $y \in \V_r$ represent $a t w \bmod D$. Since $2 = -1$ is a unit in $\F_3$, the inner sum vanishes unless $\resinf(y u / D) = 0$ for every $u \in \V_d$. The degree argument of Step 1 gives exactly $\deg y < r - d$, or $y \in \V_{r - d}$. In that case the sum equals $3^d$. Taking absolute values and square roots yields
+\[
+  \left| \sum_{\substack{U \text{ monic} \\ \deg U = d}} \psi\!\left(\frac{a t U^2}{D}\right) \right| \le 3^{d/2} \sqrt{K_{D, a}},
+\]
+where the kernel count is defined by
+\[
+  K_{D, a} = \#\bigl\{w \in \V_d : (a t w \bmod D) \in \V_{r - d}\bigr\}.
+\]
+
+\medskip\noindent\textbf{Step 3. Count the moduli last.}
+We bound $\sum_D \sum_{a \neq 0} K_{D, a}$ over squarefree monic $D$ of degree $r$ coprime to $X$ and nonzero $a \in \V_m$.
+\begin{itemize}
+  \item For $w = 0$ every pair $(D, a)$ gives $y = 0 \in \V_{r - d}$. There are at most $3^r$ moduli $D$ and $3^m$ frequencies $a$. Their contribution is at most $3^{r + m} = 3^{2(r - d)}$.
+  \item For $w \neq 0$ put $z = a w \neq 0$. Since $a \in \V_m$ and $w \in \V_d$, we have
+  \[
+    \deg z \le (m - 1) + (d - 1) = r - d - 2 < r - d,
+  \]
+  so $z \in \V_{r - d} \setminus \{0\}$. The other short polynomial $y \in \V_{r - d}$ satisfies $y \equiv t z \pmod D$. Cube this congruence and use $t^3 \equiv -X^{-1} \pmod D$. We obtain $X y^3 + z^3 \equiv 0 \pmod D$, so $D$ divides $G_{y, z}(X) = X y(X)^3 + z(X)^3$.
+
+  This polynomial cannot vanish. The exponents in $z(X)^3$ are multiples of $3$, while those in $X y(X)^3$ are congruent to $1 \pmod 3$. Thus every term of the nonzero polynomial $z^3$ survives. Equivalently, differentiating $z^3 = -X y^3$ forces $y = 0$ and then $z = 0$.
+
+  To count $(D, a, w, y)$ with $w \neq 0$, first choose $(z, y) \in (\V_{r - d} \setminus \{0\}) \times \V_{r - d}$. There are at most $3^{2(r - d)}$ choices. For fixed $(z, y)$ the degree bound on $G_{y,z}$ is $3(r - d) < 9d$ in the interior of the range. At $r=4d$ the degree is still at most $3(r-d)$. The polynomial divisor bound over $\F_3[X]$ gives at most $\tau(G_{y, z}) \le 3^{o(d)}$ choices of monic $D \mid G_{y, z}$. Likewise, $z \neq 0$ has degree $< 3d$ and at most $2 \tau(z) \le 3^{o(d)}$ factorizations $z = a w$.
+\end{itemize}
+Combining both cases yields
+\[
+  \sum_{\substack{\deg D = r \\ D \text{ sqfree},\, (D, X) = 1}} \sum_{\substack{a \in \V_m \\ a \neq 0}} K_{D, a} \le 3^{2(r - d)} + 3^{2(r - d) + o(d)} = 3^{2(r - d) + o(d)}.
+\]
+
+\medskip\noindent\textbf{Step 4. Sum the errors.}
+We have $c_D \le 2^{\omega(D)} \le 3^{o(d)}$ uniformly for $\deg D = r \le 4d$. Insert the bound from Step 2 into~\eqref{eq:fourier-err}. Cauchy--Schwarz over at most $3^{r + m} = 3^{2(r - d)}$ pairs $(D, a)$ and the count from Step 3 give
+\begin{align*}
+  \sum_{\substack{\deg D = r \\ D \text{ sqfree},\, (D, X) = 1}} \bigl|N_D - c_D 3^{3d - r}\bigr|
+  &\le 3^{-m + d/2 + o(d)} \sum_{D} \sum_{0 \neq a \in \V_m} \sqrt{K_{D, a}} \\
+  &\le 3^{-m + d/2 + o(d)} \Bigl(3^{2(r - d)}\Bigr)^{1/2} \Bigl(3^{2(r - d) + o(d)}\Bigr)^{1/2} \\
+  &= 3^{-m + d/2 + 2(r - d) + o(d)} = 3^{r + d/2 + o(d)},
+\end{align*}
+since $-m + d/2 + 2(r - d) = -(r - 2d) + d/2 + 2r - 2d = r + d/2$. The exponent reaches $3d$ at $r=5d/2$. Summing over $2d < r \le (5/2 - \varepsilon) d$ gives the second inequality, since Lemma~\ref{lem:linearization} gives zero error for $r \le 2d$.
+\end{proof}
+
+\subsection{An unconditional odd-parity \texorpdfstring{$P_9$}{P9} bound for reflected pairs}
+\label{subsec:linear-sieve}
+
+The cutoff must clear degree $d$. Once it does, no prime factor of $U$ can divide a surviving $F$, and Theorem~\ref{thm:parity-lock} gives squarefreeness and odd parity.
+
+Theorem~\ref{thm:dispersion} gives level $D_{\max} = 3^{(5/2 - \varepsilon) d} = |\B_d|^{5/6 - \varepsilon/3}$. The local densities $g(P) = c_P / |P|$ give sieve dimension $\kappa = 1$, as we verify below. The Jurkat--Richert lower bound then requires $s = \log D_{\max} / \log z > 2$. This leaves room to sift through degree $1.24 d > d = \deg U$.
+
+\begin{theorem}[Unconditional odd-parity $P_9$ reflected twin candidates]
+\label{thm:p9-twins}
+For all sufficiently large integers $d$, there are $\gg 3^{3d} / d$ pairs $(U, V) \in \B_d$ with the following properties. The reflected polynomials $f(T) = 1 + T h(T^2)$ and $f(T) + 1 = -f(-T)$ of degree $n = 12d + 1$ are both squarefree. Every irreducible factor has degree exceeding $1.24 d$, and
+\[
+  \Omega(f) = \Omega(f + 1) \in \{1, 3, 5, 7, 9\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We use the Jurkat--Richert linear lower-bound sieve with $\kappa = 1$~\cite{JR1965,FI2010}. The formulations in Halberstam--Richert~\cite[Chapter~8]{HalberstamRichert1974} and Iwaniec--Kowalski~\cite[Chapter~6]{IwaniecKowalski2004} apply with the multiplicative norm on $\F_3[X]$. Our sequence $\mathcal{A} = \{F(X) : (U, V) \in \B_d\}$ has cardinality $|\mathcal{A}| = 3^{3d}$. The sifting set $\mathcal{P}$ consists of all monic irreducibles $P \in \F_3[X]$ with $P \neq X$.
+
+For each $P \in \mathcal{P}$ we have $c_P = 1 + \chi_X(P) \in \{0, 2\}$, where $\chi_X(P) = \left(\frac{X}{P}\right)$ is the quadratic residue symbol in $\F_3[X]$. At the two degree-$1$ primes, $c_{X - 1} = 2$ gives $g(X - 1) = 2/3 < 1$, and $c_{X + 1} = 0$ gives $g(X + 1) = 0 < 1$. Every prime $P$ of degree $\ge 2$ satisfies $g(P) = c_P / |P| \le 2/9 < 1$. Thus $1 - g(P) > 0$ throughout $\mathcal{P}$.
+
+Next, check the linear-sieve ($\kappa = 1$) Mertens estimate. By quadratic reciprocity in $\F_3[X]$~\cite[Theorem~3.3]{Rosen2002}, for any monic $M \in \F_3[X]$ of degree $k \ge 1$ coprime to $X$,
+\[
+  \chi_X(M) = \left(\frac{X}{M}\right) = (-1)^k \left(\frac{M(0)}{\F_3}\right).
+\]
+Among monic $M$ of fixed degree $k \ge 1$ with $M(0) \neq 0$, the values $M(0) = 1$ and $M(0) = 2$ occur equally often. Hence $\sum_{\deg M = k} \chi_X(M) = 0$ and the Dirichlet $L$-function satisfies $L(s, \chi_X) = 1$ identically. Combining its Euler product with Mertens' theorem for $\F_3[X]$ gives, for $2 \le w_1 < w_2$,
+\[
+  \prod_{\substack{P \in \mathcal{P} \\ w_1 \le |P| < w_2}} \left(1 - \frac{c_P}{|P|}\right)^{-1}
+  = \frac{\log w_2}{\log w_1} \left(1 + O\!\left(\frac{1}{\log w_1}\right)\right),
+\]
+confirming the linear-sieve dimension $\kappa = 1$ with
+\[
+  V(z) = \prod_{\substack{P \in \mathcal{P} \\ |P| < z}} \left(1 - \frac{c_P}{|P|}\right) \asymp \frac{1}{\log z}.
+\]
+
+Choose $\varepsilon = 0.01$, level $D_{\max} = 3^{2.49 d}$, and cutoff $z = 3^{1.24 d}$. We remove every prime $P \neq X$ of degree $\le \lfloor 1.24 d \rfloor$. We already have $X \nmid F$ since $F(0) = -1$. The sifting parameter is
+\[
+  s = \frac{\log D_{\max}}{\log z} = \frac{2.49}{1.24} > 2.
+\]
+The linear sieve function $f_{\mathrm{lin}}(s) = \frac{2 e^{\gamma}}{s} \log(s - 1)$ is positive for $2 < s \le 4$. By Theorem~\ref{thm:dispersion}, the total remainder over squarefree $D$ with $|D| < D_{\max}$ is $O(3^{2.995 d}) = o(3^{3d} / d)$. Thus the lower-bound sieve gives
+\[
+  S(\mathcal{A}, \mathcal{P}, z)
+  = \#\bigl\{(U, V) \in \B_d : P \mid F \implies \deg P > 1.24 d\bigr\}
+  \ge \bigl(f_{\mathrm{lin}}(s) + o(1)\bigr) 3^{3d} V(z) \gg \frac{3^{3d}}{d}
+\]
+for all sufficiently large $d$.
+
+Consider a pair $(U, V) \in \B_d$ counted by $S(\mathcal{A}, \mathcal{P}, z)$. Every irreducible factor of $U(X)$ has degree at most $\deg U = d < 1.24 d$. Every factor of $F(X)$ has degree exceeding $1.24 d$. Hence $\gcd(F(X), U(X)) = 1$. By Theorem~\ref{thm:parity-lock}(ii)--(iii), $F$, $f$, and $f + 1$ are squarefree with $\mu(F) = \mu(f) = \mu(f + 1) = -1$. Thus $\Omega(F) = \Omega(f) = \Omega(f + 1)$ is odd.
+
+Since $\deg F = 12d + 1$ and each irreducible factor has degree $> 1.24 d$, we have
+\[
+  \Omega(F) < \frac{12d + 1}{1.24 d} < 10
+\]
+for all $d \ge 3$. Combining $\Omega(F) \le 9$ with odd parity leaves only $\Omega(f) = \Omega(f + 1) \in \{1, 3, 5, 7, 9\}$.
+\end{proof}
+
+\subsection{What remains to prove primality}
+\label{subsec:remaining-gap}
+
+Theorem~\ref{thm:p9-twins} excludes the even counts ($P_2, P_4, P_6, P_8$). Write $N_j$ for the number of survivors with $\Omega(F)=j$. Among survivors with $\Omega \in \{1, 3, 5, 7, 9\}$, the lower bound counts $N_3, N_5, N_7, N_9$ together with $N_1$. How could one isolate $\Omega = 1$ in every sufficiently large degree $n = 12d + 1$?
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{The degree threshold.}
+  Three factors of degree greater than $4d$ would exceed $\deg F = 12d + 1$. Since $\Omega(F)$ is odd, excluding every irreducible factor of degree $\le 4d$ would force $\Omega(F) = 1$.
+
+  The size of the box limits this approach. In the size comparisons with powers of $|F|$ here and below, we suppress constant factors arising from the constant term in the degree. On this scale $|\B_d| = 3^{3d} = |F|^{1/4}$. An unsigned estimate $\sum_{\deg D = r} |N_D - M_D| = o(|\B_d|)$ encounters the diagonal contribution at $r = 3d < 4d$. For $r \ge 3d$ this contribution alone exceeds $|\B_d|$. Thus unsigned $L^1$ dispersion on $\B_d$ alone cannot take a lower-bound sieve past $r = 4d$.
+
+  \item \emph{Cancellation and upper bounds.}
+  In Theorem~\ref{thm:dispersion} we took absolute values in~\eqref{eq:fourier-err} before summing over $c^2 \equiv -t^3 \pmod D$. On the cusp $c^2 = -t^3$, this discarded the phase $\psi(a c / D)$. For prime $D$ of degree $r$, parametrize $(D, c)$ by Frobenius orbits of $z \in \F_{3^r}^{\times}$. Take $t = -z^2$, $c = z^3$, and let $D$ be the minimal polynomial of $z^{-6}$. The combined phase then takes the form $\operatorname{Tr}(A z^3 + B z^2)$ with weight $1/D'(z^{-6})$.
+
+  One could seek cancellation in this phase or use Harman-style Type II estimates to bound the odd composite counts from above. Since $N_2 = N_4 = N_6 = N_8 = 0$, the inequality $N_3 + N_5 + N_7 + N_9 < S(\mathcal{A}, \mathcal{P}, z)$ would give $N_1 > 0$ without a $4d$ cutoff.
+
+  \item \emph{A larger family.}
+  Keep reflection $f(T) = 1 + T h(T^2)$ but drop the condition $f' = \text{square}$. Letting $h$ range over all monic polynomials of degree $m$ increases the size from $|F|^{1/4}$ to $3^m = |F|^{1/2}$. The Type I count is exact for $r \le m$ (level $1/2$). In place of the fixed sign $\mu(F) = -1$, one obtains a quadratic Jacobi symbol on each derivative fiber $H$. Section~\ref{sec:conic-lean} relates its Fourier transform to the original polynomial.
+\end{enumerate}
+
+%% ==================================================================
+\section{The smooth-conic identity and its Lean 4 formalization}
+\label{sec:conic-lean}
+
+In the full reflected family $F(X) = X h(X)^2 - 1$, take $h$ monic of degree $m = 3k$. Grouping exponents modulo $3$ gives a unique decomposition for every $h \in \F_3[X]$,
+\[
+  h(X) = x(X)^3 + X p(X)^3 + X^2 b(X)^3.
+\]
+Differentiating $F(X) = X h(X)^2 - 1$ in characteristic $3$ gives $F'(X) = h(X)(h(X) - X h'(X)) = h(X) H(X)$, where the derivative-fiber modulus is
+\[
+  H(X) = x(X)^3 - X^2 b(X)^3.
+\]
+In particular, $p$ can vary while $H$ stays fixed. Consider the Fourier transform of the Jacobi symbol on this fiber modulo a polynomial $G$ of degree $k$ coprime to $X H$. Completing the quadratic sum in $p$ gives the Ramanujan-type conic test $x^2 l - X b^2 n = D$ on the parabola $D = X^{-1} - x b - p^2$. The discriminant of this conic is $\Delta = 1 - X^2 l^3 + X n^3$.
+
+Where $X$ and $H$ are units, the zeros of $\Delta$ on the parabola are precisely the zeros of $F(h) = X h^2 - 1$. To see where regularity enters, we first derive an identity that requires no division by $H$.
+
+\begin{theorem}[Smooth-conic unification: $X H^2 \Delta = F(h)$]
+\label{thm:conic-identity}
+Let $R$ be a commutative ring of characteristic $3$, and let $X, u, x, b, l, n, p, D \in R$ satisfy $X u = 1$ together with the parabola relations
+\[
+  p = X b l - x n, \qquad D = u - x b - p^2, \qquad x^2 l - X b^2 n = D.
+\]
+Set $H = x^3 - X^2 b^3$, $\Delta = 1 - X^2 l^3 + X n^3$, and $h = x^3 + X p^3 + X^2 b^3$. The following identities hold.
+\begin{enumerate}[label=(\roman*)]
+  \item In $R$ we always have
+  \begin{equation}
+  \label{eq:conic-cubed}
+    H^3 \Delta = H \bigl(h^2 - u\bigr).
+  \end{equation}
+  \item Suppose $H$ is a non-zero-divisor in $R$. This holds, in particular, if $R$ is an integral domain with $H \neq 0$, or if $R = \F_3[X]/(G)$ with $\gcd(G, X H) = 1$. Cancelling $H$ and multiplying by $X$ gives
+  \begin{equation}
+  \label{eq:conic-cancelled}
+    X H^2 \Delta = X h^2 - 1 = F(h).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First solve the linear system $p = X b l - x n$ and $D = x^2 l - X b^2 n$ for $H l$ and $H n$ by Cramer's rule:
+\begin{align*}
+  H l &= (x^3 - X^2 b^3) l = x(x^2 l - X b^2 n) - X b^2(X b l - x n) = x D - X b^2 p, \\
+  H n &= (x^3 - X^2 b^3) n = X b(x^2 l - X b^2 n) - x^2(X b l - x n) = X b D - x^2 p.
+\end{align*}
+In characteristic $3$ we have $(A - B)^3 = A^3 - B^3$. Cubing both identities gives
+\[
+  (H l)^3 = x^3 D^3 - X^3 b^6 p^3, \qquad (H n)^3 = X^3 b^3 D^3 - x^6 p^3.
+\]
+Substituting these expressions into $H^3 \Delta = H^3 - X^2 (H l)^3 + X (H n)^3$ and factoring $x^6 - X^4 b^6 = H(x^3 + X^2 b^3)$ produces
+\begin{align*}
+  H^3 \Delta
+  &= H^3 - X^2(x^3 - X^2 b^3) D^3 - X(x^6 - X^4 b^6) p^3 \\
+  &= H \Bigl(H^2 - X^2 D^3 - X(x^3 + X^2 b^3) p^3\Bigr).
+\end{align*}
+Now expand each piece inside the parentheses in characteristic $3$ (using $-2 = 1$, $-1 = 2$, and $X^2 u^3 = u$ from $X u = 1$):
+\begin{align*}
+  H^2 &= (x^3 - X^2 b^3)^2 = x^6 + X^2 x^3 b^3 + X^4 b^6, \\
+  X^2 D^3 &= X^2 (u^3 - x^3 b^3 - p^6) = u - X^2 x^3 b^3 - X^2 p^6.
+\end{align*}
+Therefore
+\begin{align*}
+  H^2 - X^2 D^3 - X(x^3 + X^2 b^3) p^3
+  &= x^6 + X^2 p^6 + X^4 b^6 + 2 X^2 x^3 b^3 + 2 X x^3 p^3 + 2 X^3 b^3 p^3 - u \\
+  &= (x^3 + X p^3 + X^2 b^3)^2 - u = h^2 - u,
+\end{align*}
+which proves~\eqref{eq:conic-cubed}.
+
+For (ii), if $H$ is a non-zero-divisor in $R$, cancelling $H$ from~\eqref{eq:conic-cubed} yields $H^2 \Delta = h^2 - u$. Multiplying both sides by $X$ and using $X u = 1$ gives $X H^2 \Delta = X h^2 - 1 = F(h)$.
+\end{proof}
+
+\begin{remark}[Regularity of $H$ and geometric meaning]
+On the parabola modulo $G$ with $\gcd(G,X H)=1$, Theorem~\ref{thm:conic-identity} gives $\gcd(G, \Delta) = \gcd(G, F(h))$. Thus the roots of $F(h)$ detect singularities of the transformed conic.
+
+The Lean 4 formalization distinguishes the two identities. Under the parabola relations and $X u = 1$, the identity $H^3 \Delta = H(h^2 - u)$ in~\eqref{eq:conic-cubed} holds in every commutative ring of characteristic $3$. Cancelling $H$ to obtain $X H^2 \Delta = F(h)$ in~\eqref{eq:conic-cancelled} requires regularity of $H$. In $\F_3[X]/(G)$ this means precisely $\gcd(G, H) = 1$.
+\end{remark}
+
+\subsection{The algebra verified in Lean 4}
+\label{subsec:lean}
+
+The Lean 4 proofs with Mathlib cover the characteristic-$3$ algebraic identities underlying Sections~\ref{sec:reflection}, \ref{sec:parity}, \ref{sec:sieve}, and~\ref{sec:conic-lean}. They use no \texttt{sorry}, custom axioms, or \texttt{native\_decide}. The analytic estimates in Theorems~\ref{thm:dispersion} and~\ref{thm:p9-twins} have hand proofs. The open non-composition conjectures remain unproved \texttt{Prop} statements.
+
+\begin{leanbox}[Shared Characteristic-3 Helpers]{ConferenceNotes.Common.Char3}
+{\raggedright The verified declarations are
+\texttt{three\_eq\_zero}, \texttt{cube\_add}, \texttt{cube\_sub}, \texttt{cubeHom}, \texttt{derivative\_cube}, \texttt{derivative\_cube\_shift}, \texttt{derivative\_sub\_cube}, \texttt{derivative\_sixth}, \texttt{zmod3\_cube}, \texttt{cube\_eq\_expand}, \texttt{cube\_smul}, \texttt{thirds\_exists}, \texttt{derivative\_thirds}, and \texttt{cube\_eq\_X\_mul\_cube}.\par}
+
+\smallskip
+The module gives the characteristic-$3$ cube identity and the vanishing derivatives of cubes and sixth powers used in Theorem~\ref{thm:parity-lock}(i). It also gives the decomposition $A^3 + T B^3 + T^2 C^3$ and its derivative for Section~\ref{sec:conic-lean}. The lemma \texttt{cube\_eq\_X\_mul\_cube} states that $B^3 = X C^3 \Rightarrow C = 0 \wedge B = 0$. It gives $X y^3 + (a w)^3 \neq 0$ for $a w\ne 0$ in Theorem~\ref{thm:dispersion}.
+\end{leanbox}
+
+\begin{leanbox}[Reflected Twin Family and Smooth-Conic Unification]{ConferenceNotes.Round06.Island1}
+The module verifies three parts of the argument.
+\begin{itemize}
+  \item The definition \texttt{twinPoly} gives $f(T) = 1 + T h(T^2)$. The theorem \texttt{twin\_reflection} proves $f(T) + 1 = -f(-T)$ (Proposition~\ref{prop:reflection}).
+  \item The theorem \texttt{twin\_family\_derivative} gives $f'(T) = U(T^2)^6$ for $h(X) = U(X)^6 + X V(X)^3$ (Theorem~\ref{thm:parity-lock}(i)). The declarations \texttt{twin005\_eq} and \texttt{twin005\_derivative} treat $U = X^k$.
+  \item The definition \texttt{sieveF} gives $F(h) = T h^2 - 1$, with \texttt{T} in place of $X$. The theorems \texttt{conic\_lines} and \texttt{conic\_discriminant\_cubed} prove the Cramer identities and~\eqref{eq:conic-cubed} over any commutative ring of characteristic $3$. The theorem \texttt{conic\_discriminant\_congruence} proves~\eqref{eq:conic-cancelled} under the explicit hypotheses \texttt{[IsDomain R]} and \texttt{hH : x\string^3 - T\string^2 * b\string^3 != 0}.
+\end{itemize}
+{\raggedright The proofs assume none of the following open \texttt{Prop} statements. The statements are
+\texttt{InfinitelyManyTwinSurvivors005}, \texttt{InfinitelyManyTwinSurvivors008}, and \texttt{SmoothConicSaving}.\par}
+\end{leanbox}
+
+\subsection*{Acknowledgments}
+The Dead Math Society Twin Primes Moonshot conference brought together the contributions to this paper. We thank the participants for the reflected family and conic coordinates, the moving-derivative box $\B_d$, and the degree-$13$ seed. Their work also supplied the binary Goldbach correspondence, the Kummer tower, the branching $3^{a+b}$ trees, the level-$5d/2$ dispersion bound, and the identity $X H^2 \Delta = F(h)$. We thank the contributors who checked the finite census, studied the size of the full family and the Wronskian conditions, and formalized \texttt{Common.Char3} and \texttt{Round06.Island1} with the regularity hypothesis on $H$. Others verified the references and prepared the manuscript and typesetting.
+
+%% ==================================================================
+\begin{thebibliography}{9}
+
+\bibitem{CCG2008}
+B.~Conrad, K.~Conrad, and R.~Gross,
+\emph{Prime specialization in genus $0$},
+Trans. Amer. Math. Soc. \textbf{360} (2008), no.~6, 2867--2908.
+
+\bibitem{FI2010}
+J.~Friedlander and H.~Iwaniec,
+\emph{Opera de Cribro},
+AMS Colloquium Publications, vol.~57, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{HalberstamRichert1974}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods},
+London Mathematical Society Monographs, no.~4, Academic Press, London and New York, 1974.
+
+\bibitem{Hall2006}
+C.~Hall,
+\emph{$L$-functions of twisted Legendre curves},
+J. Number Theory \textbf{119} (2006), no.~1, 128--147.
+
+\bibitem{IwaniecKowalski2004}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, vol.~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{JR1965}
+W.~B.~Jurkat and H.-E.~Richert,
+\emph{An improvement of Selberg's sieve method. I},
+Acta Arith. \textbf{11} (1965), 217--240.
+
+\bibitem{Pollack2008}
+P.~Pollack,
+\emph{Simultaneous prime specializations of polynomials over finite fields},
+Proc. London Math. Soc. (3) \textbf{97} (2008), no.~3, 545--567.
+
+\bibitem{Rosen2002}
+M.~Rosen,
+\emph{Number Theory in Function Fields},
+Graduate Texts in Mathematics, vol.~210, Springer-Verlag, New York, 2002.
+
+\bibitem{SawinShusterman2022}
+W.~Sawin and M.~Shusterman,
+\emph{On the Chowla and twin primes conjectures over $\mathbb{F}_q[T]$},
+Ann. of Math. (2) \textbf{196} (2022), no.~2, 457--506.
+
+\end{thebibliography}
+
+\end{document}

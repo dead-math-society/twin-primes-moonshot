@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "hashText": "Dead Math Society, manuscript 2026-07",
+  "name": "Santuario de Chimayo",
+  "params": {
+    "NL": 128,
+    "beads": true,
+    "colors": {
+      "accent1": "#1f9a94",
+      "accent2": "#c2307a",
+      "bone": "#e7d1a6",
+      "maroon": "#6b1426",
+      "obsidian": "#17131a",
+      "ochre": "#dc920f",
+      "paper": "#faf5ea"
+    },
+    "craniumRule": "lace",
+    "density": 0.4,
+    "eyeAlt": "accent1",
+    "eyeFill": "obsidian",
+    "eyeMode": "holes",
+    "eyeOrient": "inward",
+    "eyeRim": "ochre",
+    "eyeScale": 1.1,
+    "fill": 0.9,
+    "gens": 14,
+    "ground": "bone",
+    "jaw": "rosette",
+    "keep": 0.67,
+    "leaflive": 0.25,
+    "mandala": "cempasuchil",
+    "mandalaRule": "150",
+    "maxleaf": 4,
+    "outline": "plain",
+    "petals": 16,
+    "pitch": 1,
+    "rimRule": "150",
+    "rimWidth": 8,
+    "scroll": 0.7
+  },
+  "regions": [
+    [
+      "none",
+      1,
+      1
+    ],
+    [
+      "leaf",
+      6,
+      14
+    ],
+    [
+      "flower",
+      4,
+      9
+    ],
+    [
+      "mandala",
+      10,
+      15
+    ],
+    [
+      "flower",
+      4,
+      8
+    ],
+    [
+      "rim",
+      5,
+      10
+    ],
+    [
+      "gap",
+      13,
+      12
+    ],
+    [
+      "eye",
+      64,
+      64
+    ],
+    [
+      "eye",
+      64,
+      64
+    ]
+  ]
+}
