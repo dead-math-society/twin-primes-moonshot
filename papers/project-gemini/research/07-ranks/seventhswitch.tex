@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Subtracting composites before switching the sieve\\[2pt]
+\large Local savings for the even factor counts}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The earlier upper sieve for many prime factors used a multiplier of $3.2$ plus a small correction. We reduce it on explicit open regions. The method starts a little below the usual sifting limit, subtracts composites with a prime divisor in a short range, and switches the sieve only when \emph{three} prime divisors lie there. This is an unconditional estimate using the same distribution theorem as \cite{S}. We make no claim that its effect on the overall bound is large.
+
+\section{Statement}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$,
+$N=2C_2 P/L$ and $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. For fixed $r\ge2$ and a squarefree $n$ with $r$ prime factors, let $a(n)$ be the unordered list of their logarithms divided by $\log n$. On $\Delta_r=\{a_i>0,\ \sum_i a_i=1\}$ put
+\[
+ s=\min_i a_i,\qquad
+ \dd\sigma_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+For a row of Table~\ref{T} let $\mathcal V$ be the region where $s<10^{-5}$ and there is a distinguished coordinate $a>A$ such that the others split into two groups with sums strictly below $H$ and $J$, respectively. Empty groups are allowed.
+\begin{theorem}\label{th}
+Let $r\ge 10$, and $f$ be a symmetric nonnegative continuous function with compact support in $\Delta_r$. Write $\Gamma$ for the maximum of the applicable savings in Table~\ref{T}, or zero where none apply. Then
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}
+ \frac1N\sum_{\substack{p\in I,\ p\ \mathrm{prime}\\p+2\ \mathrm{squarefree},\ \omega(p+2)=r}}
+ f(a(p+2))\le\int_{\Delta_r} f(a) M(a)\dd\sigma_r,}
+\]
+where $M(a)=3.2-\Gamma(a)$ if $\Gamma(a)>0$, and $M(a)=2/(5/8-s)$ otherwise. For $2\le r<10$ we have the same bound for tests supported on the union of the indicated regions.
+\end{theorem}
+
+\newpage
+\begin{table}[ht]
+\centering
+\caption{The groups contain all the coordinates other than the distinguished one. Each saving is subtracted from $3.2$. The parameters $d,h$ govern the sifting cutoff and the width of the range of prime divisors.}\label{T}
+\begin{tabular}{rrrrrr}\toprule
+ $A$&$H$&$J$&$d$&$h$&saving\\\midrule
+ .42&.3600&.2259&.0040&.0090&.00066\\
+ .43&.3594&.2211&.0048&.0100&.00090\\
+ .44&.3579&.2235&.0044&.0101&.00092\\
+ .44&.3558&.2145&.0059&.0123&.00135\\
+ .45&.3531&.2109&.0065&.0138&.00170\\
+ .46&.3516&.2079&.0070&.0148&.00200\\
+ .47&.3489&.2031&.0078&.0165&.00247\\
+ .48&.3408&.2001&.0083&.0197&.00303\\
+ .49&.3399&.2001&.0083&.0200&.00317\\
+ .50&.3396&.2001&.0083&.0201&.00329\\
+ .70&.3339&.2001&.0083&.0220&.00423\\
+ .90&.3339&.2001&.0083&.0220&.00447\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Effect on the tail.}
+Let $r\ge102$ be even and
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+    \Big(\sum_i\epsilon_i a_i\Big)_+,\quad I_r=\int |W_r|\dd\sigma_r,\quad
+ J_r=\int W_r\dd\sigma_r.
+\]
+Take $Z_r$ as in \cite{S}, namely the sum of $W_r(a(p+2))\log(p+2)/L$ under the normalization and restrictions of Theorem~\ref{th}. Then for $j=r-2$,
+\[
+ \limsup |Z_r|\le\frac85(I_r+|J_r|)+12(8/21)^{j/2}-
+ \min_{\pm}\int \Gamma(a)(\pm W_r(a))_+\dd\sigma_r .
+\]
+Indeed, for each choice of sign majorize by its positive part. Cut off near the faces then let that cutoff vanish using the absolute convergence argument of \cite{A} as in \cite[Section 3]{S}. The old bound is recovered by $M\le3.2+6s-\Gamma$ and the estimate of $\int s|W_r|\dd\sigma_r$ in \cite[Section 4]{S}.
+
+The subtracted term is positive for both signs. For sufficiently small $v>0$, set $a_1=1/2-\varepsilon$, $a_2=0.33$, take $k$ coordinates equal to $v$, and divide the rest of the mass equally among the other $r-k-2$ coordinates. In the row with $A=0.48$ take the second coordinate as the first group. For $k=1$ and $\varepsilon=v/2$ we have $W_r=-4\varepsilon$. For $k=3$ and $\varepsilon=7v/4$ we have $W_r=-4\varepsilon+12(\varepsilon-v)>0$. To see this, fix the first sign positive, cancel the signed affine sum, and count the negative arguments. These come from switching a subset of the last $r-1$ signs from minus to plus of total size below $\varepsilon$. The first sign negative contributes the same by reflection and affine cancellation. Both inequalities persist on open sets.
+
+\newpage
+\section{Distribution used in both directions}
+We record details to clarify the requirements on factorizations of moduli. Use boxes of distinct prime intervals of ratio at most $1+L^{-10}$ with every variable above $x^\eta$ for fixed $\eta>0$ and product $\asymp x$. For the set $\mathcal B$ of products and $e=\pm2$ write
+\[
+ E_e(D)=\#\{b\in\mathcal B:b\equiv e\bmod D\}-|\mathcal B|/\ph(D)
+\]
+on odd $D$. For convolutions of two $1$-bounded sequences supported up to $x^U,x^V$, the discrepancy summed against the convolution over odd squarefree moduli is $O_B(xL^{-B})$ for every fixed $B>0$, with constants allowed to depend on the fixed box count, $\eta$ and the slack in the levels. We need these two cases.
+\begin{enumerate}
+\item A prime in the box has exponent below $10^{-5}$. The limiting levels are
+$(U,V)=(1/4,3/8-10^{-5})$.
+\item A prime in the box has exponent $t$ in a compact subinterval of $(0,1/2)$. The limiting levels are
+\[
+  (U,V)=(t,\min(1-2t,(2-2t)/5)).
+\]
+\end{enumerate}
+An exponent is the logarithm divided by $L$. Decrease both levels by any sufficiently small fixed positive amount. In the second case use the lower endpoint for $U$ and the upper endpoint to compute $V$.
+
+Indeed, in \cite[Proposition 4.4]{P} take the indicated prime as the shorter variable $n\asymp x^t$ and all the others as the second, with unique product representation. Its prime indicator satisfies the required roughness and Siegel--Walfisz properties by the usual theorem at the endpoints, as detailed in \cite[Lemma 1]{S}. In case 1 take the three modulus exponents $(0,U,V)$ with the first factor trivial. In case 2 use $(U,V,0)$ with the last trivial. For modulus exponents $(q_1,q_2,q_3)$ the inequalities
+\[
+ q_1<t,\qquad 2t+q_2+2q_3<1,\qquad 2t+5q_2+2q_3<2
+\]
+hold with fixed slack after the indicated decreases. This gives the asserted estimate by dyadic decomposition, initially with coprime principal counts and no squarefree restriction.
+
+The removal of noncoprime principal terms and the squarefree projection are exactly those in \cite[Lemma 1]{S}. For clarity, deleting products sharing a prime with a modulus changes each principal count by $O_\eta(x^{1-\eta}/\ph(D))$. Insert $\mu^2(D)=\sum_{j^2\mid D}\mu(j)$. For $j\le L^C$ replace each valuation condition by completely multiplicative twists using circle orthogonality, with total variation at most $3^{\omega(j)}$ per $j$. These preserve the two factors.
+ For $j>L^C$ use $|E_e(D)|\ll x/\ph(D)$ and $\sum_{j>L^C}\tau(j^2)/\ph(j^2)\ll L^{-C/2}$, absorbing the logarithmic divisor losses by increasing $C$.
+
+\newpage
+\section{Sifting and subtracting marked composites}
+Work first on compact subsets of the open region for one row. Partition into boxes as above. Boxes with repeated intervals cost $o(N)$ even counting all integers by summing $O(x/(ab))$ over pairs $x^\eta<a<b\le a(1+L^{-10})$. The product interval endpoints cost $O_r(xL^{-10}+1)$ by unique factorization. We can require all remaining boxes to lie in the same open region, using continuity, or working with fixed interior rectangles and passing to limits. The number of boxes is at most a fixed power of $L$, harmless for every distribution estimate used below.
+
+Set
+\[
+ \theta=.62499,\qquad z=\theta/3-d,\qquad
+ \mathcal P=\{q\text{ prime}: x^z\le q<x^{z+h}\}.
+\]
+For $b\in\mathcal B$ put $m=b-2$ and let $k$ be the number of primes of $\mathcal P$ dividing $m$. All rows have $z>1/5$, $0<h<3d$, $z+h<1/4$ and $1-3(z+h)>z+h$. Thus a prime $m$ has $k=0$, and
+\[
+ \ind_{m\ {\rm prime}}\le \ind_{P^-(m)\ge x^z}
+ \Big(1-\tfrac12 k+\tfrac12\binom{k}3\Big).
+\]
+Here $P^-$ denotes the least prime factor. Squares of primes $\ge x^z$ can be discarded at cost $o(N)$ overall. On the sifted set $k\le3$ and when $k=3$ the remaining factor is prime since $1-3z<2z$.
+
+For the first term use the upper linear sieve with well-factorable remainder \cite[Theorem 2.10]{L} at limiting level $\theta$ by case 1.
+ The local densities $1/(q-1)$ for odd primes give
+$V(x^z)\sim 2C_2 e^{-\gamma_{\rm E}}/(zL)$ by Mertens' theorem and satisfy the ratio condition of that sieve. Write
+\[
+ U(s)=s e^{-\gamma_{\rm E}} F(s),\qquad V_-(s)=s e^{-\gamma_{\rm E}}f_{\rm lin}(s)
+\]
+for the normalized upper and lower functions. In units of $2C_2|\mathcal B|/L$ the upper cost is
+\[
+ \frac{U(\theta/z)}{\theta}=\frac2\theta+
+ \frac1\theta\int_0^{3d/z}\frac{2\log(1+y)}{2+y}\dd y
+\]
+in the limit, since $3<\theta/z<4$. Here and below, estimates for each box allow arbitrary $O_B(xL^{-B})$ absolute errors. First let $x$ tend to infinity and then let the fixed sieve and level losses tend to zero.
+
+\newpage
+For the subtracted term use a lower sieve after specifying $q\in\mathcal P$. Group $q$ in narrow exponent intervals with upper endpoint $u$ and use limiting remaining level $\theta-u$. The total main mass is $|\mathcal B|\sum_q 1/(q-1)$ over the interval, with local density $1/(\ell-1)$ for each odd prime $\ell<x^z$. Indeed, for any sieve modulus $D$ the count has main term $|\mathcal B|\sum_q 1/\ph(qD)$, since $q$ cannot divide $D$. The error for the total mass itself is negligible by case 1. To sum the lower sieve errors, factor each well-factorable remainder at levels $1/4-u,3/8-10^{-5}$ with small losses. Project both factors to odd integers with primes below $x^z$ and convolve the first with the indicated prime range. The coefficients stay $1$-bounded since the large prime in that factor is unique. Thus case 1 applies to $qD$, and $qD$ is squarefree exactly when $D$ is.
+
+Using $V_-(s)=2\log(s-1)$ for $2\le s\le4$, Mertens' theorem and refining the intervals gives a subtraction at least
+\[
+ \frac12\int_z^{z+h}\frac{V_-((\theta-u)/z)}{u(\theta-u)}\dd u
+ =\int_0^h\frac{\log(1+(3d-v)/z)}{(z+v)(\theta-z-v)}\dd v .
+\]
+Summing the units $2C_2|\mathcal B|/L$ against a test and dividing by $N$ gives the measure $\dd\sigma_r$ by the prime number theorem on the last prime and Mertens' theorem on the others, as in \cite[Section 3]{S}. On an ordered chamber we omit $r!$ in this formula.
+
+\section{Switching only the triple term}
+The remaining problem is to count $m=q_1 q_2 q_3 p_4$ with $q_i\in\mathcal P$ distinct and $p_4$ prime, such that $b=m+2$ has the required factorization. Write $u_i=z+v_i$ for the exponents of $q_i$ and
+\[
+  t=1-3z-v_1-v_2-v_3,\qquad \psi(t)=\min(1-t,(2+3t)/5).
+\]
+The prime $p_4$ has exponent $t+o(1)$, in a compact subinterval of $(z+h,1/2)$. The measure for these four prime products divided by $P$, with $v_i\in[0,h]$, is
+\[
+ \frac1{6}\frac{\dd v_1\dd v_2\dd v_3}{u_1u_2u_3t}.
+\]
+This is again the prime number theorem on the last prime, Mertens on the others, and division by the six orderings.
+
+\newpage
+On a fixed ordered chamber for the exponents of $b$, prescribe prime slots for all but the distinguished factor. Their product $D_0$ has exponent $1-a+o(1)$ where $a>A$ is the remaining coordinate. To count $D_0\mid m+2$ with $(m+2)/D_0$ prime, apply the upper sieve to this quotient at limiting level $\psi(t)-1+a$. This is positive in all rows. The distinguished prime is larger than the square root of the level. The multiplier, relative to $2C_2/L$ and the reciprocal-totient mass of $D_0$, is therefore bounded by $2/(\psi(t)-1+a)$.
+
+Here are details of that application. Use the prime boxes of Section 2 for the four factors of $m$, and for the $r-1$ slots of $D_0$ use small disjoint fixed exponent intervals bounded away from zero. Cut the ordered chambers into such rectangles, allowing a fixed margin in all strict inequalities. We may enlarge the tests on a rectangle and omit the last prime's interval constraint on the quotient, since its exponent on the whole rectangle differs from $1-\log D_0/L$ by $O(1/L)$. All bounds use the worst endpoint in a cell. The required limiting levels for case 2 are $t$ and $V(t)=\min(1-2t,(2-2t)/5)$, with $t+V(t)=\psi(t)$. The table satisfies
+\[
+ H\le1-3(z+h)\le t,\qquad J\le V(1-3z)\le V(t).
+\]
+Group the prime slots of $D_0$ into products $D_H,D_J$ under the indicated caps. The remaining sieve level is the product of the two available levels divided by the upper endpoints for $D_H,D_J$, with small fixed losses. This permits the required factorization of each well-factorable remainder. Main terms without sieve weights use the same distribution estimate with unused levels.
+
+With $D$ denoting the quotient sieve modulus use the main term $1/(\ph(D_0)\ph(D))$ per product $m$ and per choice of slots. Only products with $(D,D_0)=1$ need to be evaluated by case 2. Indeed shared primes exceed $x^\eta$, and the actual counts then require a square dividing $m+2$, of total cost $O(x^{1-\eta+o(1)})$ by the divisor bound and uniqueness up to ordering. For the main terms, each shared prime $p$ costs $1/(p-1)^2$ and summing the other reciprocal totients and divisor coefficients costs at most powers of $L$, also negligible.
+
+\newpage
+For the coprime terms, project the two factors of the sieve remainder to odd integers with prime divisors below the sifting limit and convolve with the respective slot products. Each combined coefficient is bounded in terms of $\eta,r$, since a modulus has a bounded number of prime divisors above $x^\eta$ and assigning those for the slots leaves the sieve factor uniquely determined. Apply the squarefree projection of Section 2 to the combined modulus $D_0D$, which enforces both the squarefree sieve modulus and coprimality. The main mass for the quotient sieve thus has the usual odd-prime densities. Any total-mass errors in this sieve, or in the previous lower sieve, can be absorbed before summation using the polynomial-in-$L$ bound for the reciprocal-totient sum of the sieve coefficients.
+
+Summing the $D_0$ masses by Mertens gives exactly the measure of the prime slots with factors $\dd a_i/a_i$ other than the distinguished one. To convert to the full ordered chamber measure we therefore multiply by $a$. Including the factor $1/2$ from the pointwise inequality and using $a>A$, the triple correction in units of the full measure is bounded by
+\[
+ \frac16\int_{[0,h]^3}
+ \frac{A}{A+\psi(t)-1}\frac{\dd v_1\dd v_2\dd v_3}{u_1u_2u_3 t}.
+\]
+All boundary strips can first be omitted in the original count and bounded there by a constant times their simplex measure in the limit. Indeed the original upper sieve in case 1 works on every compact patch with $s<10^{-5}$, using $z=\theta/2$ as sifting exponent, even for $2\le r<10$. For $r\ge10$ the estimate of \cite[Section 3]{S} with $2/(5/8-s)$ applies also to arbitrary nonnegative tests there by taking upper sums, and covers the rest of the simplex. Thus one may work on the chamber interiors throughout and choose the best admissible row on each resulting subregion, refining the rectangles and then letting the margins shrink to zero. All partition boundaries used are finite unions of pieces of hyperplanes of measure zero for each fixed mesh.
+
+\section{Rational certificate}
+The script \texttt{seventhswitch\_check.py} subtracts the lower integral from the upper cost and adds the triple correction. With $x_0=3d/z$ the upper cost is at most
+\[
+ (2+x_0^2/2-x_0^3/3+5x_0^4/24)/\theta .
+\]
+Indeed $2\log(1+y)/(2+y)\le y-y^2+5y^3/6$ by the cubic Taylor upper bound. For the lower integral use $\log(1+w)\ge w-w^2/2$ with $w=(3d-v)/z$, integrating this quadratic exactly on each of 100 equal subintervals. Divide by the denominator at the right endpoint, as $z+h<\theta/2$.
+
+\newpage
+For the triple integral put $y=\sum v_i$. The volume with $\sum v_i\le y$ is
+\[
+ C(y)=\tfrac16\sum_{j=0}^3(-1)^j\binom3j (y-jh)_+^3
+\]
+by inclusion and exclusion. Split $[0,3h]$ into 300 equal pieces and on $[p,b]$ use $C(b)-C(p)$ for the volume.
+ The lower bounds on the three denominator factors are
+\[
+  z^2(z+p)\le u_1u_2u_3,\qquad
+  t_0=1-3z-b\le t,\qquad
+  A+\min(3z+p,(2+3t_0)/5)-1\le A+\psi(t)-1 .
+\]
+All are positive. The resulting rational comparisons prove Theorem~\ref{th}.
+
+\paragraph{Why the interval helps.}
+If $h=\lambda d$ with $0<\lambda<3$, the upper cost above $2/\theta$ is asymptotic as $d\downarrow0$ to $3d^2/(2(\theta/3)^3)$. The subtraction is asymptotic to
+\[
+ (3\lambda/2-\lambda^2/4)d^2/(\theta/3)^3.
+\]
+For example $\lambda=2$ makes the subtraction strictly larger at that order. On any compact region where the switching levels have slack at $d=0$, three prescribed divisors cost only $O(d^3)$. This separation of orders is the reason for paying a correction only for triples. Paying for pairs instead would cost order $d^2$.
+
+\begin{thebibliography}{9}\small
+\bibitem{P} A. Pascadi, \emph{On the exponents of distribution of primes and smooth numbers}, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}, Proposition 4.4.
+\bibitem{L} J. D. Lichtman, \emph{A modification of the linear sieve, and the count of twin primes}, \href{https://arxiv.org/abs/2109.02851v2}{arXiv:2109.02851v2}, Theorem 2.10.
+\bibitem{S} Earlier draft, \emph{A sharper sieve for many prime factors}, \texttt{fifthswitch.pdf}.
+\bibitem{A} Earlier draft, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}
+

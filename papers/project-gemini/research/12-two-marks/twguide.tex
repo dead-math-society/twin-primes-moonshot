@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Sharper direct bounds with two marked primes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Volume 12. The computations have reproducible checks. The analytic arguments await review.}
+\titleline{1}{A direct bound below 4.70}
+Brandon asked for an upper bound on the composite sum $S_{100}$ without using the nonnegativity of the twin prime count $T$. Our new draft gives $\mathbf{4.6977}$, down from $4.7872$. The benchmark of $2.5$ and the stronger inequality needed for twin primes both remain open.
+
+\head{Which sum?}
+Take primes $p\in(x/2,x]$, write $n=p+2$, let $P$ be the number of primes in the interval and put $N=2C_2P/\log x$ for the twin prime constant $C_2$. Sum
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{\log x}\right)_+
+\]
+over squarefree $n$ with $2,4,\ldots,100$ prime factors and divide by $N$. This gives $S_{100}$. The part with exactly two prime factors is $S_2$. Higher factor counts can contribute with either sign.
+
+\boxline{\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Direct estimates for the limit superior & Volume 11 & Volume 12\\\midrule
+Full signed sum $S_{100}$ & $4.7872$ & $\mathbf{4.6977}$\\
+Two factors only, $S_2$ & $4.54555$ & $\mathbf{4.41131}$\\\bottomrule
+\end{tabular}}
+\head{Where the improvement comes from}
+\sk From $W(n)$ subtract $\log n/\log x$ whenever $n$ has no prime divisor below $x^{.276}$. The difference vanishes on prime successors. Its upper estimate retains that cancellation because the lower sieve used in the subtraction has coefficient one at divisor one. Recovering terms counted under the wrong least prime improves the bound for this difference by $0.03537$.
+
+Restore the subtraction on composites only. Each surviving product has two or three prime factors. Sieve its predecessor using individual prime divisors and pairs of divisors. Choosing a separate level for each pair lowers the cost. We can also choose which prime of a triple to use for each estimate. The entire restoration costs less than $3.293313$ in the limit.
+
+Remove the signed tail beyond 100 factors by the volume 9 bound. With outward rounding this gives
+\[
+ \limsup S_{100}<2-.597522+3.293313+.00190886<4.6977 .
+\]
+The calculation uses the earlier distribution arguments, including \href{https://arxiv.org/abs/2505.00653v2}{Pascadi's preprint}. The estimate of $S_2$ is separate and is never added to this bound.
+
+\newpage
+\where{The new thresholds are sufficient conditions. The prime-only upper estimates remain open.}
+\titleline{2}{What would settle the sequence question?}
+Keep a prime $p$ only if every prime factor of $p+2$ is at least $x^a$, where $a$ can vary with $x$. Write $R_a$ for the number kept. Give each one a sign $(-1)^{\Omega(p+2)}$, counting prime factors with multiplicity. Let $Q_a$ be the sum of the signs. The ratio $Q_a/R_a$ measures the excess of even over odd factor counts among the survivors.
+
+\boxline{For $J=[.265,.268]$ the improved lower sieve gives
+\[
+ 2T+Q_a-.2194R_a\ \ge\ (.02636-o(1))N\qquad(a\in J).
+\]
+Consequently $\displaystyle\liminf_{x\to\infty}\inf_{a\in J} Q_a/R_a\le .2194$ would imply
+\[
+ \limsup T/N\ge.01318\qquad\text{and}\qquad\liminf S_{100}<1.98872886 .
+\]}
+
+\head{Why a higher threshold helps}
+The earlier sufficient threshold on this interval was $.1855$. The larger threshold permits more bias toward even factor counts. Getting an upper estimate on the actual bias is the missing step. No numerical distance to a proof can be inferred from these thresholds.
+
+\sk Apart from boundary terms, the rough successors have one, two or three prime factors. If $C_a$ counts those with three, then $2T+Q_a=R_a-2C_a$. Combine the improved lower bound for $R_a$ with the volume 10 upper bound for $C_a$. The ordinary upper sieve gives $R_a=O(N)$ uniformly here. Hence the proposed condition on the ratio would give the stated lower bound for $T/N$ on a sequence. For the final implication use the volume 9 estimate
+\[
+ \limsup\big| T/N+S_{100}-2\big|<.00190886.
+\]
+\head{What changes in the lower sieve}
+When counting survivors one subtracts a term for each possible least prime $q$. The upper sieve on the cofactor can charge $q$ even when a smaller prime $r$ divides the successor. Mark that second prime, check it is the least and restore this mass. A further sieve on the predecessor bounds the loss when an even smaller prime intervenes. The gain exceeds $.03139$.
+
+A second correction permits a higher level for $q$ on short intervals. This requires sifting to a smaller power of $x$. The added interval of second primes can be estimated from below at the old level. It pays for that change and leaves an additional gain above $.00398$.
+
+\newpage
+\where{Volume 12. Page ranges refer to the combined report. Each article also has its own pagination.}
+\titleline{3}{A conditional route below 2.5}
+For an odd squarefree modulus $d$, let $\Delta_d$ be the number of primes $p\in(x/2,x]$ with $d\mid p+2$, minus $P/\varphi(d)$. The conditional argument needs only certain moduli with $x^{.49}<d\le x^\theta$. At most two prime factors of $d$ may exceed or equal $x^{4/27}$, and their product is at most $\sqrt x$. The precise set $\mathcal H_\theta$ is given on page 41. Put
+\[
+ \mathcal J_\theta=-\frac1N\sum_{d\in\mathcal H_\theta}\mu(d)\Delta_d .
+\]
+\sk Mark individual primes and pairs of primes in a rough composite. The marked terms account for all products of two and three primes. Bound the excess on four through six factors by sieving the predecessor. The three sieve remainders combine into one signed sum because the large prime factors recover the marks uniquely.
+
+\boxline{\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+Exponent $\theta$ & $.874$ & $7/8$ & $.900$\\\midrule
+Upper bound for $\limsup(S_{100}-\mathcal J_\theta)$ & $2.498054$ & $2.492217$ & $2.364486$\\\bottomrule
+\end{tabular}}
+
+For example, $\limsup\mathcal J_{7/8}\le .0077$ would suffice for the benchmark. This cancellation is unproved. Even meeting the benchmark would leave twin primes open.
+
+\head{A limit of one alternative}
+The last article optimizes a class of squares on pairs of composites at distance two. Even granting the main terms in both sums over primes up to level one, the best cost in this class exceeds $4.536099$ before truncation. This is a limitation of the method alone.
+
+\head{Reading the report}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Article & Pages\\\midrule
+Combined bounds and verification of the separate levels & 4--9\\
+Recovering the least prime in the lower sieve & 10--16\\
+Raising the level of the first mark & 17--19\\
+Five sifting limits and two marked primes & 20--25\\
+Choosing the groups of modulus factors & 26--30\\
+A Selberg square for the composite correction & 31--36\\
+Combining the square and the two marks & 37--38\\
+Conditional estimate with a signed error & 39--43\\
+Exact minimum for squares on pairs of composites & 44--48\\\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

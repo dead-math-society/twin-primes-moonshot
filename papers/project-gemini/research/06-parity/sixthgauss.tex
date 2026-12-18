@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Two Gaussian boundaries for the signed moments\\[2pt]
+\large Fixed comparison sets with no prime successors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+For the tests of \cite{S}, the Gaussian exponents $2/3$ and $2/5$ at $\theta=0$ are both consistent with missing every prime successor. We exhibit two fixed sets that work at every sufficiently large real scale and pass the prime comparison used in \cite{C}. The two profiles arise from real and imaginary off-diagonal entries in a two-variable Gaussian integral.
+
+\section{Statement}
+Write $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, $\ell=\log L$, $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes, $N=2C_2 P/L$, and $\lambda=(-1)^{\Omega}$ with multiplicities. For fixed $0\le\theta<1/2$ take $Y=2$ if $\theta=0$ and $Y=\exp(L^\theta)$ otherwise. Set $z=\exp(L/\ell^4)$, $\B=\{q:Y<q\le z\}$, $g_q=1/(q-1)$, $h_q=1/(q-2)$ for odd primes. Write
+\[
+ t=\sum_{q\in\B}g_q,\quad V=\prod_{q\in\B}(1-g_q),\quad
+ k=\lfloor t\rfloor,\quad \xi_i=(i-t)/\sqrt t,\quad S(n)=\{q\in\B:q\mid n\}.
+\]
+Define $a_i(S)=[v^i](1-v)^{|S|}\prod_{q\in\B\setminus S}(1+h_qv)$ and $e_i=a_i(\varnothing)$. With $U,R$ of \cite[Section 1]{C} and $n=b+2$, the tests for a set $\A$ are
+\[
+ b_i(\A)=\frac{\sqrt t V}{Ne_k}
+          \sum_{b\in I\cap\A}\lambda(n)U(n)R(n)a_i(S(n))a_k(S(n)).
+\]
+\begin{theorem}
+For each $\tau\in\{1,\ii\}$ with $\ii=\sqrt{-1}$ there is a fixed infinite set $\A_\tau$ of integers with $b+2$ composite for every $b\in\A_\tau$ which satisfies the comparison of \cite[Section 2]{H} for every fixed admissible choice of parameters. For every fixed $0\le\theta<1/2$, uniformly on $|\xi_i|\le4\sqrt{\log t}$,
+\[
+ \boxed{\displaystyle b_i(\A_\tau)=
+ \frac{2+o(1)}{\sqrt{2\pi(1-\tau^2\rho^2)}}
+       \exp\!\left(-\frac{\xi_i^2}{2(1-\tau^2\rho^2)}\right),
+ \qquad \rho=\frac1{2(1-\theta)}.}
+\]
+\end{theorem}
+These are sets at prime density. No primality is asserted for their elements.
+
+\newpage
+\section{Construction and transfer to independent divisibility}
+Use the sampling argument of \cite[Section 4]{H} and \cite[Theorem 4]{C} with a different perturbation. In the block $(2^{j-1},2^j]$ set
+\[
+ L_j=\log(2^j),\quad w_j=\exp((\log L_j)^2),\quad Z_j=\exp(\sqrt{L_j}),
+ \quad z_j^-=\exp(L_j/(\log L_j)^4-2).
+\]
+Let $P^-$ denote the least prime factor. Write
+\[
+ \C(b)=\ind_{P^-(b)>w_j}\prod_{q\le w_j}(1-1/q)^{-1},
+ \qquad r_j(n)=\#\{q\mid n: Z_j<q\le z_j^-\}.
+\]
+For each model independently sample the $b$ with probabilities
+\[
+ \beta_\tau(b)=\frac{\C(b)}{\log b}
+         \left(1+\lambda(b+2)\ind_{P^-(b+2)>Z_j}\Re(\tau^{r_j(b+2)})\right).
+\]
+Omit finitely many initial blocks. These are valid probabilities by Mertens and they vanish for prime $b+2$. On either block meeting $I$, $L_j=L+O(1)$, and for large $x$ we have $Y<Z_j<z_j^-<z$ by differentiation. All primes in the comparison bins at any fixed admissible exponent are eventually below $Z_j$, so the perturbation vanishes on those comparison sums.
+
+Write $I_j=I\cap(2^{j-1},2^j]$ and $P_j^*=\int_{I_j}\dd u/\log u$. For every fixed $\delta>0$ and $A>0$, uniformly for odd $d\le x^{1-\delta}$,
+\begin{align*}
+ \sum_{\substack{b\in I_j\\ d\mid b+2}}\frac{\C(b)}{\log b}
+   &=P_j^*/\ph(d)+O_{A,\delta}(P/(dL^A)),\\
+ \sum_{\substack{b\in I_j\\ d\mid b+2}}\frac{\C(b)}{\log b}\lambda(b+2)F(b+2)
+   &\ll_{A,\delta} P/(dL^A)
+\end{align*}
+for $|F|\le1$ depending only on divisibility by primes through $z_j^-$. These are the local and signed estimates of \cite[Lemma 2]{T}, with subintervals and partial summation as in \cite[Section 4]{H}. Indeed $z_j^-\le\exp(L_j/\log L_j)$ and the primes of $d$ above $w_j$ change the local factor relative to $1/\ph(d)$ by $O(L/w_j)$.
+
+Almost surely the unsigned and Liouville-weighted sample counts at $d\mid b+2$ on $I_j$ differ from expectations by $O((x/d)^{2/3})$ simultaneously for $d\le2^j e^{-\sqrt{L_j}}$, by Hoeffding and the union bound over moduli and subintervals. The simultaneous sign-vector concentration in \cite[Section 4]{H} applies unchanged, since it used only independence and probabilities in $[0,1]$. This gives the stated prime comparison on the same realization and
+\[
+ \#\{b\in I\cap\A_\tau:d\mid b+2\}=P/\ph(d)+O_{A,\delta}(P/(d L^A))
+\]
+through $x^{1-\delta}$ for odd $d$. Fix such realizations.
+
+\newpage
+\paragraph{The perturbation.}
+The expansion of each test in \cite[Sections 1 and 4]{C} uses moduli below $\sqrt x$ and coefficients bounded by a fixed power of $L$ before division by $N$. Thus replacing the sampled column by its expectation costs $O_A(L^{-A})$ for every $A$, since $\sum_{d\le\sqrt x}(x/d)^{2/3}\ll x^{5/6}$. The signed estimate with $F=1$ removes the unperturbed term to the same accuracy. In the perturbation the two Liouville signs cancel and $U=1$.
+
+For this last sum against $\C(b)/\log b$, use independent divisibility with probabilities $g_q$ at odd primes, times $P_j^*$, with total normalized error $O_A(L^{-A})$. We justify this for the complex weight $\tau^{r_j}$ before taking real parts. Write $R(n)=\sum_{m\mid n}r_m^*$, with $|r_m^*|\le1$, $P^-(m)>z$ and $m\le x^{1/2-1/(4\ell)}$ on the support. Set the indicators through $Z_j$ to zero in the band function $\tau^{r_j} a_i a_k$. Its value on an occupied set of size $b'$ is bounded by $V^{-2}4^{b'}$ by the generating polynomials. Thus by Boolean inversion the coefficient on a product of $s$ band primes is bounded by $V^{-2}5^s$. Truncate at $s\le C_A\ell$ with $C_A$ sufficiently large. Counting all multiples after expanding $R$, the loss before normalization, omitting $\C(b)/\log b\le1$, is
+\[
+ \ll xV^{-2}\sum_m\frac{|r_m^*|}{m}
+       \sum_{s>C_A\ell}\frac{(5\ell)^s}{s!}.
+\]
+The same estimate holds in the independent mean times $x$ with $\ph(m)$ in place of $m$. Both losses save arbitrarily many logarithms on choosing $C_A$, by Mertens and Stirling.
+
+Enforce no odd divisor prime through $Z_j$ by adjacent Bonferroni truncations of orders $2\lceil C_A\ell\rceil$ and one higher, bounding the error for each coefficient by its modulus times the unsigned difference. All three sets of primes are disjoint and the resulting moduli are at most
+\[
+ x^{1/2-1/(4\ell)} z^{C_A\ell} Z_j^{2\lceil C_A\ell\rceil+1}
+ \le x^{1/2-1/(8\ell)}.
+\]
+The total absolute coefficient mass weighted by reciprocal totients is polynomial in $L$ by Mertens, since $V^{-1}\ll L$ and the local absolute weights apart from this prefactor are at most five. Thus the first local estimate above applies with a sufficiently large exponent. The independent truncation excess for the small primes is at most $(2\ell)^a/a!$ for $a=2\lceil C_A\ell\rceil+1$. This absorbs all powers needed, including the normalization, by increasing $C_A$ if necessary. Here $Ve_k\asymp t^{-1/2}$ by \cite[Section 3]{C}.
+
+\newpage
+\section{Two coupled counts}
+Write $V_0=\prod_{2<q\le z}(1-g_q)$ and split $\B$ at $Z_j$ into low and high primes. Denote the corresponding products of $1-g_q$ by $V_l,V_h$, so $V=V_l V_h$. Let $\eta_q=0$ for the low primes, $\eta_q=\tau$ for $Z_j<q\le z_j^-$ and $\eta_q=1$ for the remaining high primes. Put
+\begin{align*}
+ A_q(v)&=1+g_q(v-1),\\
+ Q_{q,\eta}(v,w)&=A_q(v)A_q(w)+\eta\,g_q(1-g_q)(1-v)(1-w),\\
+ \Phi_j(v,w)&=\prod_{q\in\B} Q_{q,\eta_q}(v,w).
+\end{align*}
+At a high prime the local mean of the two generating factors times its phase is
+\[
+ (1-g_q)(1+h_q v)(1+h_q w)+g_q\eta_q(1-v)(1-w)
+ =\frac{Q_{q,\eta_q}(v,w)}{1-g_q}.
+\]
+At a low prime we use $(1+h_q v)(1+h_q w)=Q_{q,0}(v,w)/(1-g_q)^2$ and pay separately for all exclusions through $Z_j$. Consequently in the independent divisibility law
+\[
+ \E[\ind_{P^-(n)>Z_j}\tau^{r_j(n)} a_i(S(n))a_k(S(n))]
+ =\frac{V_0}{V_h}\frac{[v^iw^k]\Phi_j(v,w)}{V_l^2 V_h}.
+\]
+Here $n$ is odd in this law. Multiplication by $\sqrt t V/e_k$ gives $V_0\sqrt t\,[v^iw^k]\Phi_j/(Ve_k)$.
+
+Replace $\Phi_j$ by $\Phi$ with $\eta_q=0$ through $Z=\exp(\sqrt L)$ and $\eta_q=\tau$ above it. For $|\eta|\le1$ and arbitrary complex $v,w$, Cauchy--Schwarz gives
+\[
+ |Q_{q,\eta}(v,w)|^2\le
+ (1-g_q+g_q|v|^2)(1-g_q+g_q|w|^2)
+\]
+since $|A_q(v)|^2+g_q(1-g_q)|1-v|^2=1-g_q+g_q|v|^2$. On the unit circles the factors thus have modulus at most one. Telescoping bounds each coefficient change by $O(L^{-1/2})$, since $\sum g_q$ between $Z,Z_j$ is $O(L^{-1/2})$ even by summing over all integers, and between $z_j^-,z$ is $O(1/\log z)$ by the prime number theorem.
+
+We conclude, for every fixed $A>0$,
+\[
+ b_i(\A_\tau)=D_x\sqrt t\,\frac{\Re [v^iw^k]\Phi}{Ve_k}
+    +O_A(t^{-A}),\qquad
+ D_x=\frac{\sum_j P_j^*}{N}V_0\sum_m\frac{r_m^*}{\ph(m)}=2+o(1).
+\]
+Indeed the unsigned rough-weight step of \cite[Section 2]{T} gives $\sum_{p\in I,\ P^-(p+2)>z} R(p+2)=2N+o(N)$ on the actual primes. Bonferroni truncation through $z$ and Bombieri--Vinogradov give the same sum as $P V_0\sum_m r_m^*/\ph(m)+o(N)$. The moduli fit since $z^{O(\ell)}=x^{O(1/\ell^3)}$, and the splitting is unique. Use $\sum_jP_j^*\sim P$. Thus the normalized coefficient change is $O(t/\sqrt L)$.
+
+\newpage
+For $\tau=1$, $Q_{q,1}=1-g_q+g_qvw$. The quotient $[v^iw^k]\Phi/(Ve_k)$ is exactly $\Pr(X_1=i\mid X_2=k)$ for sums of paired Bernoulli variables with parameters $g_q$, independent within each pair below $Z$ and identical within each pair above $Z$, with independence across primes. We evaluate both models by the same argument.
+
+\section{Uniform local limit by a complex shift}
+Let $M$ have diagonal entries one and off-diagonal entries $\tau\rho$. For complex $a=(a_1,a_2)$ near zero define
+\[
+ K(a)=\log \Phi(e^{a_1},e^{a_2})-t(a_1+a_2),
+ \qquad K(0)=0 .
+\]
+All transposes below are without complex conjugation. We have uniformly in a fixed small neighborhood
+\[
+ K(a)=\tfrac12t a^\intercal M a+O((\log t)|a|^2+t|a|^3).
+\]
+Indeed the Hessian at zero has diagonal entries $\sum g_q(1-g_q)=t+O(1)$ and off-diagonal entries $\tau\sum_{Z<q\le z}g_q(1-g_q)=\tau(\tfrac12\ell-4\log\ell+O(1))$ by Mertens, which equals $\tau\rho t+O(\log t)$. Each local logarithm is analytic near zero with third derivatives $O(g_q)$, by the displayed local polynomial.
+
+Put $d=(i-t,k-t)^\intercal$ and $a=M^{-1}d/t$, so $|a|\ll_\theta\sqrt{\log t/t}$. Extract the coefficient on the circles parametrized by $(e^{a_1+\ii s_1},e^{a_2+\ii s_2})$, $s\in[-\pi,\pi]^2$. For $|s|\le(\log t)/\sqrt t$ the integrand including the inverse monomial is
+\[
+ \exp\left(-d^\intercal M^{-1}d/(2t)-\tfrac12t s^\intercal M s+o(1)\right)
+\]
+uniformly by expansion of $K(a+\ii s)-d^\intercal(a+\ii s)$.
+
+To bound the rest, use the two-factor inequality of Section 3 on the high primes. On the low primes use
+\[
+ |A_q(e^{a_j+\ii s_j})|\le A_q(e^{\Re a_j})
+   \exp(-c g_q\,\operatorname{dist}(s_j+\Im a_j,2\pi\mathbb Z)^2)
+\]
+by squaring, since $g_q\le1/2$. The low primes have mass $\asymp_\theta t$. The logarithms of the radial bounds sum to at most $t\Re(a_1+a_2)+O(t|a|^2)$ by Taylor expansion. After the inverse monomial the integrand is thus $O(\exp(C_\theta\log t-c_\theta t|s|^2))$ by the triangle inequality for distance on the circle. This makes the omitted integral smaller than every fixed negative power of $t$.
+
+As $\Re M$ is positive definite, the local integral after $y=\sqrt t\,s$ gives
+\[
+ [v^iw^k]\Phi=\frac{1+o(1)}{2\pi t\sqrt{1-\tau^2\rho^2}}
+             \exp\left(-\frac{\xi_i^2}{2(1-\tau^2\rho^2)}\right).
+\]
+Indeed diagonalize with eigenvalues $1\pm\tau\rho$ and use the Gaussian integral in the right half-plane. The error in the exponent from $k-t=O(1)$ is $o(1)$, and the main term is bounded below by a fixed negative power of $t$. Taking real parts and using $Ve_k\sim(2\pi t)^{-1/2}$ completes the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{S}\emph{Recovering the parity bias from a sparse set of moments}, \texttt{sixthsparse.pdf}.
+\bibitem{C}\emph{A column of signed moments for twin primes}, \texttt{sixthtransfer.pdf}.
+\bibitem{H}\emph{Reducing the parity tests for twin primes}, \texttt{fifthtransfer.pdf}.
+\bibitem{T}\emph{How many prime divisors must a parity test see?}, \texttt{threshold.pdf}.
+\end{thebibliography}
+\end{document}

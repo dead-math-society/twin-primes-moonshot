@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A smaller norm after fixing the small primes\\[3pt]
+\large Sorted ratios and a count of Poisson arrivals}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+The norm used in the cancellation estimate of \cite{A} can be bounded more sharply by sorting the coordinates before applying Cauchy--Schwarz. The key calculation is a first moment at the minimum of a random walk. We keep the dependence between that minimum and the remaining mass by changing the rates of selected exponential variables.
+
+\section{The cube integral}
+For a list $b$ of $j$ positive entries let
+\[
+ G_b(y)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+                 (y+\sum_i\epsilon_i b_i)_+,\qquad
+ \dd\mu_j(b)=\frac1{j!}\prod_i\frac{\dd b_i}{b_i},
+ \qquad \beta=\sqrt{8/9}.
+\]
+\begin{theorem}
+For all integers $j\ge76$ and $\delta>0$,
+\[
+ \boxed{\displaystyle
+ \int_{(0,\delta)^j}\|G_b\|_{L^1(\mathbb R)}\dd\mu_j(b)
+ \le 2.437\,\delta^2\beta^j .}
+\]
+\end{theorem}
+This replaces the coefficient $3.84$ for the unrestricted cube in \cite{A}. We use the previous large-sum estimate without any change.
+
+\begin{proof}
+By dilation take $\delta=1$. Order the coordinates as $b_1<\cdots<b_j$, ignoring ties of measure zero. By symmetry this cancels the factorial. Put
+\[
+ p=b_1\sqrt{b_2},\qquad N=74,\qquad
+ L(b)=\min_{0\le i\le N}2^i\sum_{k=1}^{j-i}b_k .
+\]
+For each $i\le N$, fix the signs of the $i$ largest entries. The remaining signed difference vanishes off an interval of radius $\sum_{k=1}^{j-i}b_k$, since at least two remaining coordinates annihilate every affine function. Hence the support of $G_b$ has length at most $2L(b)$. Use Cauchy--Schwarz and the second moment from \cite[Section 5]{A} to get
+\[
+ \left(\int\|G_b\|_1\dd\mu_j\right)^2
+ \le 2\int L(b)p\dd\mu_j\int \frac{\|G_b\|_2^2}{p}\dd\mu_j
+ \le 2\cdot4.31(4/3)^{j-1}\int L(b)p\dd\mu_j .
+\]
+\newpage
+\section{A walk of sorted ratios}
+In the ordered integral introduce $B=b_j$, $v_i=b_{j-i}/b_{j-i+1}$ for $1\le i<j$.
+This preserves the product of logarithmic differentials by the triangular change in logarithms. Since
+\[
+ p=B^{3/2}\left(\prod_{i=1}^{j-2}v_i\right)^{3/2}v_{j-1},
+\]
+the measure $p\dd\mu_j$ has total mass $(2/3)^{j-1}$. After normalization the variables are independent, each having density $\tfrac32\sqrt v$ on $(0,1)$ except $v_{j-1}$ which is uniform.
+
+For an upper bound replace the last ratio by an independent draw with the same density as the others, coupling it to be larger by taking the $2/3$ power of the original uniform variable. This increases the smallest entry and cannot decrease $L$. Append infinitely many more independent ratios of the same density, thereby increasing the length bound further. Put
+\[
+ W_i=\prod_{u=1}^i v_u,\quad
+ S_i=\log(2^i W_i),\quad
+ T_i=\sum_{r=0}^\infty \frac{W_{i+r}}{W_i},\qquad W_0=1.
+\]
+Thus $\E T_i=5/2$, and after coupling
+\[
+ L(b)\le B\min_{0\le i\le N}e^{S_i}T_i .
+\]
+The expectation of $B$ is $3/5$. Select the index minimizing $S_i$ alone. Almost surely it is unique, and the event that this index is $i$ is the intersection of independent conditions on the preceding $i$ and following $N-i$ increments. Reversing the first $i$ increments makes their partial sums strictly negative. The later increments have strictly positive partial sums. Define
+\[
+ d_i=\E[e^{S_i}\ind_{\{S_1<0,\ldots,S_i<0\}}],\qquad
+ t_n=\E[T_0\ind_{\{S_1>0,\ldots,S_n>0\}}]
+\]
+with empty conditions at zero. The product rule just described gives
+\[
+ \int Lp\dd\mu_j\le (2/3)^{j-1}\frac35
+   \sum_{i=0}^N d_i t_{N-i}.
+\]
+The calculation below bounds this sum by $1.0202$. Consequently the squared coefficient of $\beta^j$ is at most
+\[
+ 2\cdot4.31\cdot\frac35\cdot\frac98\cdot1.0202 < (2.437)^2 .
+\]
+\end{proof}
+
+\newpage
+\section{Tilting intervals between arrivals}
+Under the original probability law the variables $-\log v_i$ are independent exponentials of rate $3/2$. Regard them as the successive waiting times for a counting process $A$. Then $S_k>0$ means that arrival $k$ has occurred by $k\log 2$, up to a null equality event. Multiplication by $W_r$ changes the first $r$ rates to $5/2$ at the cost of the factor $(3/5)^r$. Write $\Pr_r$ for that law. We get
+\begin{align*}
+ d_i&=(6/5)^i\Pr_N\{A(k\log2)< k\text{ for }1\le k\le i\},\\
+ t_n&=\sum_{r\ge0}(3/5)^r\Pr_r\{A(k\log2)\ge k\text{ for }1\le k\le n\}.
+\end{align*}
+For $d_i$ with $i\le N$ only the first $i$ waiting times matter. For $t_n$ the series follows by expanding $T_0$ into nonnegative terms. Bound the tail $r\ge30$ by $(5/2)(3/5)^{30}$.
+
+\paragraph{Uniformization.}
+One construction of $\Pr_r$ uses a Poisson process of rate $5/2$. Accept all arrivals until $r$ have been accepted, then retain each future arrival independently with probability $3/5$. Indeed the chance that no arrival is retained in time $t$ in the latter phase is $\exp(-3t/2)$ by the Poisson generating function. Independent waiting times follow from memorylessness and the independent acceptance choices.
+
+Keep a vector of probabilities of the current count on $\{0,\dots,N\}$, capped at $N$, starting with unit mass at zero. Let $P_r$ be the linear map on this vector for one candidate arrival. Each state $i<N$ moves to $i+1$ with probability $1$ for $i<r$ or $3/5$ otherwise, staying put for the remaining probability. State $N$ is absorbing. At each step evolve the vector for time $\log2$ by
+\[
+ v\ \longmapsto\ \sum_{a\ge0} e^{-z}\frac{z^a}{a!}P_r^a v,\qquad
+ z=\tfrac52\log2 .
+\]
+Then delete all states failing the required inequality at the current time, without renormalization. The sum of the remaining entries is the required probability.
+
+\paragraph{Certificate.}
+Run \texttt{python3 eighthcube\_check.py} with assertions enabled. Entries and Poisson weights are rounded upwards at scale $10^{20}$. Start with $e^{-z}=1/\sqrt{32}$, using an integer square root. For $\log 2$ sum $2/(n3^n)$ over odd $n$ through $49$ and add $9/(4\cdot51\cdot3^{51})$ for the remainder. Truncate at $a=26$. Since $z<2$, add to each state the upper bound on the last weight times $(2/27)/(1-2/28)$ for the entire omitted probability. This is valid since the exact input vector has mass at most one. All operations preserve upper bounds. The final sum with the stated tail allowance is below $1.0202$.
+
+\begin{thebibliography}{9}\small
+\bibitem{A}\emph{Cancellation after fixing the small prime factors}, companion draft, \texttt{eighthalt.pdf}.
+\end{thebibliography}
+\end{document}

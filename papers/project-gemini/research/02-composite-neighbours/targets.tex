@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Twin primes $\cdot$ A Fourier criterion}}
+\fancyhead[R]{\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\color{accent}\bfseries #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sump}{\sum_{p\in I_x}}
+\newcommand{\ph}{\varphi}
+\newcommand{\rough}{P^-}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\llsup}{\limsup_{x\to\infty}}
+\begin{document}
+{\color{accent}\LARGE\bfseries A compact frequency test for twin primes\par}
+\smallskip
+We reduce the twin-prime asymptotic to a weighted average over a bounded
+frequency interval, taken as large as desired \emph{before} the prime scale grows.
+The test sums vanish on primes and on all squarefree integers with an odd
+number of prime factors. Their definition has no moving small-prime cutoff.
+The reduction uses existing sieve and prime-distribution estimates. It leaves
+a cancellation problem for even numbers of prime factors.
+
+\hd{1. Statement}
+Let $I_x=(x/2,x]$, $P=\#\{p\in I_x\}$, $T=\#\{p\in I_x:p+2\text{ prime}\}$,
+and $L=\log x$. Throughout, $p$ and $\ell$ denote primes. Put
+$C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$. Write $\mu$ for the M\"obius function. Define
+\begin{align*}
+ F_x(u)&=\frac{L}{P}\sump\mu^2(p+2)\Real
+ \prod_{\ell\mid p+2}\left(2i\sin\left(u\frac{\log\ell}{L}\right)\right),\\
+ \K(v)&=\left(\frac{\sin(v/32)}{v/32}\right)^{32},\qquad \K(0)=1,\\
+ J_R(x)&=\int_{1/R}^{R^2}\K(u/R)\frac{F_x(u)}{u^2}\,du .
+\end{align*}
+\textbf{Proposition.} For all sufficiently large fixed real $R$,
+\begin{equation}\label{main}
+ \boxed{\displaystyle\llsup\left|\frac{LT}{P}-4C_2-\frac{J_R(x)}{\pi}\right|
+ \ll R^{-1/8}.}
+\end{equation}
+The implied constant here is independent of $R$. In particular
+\[
+ T\sim 2C_2 P/L\quad\Longleftrightarrow\quad
+ \lim_{R\to\infty}\llsup |J_R(x)+2\pi C_2|=0 .
+\]
+For infinitude it suffices that $\limsup_{R\to\infty}\llsup J_R(x)>-4\pi C_2$.
+The order of the limits matters.
+
+\textbf{A sufficient condition.} As shown in Section 8, it suffices to prove that
+$F_x(1/j)\to -4C_2\sin(1/j)/j$ for every fixed positive integer $j$.
+There is no need for an error term uniform in $j$. Already the coefficient
+of $u^2$ in $F_x(u)$ is a sum over $p+2=\ell_1\ell_2$ with distinct primes,
+weighted by $-4(\log\ell_1)(\log\ell_2)/(LP)$.
+
+\textbf{Idea.} We temporarily impose $\rough(p+2)>y=x^{1/R^{7/5}}$, where
+$\rough(n)$ is the least prime factor, with $\rough(1)=\infty$.
+For the ordinary prime count, we can move the divisor cutoff by a factor
+$x^{1/(2R)}$ using Maynard's estimates and an upper sieve for exceptional
+divisors. This leaves enough room to smooth the cutoff. A bound for the
+mean absolute value of a product of sines then removes the restriction
+$\rough(p+2)>y$ from the Fourier expression. The exponent $7/5$ lies strictly
+between $4/\pi$ and $3/2$, as required by the two estimates.
+
+\newpage
+\hd{2. A smoothed divisor identity}
+Set $U=R^{7/5}$, $H=L/R$, $b=L/U=\log y$. Let $\sigma$ be the probability law of
+the sum of 32 independent uniform random variables on $[-1/32,1/32]$.
+It is even, supported on $[-1,1]$, and
+$\int e^{itv}\,d\sigma(v)=\K(t)$. With $a_+=\max(a,0)$, put
+\[
+ h(a)=\int(a+Hv)_+\,d\sigma(v),\qquad
+ W(n)=\sum_{d\mid n}\mu(d)h\left(\log\frac n{d^2}\right).
+\]
+Denote by $F_{x,y}$ the sum defining $F_x$ restricted to $\rough(p+2)>y$,
+keeping the normalization $L/P$. We claim
+\begin{equation}\label{pair}
+ \frac1P\sum_{\substack{p\in I_x\\\rough(p+2)>y}} W(p+2)
+ =\frac{LT}{P}-\frac1\pi\int_0^\infty \K(u/R)\frac{F_{x,y}(u)}{u^2}\,du +o_R(1).
+\end{equation}
+Here $o_R(1)$ tends to zero as $x\to\infty$ for fixed $R$. First discard
+nonsquarefree $n=p+2$ from the left. Since $|W(n)|\ll L\tau(n)$ for the divisor
+function $\tau$, the cost before division by $P$ is
+\[
+ \ll L\sum_{\ell>y}\sum_{m\le(x+2)/\ell^2}3\tau(m)\ll xL^2/y=o_R(P).
+\]
+For squarefree $n>1$, use $a_+=(a+|a|)/2$. The linear part contributes
+$\sum_{d\mid n}\mu(d)\log(n/d^2)/2=\Lambda(n)$, the von Mangoldt function.
+For the absolute-value part use
+\[
+ |a|=\frac2\pi\int_0^\infty\frac{1-\cos(ta)}{t^2}\,dt,\qquad
+ \sum_{d\mid n}\mu(d)e^{it\log(n/d^2)}
+ =\prod_{\ell\mid n}2i\sin(t\log\ell).
+\]
+The constant term drops out since $\sum_{d\mid n}\mu(d)=0$. Integrate over
+$v$ and change variables to $u=tL$ to get the integral in \eqref{pair}.
+The prime terms have weight $L+O(1)$, and every prime $p+2$ here exceeds
+$y$. The standard two-dimensional upper-bound sieve gives $T\ll x/L^2$,
+so replacing the weight by $L$ costs $o(P)$.
+
+\hd{3. The ordinary term}
+Write $V(y)=\prod_{2<\ell\le y}(1-1/(\ell-1))\asymp 1/b$. We will show
+\begin{align}
+ \frac1P\sum_{\substack{p\in I_x\\\rough(p+2)>y}} W(p+2)
+ &=\frac1P\sump M(p+2)+O(R^{-1/5})+o_R(1),\label{comparison}\\
+ M(n)&=V(y)\sum_{\rough(d)>y}\frac{\mu(d)}{\ph(d)}h\left(\log\frac n{d^2}\right).
+ \nonumber
+\end{align}
+The estimate concerns only the unsigned prime count. We give the distribution
+and model arguments separately.
+
+\newpage
+\hd{4. Moving the cutoff past the square root}
+Let $Q=\sqrt{x+2}\,e^{H/2}$, $s=20\log R$, $D=y^s$, $Q_0=\sqrt x/D^2$.
+Only $d\le Q$ occur. Put $E_q(t)=\pi(t;q,-2)-\pi(t)/\ph(q)$. For $\rough(d)>y$ and $x/2\le t\le x$, count primes
+$p\in(x/2,t]$ with $d\mid p+2$ and $\rough(p+2)>y$. The fundamental lemma
+of the dimension-one sieve \cite{FI}, at level $D$ with local density
+$1/(\ell-1)$ for odd $\ell\le y$, gives
+\[
+ \frac{(\pi(t)-\pi(x/2))V(y)}{\ph(d)}
+ +O\left(\frac{PV(y)e^{-s}}{\ph(d)}
+ +\sum_{\substack{r\le D\\ r\mid\prod_{2<\ell\le y}\ell}}
+ (|E_{dr}(t)|+|E_{dr}(x/2)|)\right).
+\]
+Indeed $d$ is coprime to the sieving primes. The local factors satisfy the
+dimension-one product bound by Mertens' theorem. We use the standard
+fundamental lemma with bounded upper and lower weights and relative error
+$O(e^{-s})$ for sufficiently large $s$. Partial summation inserts
+$h(\log((t+2)/d^2))$, of size $O(L)$ and derivative in absolute value at
+most $1/(t+2)$ almost everywhere. The first errors total $O(PU^2e^{-s})$
+since $\sum_{d\le Q,\ \rough(d)>y}1/\ph(d)\ll U$ by the Euler product.
+The other errors need only bounds for sums of $|E_q(t)|$ at a common $t$,
+by summing inside the partial summation integral. Each $q=dr$ occurs once,
+since $r$ contains exactly the prime factors of $q$ at most $y$.
+
+For $d\le Q_0$ we have $dr\le\sqrt x/D$, so Bombieri--Vinogradov suffices.
+For $d>Q_0$ having a prime factor in $[x^{10/R},x^{1/20}]$, apply
+Maynard \cite[Corollary 1.2]{M} at $t$ with parameters $\delta=2/R$ and
+$\eta=1/R$. For fixed sufficiently large $R$ and then large $x$, $QD\le
+t^{1/2+2/R}$, and the indicated factor lies in
+$(t^{2\delta+\eta},\min(t^{1/10-7\delta/5-\eta},t^{1/2-19\delta-\eta}))$.
+Both results give a total $O_R(xL^{-5})$ before weighting, hence $o_R(P)$
+after weighting.
+
+For the remaining $d>Q_0$ the weight is $O(H)$, since $s b=o(H)$ as
+$R\to\infty$. In each dyadic block $d\asymp B$ meeting this range, an upper
+sieve excluding primes up to $y$ and those in $[x^{10/R},x^{1/20}]$ gives
+$O(B/(bR))$ such $d$. Also $d/\ph(d)\ll1$ since all factors exceed $y$.
+There are $O(H)$ blocks. For each such $d$, a two-dimensional upper sieve
+in $k=(p+2)/d$ gives $O(x/(dLb))$ candidates. Exclude $0$ modulo primes
+up to $y$ and $2d^{-1}$ modulo odd primes up to $x^{1/20}$ coprime to $d$.
+The product of local densities is $\ll1/(Lb)$ by Mertens' theorem. In both
+applications the sieved lengths exceed $x^{2/5}$, so the upper sieve has an
+absolute constant, for instance at level $x^{1/3}$ with trivial remainder
+$O(x^{1/3+o(1)})$. The model obeys the same bound. Thus both weighted
+contributions together are
+$\ll PH^2/(b^2R)=P R^{-1/5}$, proving \eqref{comparison}.
+
+\newpage
+\hd{5. Evaluating the model}
+For $n\in[x/2,x+2]$ set $Y=\sqrt n\,e^{Hv/2}$, $|v|\le1$. It suffices to
+evaluate the average over $v$ of
+\[
+ 2V(y)\sum_{\substack{d\le Y\\\rough(d)>y}}
+ \frac{\mu(d)}{\ph(d)}\log(Y/d).
+\]
+With $u_\ell=\ell^{-1-z}$ and $\Real z>0$, the Dirichlet series of the coefficients
+$\one_{\rough(d)>y}\mu(d)/\ph(d)$ is $G_y(z)/\zeta(1+z)$, where
+\[
+ G_y(z)=\prod_{\ell\le y}(1-u_\ell)^{-1}
+ \prod_{\ell>y}\left(1-\frac{u_\ell}{(\ell-1)(1-u_\ell)}\right)
+ =\sum_a g_y(a)a^{-z}.
+\]
+At zero $V(y)G_y(0)=2C_2$ exactly. Also $\sum_a |g_y(a)|a^{1/b}\ll b$.
+Indeed the second product converges absolutely there for large $b$ and
+$\sum_{\ell\le y}(\ell^{1/b}-1)/\ell\ll b^{-1}\sum_{\ell\le y}(\log\ell)/\ell\ll1$.
+
+By the classical prime number theorem,
+$B(v)=\sum_{j\le v}\mu(j)j^{-1}\log(v/j)\to1$. This follows by partial
+summation from the classical zero-free region bound for the Mertens function
+and $(1/\zeta)'(1)=1$. The displayed average's integrand is
+$2V(y)\sum_{a\le Y}g_y(a)B(Y/a)$. Terms with $a>\sqrt Y$ cost
+$O(Y^{-1/(2b)})=O(e^{-U/6})$ even when extending the sum with $B$ replaced
+by 1. On smaller $a$ the replacement costs $o_R(1)$ uniformly. Thus
+$M(n)=4C_2+O(e^{-U/6})+o_R(1)$.
+
+\hd{6. Controlling the sine products}
+We use Pollack's upper bound \cite[Theorem 1.1]{P} in the following special
+case. If $f$ is nonnegative multiplicative, supported on squarefree integers,
+with $f(\ell)\le C$ for fixed $C$, then uniformly
+\begin{equation}\label{poll}
+ \frac L P\sump f(p+2)\ll_C\exp\left(\sum_{\ell\le x+2}\frac{f(\ell)}{\ell}\right).
+\end{equation}
+Take the excluded residue $2$ modulo every odd prime up to $x/2$ in the
+interval for $p+2$. These are nonzero classes, and their reciprocal sum
+is $\log L+O(1)$. The growth hypothesis holds uniformly since $f\le\tau_{\lceil C\rceil}$ for $C\ge1$.
+
+Write $\alpha=4/\pi$ and $a_\ell=2|\sin(u\log\ell/L)|$. For
+$0\le u\le L^{1/3}$ we have
+\[
+ \sum_{\ell\le x+2}\frac{a_\ell}{\ell}\le \alpha\log(1+u)+O(1).
+\]
+Indeed primes up to $\exp(L/(1+u))$ cost $O(1)$ by $|\sin v|\le|v|$.
+Above that threshold the prime number theorem with classical error and
+partial summation replace the sum by the integral of $2|\sin v|/v$ from
+$u/(1+u)$ to $u\log(x+2)/L$ with bounded error. The mean of $2|\sin v|$
+is $4/\pi$ and its difference from this mean has a bounded primitive.
+
+\newpage
+\hd{7. Removing the roughness restriction}
+By \eqref{poll}, $|F_x(u)|+|F_{x,y}(u)|\ll(1+u)^\alpha$ up to $L^{1/3}$.
+For $0<u\le1$ this improves to $O(u^2)$, since every nonzero real product
+contains at least two factors. Extract $u^2$ and use the majorant with
+prime values $2\log\ell/L$ in \eqref{poll}. For all $u$ the trivial prime
+majorant 2 in \eqref{poll} gives $O(L^2)$.
+
+For $1/R\le u\le L^{1/3}$ we claim
+\[
+ |F_x(u)-F_{x,y}(u)|\ll \frac uU(1+u)^\alpha.
+\]
+For $2u\ge U$ this follows from the preceding bound. Otherwise any term
+in the difference has at least one prime factor $\ell\le y$, where
+$a_\ell\le (2u/U)(\log\ell/b)$. Extract $2u/U$ once, bound all remaining
+small-prime factors by $\log\ell/b$, and retain $a_\ell$ for larger primes.
+The first set contributes $O(1)$ to the exponent in \eqref{poll}.
+
+The kernel satisfies $0\le\K(v)\ll(1+|v|)^{-32}$. Thus frequencies below
+$1/R$ cost $O(1/R)$ in \eqref{pair}. Those above $R^2$ cost
+$O(R^{-2})+o_R(1)$ by the preceding estimates, using the trivial bound above
+$L^{1/3}$. On the remaining interval the replacement of $F_{x,y}$ by $F_x$
+costs at most
+\[
+ \ll \frac1U\int_{1/R}^{R^2}(1+u/R)^{-32}(1+u)^\alpha\frac{du}{u}
+ \ll \frac{\log R+R^{4/\pi}}{R^{7/5}}\ll R^{-1/8}.
+\]
+Together with \eqref{pair}, \eqref{comparison} and the model evaluation this
+proves \eqref{main}.
+
+\hd{8. A sufficient test at fixed frequencies}
+It suffices to show $F_x(u)\to-4C_2u\sin u$ for $u$ in any sequence of
+distinct real numbers with a finite limit, for instance $u=1/j$.
+Indeed extend $F_x$ to an entire function by summing only over even numbers
+of distinct prime factors and dropping $\Real$. For $|u|\le B$ each factor
+is bounded by $C_B\log\ell/L$. Thus \eqref{poll} gives a locally bounded family.
+Montel's theorem and uniqueness imply convergence on compact sets to the
+proposed limit. For each fixed $R$ this evaluates $J_R$ in the limit.
+As $R\to\infty$ the resulting integral tends to $-2\pi C_2$, by the Dirichlet
+integral for $\sin u/u$ and the uniformly bounded variation of $\K(u/R)$.
+This would give the twin-prime asymptotic. The fixed-frequency convergence
+remains unproved.
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{accent}References}
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}
+\bibitem{FI} J. Friedlander and H. Iwaniec. \emph{Opera de Cribro}, AMS, 2010.
+\bibitem{M} J. Maynard. Primes in arithmetic progressions to large moduli I.
+Fixed residue classes. \href{https://arxiv.org/abs/2006.06572}{arXiv:2006.06572}, Corollary 1.2.
+\bibitem{P} P. Pollack. Nonnegative multiplicative functions on sifted sets, and the
+square roots of $-1$ modulo shifted primes. \emph{Glasgow Math. J.} 62 (2020), 187--199.
+\end{thebibliography}
+\endgroup
+\end{document}

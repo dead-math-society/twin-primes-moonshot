@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The first omitted absolute moment\\[2pt]
+\large Sorting the last eleven coordinates and integrating the radial variable first}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+On the positive simplex $\sum_{i=1}^{102}a_i=1$ put
+\[
+ I_{102}=\int\left|\sum_{\epsilon_i=\pm1}(\textstyle\prod_i\epsilon_i)
+         (\textstyle\sum_i\epsilon_i a_i)_+\right|
+  \frac{\dd a_1\cdots\dd a_{101}}{102!\prod_i a_i},\qquad \beta=\sqrt{8/9}.
+\]
+\begin{theorem}
+$\displaystyle I_{102}<0.210701\,\beta^{100}$.
+\end{theorem}
+This improves $0.214927$ in \texttt{eighthmain.tex}, Section 6. The proof uses that section's rank inequality and the independent ratio bounds in the previous reports. All numerical improvements below concern an absolute integral. There is no input on prime correlations.
+
+\section{Two different depths in one comparison}
+Take $j=100$. On a vector $b$ of $j+1$ entries of sum $w$ with two smallest $s<t$ write
+\[
+ p(b)=s\sqrt t/(1+s/(5t)),\qquad
+ \dd\nu_j(b)=\frac1{(j+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Delete 90 coordinates successively, choosing each with probability proportional to its size. Denote the successive remaining mass ratios by $v_i$. Sort the remaining eleven coordinates, now called $b_1<\cdots<b_{11}$. On each prefix of this sorted list let $W_n=\sum_{a=1}^n b_a$. In subset-sum coordinates use
+\[
+ L_2=[0,W_2],\qquad L_n=L_{n-1}\cup(b_n+L_{n-1}).
+\]
+Then $S=2L_{11}/W_{11}-1$ is a symmetric cover of the normalized ramp support, by affine cancellation in the two unassigned signs. For each $n$ let $d_{n-1}$ be an upper bound for $|L_n|/W_n$ given on the next page. In particular $d=d_{10}$ satisfies
+\[
+ |S|\le2d,\qquad d\le\min_{0\le i\le9} 2^i W_{11-i}/W_{11}.
+\]
+Prepend each ratio in reverse order, updating the current pair by
+\[
+ (d,S)\mapsto (\min(1,2vd),\ (1-v+vS)\cup(-1+v+vS)).
+\]
+The two properties of symmetry and $|S|\le 2d$ persist.
+
+\newpage
+Write $(D,S_*)$ for the resulting pair and $O$ for the intersection of the two images in the last update. Take $\alpha$ from \texttt{eighthrank.tex}, Theorem 1, evaluated at the pair just before that update. For
+\[
+ F=\frac1{2\sqrt D}\left(\int_{S_*}h(z)\dd z-\alpha\int_O h(z)\dd z\right)
+\]
+the rank argument of \texttt{eighthmain.tex}, Section 6, gives
+\[
+ (I_{102}/\beta^{100})^2\le (8/\pi) A B,
+\quad
+ A=(3/2)^{10}\int p(b)\E_* F\dd\nu_{10}(b),
+\quad B=\BB_{100}(\sqrt{D_{96}}\,h).
+\]
+Here $h(z)=(1+|z|)^{-2}$, $\BB$ is the energy in \texttt{eighthenergy.tex}, and $\E_*$ uses independent $v_i$ with density $3\sqrt{v_i}/2$. To justify the substitution, the pair just before prepending $v_1$ depends only on the normalized remaining vector and later choices. It is therefore fixed throughout the two-point integration of \texttt{seventhmain.tex}, pp.\ 5--7. In the nonnegative support term increase the weight after deletion one to $p$ of the final eleven. The radial integration in that report now gives the independent ratios, conditionally on the terminal shape. In the energy decrease the denominator to $p$ before any deletions. Continue the deletion order at random through step 96. Pointwise
+\[
+ D\le D_{96}=\min_{0\le i\le96}2^i\prod_{a\le i}v_a,
+\]
+since the least possible remaining mass at each additional step is obtained by deleting the largest entries first. This proves the displayed comparison.
+
+\paragraph{Measuring the two ends.}
+Put $T_i=W_{i+1}/b_{i+1}$, $x=b_1/b_2$, $r_i=b_i/b_{i+1}$ for $2\le i\le10$. Start at $T_1=1+x,d_1=1$. Set
+\[
+ T_i=1+r_iT_{i-1},\qquad
+ d_i=\min\left(1,2d_{i-1}(1-1/T_i),
+    1-\frac{r_i}{T_i}(2-T_{i-1}d_{i-1})_+\right),
+\]
+omitting the third candidate at $i=2$. The first two candidates are the interval and union bounds. For the third, each end segment of length $b_i$ in $[0,W_{i+1}]$ contains at most $|L_i|/2$ of $L_{i+1}$. Indeed only $L_i$ contributes at the left end. If $2b_i\le W_i$ use symmetry of $L_i$, otherwise its two defining pieces are disjoint and only the first contributes there. Reflect for the right end. Adding the intervening length proves the formula.
+
+\paragraph{Terminal distribution.}
+Ordered logarithmic coordinates cancel the factorial in $\nu_{10}$. Use $b_{11}$ as radial variable and the ten successive ratios as the other variables. Since $p=x b_{11}^{3/2}\prod_{i=2}^{10} r_i^{3/2}/(1+x/5)$, integration in $b_{11}$ gives
+\[
+ (3/2)^{10}p\dd\nu_{10}\quad\leadsto\quad
+ \frac{3\sqrt\pi}{4}\,Y\dd\mathbb P,\qquad Y=\frac{T_{10}^{-3/2}}{1+x/5}
+\]
+on ordered shapes, with independent $x$ uniform and $r_i$ of density $3\sqrt{r_i}/2$.
+
+\newpage
+\section{A bound for the terminal support}
+The recursion of \texttt{eighthunion.tex}, Sections 2--3, applies to any initial symmetric union with $|S|\le 2d$. Its state bounds, after the position residual has been absorbed, give
+\[
+ \E_*F\le\sqrt d\big[R_{90}(d)-C_{90}(d)(1-|S|/(2d))\big]
+       \le\sqrt d R_{90}(d).
+\]
+Use $z_i=(1+(i\bmod128)/128)2^{\lfloor i/128\rfloor-24}$, $0\le i\le L=3072$. The profile in \texttt{ninthfirst.raw} gives nondecreasing integers
+\[
+ P_i\ge10^9\sup_{0<d\le z_i}\sqrt d R_{90}(d),\qquad P_L=125108572.
+\]
+To produce them, take the earlier integer upper bound for $R_{90}$ on every fine cell, multiply by its right endpoint square root rounded up and take running maxima. The coarse grid is a subset of those endpoints.
+
+Write $i(d)$ for the least $i$ with $z_i\ge d$. The calculation below gives
+\[
+ Z=\E\big[Y(P_L-P_{i(d_{10})})\big]\ge1009661554/1024.
+\]
+By \texttt{seventhmain.tex}, Section 4, $(3\sqrt\pi/4)\E Y<0.384977$. Thus
+\[
+ A\le 10^{-9}(0.384977 P_L-1.3293 Z)<0.046853237 .
+\]
+
+\paragraph{Directed computation of the saving.}
+Use 192 equal cells for $x$ and 1024 equal cells for $\sqrt{r_i}$, whose distribution function is the cube. Track upper values of $T,d$ on the grids of multiples of $1/192$ and $z_i$ with $i\ge1536$, rounding up. For $T_i$ and the second candidate for $d_i$ use upper endpoints throughout. For the third use a lower endpoint for the explicit $r_i$ in the numerator and upper endpoints elsewhere. This encloses the state on every path, including when a grid cell combines several paths. At fixed $T_{i-1}$ and ratio cell, all candidates are nondecreasing in the previous $d$, allowing a single increasing pointer through the grid.
+
+Initialize each $x$-cell with its probability times $1/(1+x/5)$ at its upper endpoint. At each transition multiply by the exact probability and add, rounding masses down at scale $2^{60}$. Finally multiply by $T^{-3/2}$ rounded down at scale $2^{31}$ by squared integer tests and by $P_L-P_i$. Each contribution bounds the saving below. Products use signed 128-bit arithmetic, with total at most $2^{60+31}P_L$.
+
+\newpage
+\section{A longer energy comparison}
+Use the notation of \texttt{eighthenergy.tex}, Sections 1--4, with $j=100,k=96$. In particular $B_m=\int\dd M_m$, $V_m=\int u^{-2}\dd M_m$, where
+\[
+ \dd M_m=(3/4)^m\frac{\dd\nu_m(b)}{p(b)}
+       \prod_i g(ub_i)\frac{\dd u}{\pi u^4},\qquad
+ g(t)=4\sin^2 t,\quad u>0.
+\]
+The first 36 position transfers are unchanged since the indices there are at least 64. For the remaining steps put $36\le l<96$, $m=99-l$, $R_l=2^l\prod_{i\le l}v_i/D_l$, $d=D_{m-4}$ on the suffix after deletion $l+1$, and
+$\delta_l=\E_*[\sqrt{D_l}-\sqrt{D_{l+1}}]$.
+The scalar transfer uses only finiteness of $B_m,V_m$ down to $m=4$, established below. We sharpen the cosine error and the lower bound for $B_m$.
+
+\paragraph{Integrate the radial variable before estimating the cosine.}
+With $C=2R_l d$, the error in the scalar comparison of that report is bounded above by integrating, against $\dd M_m$ and the choices, the expression
+\[
+ \frac32 H_l\int_0^\infty \frac{e^{-a}}{w+a}
+    (1-\sqrt{Cw/(w+a)})_+\cos(2ua)\dd a,
+ \qquad 0\le H_l\le\sqrt{D_l}.
+\]
+Both $H_l$ and $C$ are independent of the current radius $w$ at fixed shape and choices. Put $t=a/w$ and $y=uw$. Under $\dd M_m$, $w$ is gamma of shape $3/2$ at rate one independently of $y$ and the shape. Thus the integral becomes the cosine transform at $2y$ of
+\[
+ K_C(t)=(1+t)^{-5/2}(1-\sqrt{C/(1+t)})_+.
+\]
+A transform bound $b/(2y)^2$ costs $b/10$ per unit $H_l u^{-2}\dd M_m$ after integration, since $\E w^2=15/4$.
+
+If $C\le1$, drop the subtracted power, which has nonnegative cosine transform by its exponential mixture. The first power has $b=5/2$ by the same mixture. For $C>1$ the derivative jumps upward by $C^{-7/2}/2$ at $C-1$. Beyond it, write $s=(1+t)/C$, so that
+\[
+ K_C'(t)=C^{-7/2}s^{-7/2}(-5/2+3s^{-1/2}).
+\]
+This decreases to its minimum at $s=(48/35)^2$ then rises to zero. Its negative minimum has magnitude $(5/16)(35/48)^7 C^{-7/2}<0.05 C^{-7/2}$. Twice integrating by parts bounds $b$ by twice the positive variation of the derivative, using $1-\cos(2yt)\in[0,2]$. Hence $b\le 1.1 C^{-7/2}$.
+
+\newpage
+Consequently in either case the cost factor $b/10$ can be bounded by
+\[
+ (2R_l)^{-3/2}\big[0.11+0.33(d^{-3/2}-1)\big].
+\]
+Indeed for $C>1$ use $0.11 C^{-3/2}$, and for $C\le1$ use $d\le1/2$ and $0.25\le(0.33-0.22d^{3/2})C^{-3/2}$. Integrating over the first $l$ choices gives a factor at most $4\delta_l$, since
+$\E_*\sqrt{D_l}(2R_l)^{-3/2}=4\delta_l$ by direct integration in $v_{l+1}$.
+
+\paragraph{Positive increments of the inverse moment.}
+We have
+\[
+ \int \E_b(d^{-3/2}-1)u^{-2}\dd M_m\le
+ X_m=\sum_{i=1}^{m-4}0.05683\,(0.26517)^{i-1}
+   \frac{m(m+1)}{(m-i)(m-i+1)}V_{m-i}.
+\]
+As in \texttt{eighthenergy.tex}, Section 4, couple the order by independent exponential clocks of rates $b_i$ and protect the smallest two by skipping them. This can only reduce each remaining mass, increasing the maximum that defines $d^{-3/2}$. Now bound the excess of that maximum over one by the sum of the positive increments, whose $i$th term, in local suffix indexing, is
+\[
+ \prod_{a<i}(2v_a)^{-3/2}\ \big[(2v_i)^{-3/2}-1\big]_+.
+\]
+The probability of selecting an unprotected coordinate among $n+1$ is at most $(n+1)/(n-1)$ times its ordinary selection probability. This gives the rational prefactor by iteration. At each step designate the removed entry $a$ by symmetry. Keep $p$ of the remaining list since the two smallest are protected, then extend the integral to all $a>0$ by positivity.
+
+With $w$ now the remaining sum, put $t=a/w$. Integrating over $w$ at fixed $uw$ uses gamma shape $7/2$ under $u^{-2}\dd M$. The measure $e^{-a}\dd a/(w+a)$ becomes $(1+t)^{-9/2}\dd t$. For steps before $i$, multiplication by $(2v)^{-3/2}$ gives $2^{-3/2}(1+t)^{-3}$. In $g(u a)=2-2\cos(2uwt)$ we may therefore discard the cosine by the exponential mixture. Remaining factors depend only on ratios. Each such step costs at most
+\[
+ \frac34\cdot2\cdot2^{-3/2}\int_0^\infty(1+t)^{-3}\dd t
+   =3/2^{7/2}<0.26517.
+\]
+At step $i$ use $g\le4$ and $v=1/(1+t)$ for a cost
+$3\int_0^{1/2} v^{5/2}((2v)^{-3/2}-1)\dd v
+=3\cdot 2^{-7/2}(1/2-2/7)<0.05683$.
+This proves the bound.
+
+\newpage
+\section{Mass comparison and numerical bounds}
+In the notation of \texttt{eighthenergy.tex}, put $U(z)=(\sin z/z)^2$, $H(z)=4\int_0^z U$, $J(z)=4\int_0^z yU(y)\dd y$. The lower bound in its Section 2 improves to
+\[
+ B_m\ge\mathfrak b\big(1-1.55(3/5)^m\big),\qquad \mathfrak b<1.976832.
+\]
+Indeed, there the exponential $e^{-(z+y)/u}$, $0\le y\le z$, is averaged with weight $U(y)(1+y/(5z))$. Under $U$ alone the mean of $y/z$ is at most $1/2$. For $z\le\pi$ use monotonicity, then differentiate $zH-2J$ to get $H-4zU(z)>0$ since $H(1)>2$ and $4zU(z)\le4/\pi$ for $z\ge\pi$. Tilting increases the mean to at most $6/11$ by $(y/z)^2\le y/z$. With $v=\log(4u^2)-J(z)>0$ and $J(z)\ge2\log(2z)$ as in that report, the averaged exponential is at least
+$1-(17/11)e^{-v/2}$. The same gamma integration proves the claim.
+
+\paragraph{The last six inverse moments.}
+For $m=4,\dots,9$ respectively we use
+\[
+ V_m\le1.2(3/7)^m c_m,\quad
+ (c_4,\ldots,c_9)=(15.38,6.49,4.99,4.34,4.02,3.83).
+\]
+For $m\ge10$ use $c_m=16.14$ as before. Here are details of the smaller indices. The integral formula in \texttt{sixthmain.tex}, Section 4, applies with $\alpha=7/2$, $r=7/4$, $Q(z)=4\sqrt z U(z) H(z)$, $v=\log(1+4u^2)$ and $R(u,z)=\int_z^\infty g(t)e^{-t/u}\dd t/t$. After dividing by $1.2(3/7)^m$, the required bound is on
+\[
+ \frac{4\sqrt2}{\pi}\frac{r^m}{(m-1)!}
+ \int_0^\infty Q(z)\int_0^\infty
+ \frac{e^{-rv-z/u}R(u,z)^{m-1}}{(1-e^{-v})^{1+r}}\dd v\dd z .
+\]
+Replace $1+r$ by 3. This last enlargement is needed only on $z\le2$. For $z>2$ use the original integral and the bound $\mathcal H_m$ in that section with $Z=2,c=0.56$, replacing $4^{m-1}$ by $1.02^{m-1}$. Indeed for $z/u\ge1$,
+\[
+ R(u,z)\le4\int_1^\infty e^{-t}\dd t/t
+ \le (2/e)(1+1/e)<1.02
+\]
+by the chord on $[1,2]$ for $1/t$ and $1/2$ beyond. These bounds also give finiteness of $B_m$ by the same argument with $\alpha=3/2$, using the exponent 2 near zero.
+
+\newpage
+For $z\le2$ and $v$ outside $[1/8,16]$ use $\int_0^2 Q<14.598$ from \texttt{sixthmain\_check.py}, $R\le v$ and $(1-e^{-v})^{-1}\le 1+1/v$. On the lower tail integrate the polynomial bound dropping the exponential. On the upper tail use $(17/16)^3$ times the gamma tail. On the remaining rectangle use cells of width $1/64$ in each variable. With $z\in[x,y]$ use
+\[
+ U(z)\le1-x^2/3+2y^4/45,\quad H(z)\le\min(4y,44/7),
+\quad J(x)\ge2x^2-x^4/3+4x^6/135-x^8/630
+\]
+by the alternating Taylor bounds. Use increasing upper endpoints and decreasing lower endpoints in each factor according to monotonicity. In particular
+\[
+ R(u,z)\le v_{\rm high}-\max_{a\le x}e^{-a/u_{\rm low}}J(a)
+\]
+where $a$ runs through the earlier grid points including $x$. The code uses integer square root tests and bounds $e^{-s}$ between $\max(0,1-s/2^{20})^{2^{20}}$ and $(1+s/2^{20})^{-2^{20}}$ with outward rounding at scale $2^{96}$.
+
+\paragraph{Total energy.}
+Telescope the comparison as in \texttt{eighthenergy.tex}, Section 4. With $F(96)$ the independent signed position bound, this gives
+\begin{align*}
+ B&\le 1.976832 F(96)+10^{-20}+0.0000005\\
+  &\quad +1.55\cdot1.976832\sum_{m=4}^{63}\delta_{99-m}(3/5)^m
+   +4\sum_{m=4}^{63}\delta_{99-m}(0.11V_m+0.33X_m).
+\end{align*}
+The first allowances are the earlier large-index mass and position errors. The two sums including prefactors are below $0.00100367$ and $0.00049018$. With $F(96)\le206126265693/2^{40}$ this proves $B<0.372093$. Together with the support bound,
+\[
+ \frac{I_{102}}{\beta^{100}}<
+ \sqrt{\frac{8}{3.14159}\cdot0.046853237\cdot0.372093}<0.210701 .
+\]
+
+\paragraph{Reproduction.}
+Run \texttt{python3 ninthfirst\_check.py} without optimization. It uses \texttt{seventhwalk.py}, the position and support programs from volume 8, and \texttt{ninthfirst.cpp}. The option \texttt{--reuse} trusts the previous position value and the archived profile. The full run regenerates both. Inequalities use integer and rational arithmetic. Decimal displays in the script are diagnostic only.
+\end{document}

@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\rap}{O_{\rm rap}}
+\allowdisplaybreaks
+\title{\color{navy}How many prime divisors must a parity test see?\\[3pt]\large A threshold for a sieve approach to the finite twin-prime test}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+We propose thresholds of $2\log\log x$ prime divisors and two powers of $\log x$ in accuracy for a family of parity tests at $Y=2$. Slightly above this threshold, sufficiently accurate tests on shifted primes would give the twin-prime asymptotic. Below it, sets of the same density pass even very accurate tests and have no prime successor at distance two. On these sets the weighted composite statistic $S_{100}$ is within $10^{-20}$ of $2$. The proof uses a squared sieve weight, a two-variable coefficient estimate and interpolation for Poisson translates. The required parity cancellation above the threshold is open.
+\end{abstract}
+
+\section{Results}
+Set $I=(x/2,x]$, $L=\log x$, $\ell=\log L$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, where $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes. Write $T$ for the number of primes $p\in I$ with $p+2$ prime. Put
+\[
+ z=\exp(L/\ell^4),\qquad
+ Y=2\ \text{or}\ Y=\exp(L^\rho)\quad(0<\rho<1\ \text{fixed}),
+\]
+\[
+ \B=\{p\ {\rm prime}:Y<p\le z\},\qquad
+ t=\sum_{p\in\B}\frac1{p-1}.
+\]
+Thus $t=(1-\rho)\ell-4\log\ell+O(1)$, taking $\rho=0$ for $Y=2$.
+Write $\omega_\B(d)=\#\{p\in\B:p\mid d\}$, $P^-$ for the least prime factor and $\lambda(n)=(-1)^{\Omega(n)}$. For $\A\subset I\cap\mathbb Z$ put
+\[
+ Q_d(\A;Y)=\sum_{\substack{a\in\A,\ d\mid a+2\\P^-(a+2)>Y}}\lambda(a+2).
+\]
+Take $Q_d=Q_d(\mathbb P\cap I;Y)$ for the primes. For $Y=2$ the roughness condition is automatic on shifted primes.
+
+\begin{theorem}[Upper side of the threshold]\label{positive}
+For $Y$ as above there are explicit real $c_d$ supported on
+\[
+ \Q=\{d\le x^{1/2-1/(8\ell)}:
+       \mu^2(d)=1,\ P^-(d)>Y,\ \omega(d)\le2t+9\sqrt{t\log t}\},
+ \qquad P^-(1)=\infty ,
+\]
+with $|c_d|\le3^{\omega_\B(d)}$ such that
+\begin{equation}\label{formula}
+ \boxed{\displaystyle \frac{T}{N}=1-\frac1{2N}\sum_{d\in\Q}c_d Q_d+o(1).}
+\end{equation}
+Consequently $\sum_{d\in\Q}3^{\omega_\B(d)}|Q_d|=o(N)$ would imply $T\sim N$. Even a one-sided estimate $\sum c_dQ_d\le1.5N$ on an unbounded sequence would imply $T/N\ge 0.25-o(1)$ and $S_{100}<1.86$ there eventually.
+\end{theorem}
+In fact the same coefficients satisfy, for $V_Y=\prod_{q\le Y,\ q\ {\rm prime}}(1-1/q)$,
+\begin{equation}\label{norm}
+ \sum_{d\in\Q}\frac{|c_d|}{\ph(d)}\sim\frac{L V_Y}{4}.
+\end{equation}
+Thus if $D=\max_{d\in\Q}(\ph(d)/P)|Q_d|$, then
+\[
+ \left|\frac TN-1\right|\le (1+o(1))\frac{V_Y L^2 D}{16C_2}+o(1).
+\]
+For $Y=2$ this asks for $D=o(L^{-2})$ for the asymptotic. Even $D\le15/L^2$ infinitely often would suffice for $S_{100}<1.86$ there, since $V_2=1/2$ and $C_2>0.65$. Theorem~\ref{precision} explains why the exponent matters even with no restriction on the factor count.
+
+For comparison define, with $n=a+2$,
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ S_{100}(\A)=\frac1N\sum_{\substack{a\in\A,\ \mu^2(n)=1\\
+                           \omega(n)\in\{2,4,\ldots,100\}}}W(n).
+\]
+Here $u_+=\max(u,0)$. On the actual primes this is the statistic in \cite{W}. We keep the normalization $N$ even on the comparison sets.
+
+\begin{theorem}[Lower side of the threshold]\label{negative}
+Fix $Y$ as above. For all sufficiently large $x$ there are sets $\A_x\subset I\cap\mathbb Z$ such that $P^-(a)>\exp(\ell^2)$ and $a+2$ is composite for every $a\in\A_x$. For each fixed $0<\delta<1$ and $A>0$, uniformly for odd $d\le x^{1-\delta}$,
+\begin{align}
+ \#\{a\in\A_x:d\mid a+2\}
+   &= P/\ph(d)+O_{A,\delta}(P/(dL^A)),\label{unsigned}\\
+ Q_d(\A_x;Y)&=O_{A,\delta}(P/(dL^A))
+                 \quad\text{if }\ \omega_\B(d)\le2t-7\sqrt{t\log t}.\label{signed}
+\end{align}
+The bound \eqref{signed} also holds with the roughness condition removed, under the same restriction on $d$. In particular it permits any number of prime divisors outside $\B$. Nevertheless
+\[
+ \lim_{x\to\infty} S_{100}(\A_x)
+   =2\sum_{j=1}^{50}J_{2j}>2-10^{-20},\qquad
+ J_r=\frac{(-1)^{r/2+1}}{\pi r!}\int_0^\infty\frac{(2\arctan u)^r}{u^2}\dd u .
+\]
+\end{theorem}
+\begin{theorem}[Precision of the tests]\label{precision}
+There is a second choice of comparison sets with the same roughness of $a$, no prime $a+2$, the same unsigned estimate \eqref{unsigned} and the same $S_{100}$ limit. In place of \eqref{signed}, for \emph{all} odd $d\le x^{1-\delta}$ simultaneously, with or without the cutoff at $Y$, these satisfy
+\begin{equation}\label{precisionb}
+ \frac{\ph(d)}{P}|Q_d(\A_x;Y)|
+ \ll_\delta\frac{\ell^2\log Y}{L^2}.
+\end{equation}
+\end{theorem}
+Thus the leading power $2-\rho$ of $L$ in the uniform sufficient condition is sharp for this comparison, up to factors $L^{o(1)}$. The two constructions are separate.
+
+\begin{theorem}[All reduced classes below the square root]\label{all}
+Both constructions may simultaneously be taken to satisfy, for $D=x^{1/2-\delta}$, every fixed $0<\delta<1/2$ and every $A>0$,
+\[
+ \sum_{d\le D}\max_{(b,d)=1}
+ \left|\#\{a\in\A_x:a\equiv b\bmod d\}-P/\ph(d)\right|\ll_{A,\delta}P L^{-A}.
+\]
+For the construction of Theorem~\ref{negative} we have in addition
+\[
+ \sum_{d\le D}\max_{\substack{(b,d)=1\\
+ \omega_\B(\gcd(b+2,d))\le 2t-7\sqrt{t\log t}}}
+ \left|\sum_{\substack{a\in\A_x\\a\equiv b\bmod d}}\lambda(a+2)\right|\ll_{A,\delta}P L^{-A}.
+\]
+This remains true with the cutoff $P^-(a+2)>Y$ inserted. The restriction counts only band primes for which the class forces divisibility of $a+2$.
+\end{theorem}
+These are sets chosen separately at each scale. They have prime density and specified progression statistics. They need not consist of primes. The estimates through $x^{1-\delta}$ apply at residue $-2$ alone, so the construction makes no assertion about full Elliott--Halberstam. The thresholds concern the indicated data and do not bound what every possible proof would need.
+
+\paragraph{The actual arithmetic left to do.}
+With the improved tail from the companion note \cite{R}, $S_{100}\ge1.88$ implies $\sum c_dQ_d\ge(1.70002-o(1))N$ by \eqref{formula}. In particular the weaker hypothesis $\sum c_dQ_d\le1.70N$ would suffice for $S_{100}<1.88$ eventually along the given sequence. Even saving every power of $\log x$ up to $2t-7\sqrt{t\log t}$ band factors cannot establish $S_{100}\le1.88$ from \eqref{unsigned} and \eqref{signed} alone. The example retains a full prime-density main term for every divisor up to $x^{1-\delta}$.
+
+\section{From the signed weight to a sparse family of moduli}
+We use the absolute estimates in \cite[Theorem 1]{W}. These are earlier draft results using the classical upper sieve, Plancherel and Bombieri--Vinogradov. We specify where they enter. All sums below are on primes $p\in I$, $n=p+2$.
+\begin{enumerate}
+\item $\sum W(n)=2N+o(N)$.
+\item For a fixed $0<\gamma<3/2-\sqrt2$, $\sum_{P^-(n)\le x^\alpha}|W(n)|\ll\alpha^\gamma N$ for $0<\alpha<1$.
+\item Replacing $t_+$ by $F(t)=t_+(1-\chi(t/h))$ inside $W$ costs $O(h^\gamma N)$ in summed absolute value. Here $h=1/\ell$, and $0\le\chi\le1$ is a fixed smooth cutoff equal to one on $[-1/2,1/2]$ and zero outside $[-1,1]$.
+\end{enumerate}
+On squarefree $n$ with odd $\omega(n)$, pairing complementary divisors gives $W(n)=\Lambda(n)/L$. Nonsquarefree $n$ cost $o(N)$ by item 2 for factors $\le L^{10}$ and the divisor bound summed over larger prime squares. As $T=O(N)$ by the upper sieve, the identity $\lambda W=W-(1-\lambda)W$ gives
+\begin{equation}\label{W}
+ 2N-2T=\sum_{p\in I}\lambda(n)W(n)+o(N).
+\end{equation}
+By items 2 and 3 we may impose $P^-(n)>z$ and replace the ramp by $F$. Every remaining divisor $m$ has $P^-(m)>z$ and $m\le x^{1/2-h/5}$ for large $x$.
+For such $m$ the count of primes with $m\mid n$, $P^-(n)>z$ is
+\[
+ \ll \frac{x}{m L\log z}.
+\]
+Sieve $k=n/m$ at primes up to $z$ and $mk-2$ up to $x^{1/100}$ using the two-class upper sieve. At odd primes the two forbidden residues are distinct when both occur. The factor $m/\ph(m)$ is bounded since $P^-(m)>z$. Further,
+\[
+ \sum_{\substack{m\le x\\P^-(m)>z}}\frac1m\ll \ell^4,\qquad
+ \sum_{\substack{m\le x,\ P^-(m)>z\\\omega(m)>16\log\ell}}\frac1m
+ \ll \ell^{4e-16}
+\]
+by the Euler product with weight $e^{\omega(m)}$, whose sum costs $O(\ell^{4e})$. Since $4+4e-16<0$, we may drop $\omega(m)>16\log\ell$. We may also replace $\log n/L$ in the argument of $F$ by $1$, at cost $O(N\ell^8/L)$ by the Lipschitz bound. Write $\mathcal M$ for the remaining squarefree $m$, including $1$, and put $b_m=\mu(m)F(1-2\log m/L)$. We have reduced \eqref{W} to
+\begin{equation}\label{rough}
+ \sum_{m\in\mathcal M} b_m\sum_{p\in I,\ m\mid n}
+  \lambda(n)\ind_{P^-(n)>Y}\ind_{p'\nmid n\ \forall p'\in\B}+o(N).
+\end{equation}
+
+\paragraph{A square of degree just over twice the expected count.}
+Let $g_q=1/(q-1)$ for odd primes $q$, $k=\lceil t+4.25\sqrt{t\log t}\rceil$ and define
+\[
+ H(n)=\frac{1}{G}\sum_{\substack{S\subseteq\B\\|S|\le k}}
+    \prod_{q\in S}\frac{g_q-\ind_{q\mid n}}{1-g_q},
+ \qquad
+ G=\sum_{\substack{S\subseteq\B\\|S|\le k}}\prod_{q\in S}\frac{g_q}{1-g_q}.
+\]
+This polynomial equals $1$ when no band prime divides $n$. Its square dominates the last indicator of \eqref{rough}. In the independent model with divisibility probabilities $g_q$, distinct products are orthogonal, so $\E H^2=1/G$. For $V=\prod_{q\in\B}(1-g_q)$, $VG$ is the probability that a sum of independent indicators of mean total $t$ is at most $k$. The exponential moment bound gives
+\[
+ \E(H^2-\ind_{\rm no\ hit})\ll V t^{-4.25^2/2+o(1)}\ll Vt^{-9}.
+\]
+In the expansion of $H$ over divisors, the absolute coefficient on a squarefree product $u$ of $j\le k$ band primes is
+\[
+ G^{-1}\prod_{q\mid u}(1-g_q)^{-1}
+ \sum_{\substack{S\subseteq\B\setminus\{q:q\mid u\}\\|S|\le k-j}}
+ \prod_{q\in S}\frac{g_q}{1-g_q}\le1.
+\]
+Indeed expanding the prefactor product as a sum over subsets of the $j$ primes gives a subsum of $G$ before division. Hence $H^2=\sum_{u\mid n}a_u$ with $|a_u|\le3^{\omega(u)}$ by the three possibilities for membership in two sets, and $\omega(u)\le2k$ on the support.
+\paragraph{Transferring the square.}
+For each $m$, bound the absolute change from replacing the last indicator in \eqref{rough} by $H^2$ by the unsigned excess with $P^-(n)>Y$ and $m\mid n$. To evaluate it, expand $H^2$ and apply the two adjacent Bonferroni truncations at orders $2\lceil C\ell\rceil$ and $2\lceil C\ell\rceil+1$ to the no-hit condition up to $Y$, omitting $2$. Use the same truncations up to $z$ to evaluate the subtracted indicator itself. In the independent model each truncation error is at most $(2\ell)^j/j!$ at the next order $j$, hence $O_D(L^{-D})$ for any prescribed $D$ on choosing $C$ large. The cost of the square coefficients satisfies
+\[
+ \sum_u |a_u|/\ph(u)\le \prod_{q\in\B}(1+3g_q)\ll L^3.
+\]
+Thus all model truncation errors are negligible even on summing over $m$.
+
+Each tested modulus is a product of $m$, the band part $u$ and the small-prime part, or of $m$ and a divisor supported up to $z$ for the subtracted indicator. Each splitting is unique and the largest modulus is at most
+$x^{1/2-h/5}z^{O_{C}( \ell)}\le x^{1/2-h/8}$ for large $x$. Coefficients have size $L^{O(1)}$. Bombieri--Vinogradov with a sufficiently large fixed saving therefore transfers all these unsigned averages with total error $o(N)$. The main term for the excess, summed over $m$, is at most
+\[
+ \ll P t^{-9}
+    \prod_{2<q\le z}(1-g_q)\sum_{m\in\mathcal M}\frac1{\ph(m)}
+ \ll N\ell^8 t^{-9}=o(N).
+\]
+This proves the replacement even in the signed sum. Now use $c_{mu}=b_m a_u$ and zero elsewhere. The factor count is at most $2k+16\log\ell\le2t+9\sqrt{t\log t}$. This proves \eqref{formula}. Its consequence for $S_{100}$ uses $|T/N+S_{100}-2|\le39.6(8/9)^{50}+10^{-20}+o(1)<0.10967$ from \cite[Theorem 2]{W}.
+
+\paragraph{A sharper coefficient estimate.}
+The bound $3^{\omega(u)}$ loses cancellation within each coefficient. In fact, writing $X_q=\ind_{q\mid n}$, let
+\[
+ P_0(v)=\prod_{q\in\B}\left(1+v\frac{g_q-X_q}{1-g_q}\right),
+ \qquad D_0=\sum_{j>k}[v^j]P_0(v),\qquad J=\prod_{q\in\B}(1-X_q).
+\]
+Then $P_0(1)=J/V$, $GH=P_0(1)-D_0$, and $JD_0=J(1/V-G)$. In the algebra $X_q^2=X_q$ we obtain
+\[
+ H^2-J=G^{-2}\big(D_0^2-(1/V-G)^2J\big).
+\]
+Write $\|\cdot\|$ for the sum of absolute multilinear coefficients weighted by $1/\ph(u)$ for the corresponding divisors $u$. Thus $\|J\|=\prod_{q\in\B}(1+g_q)\asymp e^t$. We show $\|H^2-J\|=o(e^t)$.
+
+For $|v|=|w|=r=\sqrt{k/t}>1$, the local product in $P_0(v)P_0(w)$ is $A_q+B_q X_q$, with $g=g_q$ and
+\[
+ A_q=(1+vg/(1-g))(1+wg/(1-g)),\qquad B_q=(1-v)(1-w)-A_q.
+\]
+Since $r\le 2$, the local norm is at most
+\[
+ 1+g\big(\Re(v+w)+|v+w-vw|\big)+O(g^2)\le1+(2+r^2)g+O(g^2),
+\]
+by $|v+w-vw|\le1+\tfrac12(|1-v|^2+|1-w|^2)$. The product of these bounds is $\ll\exp((2+r^2)t)$. For $D_0$ integrate $P_0(v)v^{-k}/(v-1)$ against $\dd v/(2\pi i)$ on this circle, expanding the kernel outside one. Using this formula twice and $\int_{-\pi}^\pi |r e^{i\theta}-1|^{-1}\dd\theta\ll\log t$ gives
+\[
+ G^{-2}\|D_0^2\|\ll (\log t)^2\exp(k-k\log(k/t))
+ =e^t t^{-4.25^2/2+o(1)} .
+\]
+The $J$ term is negligible by $1-VG\ll t^{-9}$. This proves the norm comparison.
+
+\paragraph{Evaluation of the norm.}
+The norm in \eqref{norm} factors by unique splitting. We just proved that the band part is asymptotic to $\prod_{q\in\B}(1+g_q)=V_Y/V_z$, defining $V_z$ as for $V_Y$. For the other part we claim
+\[
+ \sum_{m\in\mathcal M}\frac{|b_m|}{\ph(m)}
+ \sim V_z L\int_0^{1/2}(1-2v)\dd v=V_z L/4.
+\]
+Indeed $m/\ph(m)=1+o(1)$ uniformly, the factor-count tail was bounded above and nonsquarefree $z$-rough terms have reciprocal sum $O(L/z)$ by summing over squares. Removing the smooth cutoff costs $O(h\ell^4)$. For each fixed $\xi>0$ and $x^\xi\le u\le x$ the count of $z$-rough integers up to $u$ is $(1+o(1))uV_z$ uniformly. Apply the same adjacent Bonferroni truncations as above, with rounding errors at most $z^{O(\ell)}=x^{o(1)}$. Partial summation gives the integral over $[\xi,1/2]$. The initial reciprocal sum through $x^\xi$ is $\ll \xi L V_z$ by the Euler product over primes in $(z,x^\xi]$. Sending $\xi$ to zero proves the claim and \eqref{norm}. The elementary lower bound $C_2>0.65$ follows by multiplying the factors through $101$ and bounding the remaining product below by $1-\sum_{m>100}m^{-2}\ge0.99$.
+
+\section{Interpolation for translates of a Poisson variable}
+The following elementary construction gives the lower side of the threshold.
+\begin{lemma}\label{pol}
+Let $M=\lfloor2\tau-6\sqrt{\tau\log\tau}\rfloor$. For every sufficiently large $\tau$ there exists a real function $g$ on the nonnegative integers with $g(0)=1$, $|g(j)|\le1$ and $g(j)=0$ for $j>4\tau$ such that
+\[
+ \E g(Z+i)=0\qquad (0\le i\le M-1),\qquad Z\sim{\rm Pois}(\tau).
+\]
+In fact $\sup_{j\ge1}|g(j)|\ll\tau^{-1/2}$.
+\end{lemma}
+\begin{proof}
+Write $c=M/\tau$, $s=\sqrt{c/2}<1$, $a=(1-s)^2$, $b=(1+s)^2$ and $Q(x)=x\log x-x$, with $Q(0)=0$. Construct a measure $\nu$ of mass $c$ on $[a,b]$ by integrating the arcsine probability measures on $[(1-v)^2,(1+v)^2]$ against $4v\dd v$ for $0<v<s$. We need
+\begin{equation}\label{pot}
+ \|d\nu/dx\|_\infty<1,\qquad
+ Q(x)+\int\log\frac y{|x-y|}\dd\nu(y)=-\eta_s<0\quad (a\le x\le b).
+\end{equation}
+Indeed integration in $v$ gives the density on $[a,b]$
+\[
+ \int_{|\sqrt x-1|}^s
+ \frac{4v\dd v}{\pi\sqrt{4x-(x+1-v^2)^2}}
+ =\frac2\pi\arccos\frac{x+1-s^2}{2\sqrt x}<1.
+\]
+For the potential, the arcsine mean of $\log|x-y|$ is constant inside its defining interval. Outside, its derivative is
+\[
+ \frac{\operatorname{sgn}(x-1)}{\sqrt{(x+1-v^2)^2-4x}}
+\]
+for $x>0$ and $v<1$. These facts follow by substituting $y=1+v^2+2v\cos\theta$ and averaging the logarithm of the quadratic on the unit circle by Jensen's formula. The potentials are locally absolutely continuous, and one can integrate the derivatives by Fubini since their absolute integral over $v$ with weight $4v$ is bounded by $|\log x|$, as follows. On $[a,b]$ the full derivative after mixing is
+\[
+ \operatorname{sgn}(x-1)\int_0^{|\sqrt x-1|}
+ \frac{4v\dd v}{\sqrt{(x+1-v^2)^2-4x}}
+ =2\operatorname{sgn}(x-1)\operatorname{arcosh}\frac{x+1}{2\sqrt x}
+ =\log x.
+\]
+Off the interval the integration stops earlier, at $s$. Thus the expression in \eqref{pot} is constant on $[a,b]$ and strictly decreasing from its value $0$ at $x=0$ to $x=a$. At $x=1$ the arcsine mean of $\log y$ is zero and that of $\log|1-y|$ is $\log v$. Thus
+\[
+ \eta_s=1+\int_0^s 4v\log v\dd v
+       =1-s^2+s^2\log(s^2)\ge(1-s^2)^2/2,\qquad
+ \tau\eta_s\ge4.5\log\tau .
+\]
+Take the mid-quantiles of $\nu/c$ at $(i-1/2)/M$, multiply by $\tau$, and round to nearest integers $m_i$, $1\le i\le M$. The density bound ensures separation greater than one before rounding for large $\tau$, so these are distinct positive nodes below $4\tau$. Put
+\[
+ L_i=\prod_{k\ne i}\frac{m_k}{m_k-m_i},\qquad
+ g(m_i)=-L_i\,m_i!/\tau^{m_i}.
+\]
+Use $g(0)=1$ and zero elsewhere. We have $a\tau\gg\log\tau$ and $(4-b)\tau\gg\sqrt{\tau\log\tau}$. Let $x_i=m_i/\tau$ and $\nu_\tau=\tau^{-1}\sum_i\delta_{x_i}$. This measure has mass $c$. Its cumulative distribution function differs from that of $\nu$ by at most $1/\tau$, allowing half that much each for the mid-quantiles and for displacement by rounding, using the density bound. On $[1/\tau,4]$ the function
+\[
+ y\mapsto\log y-\log\max(|x_i-y|,1/\tau)
+\]
+has total variation at most $3\log(4\tau)$. Integrate it against $\nu_\tau$ and use partial summation. Its value on the diagonal is nonnegative, and removal of the truncation only increases the continuous integral. Therefore
+\[
+ \frac1\tau\sum_{k\ne i}\log\frac{x_k}{|x_i-x_k|}
+ \le\int\log\frac y{|x_i-y|}\dd\nu(y)+\frac{3\log(4\tau)}{\tau}.
+\]
+The mixed potential in \eqref{pot} has derivative bounded in modulus by $|\log x|$ on this interval, so evaluating at $x_i$ instead of the unrounded point costs at most $\log(4\tau)/(2\tau)$. By Stirling's formula
+\[
+ \log|g(m_i)|\le-\tau\eta_s+3.5\log(4\tau)+\tfrac12\log\tau+O(1)
+ \le-\tfrac12\log\tau+O(1).
+\]
+
+Lagrange interpolation at zero gives $\sum_{j\ge0}g(j)\tau^j P_0(j)/j!=0$ for every polynomial $P_0$ of degree at most $M-1$. Take $P_0(j)=j(j-1)\cdots(j-i+1)$, including the empty product, and divide by $e^\tau\tau^i$. This is exactly the required expectation.
+\end{proof}
+\section{A prime-density comparison set}
+Write $w=\exp(\ell^2)$, $y=\max(w,Y)$ and
+$\B'=\{q\text{ prime}:y<q\le z\}$. Let $\tau=\sum_{q\in\B'}1/q$. We have $\tau=t+O(1+\log\ell)$, so $2t-7\sqrt{t\log t}\le M-1$ for large $x$, with $M$ as in Lemma~\ref{pol}. Take $g$ from that lemma. For $a\in I\cap\mathbb Z$ put $n=a+2$ and
+\begin{align*}
+ C_w(a)&=\prod_{q\le w,\ q\ {\rm prime}}(1-1/q)^{-1}\ind_{P^-(a)>w},\\
+ G(n)&=\ind_{P^-(n)>y}\,g(\omega_{\B'}(n)),\\
+ \beta(a)&=\frac{2P}{x} C_w(a)(1+\lambda(n)G(n)).
+\end{align*}
+The first line means a single indicator times the product. These are probabilities for large $x$, since $C_w\ll\log w$ and $2P/x\sim1/L$. If $a+2$ is prime then $G(n)=1$ and $\beta(a)=0$. We analyze the expected counts for independent sampling with these probabilities. Throughout, $O_{\rm rap}(M)$ means $O_{A,\delta,\rho}(ML^{-A})$ for every fixed $A$.
+
+\begin{lemma}\label{transfer}
+Let $d\le x^{1-\delta}$ be odd, $M=x/d$ and $n=dm\in I+2$. In averages over these $m$, let $F(dm)$ satisfy $|F|\le1$ and depend only on the vector $(\ind_{q\mid dm})_{q\le Z,\ q\ {\rm prime}}$. Then
+\begin{align}
+ \sum_m C_w(dm-2)F(dm)&=\frac M2\,\E_{\rm loc} C_w(dm-2)F(dm)+O_{\rm rap}(M),\label{loc}\\
+ \sum_m C_w(dm-2)\lambda(dm)F(dm)&=O_{\rm rap}(M).\label{mob}
+\end{align}
+Here $Z=\exp(L/\ell)$, and the local law chooses $m$ independently uniformly modulo each prime up to $Z$.
+\end{lemma}
+\begin{proof}
+Expand $F(dm)$ by Boolean inversion on the divisibility indicators of $m$, with $d$ fixed. The coefficients on squarefree divisors $r$ have magnitude at most $2^{\omega(r)}$. Discard $r>x^{\delta/4}$. In both actual and independent averages the discarded terms cost $O_{\rm rap}(1)$ in absolute mean. Indeed the proportion of $m$ divisible by $r$ is $O(1/r)$ even up to the endpoint of the interval. For any fixed $B>0$ put $\sigma=B/\log Z$. Rankin's bound gives
+\[
+ \sum_{\substack{r>x^{\delta/4}\\q\mid r\Rightarrow q\le Z\ (q\ {\rm prime})}}
+ \frac{\mu^2(r)2^{\omega(r)}}{r}
+ \le e^{-B\delta\ell/4}\prod_{q\le Z,\ q\ {\rm prime}}(1+2q^{-1+\sigma})
+ \ll_B L^{2-B\delta/4}.
+\]
+Here $\sum_{q\le Z}(q^\sigma-1)/q\ll_B1$ over primes by $q^\sigma-1\le e^B\sigma\log q$ and Mertens. Choose $B$ large enough to absorb the required saving and $C_w\ll\log w$. Set $J=\lceil C\ell\rceil$, with $C$ sufficiently large in terms of the saving. For each retained $r$, impose $m=rv$ and truncate the inclusion-exclusion for $P^-(drv-2)>w$ by adjacent orders $2J,2J+1$. The pointwise error for either choice is bounded by the unsigned term of order $2J+1$. Its normalized total is negligible, by the same factorial estimate for the density term, multiplied by $\sum_r2^{\omega(r)}/r\ll L^2$. Indeed for each prime there is at most one forbidden class of $v$ since $d$ is odd and $r$ may be taken odd. Even $r$ terms are zero in the exact sifted expression. The total rounding error before division by $M$ is at most $x^{\delta/4+o(1)}w^{2J+1}=x^{\delta/4+o(1)}$, using $2^{\omega(r)}\ll_\eta r^\eta$ for every $\eta>0$. This proves \eqref{loc} by the Chinese remainder theorem and justifies the expansions for \eqref{mob}.
+In \eqref{mob}, factor out $\lambda(dr)$. Each inclusion-exclusion modulus $u\le w^{2J+1}$ imposes either no solutions or a single class $drv\equiv 2\bmod u$ with $(dr,u)=1$. For odd $u$ it is reduced. For even $u$ write $v=2v'$ and use $\lambda(v)=-\lambda(v')$ in a reduced class modulo $u/2$. For $D$ large we use
+\[
+ \sum_{u\le H^{1/10}}\max_{(b,u)=1}\max_{T\le H}
+ \left|\sum_{\substack{j\le T\\j\equiv b\bmod u}}\lambda(j)\right|
+ \ll_D H(\log H)^{-D}.
+\]
+This follows from Bombieri--Vinogradov for $\mu$ \cite[Lemma 5.4]{L} by $\lambda(j)=\sum_{s^2\mid j}\mu(j/s^2)$. For $s\le H^{1/4}$ apply the theorem at $H/s^2$ with $(s,u)=1$ and sum $s^{-2}$. The rest cost $O(H^{1/10+3/4})$ trivially. Here $H=2M/r\ge x^{\delta/2}$, so all moduli fit. Summing over $r$ with the harmonic bound above proves \eqref{mob}.
+\end{proof}
+
+\paragraph{Unsigned and signed divisibilities.}
+In the local law $\E_{\rm loc} C_w(dm-2)=\prod_{q\le w,\ q\mid d}(1-1/q)^{-1}$ for odd $d$. This equals $d/\ph(d)+O_{\rm rap}(1)$ by the bound $O(L)$ on the number of omitted prime factors and $d/\ph(d)\ll\log L$. Lemma~\ref{transfer} gives \eqref{unsigned} in expectation, using \eqref{mob} on the perturbation.
+
+For the signed count with or without the restriction $P^-(n)>Y$, the unperturbed term is negligible by \eqref{mob}. In the perturbation $\lambda(n)^2=1$ and $G(n)$ already requires $P^-(n)>Y$. Apply \eqref{loc}. If $d$ has a prime divisor up to $y$ then the perturbation vanishes. Otherwise the factors from primes through $y$ are independent of the band $\B'$. Write $i=\omega_{\B'}(d)$. The local random band count is
+\[
+ i+\sum_{q\in\B',\ q\nmid d} X_q,\qquad
+ X_q\text{ independent Bernoulli variables of means }1/q .
+\]
+Its distance in total variation from $i+{\rm Pois}(\tau)$ is $O(\sum_{q>y}q^{-2}+\omega(d)/y)=O_{\rm rap}(1)$. This follows by coupling each Bernoulli with an independent Poisson variable of the same mean at error $O(q^{-2})$, and restoring the omitted Poisson variables. For $i\le2t-7\sqrt{t\log t}$ the resulting expectation of $g$ vanishes by Lemma~\ref{pol}. The factor from smaller primes is $O(\log w)$. This proves \eqref{signed} in expectation.
+
+\paragraph{A second model that tests the required accuracy.}
+For Theorem~\ref{precision} keep $C_w$ but replace $G(n)$ by a product over the larger band $\B_*=\{q\text{ prime}:Y<q\le Z\}$, including primes up to $w$ when $Y=2$.
+\[
+ \widetilde G(n)=\ind_{P^-(n)>Y}\prod_{\substack{q\in\B_*\\q\mid n}}(-b_q),\qquad
+ b_q=\frac{1-p_q}{1+p_q},\qquad
+ p_q=\begin{cases}1/(q-1)&q\le w,\\1/q&q>w.\end{cases}
+\]
+The unsigned estimate is unchanged by Lemma~\ref{transfer}. The same argument for the signed sum reduces to $P^-(d)>Y$. Divide the local measure weighted by $C_w$ by its mass $\prod_{q\mid d,\ q\le w}(1-1/q)^{-1}\le d/\ph(d)$. At primes $q\in\B_*$ not dividing $d$, the probability of divisibility is $p_q$. The mean of the factor there is exactly $1-p_q(1+b_q)=b_q$. At primes dividing $d$ it is $-b_q$. Thus the absolute band contribution is
+\[
+ \prod_{q\in\B_*} b_q\ll (\log Y/\log Z)^2
+\]
+uniformly in $d$. Through $Y$ the roughness condition contributes $1-1/(q-1)$ at odd primes up to $w$, $1-1/q$ at primes above $w$, and no extra factor at two, costing $O(1/\log Y)$ altogether. With the prefactor $P/d$ this proves \eqref{precisionb} in expectation, including the version without the cutoff.
+
+\section{What happens in other residue classes?}
+We prove Theorem~\ref{all} in expectation. Write $\tau_2$ for the divisor function.
+
+\paragraph{A weighted distribution estimate.}
+For $H\ge2$, $0<\eta<1/2$ fixed and $Q\le H^{1/2-\eta}$ we use
+\begin{equation}\label{bvl}
+ \sum_{q\le Q}\tau_2(q)\max_{b\bmod q}\max_{v\le H}
+ \left|\sum_{j\le v,\ j\equiv b\bmod q}\lambda(j)\right|
+ \ll_{\eta,A} H(\log H)^{-A}.
+\end{equation}
+First take only reduced residues. In $\lambda(j)=\sum_{s^2\mid j}\mu(j/s^2)$ use \cite[Lemma 5.4]{L} at length $H/s^2$ for $s\le H^{\eta/2}$ and $(s,q)=1$. The remaining $s$ cost
+\[
+ \ll\sum_{q\le Q}\tau_2(q)\sum_{H^{\eta/2}<s\le\sqrt H}
+ (H/(s^2q)+1)\ll(H^{1-\eta/2}+Q\sqrt H)(1+\log H)^2
+\]
+since only $s$ coprime to $q$ contribute. For a general class take $h=\gcd(b,q)$ and factor out $\lambda(h)$. Sum over possible $h$, applying the reduced estimate with length $H/h$ (which is at least $H^{1/2+\eta}$) and level $Q/h\le (H/h)^{1/2-\eta}$, using $\tau_2(hm)\le\tau_2(h)\tau_2(m)$. The cost $\sum_{h\le Q}\tau_2(h)/h\ll(1+\log H)^2$ is absorbed by increasing $A$. This proves \eqref{bvl}.
+
+\paragraph{Transfer.}
+Let $F$ be a function of the same vector as in Lemma~\ref{transfer}, bounded by one. Conditional on $a\equiv b\bmod d$, $(b,d)=1$, take independent uniform residues $a\bmod q$ at primes $q\le Z$ not dividing $d$ and the prescribed residue at primes dividing $d$. Denote this law by $\E_{b,d}$. For each $e=0,1$ we claim
+\[
+ \sum_{d\le D}\max_{(b,d)=1}\left|
+ \sum_{\substack{a\in I\cap\mathbb Z\\a\equiv b\bmod d}}
+ C_w(a)\lambda(a+2)^e F(a+2)
+ -\ind_{e=0}\frac{x}{2d}\E_{b,d}(C_w(a)F(a+2))\right|=O_{\rm rap}(x).
+\]
+Freeze the prime coordinates dividing $d$, and set the indicator at two to zero since $C_w$ requires odd $a$. Expand $F$ in any fixed order of the remaining primes, writing $F(X)=F(0)+X(F(1)-F(0))$ in the current indicator. Stop each branch as soon as the product $r$ of selected primes exceeds $R=x^{\delta/4}$. The unfinished remainder is bounded by
+\[
+ \sum_{\substack{R<r\le RZ,\ (r,2d)=1\\q\mid r\Rightarrow q\le Z\ (q\ {\rm prime})}}
+       \mu^2(r)2^{\omega(r)}\ind_{r\mid a+2},
+\]
+because the last selected prime determines where a branch stopped. For each such $r$, the number in a class is $O(x/(dr))$ since $d r=o(x)$, and the conditional local density is $1/r$. Summing over $d$ costs at most a logarithm. The Rankin estimate of Lemma~\ref{transfer} makes the total $O_{\rm rap}(x)$.
+
+For the completed branches $r\le R$ truncate the sieve on $a$ just as in that lemma. The moduli $u$ used in the truncation are coprime to $dr$, since primes dividing $d$ or $r$ cannot divide $a$. Thus each intersection is a single class modulo $dru$. The pointwise truncation error is controlled by order $2J+1$, with total density cost bounded up to factors polynomial in $L$ by $(2\ell)^{2J+1}/(2J+1)!$. All rounding errors together cost at most $DR x^{o(1)}$, enough also for the unsigned transfer. For the signed transfer put $a+2=rv$. The congruences give one class of $v$ modulo $du$. For fixed $r$ each modulus occurs at most $\tau_2(du)$ times, and $du\le D w^{2J+1}\le(2x/r)^{1/2-\delta/2}$ for large $x$. Apply \eqref{bvl} with $H=2x/r$ and sum with weights $2^{\omega(r)}$, using $\sum_{r\le R}\mu^2(r)2^{\omega(r)}/r\ll L^2$. This proves the claim, even if $F$ depends on $b,d$.
+
+\paragraph{Application.}
+For the unsigned count the perturbation is negligible. The local mass is $\prod_{q\le w,\ q\mid d}(1-1/q)^{-1}$ as before. For the signed count only the perturbation matters. In the first model the forced number of band hits in $\B'$ is now $i=\omega_{\B'}(\gcd(b+2,d))$. All primes dividing $d$ are omitted from the independent Bernoulli sum, exactly as in Section 4. The same Poisson coupling thus gives arbitrary logarithmic savings for the prescribed classes, proving Theorem~\ref{all} in expectation.
+
+In the precision model, a prime dividing $d$ but not $b+2$ may instead force a miss. Relative to the previous upper bound, the factor lost there is at most $1/b_q$ in $\B_*$ and $(1-1/(q-1))^{-1}$ at odd primes through $Y$. The total loss is $\ll(d/\ph(d))^2$ by the convergent product of $1+O(q^{-2})$ corrections. Consequently, with either choice of cutoff, the sum over $d\le D$ of the maximum absolute signed count over reduced classes is $\ll P\ell^2(\log Y)/L$ in this model, since $\sum_{d\le D}(d/\ph(d))^3/d\ll L$ by the Euler product.
+
+\section{The finite statistic on the comparison sets}
+For fixed even $2\le r\le100$, first restrict the $r$ distinct prime factors of $n$ to be above $x^\alpha$ for fixed small $\alpha>0$. Then $G(n)=1$ and $\lambda(n)=1$, hence $\beta(n-2)=(4P/x) C_w(n-2)$. Write
+\[
+ W_r(u)=\sum_{S\subseteq\{1,\ldots,r\}}(-1)^{|S|}
+                \left(\sum_i u_i-2\sum_{i\in S}u_i\right)_+ .
+\]
+On these products, with $u_i=\log p_i/L$, this equals $W(n)$. Denote by $J_r(\alpha)$ the integral of $W_r$ over the simplex $u_i\ge\alpha,\sum u_i=1$ with measure $\dd u_1\cdots\dd u_{r-1}/(r!\prod_i u_i)$. We claim that
+\[
+ \sum_{\substack{n\in I+2,\ \mu^2(n)=1,\ \omega(n)=r\\P^-(n)>x^\alpha}}
+       C_w(n-2)W(n)=(2C_2J_r(\alpha)+o_\alpha(1))\,\frac{x}{2L}.
+\]
+Indeed fix the product $m$ of the smaller $r-1$ primes and sum over the largest prime $q$ in its permitted interval at scale $x/m\gg x^{1/r}$. Sieve $mq-2$ up to $w$ by two adjacent inclusion-exclusion orders $2\lceil100\ell\rceil$ and $2\lceil100\ell\rceil+1$. At $2$ there is no forbidden unit class, and at each odd sieving prime exactly one. The moduli are $x^{o(1)}$ and reduced, so Bombieri--Vinogradov on $q$ gives error $O_r((x/m)L^{-5})$ even with the normalizer and with $W(n)$ inserted by partial summation, since its size and variation are $O_r(1)$. The factorial bound for the truncation gives the same accuracy. The remaining local multiplier is
+\[
+ 2\prod_{2<p\le w}\frac{1-1/(p-1)}{1-1/p}=2C_2+o(1).
+\]
+Summing over $m$ uses $\sum 1/m\ll_{\alpha,r}1$. The prime number theorem on $q$ and Mertens' theorem on the other variables give the claimed integral, as in \cite[Section 6]{W}. The ordering boundaries have measure zero.
+
+To remove the cutoff take $s$ the smallest prime of $n$ and $q$ the largest. Pairing divisors differing by $s$ gives $|W(n)|\le 2^r\log s/L$. For each product $m=n/q$, the upper sieve on $q,mq-2$ at cutoffs $(x/m)^{1/20}$ and $w$, respectively, gives $\sum_q C_w(mq-2)\ll_r x/(mL)$ since the local correction at primes dividing $m$ is bounded for fixed $r$. If $m$ is even, $C_w(mq-2)=0$. The same two-class upper sieve as in \cite[Section 3]{W} applies. The other $r-2$ primes have reciprocal sum individually $\ll 1+\log(L/\log s)$ by Mertens' theorem. Consequently the absolute contribution from $s\le x^\alpha$ after multiplying by $4P/x$ and dividing by $N$ is
+\[
+ \ll_r \sum_{s\le x^\alpha,\ s\ {\rm prime}}
+       \frac{\log s}{sL}(1+\log(L/\log s))^{r-2}
+ \ll_r \alpha(1+|\log\alpha|)^{r-2},
+\]
+by splitting $\log s/L$ into dyadic ranges and using $\sum_{s\le y}(\log s)/s\ll\log y$ over primes. This tends to zero with $\alpha$. Since $J_r(\alpha)\to J_r$ by \cite[Section 6]{W}, the resulting expectation of the normalized $r$-term is $2J_r$. Summing these finitely many limits gives the asserted value using the signed model tail in \cite[Section 7]{W}.
+
+\paragraph{Realization by sets.} For each $x$, independently include each $a$ with probability $\beta(a)$. For all $d\le x\exp(-\sqrt L)$ and all residue classes simultaneously, the three counts (unsigned, signed, signed with cutoff) differ from their expectations by at most $(x/d)^{2/3}$ with probability tending to one. Indeed the failure probability by Hoeffding's inequality and the union bound is $O(x^2\exp(-c\exp(\sqrt L/3)))$ for some constant $c>0$. For every fixed $\delta,A$ these errors are negligible in \eqref{unsigned} and \eqref{signed} in their stated ranges. The unnormalized numerator of $S_{100}$ has summands bounded by $2^{101}$, so with probability tending to one it differs from its expectation by at most $x^{2/3}=o(N)$. Choose any realization satisfying these requirements in the support of the sampling law. The argument applies separately to both models since both perturbations are bounded by one and equal one on $P^-(n)>Z$. The simultaneous errors also sum to $o(P L^{-A})$ in Theorem~\ref{all}, since $\sum_{d\le D}(x/d)^{2/3}\ll x^{2/3}D^{1/3}$. This proves Theorems~\ref{negative}--\ref{all}.
+
+\begin{thebibliography}{9}
+\bibitem{W} \emph{An absolutely summable expansion for twin primes}, earlier research draft, included as \texttt{absolute.pdf} in the supporting files.
+\bibitem{R} \emph{Sharpening the linear ramp test for twin primes}, companion draft, \texttt{fourthlinear.pdf}.
+\bibitem{L} J.~D. Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}, Lemma 5.4 (Bombieri--Vinogradov for the M\"obius function).
+\end{thebibliography}
+\end{document}

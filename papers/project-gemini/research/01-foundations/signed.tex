@@ -1,0 +1,27 @@
+\section{A signed estimate toward the parity problem}
+
+One can retain the Liouville weight in the preceding argument. For the shift in the question, define, for odd $d$,
+\[
+ S_d(x)=\sum_{\substack{p\le x\\d\mid p+2}}\lambda(p+2),\qquad
+ D_d(x)=S_d(x)-S_1(x)/\varphi(d).
+\]
+Under the same Hughes input, for every subset $\mathcal D$ of odd $d\le x^{1-\varepsilon}$,
+\begin{equation}\label{signed}
+ \sum_{d\in\mathcal D}\big(|S_d(x)|+|D_d(x)|\big)
+ \ll_{\varepsilon,\eta,A}
+ xL^{-A}+x L^{-3/2+\eta}\sum_{d\in\mathcal D}\frac1{\varphi(d)}.
+\end{equation}
+Thus, except on $O_{\varepsilon,\eta,B}(QL^{-B})$ moduli on each dyadic block, the signed count is bounded by $L^{-1/2+\eta}$ times the predicted unsigned count, up to an absolute constant. This follows by the same absorption argument as for Theorem~\ref{th:fixed}. This estimate still falls short of the sufficient condition in the accompanying note on twin primes. That condition asks for an aggregate bound of order $xL^{-2-\epsilon}$, whereas \eqref{signed} gives $xL^{-3/2+\eta}$ on a single block.
+
+To prove \eqref{signed}, take $b=-2$. In the marked sum $n+2=dk=ah$ the weight is exactly $(-1)^K\lambda(h)$, so it may be inserted into $G_T(h)$ in \eqref{eq:input}. The absolute estimates for unmarked cofactors and squares are unchanged. This proves \eqref{eq:all} with an additional factor $\lambda(n+2)$ inside the sum. It remains to show that the model has negligible signed mean.
+
+For $Y=X/d$ and any fixed $D>0$ we use
+\[
+ \sum_{q\le Y^{1/10}}\max_{(a,q)=1}\max_{z\le 4Y}
+ \left|\sum_{\substack{k\le z\\ k\equiv a\bmod q}}\lambda(k)\right|
+ \ll_D Y(\log Y)^{-D}.
+\]
+Indeed $\lambda(k)=\sum_{r^2\mid k}\mu(k/r^2)$ by prime powers. For $r\le Y^{1/4}$ only $(r,q)=1$ can contribute. Use the Bombieri--Vinogradov theorem for $\mu$ at length $4Y/r^2$ (for example \cite[Lemma 5.4]{Lichtman}) with residue $ar^{-2}$ and sum $r^{-2}$. For larger $r$ the trivial bound summed over $q$ is $O(Y^{1/10}Y^{3/4})$.
+
+In the model sum $\lambda(n+2)=\lambda(d)\lambda(k)$. Sieve $dk-2$ by $p\le w$, $p\nmid d$, using the same two adjacent truncations as above. For signed weights the absolute error of a truncation is bounded by the difference of the two unsigned truncations pointwise. Its sum saves every power of $\ell$, relative to $Y$, as before. Each term imposes $k\equiv 2d^{-1}\bmod q$ for a squarefree $q\le w^{O(\log\ell)}\le Y^{1/10}$. For odd $q$ this is a reduced residue. If $q=2q'$ then $k=2j$, $\lambda(k)=-\lambda(j)$ and $j\equiv d^{-1}\bmod q'$. Each odd modulus arises at most twice. The displayed bound therefore gives $O_D(Y\ell^{-D})$ for the model, increasing the input exponent to cover the normalization $O(\log w)$. Summing over $d$, removing prime powers and applying partial summation as before proves the assertion for $S_d$. Apply it also at $d=1$ and use the triangle inequality for $D_d$.
+

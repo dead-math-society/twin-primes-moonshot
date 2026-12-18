@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Higher levels for the first marked prime\\[3pt]
+\large A second correction when the sifting limit decreases}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+In the two-mark estimate of \cite{T}, raising the level for the first mark requires lowering the sifting limit. This can increase the upper estimate for the terms being subtracted. A lower sieve at the old level pays exactly for the newly included interval of second marks, leaving the saving from the higher level intact.
+
+\section{A further gain}
+Use the definitions $R_a,Q_a,N,T,B_a,E(a)$ of \cite[Section 1]{T}, attached to the successors $n=p+2$ of primes $p\in(x/2,x]$.
+\begin{theorem}
+With the inputs of \cite{T}, put $L_*(a)=1.17611-2\log(3a/(2-5a))$. Then uniformly for $1/4\le a\le2/7$,
+\[
+ R_a/N\ge L_*(a)-o(1),\qquad E(a)\le 2-L_*(a)+o(1).
+\]
+\end{theorem}
+
+\paragraph{Choices of level.}
+For a prime factor $q$ with $t=\log q/\log x$, let $d$ be the old parameter in \cite[Section 2]{T}, and put $b=1/(d+3)$, $D=db$. In the upper estimate for the marked subtraction allow instead $d'>d$, $b'=1/(d'+3)$, $D'=d'b'$ on the following additional bands.
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+$d'$ & $4.54$&$4.56$&$4.58$&$4.60$&$4.62$&$4.65$&$4.66$\\\midrule
+$t/b'$ above & $1.05$&$1.07$&$1.09$&$1.11$&$1.13$&$1.16$&$1.17$\\
+$t/b'$ below & $1.48$&$1.47$&$1.47$&$1.45$&$1.45$&$1.44$&$1.44$\\
+Maximum prefix & $7$&$7$&$7$&$7$&$9$&$9$&$9$\\\bottomrule
+\end{tabular}
+\end{center}
+Only $0.139\le t<0.197$ is used. For each column apply the finite certificate of \cite[Section 2]{K}, in units of $b'$. Its packing proof applies also at $4.66$ once the prefix above $5-d'$ is certified. The listed length $k$ suffices since the stated lower endpoint plus $(k+2)(5-d')$ is at least $d'$, excluding an entry above $5-d'$ at even position $k+1$ by the cubic inequality.
+
+\newpage
+The checker repeats the interval proof of \cite{K} with the new endpoints, covering every normalized size continuously. The subsequent capacity argument uses only $5-d'>0$, $d'-3<2$ and the square support inequalities, which all hold. The conversion to progression estimates uses the same inequalities of \cite[Section 3]{K} since $b'\le2/15$, $D'<5/8$ and $t/b'<1.5$. Thus after marking $q$ the upper sieve on $n/q$ to exponent $b'$ at remaining level exponent $D'-t$ is justified.
+
+\section{Paying for the new interval}
+This smaller sifting limit includes every previously restored pair of \cite{T}, so all those corrections are unchanged. We restore in addition the terms with least prime $r$ of $n/q$ satisfying $b'\le u=\log r/\log x<b$. Indeed $r<q$ throughout, and this band is disjoint from the old restoration.
+
+Use the lower sieve on $n/(qr)$ to exponent $u$ at remaining level exponent $D-t-u$, with the old $D$. To verify the level, in units of $b$ prepend $t/b$ and $u/b$ to the lower sieve slots. These two entries satisfy the old bounds on the first and second slots and
+\[
+ t/b+3u/b\le 1.5+3\le d.
+\]
+The remaining even cubic conditions follow from those on the lower sieve. This is precisely the support of \cite[Section 2]{K} for the old bands. The argument with two marked primes in \cite[Sections 3--4]{T} applies. Work in arbitrarily narrow cells, using the lower endpoint for the least prime restriction in the limit and discarding a vanishing strip of smaller prime factors by the switched upper sieve of \cite[Section 4]{T}. Both marked primes exceed the sifting primes. Take the same fixed losses in the levels before sending them to their limiting values, trimming the mark bands at finitely many endpoints and then shrinking the trims.
+
+Put $X=D-t$, $X'=D'-t$, and $K(y)=\int_0^y\log(1+z)\dd z/(2+z)$. For $3\le X/h\le3.6$ the upper cost at sifting exponent $h$ is
+\[
+ U(X,h)=\frac2X(1+K(X/h-3)).
+\]
+On every retained cell $3\le X/b\le X/b'\le X'/b'\le3.6$. Thus the exponent ratio for the restored lower sieve lies between two and $2.6$. Differentiating $U(X,u)$ gives the exact gain per $\dd t/t$ in the restoration,
+\[
+ \int_{b'}^b\frac{2\log((X-u)/u-1)}{u(X-u)}\dd u
+ = U(X,b')-U(X,b).
+\]
+
+\newpage
+\section{Certification and consequences}
+Replacing the cost $U(X,b)$ by $U(X',b')$ and including the preceding gain now saves
+\[
+ U(X,b')-U(X',b')
+\]
+per $\dd t/t$. This affects only terms containing a marked prime and leaves the cancellation at divisor one in \cite{T} intact.
+
+Use intervals of width $10^{-5}$ in $t$. On each choose the largest permitted $d'>d$ with the full closed cell in the indicated open band. If none is available omit that cell. To bound the saving below, use the minimum argument of the first $K$ and the maximum denominator, with the opposite choices for the subtracted term. Round the first argument down at scale $10^8$. For $K$ use the series of \cite[Section 4]{K} through index 16 for a lower bound and 15 for an upper bound. Indeed the coefficient of $y^{j+1}$ is
+\[
+ \frac{(-1)^{j+1}}{j+1}\sum_{k=1}^j\frac{1}{k2^{j-k+1}}
+\]
+and the absolute coefficients are nonincreasing. Round $K$ and the resulting costs outwards at scale $10^{16}$. Keep only cells giving a positive lower bound, use the right endpoint for $1/t$ and round down once more. The program \texttt{twlowplus\_check.py} gives an additional saving exceeding $.00398$. This proves the theorem since $1.17213+.00398=1.17611$.
+
+In the consequences of \cite[Section 6]{T} replace the gain over volume 10 by $.03537$. The same inequalities and log enclosures now give
+\[
+ 2T+Q_a-eR_a\ge(.02636-o(1))N,\qquad
+ T+B_{.29937}\ge(.00010-o(1))N
+\]
+with the following uniform choices for the first estimate.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+$a$ in & $[.260,.274]$ & $[.265,.268]$ & $[.267,.269]$ & $[.2675,.2685]$ & $\{2/7\}$\\
+$e$ & $.2044$ & $.2194$ & $.2227$ & $.2239$ & $.1096$\\\bottomrule
+\end{tabular}
+\end{center}
+These improve sufficient upper thresholds on $Q_a/R_a$. The actual upper estimates remain open.
+
+\begin{thebibliography}{9}\small
+\bibitem{K} Project Gemini, A stronger lower sieve for the rough parity test, \texttt{tenthpacking.pdf}.
+\bibitem{T} Project Gemini, A lower sieve with two marked primes, \texttt{twlow.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,799 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\allowdisplaybreaks
+\title{\color{ink}\bfseries Short averages of shifted Liouville products\\[4pt]
+\large A proposed reduction of four-point correlations to local Fourier uniformity at a smaller scale}
+\author{Research draft on Conjectures 2 and 4}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+Put $z(n)=\lambda(n)\lambda(n+h)$ for a fixed positive integer $h$,
+where $\lambda$ is the Liouville function. Write $e(t)=e^{2\pi i t}$.
+We propose a short-interval analogue of binary Chowla, allowing a fixed
+frequency chosen after the long scale, and a corresponding estimate for
+four-point parallelograms. The frequency supremum is outside the average.
+The graph argument uses specific lemmas of OpenAI \cite{O}. It also
+gives a proposed equivalence for the full range of Conjecture 4.
+Pilatte's preprint \cite{P} is needed only for the explicit range. In particular the new finite-residue argument in
+Section~\ref{transfer} needs independent checking.
+
+\begin{theorem}\label{main}
+For fixed $0<\eps<1/5$, assume
+$\exp((\log X)^{4/5+\eps})\le H\le X$. Then
+\begin{equation}\label{short}
+ \sup_{\alpha\in\T}\frac1X\sum_{X<x\le2X}
+ \left|\frac1H\sum_{x<n\le x+H} z(n)e(\alpha n)\right|=o(1).
+\end{equation}
+Here $x$ runs over integers. In the same range
+\begin{equation}\label{four}
+ \frac1H\sum_{k=1}^{\lfloor H\rfloor}
+ \left|\frac1X\sum_{X<n\le2X}
+ \lambda(n)\lambda(n+h)\lambda(n+k)\lambda(n+k+h)\right|=o(1).
+\end{equation}
+\end{theorem}
+
+\noindent
+The second bound permits an interval of lags much shorter than any
+fixed power of $X$. The earlier polynomial-lag argument required the
+range of the second lag to have order $X$. This still leaves a large
+gap to the four-point estimate for arbitrarily slowly growing lags.
+
+\begin{theorem}\label{equiv}
+The following four statements are equivalent, each required for
+every $H=H(X)\to\infty$ with $H\le X$.
+\begin{enumerate}
+\item The local Fourier conjecture for $\lambda$ holds, namely
+\[
+ \frac1X\sum_{X<x\le2X}\sup_{\alpha\in\T}
+ \left|\frac1H\sum_{x<n\le x+H}\lambda(n)e(\alpha n)\right|=o(1).
+\]
+\item For every fixed $h\ge1$, \eqref{short} holds with $\alpha=0$.
+\item For every fixed $h\ge1$, \eqref{short} holds as stated.
+\item For every fixed $h\ge1$, \eqref{four} holds.
+\end{enumerate}
+\end{theorem}
+The integer and real versions of the origin average differ by $O(1/H+1/X)$.
+The direction from (1) to (3) is the principal claim. The proof does
+not settle any of these statements in the full range.
+
+\paragraph{Two ingredients.}
+We use one prime per step in a dilation graph, with a separate padding
+factor. The prime must be large enough for \cite[Theorem 1.2]{P} to
+control a centering error. A moment of order $O(L)$ with labels of
+logarithmic size $O(L)$ then needs spatial averaging over lengths
+$\exp(L^{2+o(1)})$. We obtain this cost by transferring the path-deletion
+test through a sieve on its prime coordinates. Using the general Boolean
+circuit bound of \cite[Section 3]{O} would require a much longer interval.
+On a rational major arc we extend the twist off the divisibility class
+by a modular inverse. This produces a second graph on prime shifts,
+whose fourth trace is supported on a reciprocal congruence.
+
+\section{Reduction to one block scale}
+Round $H$ down. In Theorem~\ref{main} choose $0<\theta<1/2$
+with $(4/5+\eps)\theta>2/5$. In proving the implication from (1)
+to (3) in Theorem~\ref{equiv} take $\theta=1/4$. Put
+\[
+ L=(\log H)^\theta,\qquad
+ B=\exp(L^2(\log L)^6),\qquad Q_0=B^{10}.
+\]
+All fixed powers of $B$ are $H^{o(1)}$. It suffices to prove
+\begin{equation}\label{dual}
+ \frac{1}{X}\sum_{n\le X}z(n)e(\alpha n)w_0(n)=o(1)
+\end{equation}
+uniformly in $\alpha\in\T$ and functions $w_0:\mathbb R\to\mathbb C$
+bounded by one with Lipschitz constant at most $H^{-1/2}$.
+We allow the upper summation scale $X$ here to change by any fixed
+factor between 1 and 3, keeping $L,H$ fixed. Choose unit complex numbers $b_x$ removing
+the absolute values in \eqref{short}, and use
+$H^{-1}\sum_{n-H\le x<n,\ X<x\le2X}b_x$ as the multiplier at $n$.
+Its piecewise linear extension has Lipschitz constant at most $2/H$.
+Apply \eqref{dual} at $3X$.
+
+To see \eqref{four} directly from \eqref{dual}, put
+$u(n)=z(n)\ind_{X<n\le 2X}$ and $D=2\lfloor H\rfloor$. Then
+\begin{equation}\label{fejer}
+ \sup_\alpha\frac1{XD^2}\sum_{x\in\mathbb Z}
+ \left|\sum_{x<n\le x+D}u(n)e(\alpha n)\right|^2=o(1).
+\end{equation}
+Use the trivial upper bound $D$ for one copy of the sum,
+then dualize as before, applying \eqref{dual} at $X$ and $2X$
+with the same weight. The Fourier coefficients in \eqref{fejer} are
+$(1-|k|/D)_+ C(k)/D$, where
+$C(k)=X^{-1}\sum_n u(n)u(n+k)$. Its integral is $O(1/D)$, so
+Parseval gives $\sum_{k\le H,\ k\ge1}|C(k)|^2=o(H)$.
+To remove the second cutoff without assuming $H=o(X)$, use instead
+the cross product of the short sums for $u$ and
+$v(n)=z(n)\ind_{X<n\le3X}$, conjugating the $u$ sum.
+Cauchy--Schwarz gives the same bounds on the supremum and the
+integral of the absolute value, using \eqref{fejer} for the two
+cutoffs. The positive Fourier coefficients now have exactly the
+desired correlations. This proves \eqref{four} by Cauchy--Schwarz.
+
+\paragraph{Other implications in Theorem~\ref{equiv}.}
+Statement (3) implies (4) by the same short-sum argument.
+More explicitly, take $H'=\lfloor\sqrt H\rfloor$. For either
+cutoff $u,v$, the analogue of \eqref{fejer} with $D=H'$ follows
+directly from (3), losing $O(H'/X)$ at the endpoints. The range
+$[2X,3X]$ is covered by $[2X,4X]$. The triangle inequality applied
+to a partition of a length-$D$ interval into lengths $H'$ and one
+remainder gives the corresponding normalized absolute first moment
+at length $D$, losing $O(H'/D)$, hence also \eqref{fejer}.
+Conversely (4) implies (3). Use (4) at $H'$ to bound the sum of
+the absolute Fourier coefficients in \eqref{fejer} with $D=H'$,
+with error $O(1/H'+H'/X)$ from the diagonal and endpoints. Apply
+Cauchy--Schwarz and partition into lengths $H'$ as before, now
+removing the cutoff by applying the same argument at $2X$ as well.
+Statement (3) implies (2) directly. Finally (2) implies (1) by
+van der Corput. For fixed $R$ average the $R$ shifts of the
+exponential sum, losing $O(R/H)$ after normalization. On squaring,
+Cauchy--Schwarz in $n$ gives a diagonal $1/R$ and terms bounded by
+\[
+ \frac{2}{R^2}\sum_{1\le r<s\le R}
+ \left|\frac1H\sum_{x<n\le x+H}
+        \lambda(n+r)\lambda(n+s)\right|.
+\]
+The bound is independent of frequency. Average in $x$, apply (2)
+to the finitely many differences, and send $R$ to infinity.
+
+\paragraph{The arcs.}
+Call a frequency major if $\|q\alpha\|_{\T}\le B^{-20}$ for
+some $1\le q\le Q_0$. In this case write $\alpha=a_0/m+\beta$
+with $(a_0,m)=1$, $m\le Q_0$, $|\beta|\le B^{-20}$.
+Use $m=1$ for the zero rational. Absorb $e(\beta t)$ into
+$w(t)=w_0(t)e(\beta t)$, of Lipschitz constant $O(B^{-20})$.
+Otherwise call the frequency minor and put $w=w_0,\ m=1$.
+
+\section{The prime and padding factors}
+Fix $0<\eta<1/2$, $K\ge1$, $W\ge10$, all independent of $X$.
+Take $c=e^{-6W}$. Exclude primes dividing $mh$. Use one column
+$\PP$ of primes $p\equiv1\bmod 5$ with $cL\le\log p<L$, and
+padding primes $Q$ outside $1\bmod5$ with
+$L^{3/20}\le\log p\le L$. Write $\QQ$ for squarefree products of
+padding primes, including 1, and $\om_A(x)$ for the number of
+distinct prime factors from $A$. Set
+\[
+ V=\sum_{p\in\PP}1/p,\qquad
+ u(q)=4^{\om(q)},\qquad S=\sum_{q\in\QQ}\frac{u(q)}q,\qquad
+ b(x)=\sum_{q\in\QQ,\ q\mid x}u(q)=5^{\om_Q(x)}.
+\]
+Mertens' theorem in progressions gives $W\le V\le2W$ eventually.
+The total harmonic mass lost to $mh$ in either prime set is
+$O_h((1+\log Q_0)e^{-L^{3/20}})=o(1)$.
+For integer $0\le j\le100L/\eta$ take
+\[
+ \mathcal S_j=\{(p,q)\in\PP\times\QQ:\om(q)\le100\log L,\
+ j\eta\le\log(pq)<(j+1)\eta\},\quad T_j=Xe^{j\eta}.
+\]
+The total weight $S_0=\sum_j\sum_{\mathcal S_j}u(q)/(pq)$ is
+between $SV/2$ and $SV$. This is the proof of \cite[Lemma 2.2]{O},
+since under weight $u(q)/(qS)$ the expected values of $\log q$
+and $\om(q)$ are at most $5L$ and $5\log L$.
+
+For $D=pq$ use two different edge weights
+\[
+ A_D(x)=
+ \begin{cases}
+  w(x/D)e(a_0\overline D x/m),&\text{major},\\
+  w(x/D)e(\alpha x/D),&\text{minor},
+ \end{cases}
+ \qquad
+ d_p(x)=
+ \begin{cases}
+  \ind_{p\mid x}-1/p,&\text{major},\\
+  \ind_{p\mid x},&\text{minor}.
+ \end{cases}
+\]
+Here the bar over an integer denotes its inverse modulo $m$,
+and phases modulo 1 equal one. Consider
+\[
+ C_j=\frac1{T_j}\sum_{x\le T_j}\sum_{(p,q)\in\mathcal S_j}
+ u(q)\ind_{q\mid x}d_p(x)A_D(x)\lambda(x)\lambda(x+hD).
+\]
+Before subtracting $1/p$, substitute $x=Dn$. Since $\lambda(D)^2=1$,
+the sum over $j$ divided by $S_0$ equals the left side of
+\eqref{dual} up to $O(\eta+1/X)$ by the prefix endpoints.
+We show next that the subtracted terms cost $o(SV)$ in total.
+
+\section{Centering on the major arcs}\label{centering}
+Put $x=qv$, $D_0=e^{j\eta}/q$ and $Y=T_j/q=XD_0$. For a nonempty
+piece $e^{cL-\eta}\le D_0\le e^L$, and the primes in this piece
+form a set $\mathcal R\subseteq[D_0,e^\eta D_0]$. It suffices to show
+\begin{equation}\label{cent}
+ \frac1Y\sum_{v\le Y}\lambda(v)
+ \sum_{p\in\mathcal R}\frac1p w(v/p)
+ e(a_0\overline p v/m)\lambda(v+hp)=o_{h,W}(1/L).
+\end{equation}
+Indeed the remaining factor $u(q)/q$ sums to at most $S$ and there
+are $O(L/\eta)$ bins. The proof is by subsequences, treating bounded
+$m$ and $m\to\infty$. Put $D'=\lfloor D_0\rfloor$.
+
+\paragraph{A sieve estimate.}
+For $0<|b|\le 5D_0$ the number of prime pairs from $\mathcal R$
+with prescribed sum or difference $b$ is
+\[
+ \ll_W \frac{D_0}{L^2}\mathfrak S(b),\qquad
+ \mathfrak S(b)=\prod_{\substack{p\mid b\\p>2}}\frac{p-1}{p-2}.
+\]
+This is the two-class Selberg upper sieve \cite[Chapters 6--7]{IK},
+with the two classes coinciding at prime divisors of $b$. In the
+odd case there are no such pairs. For every prime power $R$, and
+also for $R=1$,
+\[
+ \sum_{\substack{0<|b|\le5D_0\\R\mid b}}\mathfrak S(b)^2\ll D_0/R.
+\]
+Indeed $\mathfrak S(Rb')\le2\mathfrak S(b')$ and expansion over squarefree
+divisors gives bounded mean square since the local increments are $O(1/p)$.
+Consequently the number of additive quadruples $p_1+p_3=p_2+p_4$
+in $\mathcal R$ with a prescribed one of $p_1+p_3,p_1-p_2,p_1-p_4$
+divisible by $R$ is
+\begin{equation}\label{quad}
+ \ll_W D_0^3/(RL^4)+D_0^2 .
+\end{equation}
+The last term covers zero differences.
+
+\paragraph{Bounded modulus.}
+Average \eqref{cent} over translations $v\mapsto v+r$ for $1\le r\le D'$,
+freezing $w((v+r)/p)$ at $w(v/p)$. The endpoint and freezing errors are
+$O_W((X^{-1}+B^{-20})/L)$ by the prime upper bound. Split $p$
+into the finitely many residue classes modulo $m$, and fix one class
+with $\xi=a_0\overline p/m\bmod 1$. Orthogonality expresses its
+contribution as
+\[
+ \frac1{YD'}\sum_{v\le Y}e(\xi v)
+ \int_{\T} B_v(t)F_v(t+\xi)G_v(-t)\,dt,
+\]
+where
+\[
+ B_v(t)=\sum_{\text{class}}\frac{w(v/p)}p e(hpt),\quad
+ F_v(t)=\sum_{r=1}^{D'}\lambda(v+r)e(rt),\quad
+ G_v(t)=\sum_{r=1}^{(3h+2)D'}\lambda(v+r)e(rt).
+\]
+By \eqref{quad}, $\int|B_v|^4\ll_W1/(D_0L^4)$ uniformly, and
+$\|B_v\|_\infty\ll_W 1/L$. On $|B_v|\le\delta/L$ use Parseval
+to obtain $O_h(\delta/L)$. On the remainder, of measure
+$O_W(1/(D_0\delta^4))$ at each $v$, bound $G_v$ trivially and use
+\[
+ \frac1Y\sum_{v\le Y}\sup_t|F_v(t)|=o(D')
+\]
+by \cite[Theorem 1.2]{P} or by (1) of Theorem~\ref{equiv},
+respectively. Indeed $\log D'\ge(c/2)L$ eventually and $D'\to\infty$.
+In Theorem~\ref{main}, Pilatte's theorem applies with any fixed exponent
+strictly between $2/5$ and $(4/5+\eps)\theta$ since $\log Y\sim\log X$.
+In both arguments use finitely many dyadic pieces covering
+$[\rho Y,Y]$, then let $\rho\downarrow0$. This proves
+\eqref{cent} by sending $\delta$ to zero.
+
+\paragraph{Growing modulus.}
+Cut the $v$ range into successive segments of length $\lfloor B^{14}\rfloor$
+and a final remainder. Freeze $w(v/p)$ on each complete segment
+at its first point, giving arbitrary coefficients $|c_p|\le1$.
+Both costs together are $o(1/L)$. Average again over translated blocks
+of $D'$ sites, losing only $O_W(D_0/(B^{14} L))$ per normalized average.
+At origin $t$ in a segment, define a rectangular matrix from
+$1\le s\le (3h+2)D'$ to $1\le r\le D'$ by
+\[
+ A_t(r,s)=\sum_{p\in\mathcal R}
+      \ind_{s=r+hp}\frac{c_p}p e(a_0\overline p(t+r)/m).
+\]
+The absolute normalized bilinear form on each block is
+$O_h(\|A_t\|)$ by Cauchy--Schwarz. Average the majorant
+$\|A_t\|^4\le\operatorname{tr}((A_t A_t^*)^2)$ over $t$ in the segment.
+A closed path has $p_1+p_3=p_2+p_4$. Its phase averages to zero
+up to $O(m/B^{14})$ unless
+$\overline p_1+\overline p_3\equiv\overline p_2+\overline p_4\bmod m$.
+This still
+costs $O(B^{-6}/L)$ in freezing, and the incomplete period now costs
+$O(B^{-4})$ times the absolute trace majorant $O_W(L^{-4})$ from
+\eqref{quad}. The two relations imply
+\[
+ m\mid (p_1+p_3)(p_1-p_2)(p_1-p_4)
+\]
+by clearing denominators. Take the largest prime power $\ell^a\mid m$,
+which tends to infinity with $m$. Some factor is divisible by
+$R=\ell^{\lceil a/3\rceil}\to\infty$. By \eqref{quad}, the surviving
+terms contribute
+\[
+ \ll_W D' D_0^{-4}\big(D_0^3/(RL^4)+D_0^2\big)=o(L^{-4}),
+\]
+where $D'$ counts starts and a tuple determines the walk.
+Taking fourth roots proves \eqref{cent}.
+
+\section{The weighted graph and its independent model}
+We describe the modifications to \cite[Part I]{O}. The prime column
+is a single band, so each tuple is just $p$. Its minimum is at least
+$H_0=\exp(L^{199/200})$ for sufficiently large $L$ depending on $W$.
+The number of columns is fixed at one. We use the product-law arguments
+of that paper with this single column and $K,\eta$ fixed, and replace its
+finite-law argument in Section~\ref{transfer} below. The product law
+draws independently one uniform residue modulo every prime in
+$\PP\cup Q$, and a further uniform residue modulo $m$.
+Translations add the same offset in every coordinate.
+
+For fixed $j$ define
+\[
+ \rho_j(x,p)=\frac{1}{b(x)}
+ \sum_{\substack{q\in\QQ,\ q\mid x\\j\eta\le\log(pq)<(j+1)\eta}}u(q).
+\]
+Let $s=\lfloor L^{1/10}\rfloor$. A word has steps
+$D_i=\epsilon_i hp_iq_i$ with $\epsilon_i=\pm1$ and
+$(p_i,q_i)\in\mathcal S_j$. It is positive at an origin when
+$p_iq_i$ divides the departure of every step. Following
+\cite[Definition 5.1]{O}, a forward prohibited word has length
+$3\le d\le s$, all $p_i$ distinct, and $p_1\mid\sum_{i=a}^d D_i$
+for some $1<a<d$. This is exactly the one-column version since
+interval appearances and adjacent unequal labels give distinct labels.
+Minimality excludes shorter contiguous prohibited words in either
+orientation. A witness is a positive minimal forward prohibited word.
+Write $B_j$ for the set of sites where a witness starts. Define
+\[
+ \tau(x,p)=\ind_{x\notin B_j}\ind_{\om_Q(x)\le400\log L}
+            \ind_{\rho_j(x,p)\le K/L},\qquad
+ E(x)=\ind_{\om_{\PP}(x)\le6W}.
+\]
+Let $C_j^\circ$ insert $\tau(\cdot,p)E(\cdot)$ at both endpoints.
+
+\begin{lemma}\label{del}
+For fixed $h,W,K,\eta$ one has
+\[
+ \frac1{SV}\sum_j|C_j-C_j^\circ|\ll_h K^{-1}+e^{-2W}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+The positive majorant of \cite[Lemma 4.6]{O} is unchanged since
+$|d_p(x)|\le\ind_{p\mid x}+1/p$ and all phases are bounded.
+We check the two changes. Under tilt $b(x)/S$ of the product law,
+two independently drawn padding divisors with conditional probabilities
+$u(q)\ind_{q\mid x}/b(x)$ have log ratio with characteristic function
+\[
+ \prod_{r\in Q}\left(1-\frac{8(1-\cos(t\log r))}{5(r+4)}\right)
+ \ll \left(\frac{1+L^{3/20}|t|}{1+L|t|}\right)^{6/5},\qquad |t|\le2.
+\]
+This follows from the calculation of \cite[Lemma 4.5]{O} subtracting
+the initial segment through log size $L^{3/20}$ and using the negligible
+excluded mass at $mh$. The integral of the bound is $O(1/L)$, since
+$(6/5)(1-3/20)>1$. Majorizing the indicator of $[-1,1]$ by a constant
+times $(\sin x/x)^2$ gives $\E^*\sum_j\rho_j(x,p)^2\ll1/L$.
+Thus the tilted mass deleted by the padding cut, summed over bins,
+is $O(1/K)$. The other two degree cuts cost
+$O(L^{-100}+e^{-2W})$ as in \cite[Lemma 4.6]{O}. The tilted padding
+degree has mean at most $4\log L$, and tilting by a single column
+indicator plus $1/p$ forces at most one extra prime above an independent
+sum of mean at most $2W$. Apply exponential Markov with exponent one.
+All these bounds are uniform in the allowed shifts of a site to the
+other endpoint.
+
+For the finite averages one can use direct inclusion-exclusion.
+For the low padding degree list the exact set of at most $400\log L$
+present primes. The weight, denominator and density cut are fixed on
+each such list. For absence of the remaining primes use the two
+Bonferroni bounds through orders $\lceil L\rceil$ and $\lceil L\rceil+1$.
+The next elementary symmetric sum of local densities is at most
+$(O(\log L)/\lceil L\rceil)^{\lceil L\rceil}$ with a change of absolute
+constant. The number of terms is $\exp(O(L^2+L\log L))=X^{o(1)}$
+and the product sum of weights of the present lists is polynomial in
+$L$ by the Euler product. High padding degree follows by subtraction.
+The high column degree can instead use the event of having
+$\lfloor6W\rfloor$ additional specified primes, summed over choices,
+or the same inclusion-exclusion after listing the low degrees.
+We use the latter to retain the stated exponential bound.
+For $B_j$ the union bound over positive prohibited words in the proof
+of \cite[Lemma 5.3]{O} gives probability at most $e^{-L^{199/200}/2}$
+in the product law and up to $X^{-1+o(1)}$ in the integer law.
+Indeed there are $\exp(O(sL))$ words, each an exact congruence or
+empty. Cauchy--Schwarz as in \cite[Lemma 4.6]{O} bounds the cost on
+sites of low padding degree by a polynomial times the square root of
+this probability. Here $b(x)$ is bounded by a polynomial on these
+sites and the column degree has a bounded second moment by counting
+pairs of prime divisors. High padding degree has already been charged.
+\end{proof}
+
+\paragraph{Matrices.}
+Write $M=\lceil e^{103L}\rceil$ and $k=\lfloor L\rfloor$.
+At origins $0\le t<\lfloor T_j\rfloor$ take the $M$ sites
+$t+1,\ldots,t+M$. Use Hermitian matrices $A_p$ with increasing entries
+on $x,y=x+hpq$ equal to
+\[
+ \frac{Lu(q)}{\sqrt{b(x)b(y)}}\ind_{q\mid x} d_p(x)
+ \tau(x,p)\tau(y,p) A_{pq}(x),
+ \qquad (p,q)\in\mathcal S_j .
+\]
+Reverse entries are conjugates and others vanish. Denote by
+$\mathcal H$ the block matrix $\mathcal H_{p,p'}=\ind_{p\ne p'}A_{p'}$.
+Cut the origins into consecutive intervals of length $\lfloor B^{15}\rfloor$
+on major arcs and $\lfloor B^{30}\rfloor$ on minor arcs, discarding
+the incomplete last interval. On each interval replace
+$w(x/(pq))$ by its value at the initial origin divided in argument by
+$pq$. The error per coefficient is $O(B^{-5})$ since $M<B$ and the minor-arc Lipschitz constant is $o(B^{-35})$.
+These replacements are used only in the block tests and henceforth
+the coefficients of modulus at most one on this interval are fixed.
+Write $I$ for an interval of these origins.
+
+\begin{lemma}\label{moment}
+Uniformly over $I$, with an absolute $C$,
+\[
+ \E_{t\in I}\norm{\mathcal H^k}_{\mathrm{HS}}^2
+ \le (CK\sqrt W)^{2k}.
+\]
+\end{lemma}
+\begin{proof}[Product-law stage of the proof]
+As in \cite[Section 5.2]{O} expand the squared norm as a sum over
+closed walks of length $2k$, with unequal adjacent column primes within
+each half. The external starting indices cost at most $M|\PP|^2$.
+A departure $t+\xi_i$ has $\xi_i$ fixed by the word and the initial
+site. The lower endpoint is $t+r_i$, and the edge has orientation
+$\epsilon_i$. By closure the denominators combine to
+$\prod_i b(t+\xi_i)^{-1}$. In the major case the remaining oscillatory
+factor is periodic modulo $m$, which is coprime to every label.
+In the minor case the oscillatory factor is a constant times
+\begin{equation}\label{osc}
+ e(\alpha t\, U),\qquad U=\sum_{i=1}^{2k}\frac{\epsilon_i}{p_iq_i}.
+\end{equation}
+Section~\ref{transfer} proves that on the major arcs we may replace the
+origin by the product law. On the minor arcs we retain only $U=0$
+and then use the product law. Both assertions have total additive
+error $o(1)$ after the entire expansion.
+
+For the major arcs the residue modulo $m$ is independent, so its
+expectation has modulus at most one for a fixed word. We may therefore
+use precisely the product-law word majorants of
+\cite[Lemma 5.5]{O}, which take absolute values after averaging each
+fixed numerical word. On the minor arcs $U=0$ implies no singleton
+column prime, by clearing denominators and reducing modulo that prime.
+Here we use the all-indicator term of the same majorants, with every
+occurrence lit. A lit occurrence means the actual prime divisibility
+test, as opposed to choosing the scalar $-1/p$.
+
+We record how the remaining estimates of \cite{O} apply. The length
+and prohibited paths are unchanged. Each column prime is at least
+$H_0$, there are at most $100\log L$ padding primes per step,
+$\sum_{r\in Q}1/r=O(\log L)$ and $\log(pq)\le100L+1$.
+Thus the reciprocal enumeration \cite[Lemma 5.2]{O} costs
+$\exp(O(L\log^2 L))$ for up to $4L$ steps including the external
+indices, before any arithmetic savings. One column of mass at most
+$2W$ satisfies all these upper bounds for fixed $W$. The proofs of
+\cite[Lemmas 5.6, 6.2 and 6.5]{O} therefore discard, at total cost
+$o(1)$, words or designations with more than $L^{1/50}$ unlit
+nonsingleton occurrences, a column with $\lfloor L^{1/50}\rfloor$
+independent pairs as in (6.4) there, or more than $L^{1/4}$
+singleton primes. In particular the last proof uses
+$\lfloor L^{1/12}\rfloor$ private-prime witnesses of length at most $s$,
+still available with a single column. The remaining column patterns
+number $\exp(O(k))$ by \cite[Lemmas 7.1--7.2]{O}; each has at most
+$k+L^{1/4}/2$ distinct primes. With closure already used for the
+denominators, the successive padding sums cost at most $K^{2k}$
+by the row cut $L\rho_j\le K$ and \cite[Lemma 7.3]{O}.
+As in \cite[Section 7.4]{O} the result is bounded by
+\[
+ K^{2k}\exp(O(k))(2W)^{k+L^{1/4}/2}+o(1).
+\]
+The exponential constant is absolute since the one-column pattern
+count, orientation choices, scalar choices and external dimension
+bounds are absolute. This proves the lemma subject to the transfer.
+\end{proof}
+
+\section{Finite transfer of the trace}\label{transfer}
+We give the proof since using independent residues for the deletion
+events without a transfer would be unjustified. In this section
+an exact cylinder fixes one residue for each prime in a subset of
+$\PP\cup Q$. Incompatible joint requirements are discarded.
+The minor-arc intervals $I$ are taken of length $\lfloor B^{30}\rfloor$,
+which is permissible since there $w=w_0$.
+
+\paragraph{Numerical budget and the basic comparison.}
+Any expansion involving $O(L(\log L)^3)$ prime slots, each prime at
+most $e^L$, with a polynomial number of extra records per slot, has
+at most $B^{o(1)}$ terms, including all external choices. This also
+allows scalar factors of total size $\exp(O(L(\log L)^4))$ per term.
+The modulus $M'$ of each exact cylinder satisfies $M'=B^{o(1)}$.
+For a major arc the discrepancy of its average, with the additional
+phase modulo $m$, from its product-law average is $O(m/|I|)$ by
+splitting into residues modulo $m$, since $(m,M')=1$.
+For a minor arc with $U=0$ the error is $O(1/|I|)$.
+If $U\ne0$, write $U=A/D$ with $D$ the least common multiple of the
+$p_iq_i$. We always include the word labels in the numerical budget,
+so $D,|A|\le B^{o(1)}$. One may take $M'$ to include $D$ by splitting
+into further residues at cost $B^{o(1)}$. Then
+\[
+ 0<|AM'/D|\le Q_0,\qquad
+ \|\alpha A M'/D\|_{\T}>B^{-20}.
+\]
+The average of \eqref{osc} on the cylinder, normalized by $|I|$,
+has size $O(B^{20}/|I|)$ by geometric summation. All these errors
+are summable within the budget. For nonnegative error majorants the
+ordinary unphased product-law comparison always applies.
+
+\paragraph{Main slots and exact low degree states.}
+Expand each centered factor if present into indicator and scalar.
+For the moment ignore all vertex cuts in absolute upper bounds but
+keep the padding divisibilities. Every distinct column prime has
+either a forced residue at a lit occurrence or at least one scalar
+reciprocal. Every distinct padding prime forces one residue. Each
+nonsingleton unlit occurrence supplies at least one half extra
+reciprocal in total, since a completely unlit label used $d\ge2$
+times supplies $d-1\ge d/2$ extra powers. Thus by the basic comparison
+and the reciprocal enumeration, terms with more than $L^{1/50}$
+unlit nonsingleton occurrences in this direct expansion cost at most
+\[
+ \exp(O(L\log^2 L)) H_0^{-L^{1/50}/2}+o(1)=o(1)
+\]
+in absolute value in either law. This direct expansion is for the
+transfer only. After comparison one reassembles the signed factors
+before applying \cite[Lemma 5.5]{O}.
+
+At each departure enumerate the exact set of at most $400\log L$
+present padding primes. Require their presence, retaining also all
+mandatory main-word divisibilities. Require absence of all other
+padding primes there, a condition to be expanded later. On each
+listed state the denominators and $\rho_j$ tests are scalars. This
+uses $O(L\log L)$ slots. Summed with one reciprocal per distinct
+prime, the crude cost of the augmented records, including $Lu(q)$
+per step, is still
+\begin{equation}\label{crude}
+ \exp(O(L\log^2 L)).
+\end{equation}
+Indeed the positions and equality partitions of $O(L\log L)$
+slots have that cost and each new numerical label costs at most
+$O_W(\log L)$ in reciprocal sum. This count applies also to an
+additional $O(L\log L)$ slots below. It is distinct from the raw
+count $B^{o(1)}$ used for individual congruence rounding errors.
+
+Freeze the coordinates of all main column primes and all listed or
+mandatory padding primes. Enumerating even the free residues of
+unlit main labels is within the raw budget. In reciprocal estimates
+they have total probability one, and the scalar factor supplies
+their reciprocal. Check the required presence and absence conditions
+on frozen coordinates. On every nonfrozen padding prime the remaining
+absence test forbids at most $2k$ residues. We first keep that test
+intact and treat the witness exclusions.
+
+\paragraph{Truncating forbidden intersections.}
+At the $2k$ departures consider every possible numerical witness
+compatible with the frozen residues. Its positivity is an exact
+cylinder on the remaining coordinates of width at most
+$w'=s(1+\lceil100\log L\rceil)$. A whole-space forbidden event
+makes the summand zero, so assume there is none. The condition that
+all sites survive is avoidance of the union of these cylinders.
+Apply \cite[Lemma 15.1]{O} to this family with
+\[
+ T=\lfloor L^{0.88}\rfloor,\qquad M_0=Tw'=O(L^{0.98}\log L).
+\]
+Recall that the rank of a nonempty intersection is the largest size
+of a subfamily of events containing it, each having a private coordinate
+absent from all others in that subfamily. The lemma gives a signed
+sum over intersections of rank $<T$, each represented by fewer than
+$T$ witnesses. Its pointwise error is bounded by a sum of intersection
+indicators, each generated by at most $T$ witnesses and contained in
+$T$ further witnesses with private nonfrozen primes. For both sums
+the coefficients are bounded by $\exp(O(M_0\log M_0))$.
+Choose one generating list for each intersection, adjoining one
+rank-witness list in the error. There is no multiplicity cost since
+the generating list specifies the intersection at the fixed residues.
+Both expansions fit the numerical budget, including the extra
+site and orientation choices.
+
+\paragraph{The signed part of the truncation.}
+For any retained intersection the no-other-padding-prime condition
+can now be imposed by ordinary inclusion-exclusion. Check it directly
+on coordinates in the intersection. At the others the sum of the
+local forbidden probabilities is at most
+$2k\sum_{p\in Q}1/p=O(L\log L)$. Use Bonferroni through
+$J_0=\lceil L(\log L)^3\rceil$ and bound the absolute discrepancy
+by the next elementary sum, also in a complex-weighted average.
+In the independent model, relative to the forced coordinates, this
+error is
+\[
+ \le\left(\frac{O(L\log L)}{J_0+1}\right)^{J_0+1}.
+\]
+The basic comparison transfers the nonnegative discrepancy majorant
+to integers. It also applies to each signed term, with the original
+phase. All these comparisons fit the raw budget. The displayed error
+beats \eqref{crude}, including the truncation coefficients. For this
+calculation, each newly specified prime has one forced residue and
+contributes its reciprocal in the product model. Thus the signed
+part has the asserted transfer.
+
+\paragraph{Private primes in the truncation error.}
+We bound the error intersections positively in the product law,
+using the basic comparison for integer averages and discarding
+remaining absence tests. In addition to the main word, there are
+at most $2T$ witnesses including $T$ positive witnesses with private
+nonfrozen primes. This is where the lower cutoff on padding primes
+enters. Each private prime may be a padding prime, with many
+appearances inside its own witness. We show that at least a constant
+multiple of $T$ distinct prime labels admit successively summable
+linear congruences. All numerical tests are consequences of positivity
+in the same residue configuration.
+
+Number the $T$ witnesses by nondecreasing attachment index along
+the main word, breaking ties arbitrarily. In each, denote the steps
+by $\epsilon_i hp_i q_i$, $1\le i\le d$. The $p_i$ are all distinct.
+The last prime $p_d$ is active in the internal suffix congruence
+modulo $p_1$, with invertible coefficient $\epsilon_d hq_d$.
+If at least $T/10$ witnesses have last prime absent from all earlier
+witnesses in the list, use these relations in increasing witness order.
+Each earlier relation is independent of every later selected prime.
+If at least $T/10$ have last prime absent from all later witnesses,
+reverse that order. Otherwise all but at most $T/5$ have last
+prime shared with both an earlier and a later witness.
+
+For each of the latter witnesses choose a private nonfrozen prime
+$y$. It is absent from the main word. If its first appearance is on
+the last step, the internal suffix congruence is linear in $y$ with
+unit coefficient, even for a padding prime. Otherwise let $i<d$
+be its first appearance and take $p_{i+1}$. The displacement before
+step $i+1$ is linear in $y$, with coefficient
+$\epsilon_i hp_iq_i/y$ invertible modulo $p_{i+1}$. Indeed the
+first $i-1$ steps omit $y$ and $p_i\ne p_{i+1}$. If $p_{i+1}$
+is lit anywhere on the main word, compare its two forced departures
+modulo $p_{i+1}$. If it occurs in another of the $T$ witnesses,
+compare to a departure there instead. In either case this yields
+a congruence with the same invertible coefficient of $y$. The
+other witness could contain its own private prime, so in the witness-comparison case choose a subfamily
+and partners as follows. Draw a directed arrow to the chosen partner
+whenever one is needed. The outdegree is at most one, hence in the
+underlying undirected graph every induced subgraph has average degree
+at most two. Keep an independent set of size at least a third by
+greedy deletion. No partner is then a retained witness. This also
+works if some partners lie outside the group.
+
+We are left with the case of $p_{i+1}$ private among the $T$ witnesses
+and with no lit occurrence on the main word. If it occurs more than
+once on that word, there are at most $L^{1/50}$ such witnesses by the
+unlit cutoff and privacy. Discard these. Otherwise replace the selected
+variable in this witness by $z=p_{i+1}$, which occurs at most once
+on the main word, and is private among the $T$. It is not $p_d$,
+which is shared. Its contribution to the displacement before the last
+step is linear with coefficient $\epsilon_{i+1} h q_{i+1}$ invertible
+modulo $p_d$. Compare the departure at $p_d$ with its departure in
+an earlier or later witness containing $p_d$.
+
+Here is the triangular order for those comparisons. Write $a_j$ for
+the main departure index of attachment $j$ and $t_j$ for the position
+of its replacement prime on the main word, using $+\infty$ when
+absent. When $t_j\ge a_j$, choose an earlier partner and order these
+relations by increasing $j$. The main segment between the attachments
+uses only indices $<a_j$, so it avoids this variable and all later
+selected variables. The partner's prefix also avoids all of these by
+privacy, since the partner is earlier. In the group $t_j<a_j$ choose
+a later partner and order by decreasing $j$. The segment uses only
+indices $\ge a_j$, so the same conclusion holds with the reversed
+order. This is the comparison argument of \cite[Lemma 6.5]{O}.
+It includes equal attachment indices.
+
+In all cases one of the groups alone supplies $\gg T$ relations,
+with its own order and with all variables outside the selected group
+held as parameters. Record the group, partners, positions and
+equalities, at cost covered by \eqref{crude}. Each selected label
+appears with at least one reciprocal, either from forced positivity
+or from an unlit scalar. If a frozen label has unconstrained residue,
+drop any further tests on that residue after recording the necessary
+numerical relations. Its residue probabilities sum to one. The
+choice of records might depend on such residues, but after taking
+the union over the possible records the numerical relations no
+longer depend on any free residue. All other forced coordinates
+supply at most one reciprocal apiece in the positive upper bound.
+For a selected prime $y$ the modulus $p$ is a column prime, and
+its residue is fixed after all other variables in that relation
+are fixed. The reciprocal sum costs at most
+\[
+ \sum_{\substack{e^{L^{3/20}}\le n\le e^L\\n\equiv b'\bmod p}}\frac1n
+ \ \ll\ e^{-L^{3/20}}+(1+L)/p\ \ll\ e^{-L^{3/20}} .
+\]
+Sum in reverse relation order as in \cite[Lemma 5.2]{O}.
+The total error is therefore
+\[
+ \exp\big(O(L\log^2 L)-c_1 T L^{3/20}\big)=o(1)
+\]
+for an absolute $c_1>0$, since $0.88+3/20=1.03$.
+This proves the transfer and completes Lemma~\ref{moment}.
+
+\section{Spectral estimate and conclusion}
+Fix a bin $j$. Multiply all increasing entries by a unit complex
+scalar $\zeta$ such that $\zeta C_j^\circ=|C_j^\circ|$. Keep the
+reverse entries conjugate. This changes none of the estimates above.
+Use $E$ also for the diagonal projection on the retained sites.
+The absolute row sum of $A_p$ weighted by $\sqrt{b}$ is at most
+$2K(\ind_{p\mid x}+1/p)$ by the density cut. The multiplier in
+parentheses is constant on each $p$-edge. Thus Schur's inequality,
+first on multiples of $p$ and then on their complement, gives
+\[
+ \norm{A_p}\le4K,\qquad
+ \sum_p\norm{A_p v}^2\le8 K^2(6W+V)\norm v^2\quad (v=Ev).
+\]
+Since $\rho(\mathcal H)^{2k}\le\norm{\mathcal H^k}_{\rm HS}^2$
+for the spectral radius $\rho$, Lemma~\ref{moment} and Markov's
+inequality give $\rho(\mathcal H)\le eCK\sqrt W$ except on a fraction
+at most $e^{-2k}$ of each complete interval of origins. Consequently
+\cite[Lemma 8.1]{O} gives on the good blocks, with absolute $C'$,
+\[
+ \norm{E(\sum_p A_p)E}\le C' K\sqrt W .
+\]
+On every block the same norm is at most $2K(6W+V)$ by the absolute
+weighted row bound.
+
+Test the quadratic form on
+$v(x)=E(x)\ind_{\om_Q(x)\le400\log L}\lambda(x)\sqrt{b(x)}$.
+Its squared norm is at most $ML^{400\log5}$, and averages at most
+$(1+o(1))MS$ on every complete interval of origins. Indeed on
+these sites majorize $b$ by the divisor expansion truncated to
+$\om(q)\le400\log L$, then remove the site cuts in the resulting
+positive majorant. The sum of weights in the truncated expansion
+is at most $\exp(O(L\log L))$, negligible compared with $|I|$.
+Thus the exceptional blocks cost at most
+$e^{-2k}ML^{O(1)}$ on average.
+
+Undoing the freezing costs $O(B^{-5}ML^{O(1)})$ per quadratic form
+by the same absolute row bound. Each increasing edge together with
+its reverse now contributes $2L$ times the real part of the corresponding
+rotated summand in $T_j C_j^\circ$. After averaging the forms over
+origins and dividing by $2LM$, an interior edge has multiplicity
+factor $1-hpq/M$. By the absolute row bounds, the incomplete final
+interval, boundary sites and multiplicity error cost at most
+\[
+ L^{O(1)}
+ \left(\frac{M+B^{30}}{T_j}+\frac{he^{100L+1}}M\right)=o(e^{-L}).
+\]
+It follows uniformly in the bins that
+\[
+ |C_j^\circ|\ll SK\sqrt W/L+o(e^{-L}).
+\]
+Divide the sum over $O(L/\eta)$ bins by $S_0\ge SV/2$.
+Lemma~\ref{del} and Section~\ref{centering} bound the limit superior
+of the absolute value in \eqref{dual} by
+\[
+ \ll_h \eta+K^{-1}+e^{-2W}+\frac{K}{\eta\sqrt W}.
+\]
+Take $\eta$ small, then $K$ large, then $W$ sufficiently large.
+This proves \eqref{dual} and hence both theorems.
+
+\paragraph{A simpler proof for the untwisted equivalence.}
+For the equivalence of (1) and (2) in Theorem~\ref{equiv}, the
+truncation argument of Section~\ref{transfer} can be omitted altogether.
+In proving (1) implies (2) take $\alpha=0$, hence $m=1$, and put
+$L=(\log\log H)^{1/2}$ and $B=\exp(\exp(2L))$. Still
+$B^{30}=H^{o(1)}$. The only excluded primes divide the fixed integer
+$h$, and the bounded-modulus centering argument only needs $D'\to\infty$.
+Now even the product of \emph{all} primes up to $e^L$ is $B^{o(1)}$,
+since its logarithm is at most $Le^L$. For each numerical main
+word, split into all residues modulo the product of the primes in
+$\PP\cup Q$. This fixes every deletion test exactly. Ordinary
+periodic averaging gives the transfer directly, with $B^{o(1)}$
+choices of words and residues and coefficients of size $B^{o(1)}$.
+Thus (1) $\Leftrightarrow$ (2) is independent of the private-prime
+estimate used for the explicit range.
+
+\paragraph{Scope.}
+The argument requires a common additive frequency across short
+intervals. It gives neither an estimate at an individual fixed
+nonzero second lag nor the desired uniformity as the lag range tends
+to infinity arbitrarily slowly.
+
+\begin{thebibliography}{9}
+\bibitem{O} OpenAI, \emph{Ordinary two-point correlations of multiplicative
+functions}, 24 September 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{result 007}.
+\bibitem{P} C. Pilatte, \emph{Improved bounds for the Fourier uniformity
+conjecture}, \href{https://arxiv.org/abs/2604.26564v1}{arXiv:2604.26564v1}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic number theory},
+AMS Colloquium Publications 53, 2004.
+\end{thebibliography}
+\end{document}

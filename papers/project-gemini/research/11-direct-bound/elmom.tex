@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}An exact reduction to pairs of composites\\[3pt]
+\large Mixed divisor moments at distance two}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We express the signed sum over the even factor counts through 100 using a correlation restricted to two composite entries. The arithmetic calculation uses the Chinese remainder theorem and Bombieri--Vinogradov. There is no inequality involving the count of prime pairs. A lower bound on the composite correlation is still needed to obtain a new numerical upper bound.
+
+\section{The mixed moment}
+Put $L=\log x$, $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2 P/L$, with $C_2$ the twin prime constant. Write $n=m+2$ throughout. Let
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\big(\log(n/d^2)/L\big)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{m\in I\ {\rm prime},\ n\ {\rm squarefree}\\
+                          \omega(n)\in\{2,4,\ldots,100\}}} W(n).
+\]
+Take real $C^1$ functions $F,G$ on $[0,\infty)$, both supported in $[0,\alpha]$ for some fixed $\alpha<1/2$. Write
+\[
+ A_F(m)=\sum_{d\mid m}\mu(d)F(\log d/L),\quad c_F=-F'(0),\qquad
+ Q(F,G)=\frac1N\sum_{\substack{m\in I\ {\rm odd}\\m,\,m+2\ {\rm composite}}}
+ A_F(m) A_G(m+2).
+\]
+\begin{theorem}\label{reduction}
+For $F(0)=G(0)=1$, the full composite sum satisfies
+\[
+ \frac1N\sum_{\substack{m\in I\ {\rm prime}\\n\ {\rm composite}}} W(n)
+ = 1+(c_F-1)(c_G-1)-Q(F,G)+o(1).
+\]
+In particular, using the signed tail estimate in \cite{M},
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}
+ \left|S_{100}+Q(F,G)-1-(c_F-1)(c_G-1)\right|<0.00190886 .}
+\]
+\end{theorem}
+The identity holds for each fixed choice of the two functions. Their derivatives at zero determine the entire change in the correlation up to $o(1)$. Thus varying their shapes alone cannot produce independent information about the limiting signed sum.
+
+\newpage
+\section{An identity without prime pairs}
+Write $W^*(n)=LW(n)/\log n$, $A=A_F(m)$ and $B=A_G(n)$. For large $x$, $A=1$ on prime $m$ and $B=W^*=1$ on prime $n$. On odd $m\in I$ let $p_m,p_n$ be the prime indicators of the two entries. Then
+\begin{align*}
+ p_m(1-p_n)W^*(n)
+ &=p_m(W^*(n)-B)+p_m(1-p_n)B\\
+ &=p_m(W^*(n)-B)+AB-p_n A-(1-p_m)(1-p_n)AB .
+\end{align*}
+The first term on the right vanishes for prime $n$, and the last three together do as well. We will evaluate the three unrestricted means
+\begin{align}
+ \frac1N\sum_{m\in I\ {\rm odd}}p_m B&=c_G+o(1),&
+ \frac1N\sum_{m\in I\ {\rm odd}}p_n A&=c_F+o(1),\label{one}\\
+ \frac1N\sum_{m\in I\ {\rm odd}} AB&=c_F c_G+o(1).\label{two}
+\end{align}
+These mean formulas hold without any restriction on $F(0),G(0)$.
+
+The absolute bound and the square-root evaluation of \cite[Theorem 1]{A} give $\sum_{m\in I\ {\rm prime}}|W(n)|\ll N$ and $\sum_{m\in I\ {\rm prime}}W(n)=(2+o(1))N$. Thus $W^*$ may be exchanged for $W$ in either of the required averages since $L/\log n=1+O(1/L)$. The pointwise identity and \eqref{one}--\eqref{two} give $2-c_G+c_Fc_G-c_F$ minus $Q(F,G)$, as claimed.
+
+\paragraph{Passing to 100 factors.}
+The nonsquarefree contribution is $o(N)$ by \cite[Corollary 1 and its proof]{A}. On a squarefree composite with an odd number of prime factors the weight vanishes by pairing complementary divisors. The remaining difference from $S_{100}$ is precisely the normalized signed tail over squarefree $n$ with more than 100 prime factors. The bound needed here is the estimate on that tail in \cite[Section 2 and the following calculations]{M}. In particular, the estimate with the threshold of 89 small factors applies directly to the tail, without first deducing an upper bound on $S_{100}$ from the sign of any count.
+
+\paragraph{A useful special case.}
+If $F(0)=G(0)=0$, then $A_F,A_G$ already vanish on primes and \eqref{two} gives $Q(F,G)=c_F c_G+o(1)$. Such correlations can be computed directly. The normalization $F(0)=G(0)=1$ in Theorem~\ref{reduction} is what leaves a difficult term after restriction to composite arguments.
+
+\newpage
+\section{Evaluation of the means}
+Let $a(y)=\sum_{k\le y}\mu(k)/k$. The classical prime number theorem with arbitrary logarithmic savings gives $a(y)\ll_j (1+\log y)^{-j}$ for each $j>0$. Moreover $\int_1^\infty a(y)\dd y/y=1$ by partial summation of $1/\zeta(1+s)$ and then $s\downarrow0$. Hence for $v\ge0$
+\[
+ L\sum_{k\ge1}\frac{\mu(k)}k F(v+\log k/L)
+ =-\int_1^\infty a(y)F'(v+\log y/L)\frac{\dd y}y.
+\]
+This is uniformly bounded and tends to $c_F$ whenever $v\to0$ as $x\to\infty$.
+
+For \eqref{one}, expanding and applying Bombieri--Vinogradov at moduli $d\le x^\alpha$ gives the main sum $P\sum_{d\ {\rm odd}}\mu(d) F(\log d/L)/\ph(d)$ in the second case, at error $o(N)$. Use the fixed residue $2$ and prime interval $I+2$, changing the main count by $O(1)$ at cost $O(L)$ after summation. The first case uses residue $-2$ and $G$. Even divisors never enter. For real $s>0$ the Dirichlet series for the odd coefficients is
+\[
+ \sum_{d\ {\rm odd}}\frac{\mu(d)d^{-s}}{\ph(d)}=\frac{H(s)}{\zeta(1+s)},\qquad
+ H(s)=\frac1{1-2^{-1-s}}\prod_{p>2}
+ \frac{1-p^{-s}/(p-1)}{1-p^{-1-s}} .
+\]
+The series for $H$ is absolutely convergent at zero because the nonconstant coefficients of each odd local factor have absolute sum $O(p^{-2})$. Since $H(0)=2C_2$, convolution and the displayed integral with $v$ the logarithm of the convolution index divided by $L$ give \eqref{one} by dominated convergence.
+
+For \eqref{two} the odd divisors $d,e$ of $m,n$ must be coprime. For each permitted pair the number of odd solutions in $I$ is $x/(4de)+O(1)$. The errors sum to $O(x^{2\alpha})=o(N)$. The two-variable Dirichlet series for the main term is
+\[
+ \prod_{p>2}(1-p^{-1-s}-p^{-1-t})
+ =\frac{J(s,t)}{\zeta(1+s)\zeta(1+t)}.
+\]
+At odd $p$, writing $u=p^{-1-s}$ and $v=p^{-1-t}$, the local factor of $J$ is $1-uv/((1-u)(1-v))$. At two it is $1/((1-u)(1-v))$. Thus the series for $J$ is absolutely convergent at $(0,0)$ and $J(0,0)=4C_2$. Apply the integral separately in the two coordinates. Dominated convergence gives the main term
+\[
+ \frac{x}{4L^2}\big(4C_2 c_F c_G+o(1)\big)=(c_F c_G+o(1))N .
+\]
+This proves \eqref{two} and finishes the proof of Theorem~\ref{reduction}.\hfill$\square$
+
+\newpage
+\section{Concrete thresholds and sign patterns}
+Take
+\[
+ F_v(s)=(1-4s)_+^2\big(1+(8-v)s\big).
+\]
+This has $F_v(0)=1$, $c_{F_v}=v$ and $C^1$ regularity even at $s=1/4$. Write $Q_v=Q(F_v,F_v)$. Then $Q_v-Q_1=(v-1)^2+o(1)$ for every fixed $v$. In particular $Q_1$ is computed by a sum over pairs of odd composites using only divisors up to $x^{1/4}$.
+\[
+ \limsup|S_{100}+Q_1-1|<0.00190886 .
+\]
+The numerical targets take the following form.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Sufficient estimate & Consequence \\
+\midrule
+$\liminf Q_1\ge -1.49809114$ & $\limsup S_{100}<2.5$\\
+$\limsup Q_1\ge -1.49809114$ & $\liminf S_{100}<2.5$\\
+$\limsup Q_1\ge -0.98709114$ & $\liminf S_{100}<1.989$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each strict conclusion uses the strict limiting error estimate. The first two rows concern the proposed direct benchmark. The last would have implications for prime pairs. None of the needed correlation estimates is proved here by a direct bound on composite terms.
+
+\paragraph{Why sign matters.}
+On a semiprime with both factors larger than $x^{1/4}$, $A_{F_1}=1$. On a triple with prime exponents close to $0.09,0.09,0.82$, its limiting value is
+\[
+ 1-2(1-4\cdot0.09)^2(1+7\cdot0.09)
+ +(1-4\cdot0.18)^2(1+7\cdot0.18)=-0.158112 .
+\]
+Both signs are therefore present in the algebraic weights. Deciding how much of each occurs at a fixed distance is a separate problem. Bounding each factor count in absolute value discards the cancellations represented by the mixed moment.
+
+\paragraph{Scope of the calculation.}
+The displayed thresholds are reformulations. For example, expanding $Q_1$ by inclusion-exclusion over the prime conditions would give $Q_1=T/N-1+o(1)$ with $T$ the twin count. Invoking the sign of $T$ in this last formula would lose the independence required for a direct bound. An estimate from the composite correlation itself would need additional information.
+
+\newpage
+\section{What these moments alone can prove}
+The following comparison uses pairs $(u,v)$ of independent labels for odd integers before weighting. They need not differ by two. We retain the aggregate moment formulas \eqref{one}--\eqref{two}, not the support or all arithmetic properties of consecutive odd integers.
+
+\begin{theorem}\label{comparison}
+There are symmetric signed weights on pairs $(u,v)$ in $J^2$, where $J=(x/2+2,x]\cap(2\mathbb Z+1)$, nonnegative except on pairs of primes. With integration against these weights replacing normalized summation, \eqref{one}--\eqref{two} hold for every fixed $F,G$ above. Nevertheless the composite restriction of $Q_1$ tends to $-1.58$, and the analog of $S_{100}$, evaluated at $v$ with $u$ prime, has limit greater than $2.54$.
+\end{theorem}
+
+\paragraph{A bounded perturbation.}
+Use the construction of \cite{B}, with the same small-prime polynomial $H_{\rm tail}$ and the following replacement for $H_{\rm top}$. Take consecutive bands of exponents $(e_i,e_{i-1}]$ with
+\[
+ (e_0,\ldots,e_5)=(1000,500,333,166,83,26)/2000 .
+\]
+Write $m_i$ for the number of prime factors in each band with multiplicity. The rows $(k_1,\ldots,k_5,c_k)$ of \texttt{elmom.raw} specify
+\[
+ H_{\rm top}=10^{-24}\sum_k c_k\prod_{i=1}^5\binom{m_i}{k_i},
+ \qquad H=H_{\rm top}+H_{\rm tail}.
+\]
+The checker \texttt{elmom\_check.py} verifies $0<\sum_i k_i e_{i-1}\le1/2$ for every term. It checks all $14\,427$ nonnegative count vectors with $\sum_i m_i e_i<1$. The top polynomial is at most $3.145$ and at least $0.561$ on every nonzero vector. With no small primes, the number $j$ of unmarked factors above $x^{1/2}$ is zero or one. As in \cite{B}, the extra tests
+\[
+ j/2+\sum_i m_i e_i<1,\qquad j+\sum_i m_i e_{i-1}\ge1,
+ \qquad j+\sum_i m_i\ \text{odd and at least three}
+\]
+force $H_{\rm top}\ge1$. The second test uses that $\log n/L>1999/2000$ for $n\in J$ at large $x$ and the endpoints have denominator $2000$.
+
+Thus $H=0$ on primes. On composites $0.561\le H\le 3.145+14/11$ since some factor is at most $\sqrt x$, and $H\ge1$ if $\Omega$ is odd. Put $c=0.58$, $g(n)=\prod_{q\mid n}(q-1)/(q-2)$ over prime divisors and
+\[
+ \sigma(n)=\frac{2C_2g(n)}{N\log(n-2)},\qquad
+ a(n)=\frac{(-1)^{\Omega(n)}(1+c-cH(n))}{g(n)}.
+\]
+On composites $-1\le a(n)\le1.255$, with $1.255^2<1+c$. On primes reset $a(n)$ to $-(1+c)$, a change of $O(1/x)$.
+
+\newpage
+\paragraph{The product construction.}
+Give $(u,v)$ weight
+\[
+ \sigma(u)\sigma(v)\left(1-\frac{a(u)a(v)}{1+c}\right).
+\]
+The bounds just proved give nonnegativity on pairs of composites. With $u$ prime the factor in parentheses becomes $1+a(v)$, nonnegative on composites and equal to $-c$ on primes. By the prime number theorem the $\sigma$-mass of primes tends to one.
+
+For any fixed $F$ as above we have
+\[
+ \sum_{n\in J}\sigma(n) A_F(n)=c_F+o(1),\qquad
+ \sum_{n\in J}\sigma(n) a(n) A_F(n)=o(1).
+\]
+Indeed the unsigned and signed divisibility estimates in \cite{B} apply separately. For the first, the main term is $P/N$ times the odd sum with $\mu(d)/\ph(d)$ evaluated in Section 3. For the second, the modified degree budget is $1/2$, so $d\le x^\alpha$ and a marked product of size at most $x^{1/2}$ have least common multiple at most $x^{\alpha+1/2}$. The proof there uses only a fixed gap between this exponent and one, with repeated powers handled by the same reciprocal-square estimate. The change at primes costs $O(1/x)$ after summation. Both divisor errors are summable by choosing arbitrary logarithmic savings.
+
+Expanding the product weight proves \eqref{two}. The prime rows and columns give \eqref{one}. The mass on pairs of primes tends to $-c$. Consequently the restriction of the mixed moment with $F=G=F_1$ to composite pairs tends to $1-2-c=-1.58$.
+
+\paragraph{The truncated sum.}
+The formula for the limiting factor densities in \cite{B} gives the limit of the analog of $S_{100}$ as
+\[
+ \sum_{\substack{2\le r\le100\\r\ {\rm even}}}
+ \int_{\Delta_r} W_r(2+c-cH)\dd\nu_r ,
+\]
+in the simplex notation of that paper. Without truncation this is $2+c$ by the cancellation of all selected subsets. For clarity about the endpoint, the marked sizes have sum $b\le1/2$, with equality only on a set of measure zero. The beta identity in \cite{B} works pointwise for $b<1/2$. To interchange its sum and integral, first fix finitely many bands. Each binomial monomial counts a bounded number of selections because every marked size is bounded away from zero. The sum of the integrals of absolute values is therefore finite by the absolute simplex tail bound. Remove the band truncation by bounded convergence as in \cite{B}.
+
+The omitted unmarked signed terms have absolute sum below $10^{-20}$ by \cite{A}. For the remaining coefficient $1+c-cH$ the absolute bound $1.255$ and the absolute tail below $0.03$ from \cite{B} give a limit greater than $2.58-10^{-20}-1.255\cdot0.03>2.54$. This proves Theorem~\ref{comparison}.\hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{A} Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{M} Project Gemini, \emph{The 100-factor error with a moving cutoff}, \texttt{ninthmain.pdf}.
+\bibitem{B} Project Gemini, \emph{How far can direct divisor bounds go?}, \texttt{elbar.pdf}.
+\end{thebibliography}
+\end{document}

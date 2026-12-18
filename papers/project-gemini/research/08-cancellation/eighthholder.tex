@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The exponential rate for H\"older biases\\[3pt]
+\large Testing the ramp against a smoothed copy of its own sign}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Use the simplex, measure and signed ramp of \cite{D},
+\[
+ \Delta_r=\{x_i>0:\sum_i x_i=1\},\qquad
+ \dd\sigma_r=\frac{\dd x_1\cdots\dd x_{r-1}}{r!\prod_i x_i},\qquad
+ W_r(x)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+              \Big(\sum_i\epsilon_i x_i\Big)_+.
+\]
+For $0<\alpha<1$, let $M_\alpha$ be the supremum of the $C^{0,\alpha}$ norms on the sections $x_i=t,\ x_{\ne i}=(1-t)y$, where $0<t<1$ and $y\in\Delta_{r-1}$. Use the supremum of the absolute value plus the H\"older seminorm.
+
+\begin{theorem}
+Let $0<\alpha<1/\log(3/2)-3/2$, and put $\rho_\alpha=\sqrt2/(3/2+\alpha)$. As $r$ tends to infinity through even values,
+\[
+ \boxed{\displaystyle
+ r^{-\alpha}\rho_\alpha^{\,r-2}
+ \ll_\alpha
+ \sup_{M_\alpha(f)\le1}\left|\int_{\Delta_r}W_rf\,\dd\sigma_r\right|
+ \ll_\alpha \rho_\alpha^{\,r-2}.}
+\]
+The lower bound also holds with the supremum restricted to symmetric $f$ of $C^{0,\alpha}$ norm at most one for the $\ell^1$ metric on the whole simplex.
+\end{theorem}
+The upper bound is Theorem 2 of \cite{D}. For the lower bound we estimate how the ramp changes under small perturbations in all coordinates. The resulting test is a function of the normalized factors only. It addresses the optimal exponential rate for the indicated regularity class. No assertion is made that the distribution of prime factors in the twin prime problem realizes the lower bound.
+
+\paragraph{A weighted absolute integral.}
+Write $s(x)=\min_i x_i$ on the positive orthant, $j=r-2$ and
+\[
+ L_r(\alpha)=\int_{\Delta_r} s(x)^\alpha |W_r(x)|\dd\sigma_r.
+\]
+We first prove $L_r(\alpha)\gg_\alpha\rho_\alpha^j$. As in \cite{D}, separate a coordinate $a$ and write $b$ for the other $j+1$ coordinates, $s=\min b_i$, $w=\sum b_i$ and
+\[
+ G_b(a)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+             \Big(a+\sum_i\epsilon_i b_i\Big)_+ .
+\]
+Thus $W_r(a,b)=2G_b(a)$ and $G_b$ is odd, supported on $[-w,w]$.
+
+\newpage
+\section{The minimum as a weight}
+Multiply the homogeneous expression $s(x)^\alpha|W_r(x)|$ by $\sum_i x_i$ and use the exponential radial integral. By symmetry,
+\[
+ \Gamma(2+\alpha)L_r(\alpha)
+ =\frac2{(r-1)!}\int e^{-w}\prod_i\frac{\dd b_i}{b_i}
+  \int_0^\infty e^{-a}\min(a,s)^\alpha|G_b(a)|\dd a.
+\]
+Replacing $\min(a,s)$ by $s$ increases this integral by at most
+\[
+ \frac2{(r-1)!}\int e^{-w}s^{\alpha+1/2}\norm{G_b}_2 \prod_i\frac{\dd b_i}{b_i}
+ \ll_\alpha \rho_{\alpha+1/2}^j.
+\]
+The last estimate follows from Section 3 of \cite{D}. In the bound there for the norm of $G_b$ with $m=0$ use $s^{\alpha+1/2}\le t^{\alpha+1/2}$, where $t$ is the third smallest coordinate. The final gamma integral then has parameter $3/2+\alpha+1/2$. This argument for the norm allows any fixed nonnegative power of $t$.
+
+The modified expression is at least
+\[
+ \frac1{j!}\int_0^\infty L^j e^{-(2+\alpha)L}
+      \E[e^{-2w}\norm{g}_1]\dd L,
+ \qquad g(y)=s^{-1}G_b(sy),
+\]
+where the minimum is $s=e^{-L}$ and the $j$ other coordinates are $s e^{U_i}$ with independent $U_i$ uniform on $[0,L]$. Indeed mark the minimum and restrict the remaining coordinates to $[s,1]$, as in Section 4 of \cite{D}.
+
+Choose numbers
+\[
+ \frac1{\log2}<a_0<a_1<3/2+\alpha<a_2<a_3<\frac1{\log(3/2)}.
+\]
+The fourth moment argument of Sections 4--6 of \cite{D} gives
+$\E[e^{-2w}\norm{g}_1]\gg_\alpha 2^{j/2} e^{L/2}$ uniformly when $j/L\in[a_1,a_2]$. For clarity, in the two count bounds use $a_0$ in place of $1.46$ for the suffix and $a_3$ in place of $2$ for the prefix. The binomial bounds hold because the means per unit length are in $[a_1,a_2]$. The two geometric series for the resonances converge because $a_0\log 2>1$ and $a_3\log(3/2)<1$. There is no other change. Integrating over $j/a_2\le L\le j/a_1$ captures a proportion tending to one of the gamma integral with shape $j+1$ and rate $3/2+\alpha$. The loss $O_\alpha(\rho_{\alpha+1/2}^j)$ is exponentially smaller. This proves the claimed bound on $L_r(\alpha)$.
+
+\newpage
+\section{Perturbing the factors}
+Fix $0<\delta\le1$ and $z\in[0,1]^r$. We claim
+\begin{equation}\label{error}
+ \int_{\Delta_r}s(x)^\alpha
+    |W_r(x+\delta s(x) z)-W_r(x)|\dd\sigma_r
+       \ll_\alpha r\delta\,\rho_\alpha^j.
+\end{equation}
+The point is the factor $\delta$ on the scale of the minimum. One can average over all permutations of $z$ without changing the integral, making the integrand symmetric. In the radial integral multiply by $\sum_i x_i\ind_{x_i>s(x)}$ in place of $\sum_i x_i$. Away from ties this retains at least the fraction $1-1/r$. Mark a coordinate $a$ in this sum, so that $a>s=\min b_i$ and the perturbation scale does not depend on $a$. Write $h_0,h_1,\ldots,h_{r-1}$ for the ordered shifts after permutation, each in $[0,\delta s]$, and $b'=b+(h_1,\ldots,h_{r-1})$. Cauchy--Schwarz against $e^{-a}$ on $a>s$ reduces \eqref{error} to
+\begin{equation}\label{normdiff}
+ \frac1{(r-1)!}\int e^{-w}s^\alpha
+  \norm{G_{b'}(\cdot+h_0)-G_b}_2\prod_i\frac{\dd b_i}{b_i}
+   \ll_\alpha r\delta\,\rho_\alpha^j .
+\end{equation}
+It suffices to show the estimate for each fixed assignment of the ratios $h_i/s$.
+
+Telescope the Fourier product
+\[
+ -\frac{e^{ih_0\xi}}{\xi^2}\prod_{i=1}^{r-1}2i\sin((b_i+h_i)\xi)
+\]
+against its unshifted version, changing one factor at a time. The change in the selected factor has modulus at most $2\delta s|\xi|$. Thus it suffices to estimate each resulting norm in \eqref{normdiff} with $r\delta$ replaced by $\delta$ on the right. Mark the first three coordinates in increasing order $s<u<t$, leaving $n=r-4$ unordered coordinates $\ge t$. This gives the factor $1/n!$ after summation over the possible labels. Bound all sine factors from the marked three by $2$ and keep just one of those unaffected by the telescoping difference at its better bound $2\min(1,2t|\xi|)$. This is possible even when the difference is in one of the three.
+
+Conditionally on $s,u,t$ the shifts are fixed, so the unmarked coordinates separate. For any $0\le h\le t$,
+\[
+ \int_t^\infty 4\sin^2((v+h)\xi)e^{-v}\frac{\dd v}v\le2(\ell(t)+C),
+ \qquad \ell(t)=\max(0,\log(1/t)).
+\]
+Indeed the cosine term in $4\sin^2=2-2\cos$ is nonnegative up to $v|\xi|=1/4$, and its integral beyond that point is bounded by integration by parts. The same upper bound holds when the sine square is replaced by $1$, as needed for an unmarked factor where the difference was taken.
+
+\newpage
+The ordinary mass of each unmarked coordinate is at most $\ell(t)+C$. Cauchy--Schwarz in these $n$ variables and Plancherel therefore give the factor $(\sqrt2(\ell(t)+C))^n$, times
+\[
+ \ll \delta s\left(\int_{\mathbb R}
+       \min(1,2t|\xi|)^2\frac{\dd\xi}{\xi^2}\right)^{1/2}
+ \ll\delta s\sqrt t .
+\]
+The mass for $s,u$ contributes
+$\int_{0<s<u<t}s^{1+\alpha}\dd s\dd u/(su)\ll_\alpha t^{1+\alpha}$.
+The remaining integral is
+\[
+ \ll_\alpha\frac{\delta\,2^{n/2}}{n!}
+ \int_0^\infty t^{3/2+\alpha}(\ell(t)+C)^n e^{-t}\frac{\dd t}t
+ \ll_\alpha\delta \rho_\alpha^j.
+\]
+This proves \eqref{normdiff} after summing the $r$ differences. In using the factor $1/n!$ above, the estimate for the inner integral is uniform over all choices of labels for the three smallest coordinates. It does not require the shifted product to be symmetric.
+
+\section{A test with controlled H\"older norm}
+Take $Z$ uniform on $[0,1]^r$ and put
+\[
+ f_\delta(x)=s(x)^\alpha
+   \E\operatorname{sgn}W_r(x+\delta s(x) Z).
+\]
+This function is symmetric. For real $v,w$, $v\operatorname{sgn}w\ge |v|-2|v-w|$. Thus
+\[
+ \int W_r f_\delta\dd\sigma_r
+ \ge L_r(\alpha)-O_\alpha(r\delta\,\rho_\alpha^j)
+ \gg_\alpha \rho_\alpha^j
+\]
+on taking $\delta=c_\alpha/r$ with a sufficiently small fixed $c_\alpha>0$.
+
+To estimate its norm take $x,y$ at distance $d=\norm{x-y}_1$ with $s=s(x)\le s(y)$. The variation of the prefactor is at most $d^\alpha$. The variation of the expectation is bounded by
+\[
+ O\left(\min\{1,\,d/(\delta s)+rd/s\}\right).
+\]
+Indeed translate the uniform cube while keeping the side length $\delta s$ fixed. The fraction lost is at most $\sum_i |x_i-y_i|/(\delta s)$. Enlarging its side length next costs at most $1-(s/s(y))^r\le rd/s$. Multiply the resulting bound by $s^\alpha$, using $\min(1,z)\le z^\alpha$ for $z\ge0$. It follows that the full H\"older norm is $O_\alpha(r^\alpha)$, and so is $M_\alpha$ since each section has speed two in the $\ell^1$ metric. Normalization proves the theorem.
+
+\begin{thebibliography}{9}\small
+\bibitem{D}\emph{Sharp absolute decay and faster signed decay}, companion draft, \texttt{eighthdecay.pdf}.
+\end{thebibliography}
+\end{document}

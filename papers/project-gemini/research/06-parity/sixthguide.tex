@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={The 100-factor test and the parity barrier}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The numerical certificates check finite calculations. The analytic arguments await peer review.}
+\titleline{1}{How close is the 100-factor test?}
+The new upper bound for $S_{100}$ is \textbf{2.008882}, down from $2.01073$. It holds at every sufficiently large scale. We have not reached $1.989$ on an unbounded sequence. The smaller error means that even $1.9911$ on such a sequence would prove infinitely many twin primes.
+
+\head{The sum and its error}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$. Among primes $p\in I$, let $T$ count those with $n=p+2$ prime. Its predicted size to leading order is $N=2C_2P/L$, where $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}}W(n).
+\]
+Here $\mu$ is the M\"obius function, $\omega$ counts distinct prime factors, and $a_+=\max(a,0)$. For $n=qr$ with primes $q<r$ the weight is $2\log q/L$. Some other weights are negative.
+
+\boxline{\centering The main draft gives, for each fixed even $K\ge100$,\par\smallskip
+$\displaystyle\limsup_{x\to\infty}|T/N+S_K-2|\le3.206952(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.$\par\smallskip
+At $K=100$ the right side is below $0.008881092$. This argument uses no extra conjecture about the distribution of primes.}
+
+\head{What changed in the proof}
+\sk The earlier expansion gives $2N+o(N)$ for the total weight. A prime successor contributes nearly one. Squarefree odd factor counts above one cancel. After removing repeated factors, the error comes from the even counts starting at 102.
+
+The weight becomes a signed sum of translates when we use the logarithms of the prime factors as coordinates. Successive deletions of coordinates leave a union of intervals where that sum can be nonzero. We now track \emph{position} inside these intervals on both sides of Cauchy--Schwarz, weighting one side by $(1+|u|)^{-2}$ and the other by its reciprocal. On the first side a positive definite kernel controls overlaps. On the second, integration by parts bounds the cross term in a squared difference. A second integration by parts and a count of the losses at each step let us follow 90 deletions at the first omitted factor count. Integer and rational calculations bound the resulting integrals.
+
+\head{Why the last step is different}
+Writing $t^*=\limsup T/N$, the new estimate gives
+\[
+ 2-t^*-0.008882\ \le\ \liminf S_{100}\ \le\ 2-t^*+0.008882 .
+\]
+The target would force $t^*\ge0.002118$. Conversely $t^*>0.019882$ would force the target. Even zero truncation error would still leave the possibility $t^*=0$.
+\newpage
+\where{The fixed shift in this sign test is essential. The average does not establish a lower bound at shift two.}
+\titleline{2}{A sign test for the missing proportion}
+The next approach uses a complex weight to distinguish a pair of primes from a prime paired with a product of two primes. A positive proportion of the latter can be detected by the sieve. If the former are scarce, an explicit correlation must be negative.
+
+\head{A stronger estimate with two possible outcomes}
+For $\delta=2$ or $-2$, let $B_\delta$ count primes $p\in I$ for which $p+\delta=qr$ with primes $x^{1/10}\le q<r$. Give each such pair weight $1/2$ if $q<x^{1/3}$ and weight $1$ otherwise. We obtain
+\[
+ T+B_\delta\ge (0.905598-o(1))N .
+\]
+\sk A lower sieve gives $1.7163$ before subtracting a term from products of three primes. In the upper sieve for that term, keep the exponent $u$ of the middle prime. Applying \href{https://arxiv.org/abs/2505.00653v2}{Pascadi, Proposition 4.4} gives level $\min(1-u,(2+3u)/5)$ in the limit. Integrating its reciprocal against the factor sizes gives an upper cost below $0.810702$. This is a bound on a sum of counts. All of it could in principle come from $B_\delta$.
+
+\head{A fixed shift and a short average}
+For $s>0$ small take $b=10^{-12}$, $c_s=(1+0.9\mathrm i/(bs))e^{-2\mathrm i s}$. Define $f_s$ multiplicatively by $f_s(q)=b e^{\mathrm i s}\min(10,s\log q)$ on odd primes. It is zero on even numbers and on prime powers of exponent at least two. Define
+\begin{align*}
+ D'_2(s)&=\frac1{2C_2 b^2s}\Re\left(c_s\sum_{n\ge2}\frac{f_s(n)f_s(n+2)}{n^{1+s}}\right),\\
+ D_\beta(s)&=\frac1{2b^2s}\Re\left(c_s\sum_{n\ge2}\frac{f_s(n)}{n^{1+s}}
+ \frac2{n^\beta}\sum_{n<m\le n+n^\beta}f_s(m)\right),\qquad \beta=3/5 .
+\end{align*}
+\boxline{\centering
+$\displaystyle\limsup_{s\downarrow0}D'_2(s)\le1.324\,t^*-0.293267,\qquad
+\liminf_{s\downarrow0}D_\beta(s)>0.0995.$}
+\sk The real multiplier is $1$ for two primes. It is negative for pairs with three to $2+1/s$ prime factors in total. Larger counts cost $o(1)$ by geometric decay. In the fixed shift, integrate the sieve lower bound for the three-factor contribution over scales. In the average, use the short-interval prime number theorem and bounds for the remaining products.
+
+\head{What would suffice}
+Even $\limsup_{s\downarrow0}(D'_2-D_\beta)\ge-0.36644$ would give $t^*>0.019884$ and hence $\liminf S_{100}<1.989$. A nonnegative upper limit for $D'_2$ alone would give $t^*>0.2215$. Both estimates remain open. The factor $1/s$ in the normalization makes an unscaled correlation estimate inadequate.
+\newpage
+\where{The page ranges refer to the combined report. The comparison hypothesis is stated in the included earlier draft.}
+\titleline{3}{How fast do the signed sums decay?}
+This approach uses a prime comparison drawn from \Hughes, Theorem 36, as an explicit input. Take $z=\exp(L/(\log L)^4)$ and $t=\sum_{2<q\le z}1/(q-1)$ over primes. Write $\xi_i=(i-t)/\sqrt t$. Each $b_i$ is an explicit linear combination of sums
+\[
+ \sum_{\substack{p\in I,\ p\ {\rm prime}\\d\mid p+2}}(-1)^{\Omega(p+2)}
+\]
+where $\Omega$ counts prime factors with multiplicity. We take $\theta=0$ in the articles. The moduli $d$ are squarefree and below $\sqrt x$. The indices $i$ record polynomial degrees. The normalization gives
+\[
+ \frac1{\sqrt t}\sum_{|\xi_i|\le4\sqrt{\log t}} b_i=2-2T/N+o(1).
+\]
+\head{Sampling on just one side}
+For any unbounded sequence $\mathcal X$, let $d_m$ be the limit superior of $|b_{\lfloor t-\sqrt{20mt}\rfloor}|$ as $x\to\infty$ through $\mathcal X$, for each fixed positive integer $m$.
+\boxline{\textbf{Derived with the comparison input.} For each $\varepsilon>0$ the displayed window satisfies
+$|b_i|\ll_\varepsilon e^{-(2/5-\varepsilon)\xi_i^2}$. Hence $\limsup_m d_m^{1/m}\le e^{-8}$.\par\smallskip
+\textbf{Open sufficient estimate.} If $\limsup_m d_m^{1/m}<e^{-40/3}$, then $T/N\to1$ on $\mathcal X$. This would give $\limsup_{\mathcal X} S_{100}\le1.008882$.}
+
+\sk Removing terms with many occupied prime ranges leaves less harmonic mass available in the generating polynomial. A contour shift gives Gaussian decay. The limiting function $B(u)$ at distance $u$ is even, and its integral is $2-2\lim T/N$ on every convergent subsequence. After multiplying $B(\sqrt z)$ by a suitable exponential, its growth is slow enough that polynomial approximation recovers it from samples at $z=20m$. The open rate would force $B$ to vanish.
+
+\textbf{Both endpoints occur in models.} Two fixed sets of integers of prime density pass the stated comparison, and every member $a$ has $a+2$ composite. One realizes $e^{-8}$ and one realizes $e^{-40/3}$. Even equality in the open test would therefore be compatible with zero prime successors under that comparison alone.
+
+\head{Where to find the proofs}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\toprule
+\textbf{Article}&\textbf{Pages}&\textbf{Article}&\textbf{Pages}\\
+\midrule
+Truncation error&4--11&Interpolation from few degrees&36--40\\
+Overlap of signed intervals&12--15&Semiprime upper bound&41--44\\
+Position in the Fourier integral&16--18&Conditional error under $2.2\cdot10^{-12}$&45--50\\
+Sign test and lower sieve&19--26&Gaussian bound and sampling&51--55\\
+Signed sums and their norm&27--35&Examples at both endpoints&56--60\\
+\bottomrule
+\end{tabular*}
+\end{document}
+

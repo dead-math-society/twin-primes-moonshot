@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{155F64}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\Omega}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\rap}{O_{\rm rap}(1)}
+\title{\color{navy}Counting prime factors of $p+2$\\[3pt]\large Different list lengths, concentration of omissions and a sieve bound}
+\author{Research supplement to the fixed-factor estimates}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Let $L=\log x$, $y=\log L$, $C_2=\prod_{p>2}(1-(p-1)^{-2})$, and $j=k-1$. Throughout, $p$ denotes a prime, and $\OO$ counts prime factors with multiplicity. Write
+\[
+ N_k=\#\{x<p\le 2x:\OO(p+2)=k\},\qquad
+ H_k=\frac{2C_2x}{L^2}\frac{y^j}{j!}.
+\]
+For $u=(u_1,\ldots,u_j)\in[0,1]^j$ define the success region $\mathcal S$ by the existence of $0<t<1/2$ such that
+\begin{equation}\label{pass}
+ \sum_{i:\,u_i\le t}(1-t-u_i)>7+2t-\min(t,1-2t).
+\end{equation}
+The same region results from requiring $u_i<t$ inside the sum, by moving $t$ slightly to the right. Let $b_j$ be the volume of its complement. Let $N_k^*$ count the primes of $N_k$ whose $j$ smallest prime factors $\ell_i$ of $p+2$ satisfy $(\log\log\ell_i/y)_{i=1}^j\in\mathcal S$.
+\begin{theorem}\label{fixed}
+Subject to the determinant argument in \cite{G,H} with the modifications below, for each fixed $k\ge9$,
+\[
+ \frac{N_k^*}{H_k}\longrightarrow 1-b_j,\qquad
+ 1-b_j\le\liminf\frac{N_k}{H_k}\le\limsup\frac{N_k}{H_k}\le1+\tfrac52 b_j .
+\]
+For $k=9$ the predicted count $H_9\beta^8$ holds asymptotically with the restriction $ (p+2)/P^+(p+2)\le\exp(L^\beta)$ for every $0<\beta<1/17$, where $P^+$ denotes the largest prime factor.
+\end{theorem}
+The table gives outward bounds from a finite partition as explained in Section~\ref{cert}. This is a proposed improvement of \cite{C}, dependent on the preprint and the integer transfer in \cite{G}. The upper sieve in Section~\ref{sieve} uses only established sieve inputs.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & Prior lower bound in \cite{C} & New lower bound & New upper bound\\\midrule
+25 & 0.00124 & 0.01231 & 3.46921\\
+48 & 0.25708 & 0.66839 & 1.82901\\
+64 & 0.72767 & 0.96667 & 1.08332\\
+80 & 0.95560 & 0.99881 & 1.00297\\
+100 & 0.99825 & 0.99999370 & 1.00001574\\
+120 & 0.9999709 & 0.9999999861 & 1.0000000346\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left side of \eqref{pass} is at most the number of selected primes. Thus the argument still needs at least eight small prime factors. At $k=9$ the lower constant rises from $19^{-8}$ to $1/980179200$, a factor of about $17.3$. Even the improved constant is very small.
+
+\newpage
+
+\section{A comparison sensitive to all the selected sizes}
+Use the notation of \cite{G}. Fix $K\ge8$, $l\ge1$. Take bands $\calP_i$ with $w_i<\log p\le 2w_i$, $w_1\ge y^2$, $w_{i+1}\ge16w_i$. Put
+\[
+ t_i=\log(2w_i)/y,\qquad t=t_K,\qquad m(t)=\min(t,1-2t).
+\]
+Assume $t\le 1/2-\delta$, and
+\begin{equation}\label{gap}
+ K(1-t)-\sum_{i=1}^K t_i\ \ge\ 7+2t-m(t)+\delta
+\end{equation}
+for some fixed $\delta>0$. Let $\calA$ comprise products of one prime per band, and $\Lambda_w(n)=\prod_{p\le w}\ind_{p\nmid n}(1-1/p)^{-1}$.
+\begin{lemma}
+Under the inputs of Theorem~\ref{fixed}, for $w=L^B$ with sufficiently large fixed $B$, and some $\eta>0$ depending only on $K,l,\delta$, we have
+\[
+ \left|\sum_{x<n\le2x}(\Lambda(n)-\Lambda_w(n))
+   \sum_{ah=n+2,\ a\in\calA}\gamma(h)\right|\ll xL^{-1-\eta}
+ \qquad (|\gamma(h)|\le\ind_{\OO(h)=l}).
+\]
+\end{lemma}
+\begin{proof}
+Take $\eps,\kappa>0$ small in terms of $K,l,\delta$ with $\kappa<\delta/4$, $Z=\exp(L^{1-\kappa})$ and $f=\exp(y^2)$. The Type I reduction and major-arc calculation of \cite{G} apply with upper exponent $1/2-\delta$ as in \cite{C}. In particular $f$ dominates all fixed powers of $L$. Keep the same rough coefficients $\alpha_m,\beta_k$, satisfying
+\[
+ \sum_{m\sim M}|\alpha_m|^2\ll ML^{-1+\kappa},\qquad
+ \sum_{k\sim N}|\beta_k|^2\ll NL^{1+\kappa},\qquad
+ |\alpha_m\beta_k|\le 2L.
+\]
+Here $X=MN\asymp x$, $M,N\ge x^{1/6}$ and the Mellin frequency is at most $L^{300}$. Our goal for each dyadic $Y$ is a bound for
+\[
+ Q_Y=V^{-2}\sum_h\left|\sum_{a\in\calA}\psi_0(a/Y)
+                   \sum_{mk+2=ah}\alpha_m\beta_k\right|^2
+\]
+with $\psi_0$ the smooth partition function supported on $[1,4]$, $V_i=\sum_{p\in\calP_i}1/p\asymp1$, $V=\prod V_i$.
+
+\paragraph{List lengths.}
+Use $R=\lceil L^r\rceil$, $r=1-t-\eps$, and pad with $J_i=\lfloor L^{v_i}\rfloor$ primes in band $i$, where $v_i=1-t-t_i-2\eps$. Set
+\[
+ P=\prod_i (J_i+1),\qquad C_*^2=\prod_i(J_i+1)! V_i^{-J_i-1}.
+\]
+Thus $P$ replaces $(J+1)^K$ throughout. In the padded matrix, the list $G$ has $J_i+1$ distinct primes in band $i$. An edge exchanges one prime in each band, with the two products $a,b$ of exchanged primes both in $[Y,4Y]$. The common primes have product $D$ in a dyadic range $[d_0,2d_0)$. The scalar normalization is $1/(VP)$ since the two lists admit $\prod_i J_i!$ compatible orderings of their common parts. In recovering the original form, $C_*^2/(VP)=V^{-2}\prod_i J_i! V_i^{-J_i}$, exactly the normalization for independent padding draws.
+
+Call a list regular if each unit interval of integer endpoints in $\log p$ contains at most
+\[
+ C\big((J_K+1)/w_K+y^2\big)
+\]
+primes of its last band. For independent draws with probabilities $1/(pV_K)$ the mass of each such interval is $O(1/w_K)$ by the prime upper bound. The binomial bound $\Pr(X\ge a)\le(e\mathbb E X/a)^a$ for $a\ge\mathbb E X$ gives failure probability $\rap$ for large absolute $C$, even after adding one prescribed prime. Here $\rap$ means $O_A(L^{-A})$ for every fixed $A$. There are $O(L)$ intervals. Hence restricting both lists to regular ones in the pairing costs $XY\rap$, by the absolute bounds for the two original forms in \cite{G}, summed with the padding probabilities. The probability of coincidences is $O_K((1+\max_i J_i)^2/f)$.
+
+\paragraph{The model norm.}
+In the proof of \cite[Theorem 24]{H} restrict the lists to this regular set by diagonal projection. We detail the changes in the compressed norm, which are needed because merely substituting a common $J$ in the theorem gives a weaker estimate. The starting vectors have total squared norm at most one after normalization by $C_*$. There are at most $KR$ nonconstant tensor coordinates after $R$ steps. The goodness tests use at most $P=L^{O_K(1)}$ omission products. Since $\log P=o(w_1)$ and $2\sum_{i<h} w_i\le2w_h/15$, the same exceptional-set estimates apply.
+
+If all exchanged coordinates are constant, ordering the lists as above reduces to the last-slot matrix with the same fixed shared entries as in \cite[Lemma 26]{H}. Compression to regular lists does not increase this norm. The bound is $O(L^{t-100})+\rap$ for arc parameter $100$. For any term with at least one exchanged nonconstant coordinate, use the weighted Schur test of \cite[\S5]{H}. On either side the omission is uniform among the $P$ choices. The newly introduced constant labels have masses $1/((p+1)V_i)$, and nonconstant labels are chosen from at most $KR$ coordinates with mass $1/V_i$. The comparison term has bound $\rap$ on the nonconstant side, by the line restriction in the reduced lattice, and polynomial bound on the other side.
+
+For the exact determinant term the side selecting at least one nonconstant label has sum $O_K(R/P)+\rap$. Indeed choosing the nonconstant label in the highest such band leaves at most one omission and one tuple of remaining nonconstant choices by the second goodness test, apart from exceptional constant labels of mass $O(f^{-1/4})$ per choice. The polynomial losses $(KR)^K$ here are harmless. Fixing the labels leaves boundedly many neighbouring primitive positions by the determinant and strip constraints. This is the same count as in \cite{H}.
+
+On a side selecting only constant labels the sum is at most
+\begin{equation}\label{gain}
+ \ll_K w_K^{-1}\big(w_K^{-1}+y^2/(J_K+1)\big)
+ \le L^{-t-m(t)+2\eps+o(1)}.
+\end{equation}
+Indeed after fixing the lower bands, the requirement on the exchanged product confines its last label to an interval of logarithmic length $\log4$. For the new product the harmonic mass is $O(1/w_K)$. For the omitted product the fraction of choices is $O(w_K^{-1}+y^2/(J_K+1))$ by regularity. These restrictions concern independent label choices before any other edge conditions. This proves \eqref{gain}.
+
+Thus, putting $d=\sum_i v_i-r$, the exact term has norm
+\[
+ \ll_K L^{-d}+L^{-(d+t+m(t)-2\eps)/2+o(1)}+\rap .
+\]
+In fact \eqref{gap} gives $d\ge6+3t-m(t)+\delta-(2K-1)\eps$. Both exponents of saving exceed $3+2t+2\kappa+5\eta$ if $\eps,\kappa,\eta$ are sufficiently small. This proves the desired moment root estimate by the compression argument of \cite{H}.
+
+\paragraph{Passage to integer points.}
+The changes of parameters in the transfer in \cite{G} satisfy
+\[
+ \sum_i (J_i+1)(L^{t_i}+\log L)\ll_K L^{1-t-2\eps}=o(R),\qquad
+ R(L^t+\log L)=o(L).
+\]
+In the first inequality use $L^{t_i}\ge2y^2$. These control $\log(d_0Y)$ and the factorial normalizations. To count possible paths, fix the common slope mesh of \cite{G}, with $O(Rd_0Y)$ points. At each step there are $P$ omissions, at most $\exp(O_K(L^t))$ inserted tuples, $O(Y)$ determinant quotients and boundedly many positions per determinant by primitivity in the enlarged strip. Including the starting lists, this gives $\exp(o(L))$ paths. The product of distinct primes along a path also has logarithm $o(L)$. Regularity is independent of the real root parameters, so it introduces no boundary planes in the completion count. The completion errors are power saving as in \cite{G}, which suffices since $R\log L=o(L)$.
+
+The state count per slope interval has logarithm $O(\log(d_0Y)+\sum_i (J_i+1)\log L)=o(R)$. With $b_{d_0}=C_*^2\sum_{d_0Y/2\le G\le16d_0Y}1/G$ over lists, $\sum b_{d_0}\ll1$ by normalization. The energy bound $\|F_0\|_*^2\ll d_0YX L^{2\kappa} b_{d_0}$ follows from the two rough coefficient norms above. Consequently the trace interpolation of \cite{G} costs at most $L^{2\kappa+o(1)}$ in total after dividing each block by $d_0$ and summing, since $\sum b_{d_0}^{1-1/(2R)}\ll L^{1/(2R)}$. Including the major arcs $Q_Y^{\rm maj}\ll XY L^{-10}$ gives
+\[
+ Q_Y\ll XY L^{-3-2t-4\eta}.
+\]
+There are $O_l((X/Y)L^{-1}y^{l-1})$ choices for the cofactor $h$, by removing its largest prime factor. Cauchy in $h$ now gives $O(X L^{-2-t-2\eta} y^{(l-1)/2})$ per block. The $O_K(L^t)$ scales $Y$, $O(L)$ dyadic pairs and $O(y)$ Mellin mass finish the proof.
+\end{proof}
+
+\section{An upper bound averaged over arbitrary small multipliers}\label{sieve}
+Here is a separate application of the well-factorable sieve. Write $E_n=\pi(2x;n,-2)-\pi(x;n,-2)-(\pi(2x)-\pi(x))/\varphi(n)$ for odd $n$.
+\begin{lemma}\label{twist}
+Suppose $\tau=4/7-\epsilon$ for a fixed small $\epsilon>0$, $M\le x^{\tau/2}$ and $\lambda$ is well-factorable of level $D=x^\tau/M$ in the sense of \cite[Theorem 2.2]{L}. For arbitrary $|c_m|\le1$,
+\[
+ \sum_{\substack{m\le M,\ d\le D\\ md\ {\rm odd}}}c_m\lambda_d E_{md}
+ \ll_{A,\epsilon} xL^{-A}
+\]
+for every fixed $A>0$. The same result holds on additionally restricting to squarefree $d$.
+\end{lemma}
+\begin{proof}
+Twist both inputs by the completely multiplicative function $z^{\OO(n)}\ind_{2\nmid n}$ with $|z|=1/2$. Their convolution is well-factorable of level $x^\tau$. Indeed, for every $AB=x^\tau$, $A\ge B$, factor $\lambda$ at levels $A/M,B$ before twisting. Convolve the twisted larger-slot factor of level $A/M$ with the twisted multiplier. Each resulting coefficient is bounded by $\tau_2(n)2^{-\OO(n)}\le1$, where $\tau_2$ is the divisor function. Bombieri--Friedlander--Iwaniec \cite[Theorem 2.2]{L} applies uniformly. Fourier inversion on the circle $|z|=1/2$ retrieves the part $\OO(md)\le C y$ at cost $O(2^{Cy})$, a fixed power of $L$. For the rest, Brun--Titchmarsh and the Euler product give
+\[
+ \ll\frac{x}{L}(3/2)^{-Cy}
+ \sum_{n\le x^\tau}\frac{\tau_2(n)(3/2)^{\OO(n)}}{\varphi(n)}
+ \ll\frac{x}{L}(3/2)^{-Cy}L^3,
+\]
+since the local series has first-order term $3/p$ and converges even at $2$. Take $C$ large in terms of $A$. The proof also works after multiplying $\lambda$ by any completely multiplicative function of modulus at most one.
+
+For the last assertion insert $\mu^2(d)=\sum_{h^2\mid d}\mu(h)$. For squarefree $h\le L^B$ the divisibility test is a mixture of completely multiplicative phases of total variation at most $3^{\OO(h)}$, using the complements of valuations 0 and 1 at each prime. Fourier inversion in each valuation gives these phases. The cost summed over $h$ is polynomial in $L$. For larger $h$ use Brun--Titchmarsh directly and $\varphi(ab)\ge\varphi(a)\varphi(b)$ to get
+\[
+ \ll xL\sum_{h>L^B}1/\varphi(h^2)\ll xL^{1-B/2}.
+\]
+Take $B>2A+4$ and sufficiently large savings for the small $h$.
+\end{proof}
+
+\begin{lemma}\label{upper}
+Let $\mathcal M$ be any subset of the odd integers $m\le M=x^{o(1)}$ with $\OO(m)=j$ fixed and no prime divisor below $\exp(y^2)$. Then
+\[
+ \sum_{m\in\mathcal M}\#\{x<p\le 2x:(p+2)/m\text{ is prime}\}
+ \ \le\ \frac72\frac{2C_2x}{L^2}\sum_{m\in\mathcal M}1/m+o_j(H_{j+1}).
+\]
+\end{lemma}
+\begin{proof}
+Apply Iwaniec's well-factorable linear sieve in \cite[Theorem 2.10]{L} to the multiset of $(p+2)/m$ with $m\in\mathcal M$ and $m\mid p+2$. Use level $D=x^\tau/M$ and sieve by odd primes below $z=D^{1/2}$. The prime values counted here exceed $z$ for large $x$. Use model mass $W=(\pi(2x)-\pi(x))\sum_{m\in\mathcal M}1/\varphi(m)$ and density $1/\varphi(d)$ at odd squarefree $d$. For $d$ composed of sieve primes the remainder is
+\[
+ \sum_{m\in\mathcal M} E_{md}
+ +(\pi(2x)-\pi(x))\sum_{m\in\mathcal M}
+ \left(\frac1{\varphi(md)}-\frac1{\varphi(m)\varphi(d)}\right).
+\]
+The first part against each well-factorable sequence has arbitrary log savings by Lemma~\ref{twist}. Restricting the sequence to numbers supported on the sieve primes preserves factorizations by complete multiplicativity. If needed the actual multiset size differs from $W$ by $O_A(xL^{-A})$ by Bombieri--Vinogradov. The second part summed absolutely over $d$ costs $O_j(W L e^{-y^2})$, since the difference vanishes for $(m,d)=1$ and
+$\sum_{d\le D,\ q\mid d}1/\varphi(d)\ll L/(q-1)$ for primes $q\mid m$.
+
+The linear sieve function at $s=2$ is $e^{\gamma_{\rm E}}$ for the upper bound, and the product is asymptotic to $2C_2 e^{-\gamma_{\rm E}}/\log z$. Thus the upper coefficient is $2/\tau$ up to the arbitrarily small sieve approximation loss and $o(1)$, since $\varphi(m)\sim m$ uniformly. First let $x$ grow, then let the sieve approximation loss and $\epsilon$ tend to zero. Use $\sum_{m\in\mathcal M}1/m\ll_j y^j$ to absorb all losses.
+\end{proof}
+
+\section{From bins to the limiting count}
+Write $p+2=mq$, where $q=P^+(p+2)$. Use the bins $2^h y^2<\log\ell\le 2^{h+1}y^2$ starting at $h=0$ and stopping at upper endpoint $L/y$. Retain products of $j$ primes from bins whose indices differ pairwise by at least four, so $m=x^{o(1)}$ and $q>x^{2/3}$ for large $x$. The discarded products have reciprocal mass $O_j(y^{j-1}\log y)$ by Mertens' theorem, since the ends have mass $O(\log y)$ and a close pair has mass $O(y)$. For odd $m$ that can arise, $3x/m\ge x^{1/k}$. The two-dimensional upper sieve on $q,mq-2$ gives $O_k(x/(mL^2))$ pairs, as the local extra factor $\prod_{p\mid m,\,p>2}(p-1)/(p-2)$ is bounded in terms of $k$. Thus the discarded count is $o(H_k)$, as in \cite{C}.
+
+Under the reciprocal weights divided by $y^j/j!$, the sorted coordinates $\log\log\ell_i/y$ converge in law to sorted independent uniforms by Mertens' theorem. The success test is symmetric. For fixed selected indices its margin decreases as $t$ increases. Hence it suffices to test at the finitely many coordinates in $(0,1/2)$, ignoring the measure-zero boundary. The boundary is contained in finitely many hyperplanes on each ordering chamber. Replacing coordinates by bin upper endpoints costs at most $(\log2)/y$ each.
+
+First restrict to patterns satisfying \eqref{gap} with $t\le 1/2-\delta$ for some initial $K$ bins in size order, choosing the first such $K$. Here and below a pattern lists the occupied bins only. The count for each such pattern follows from Lemma 2 with $l=k-K$ and cofactor consisting of one prime from each remaining bin and a prime $q>x^{2/3}$. This description is unique. There are $O_j(y^j)$ patterns and the total comparison error is $O_j(xy^jL^{-1-\eta})$ before removing the prime log weight. Take a common sufficiently large $B$ and the minimum $\eta$ over the finitely many $K$. Higher prime powers of $n$ contribute $O(\sqrt x L^2)$ in total by uniqueness. For each retained $m$,
+\[
+ \sum_{q\ {\rm prime}:\ x<mq-2\le2x}\Lambda_w(mq-2)
+ =(2C_2+o(1))\frac{x}{mL}.
+\]
+Indeed all prime factors of $m$ exceed $w$. Sieve $q$ against $mq\equiv2\bmod p$ for $2<p\le w$ by the fundamental lemma at level $x^{1/4}$, using Bombieri--Vinogradov uniformly in the residues. The product of the resulting densities with the model normalization tends to $2C_2$. Dividing by $L+O(1)$ on actual primes gives the claimed mass. Letting $\delta$ tend to zero costs a vanishing boundary volume, controlled by the upper sieve above. Lemma~\ref{upper} applies to the complement, giving $1-b_j+(7/2)b_j$ for the upper bound.
+
+For $K=8$ and all $t_i\le\beta<1/17$ the margin in \eqref{gap} is at least $1-17\beta$. The product condition in the theorem lies between the two conditions $\max_i\log\ell_i\le L^\beta/8$ and $\max_i\log\ell_i\le L^\beta$, both with limiting volume $\beta^8$. This proves the final assertion.
+
+\section{Probability bounds and checks}\label{cert}
+For $j=8$ success requires selecting all eight points. For the sorted points $0<u_1<\cdots<u_8<1$, the best possible threshold is $t=u_8$, and success forces $t<1/3$. The region is exactly $9u_8+\sum_{i=1}^8 u_i<1$. Passing to gaps $v_i=u_i-u_{i-1}$ with $u_0=0$ gives $\sum_{i=1}^8(18-i)v_i<1$. The simplex volume multiplied by $8!$ for the orderings is
+\[
+ 1-b_8=\frac1{10\cdot11\cdots17}=\frac1{980179200}.
+\]
+
+Partition $[0,1]$ into $D=60$ equal bins and round every random coordinate up to the next endpoint. At step $r=1,\ldots,29$ test \eqref{pass} at $t=r/D$. Rounding up can only reduce the left side. Keep the number of assignments in which $n$ labelled coordinates have already been assigned to bins, with sum of bin indices $s$, and all tests to date have failed. Start at $(0,0)$ with weight one. Assigning $h$ new points gives
+\[
+ (n,s)\longmapsto(n+h,s+rh),\qquad
+ \text{weight multiplier }\binom{j-n}h .
+\]
+Keep this update only if $(n+h)(D-r)-s-rh\le 7D+2r-\min(r,D-2r)$. At the last step multiply by $(D-29)^{j-n}$ for the unassigned points, sum and divide by $D^j$. The result bounds $b_j$ from above. The companion script \texttt{coverage3check.py} checks the displayed table by exact integers and fractions.
+
+Finally $2^{-j}\le b_j\le 2^{-j}\exp(8\sqrt j)$. Indeed all points above $1/2$ suffice for failure. Conversely taking $t$ up to $1/2$ forces $\sum_i(1/2-u_i)_+\le8$ on failure. For $s>0$ its probability is at most $e^{8s}(1/2+1/s)^j$ by the exponential moment bound. Take $s=\sqrt j/2$. These are bounds on the limiting volumes, with no assertion of uniform convergence in growing $j$.
+
+\begin{thebibliography}{9}
+\bibitem{G} Companion draft, \emph{Eight small prime factors and a prime cofactor}, especially Lemma 2.
+\bibitem{C} Companion draft, \emph{Explicit bounds at fixed factor counts}, Theorem 1.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}{arXiv:2109.02851v2}, Theorems 2.2 and 2.10.
+\end{thebibliography}
+\end{document}

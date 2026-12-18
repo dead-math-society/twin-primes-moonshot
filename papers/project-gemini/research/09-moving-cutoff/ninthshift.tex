@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Twin primes $\cdot$ A fixed multiplicative test}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\W}{\mathfrak S}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\begin{document}
+{\color{navy}\LARGE\bfseries A fixed multiplicative test at every scale\\[3pt]
+and a second copy on the even integers\par}
+\smallskip
+A logarithmic weight on the prime factors gives an explicit, fixed completely multiplicative function whose normalized correlations approximate prime pair counts at every sufficiently large scale. A second version of the function has exactly the same correlation at shift two and a larger mean on short intervals. We separate the two statements because this increase in the mean can come entirely from other shifts. The single-shift condition for twin primes remains open.
+
+\hd{1. Two tests}
+Write $I=(x/2,x]$, $m=\#(I\cap\mathbb Z)$, $L=\log x$, $P=\#(I\cap\PP)$, $N=2C_2P/L$ and $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes. Put $t=T/N$ where $T$ counts $p\in I$ with $p,p+2$ prime. Let $\epsilon=10^{-10}$. Define the completely multiplicative function $f$ on primes by
+\[
+ f(2)=0,\qquad f(p)=\frac{\epsilon}{(\log p)^4}\quad(p>2).
+\]
+Define $F(n)=f(n)+\ind_{2\mid n} f(n/2)$ with the second summand understood to vanish at odd $n$. This is multiplicative, with $F(2)=1$ and $F(2^k)=0$ for $k\ge2$. For all $h\ge1$ put
+\[
+ G(h)=\prod_{p\mid h,\ p>2}\frac{p-1}{p-2},\qquad \W(h)=2C_2G(h),\qquad
+ R_h(g)=\frac{L^{10}}{m\epsilon^2\W(h)}\sum_{n\in I}g(n)g(n+h).
+\]
+For odd $h$, $\W(h)$ is just a choice of scale. For $H=\lfloor cL\rfloor$ define
+\[
+ D_H(g)=\frac{2}{H^2}\sum_{1\le h<H}(H-h)\W(h)R_h(g).
+\]
+We prove for fixed $c>0$ that
+\[
+ \boxed{\begin{gathered}
+ t-o(1)\le R_2(f)=R_2(F)\le t+10^{-6}+o(1),\\[2pt]
+ \liminf D_H(f)\ge 1-\frac{1}{2c},\qquad
+ \liminf D_H(F)\ge \frac94-\frac{3}{4c}.
+ \end{gathered}}
+\]
+Both tests give $R_h>0.0136$ at $\gg H$ different shifts for every sufficiently large $x$, with $c=0.5069$ for $f$ and $c=0.338$ for $F$. The conclusion for $f$ concerns even shifts. The conclusion for $F$ includes odd shifts, where the second copy supplies all the signal.
+
+\newpage
+\hd{2. What would suffice on a sequence}
+Use the result of \cite{M} in the form
+\[
+ \liminf S_{100}\le 2.00259588-t^*,\qquad t^*=\limsup t .
+\]
+Here $S_{100}$ sums $\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+$ divided by $N$ over squarefree $n=p+2$ with $p\in I$ prime and an even number of prime factors from 2 to 100. We obtain
+\[
+ \boxed{\displaystyle
+ \liminf S_{100}\le 2.00259688-\limsup R_2(f).}
+\]
+In particular $\limsup R_2(f)\ge0.0136$ would imply $\liminf S_{100}\le1.98899688$. Another sufficient condition, using $H=\lfloor L\rfloor$, is
+\[
+ \limsup\big(R_2(f)-D_H(f)\big)\ge-0.4864.
+\]
+This allows a fixed shortfall from the lower bound on the shift average. The normalization in $R_2(f)$ is substantial. The unscaled mean correlation has order at most $L^{-10}$, and cancellation to $o(1)$ alone says nothing about the condition.
+
+\textbf{An auxiliary sign test.}
+Let $\chi$ be the real nonprincipal character modulo 4. For $g=f,F$ and any fixed real $b$ put
+\[
+ g_b(n)=g(n)+\frac{b\epsilon\chi(n)}{(\log n)^5}\qquad(n\ge2).
+\]
+This perturbation loses multiplicativity. We prove the exact asymptotic shifts
+\[
+ R_2(g_b)=R_2(f)-\frac{b^2}{4 C_2}+o(1),\qquad
+ D_H(g_b)=D_H(g)+o(1).
+\]
+For example $\sum_{n\in I}F_1(n)F_1(n+2)\ge0$ on an unbounded sequence would imply $t^*\ge1/(4C_2)-10^{-6}>0.249999$. Yet $D_H(F_1)$ has strictly positive lower limit for every $c>1/3$. This exhibits one difficulty with removing the average. Varying $b$ penalizes shift two by any desired constant without changing the leading mean. At shift four the character contributes with the opposite sign.
+
+\textbf{Relation to the previous test.}
+The fixed completely multiplicative function in \cite[Section 9]{S} was constructed on a sparse sequence using blocks of primes. Here the prime rule is independent of $x$, applies to every odd prime and uses no special selection at the upper end of the current interval. Its strong decay makes primes dominate the pair correlation. This feature also explains the strength of the open lower bound.
+
+\newpage
+\hd{3. Peeling off the largest prime}
+Write $\E$ for $m^{-1}\sum_{n\in I}$ and $A(n)=L^4 f(n)/\epsilon$. We will show, uniformly for even $0<h\le cL+4$, that
+\begin{equation}\label{approx}
+ t_h-o(1)\le R_h(f)\le t_h+10^4\epsilon+o(1),\qquad
+ t_h=\frac{L^2}{m\W(h)}\#\{p\in I:p,p+h\in\PP\},
+\end{equation}
+and $R_h(F)\ll_c1$ for all $0<h\le cL+4$ including odd shifts. The same argument works for each fixed $0<\epsilon\le10^{-6}$. In particular $t_2=t+o(1)$ by the prime number theorem and upper sieve.
+
+On odd $n\in[x/4,2x]$ write $n=up$ for its largest prime factor $p$, and $k=\Omega(n)$ counting multiplicities. Then $\log p\ge L/(2k)$ and
+\[
+ A(n)=f(u)(L/\log p)^4\le (2k)^4\epsilon^{k-1}\ll1 .
+\]
+If $u>x^{1/10}$ the second largest factor has logarithm at least $L/(10(k-1))$. Hence $A(n)\ll\epsilon L^{-4}$ by the same bound with the additional multiplier $(10(k-1)/L)^4$. Since the other factor of any pair is bounded, discarding such integers in the normalized sum costs $o(1)$, uniformly. For $u\le x^{1/10}$ we have $A(n)\le(0.9-o(1))^{-4}f(u)$. Products of two such weights are bounded by $3 f(u)f(v)$ where $u,v$ are the two cofactors.
+
+For $a,d\in\{1,2\}$, count pairs $n=au p$, $n+h=dv q$ with $u,v$ odd, $u,v\le x^{1/10}$ and $p,q$ prime. The count is bounded by
+\begin{equation}\label{sieve}
+ 600\W(h)\frac{m\,J(uv)}{[u,v]L^2}+O(x^{2/3}L^2),
+ \qquad J(w)=\prod_{p\mid w}\frac1{1-2/p}\quad(w\text{ odd}).
+\end{equation}
+Here brackets denote least common multiple. Indeed the divisibilities prescribe at most one class modulo $[au,dv]$. In this progression exclude the roots of $n(n+h)$ at primes $2<s<y=x^{1/10}$ not dividing $uv$, since $p,q>y$. The number $\nu(s)$ of excluded classes is two except at divisors of $h$, where it is one.
+
+\newpage
+\hd{4. Sieve constant and summation}
+For completeness, take the Selberg square supported on squarefree $r\le D=x^{1/3}$ composed of the sieving primes. Put $g(s)=\nu(s)/s$, $g_1(s)=g(s)/(1-g(s))$ and extend multiplicatively. Set
+\[
+ B=\sum_{r\le D}g_1(r),\qquad
+ \lambda_r=\frac{\mu(r)}{B}\prod_{s\mid r}(1-g(s))^{-1}
+    \sum_{\substack{e\le D/r\\(e,r)=1}}g_1(e)
+\]
+with products over primes and sums over squarefree sieve indices. Then $\lambda_1=1$, $|\lambda_r|\le1$ by expanding the product over divisors of $r$. Use the square of the sum of $\lambda_r$ over indices $r\mid n(n+h)$. Its density on the progression is
+\[
+ \sum_{r,e}\lambda_r\lambda_e g([r,e])
+ =\sum_k\frac1{g_1(k)}\left(\sum_{k\mid r}\lambda_r g(r)\right)^2=1/B .
+\]
+The inner sum equals $\mu(k)g_1(k)/B$ by inversion. The error costs at most $\sum_{r,e\le D}2^{\omega([r,e])}\ll D^2L^2$ by bounding the summands by $\tau(r)\tau(e)$.
+
+Under weights $g_1(r)$ with the size limit removed, the mean of $\log r$ is at most $2\log y+o(L)$ by Mertens' theorem. Hence $B\ge0.39\prod_s(1-g(s))^{-1}$ by Markov's inequality. The full product $\prod_{2<s<y}(1-2/s)$ is asymptotic to $4C_2e^{-2\gamma_{\rm E}}/(\log y)^2$. The two corrections for $uv$ and $h$ are bounded by $J(uv)$ and $G(h)$, giving \eqref{sieve} since $200/0.39<600$.
+
+To sum the costs, use
+\[
+ \sum_{u,v\ {\rm odd}}\frac{f(u)f(v)J(uv)}{[u,v]}
+ \le\exp\big(2((1-\epsilon)^{-2}-1)\big)\le1+5\epsilon.
+\]
+Indeed for each odd prime $s$, the terms with total valuation $k\ge1$ give at most $3(k+1)\epsilon^k/(s\log^4 s)$. The sum of $1/(s\log^4 s)$ is less than $2/3$ by comparison with the sum over all integers $\ge3$ and the integral test.
+
+Summing the errors in \eqref{sieve} over $u,v$ costs $O(x^{2/3+1/5}L^2)$ before normalization. This proves the uniform upper bound on $R_h(F)$. For $R_h(f)$ take only $a=d=1$. The pair $u=v=1$ gives $t_h+o(1)$ uniformly by \eqref{sieve}, since the two prime weights are $1+O(1/L)$. The other terms cost at most $3\cdot600\cdot5\epsilon+o(1)$. This proves \eqref{approx}. At shift two $F(n)F(n+2)=f(n)f(n+2)$ since one member of each even pair is a multiple of four.
+
+\newpage
+\hd{5. Simultaneous projection on two copies}
+Write $B_1(n)=\ind_{\PP}(n)$, $B_2(n)=\ind_{2\mid n}\ind_{\PP}(n/2)$. Let $R=x^\alpha$ for fixed $0<\alpha<1/2$. Put
+\[
+ Z(n)=\sum_{r\le R}\frac{\mu(r)c_r(n)}{\ph(r)},\qquad
+ c_r(n)=\sum_{k\mid(r,n)} k\mu(r/k),\qquad
+ Z_1(n)=Z(n),\quad Z_2(n)=\ind_{2\mid n}Z(n/2).
+\]
+For $i=1,2$ define $\mathcal B_i(n)=\sum_{1\le j\le H}B_i(n+j)$ and similarly $\mathcal Z_i$. We claim, for $1\le i,j\le2$,
+\begin{align}
+ \operatorname{Cov}(\mathcal Z_i,\mathcal Z_j)
+  &=HL(\ind_{i=j}\alpha/i+o(1)),\label{zz}\\
+ \operatorname{Cov}(\mathcal B_i,\mathcal Z_j)
+  &=H(\ind_{i=j}\alpha/i+o(1)).\label{bz}
+\end{align}
+The repeated index $i$ here labels a copy, with no summation. Endpoint changes by $O(H)$ terms are harmless since $Z(n)\ll L^2\tau(n)=x^{o(1)}$ from the divisor expansion.
+
+\textbf{Integer averages.}
+For $U=R,R/2$ set
+\[
+ S_U(h)=\sum_{r\le U}\frac{\mu^2(r)c_r(h)}{\ph(r)^2},
+ \qquad S^o_U(h)=\sum_{\substack{r\le U\\r\ {\rm odd}}}\frac{\mu^2(r)c_r(h)}{\ph(r)^2}.
+\]
+Uniformly for $|h|\le H$,
+\begin{align*}
+ \E Z_1(n)Z_1(n+h)&=S_R(h)+o(1),\\
+ \E Z_2(n)Z_2(n+h)&=\tfrac12\ind_{2\mid h} S_R(h/2)+o(1),\\
+ \E Z_2(n)Z_1(n+h)&=\tfrac12(S^o_R(h)-(-1)^h S^o_{R/2}(h))+o(1).
+\end{align*}
+A term multiplied by a zero indicator is taken as zero. In each case the finite-period calculation has error
+\[
+ O\left(\frac1m\left(\sum_{r\le R}\frac{\sum_{k\mid r} k}{\ph(r)}\right)^2\right)=o(1)
+\]
+by the Chinese remainder theorem after expanding both $c_r$. Similarly $\bar Z_i=\E Z_i=1/i+o(1)$. The first two main terms follow by orthogonality of the primitive fractions giving the exponential form of the Ramanujan sums, using $n=2l$ in the second.
+
+\newpage
+For the last main term take $n=2l$. For odd $r$,
+\[
+ c_r(2l+h)=c_r(l+\overline2 h),\qquad
+ c_{2r}(2l+h)=(-1)^h c_r(2l+h)
+\]
+where $\overline2$ is an inverse modulo $r$. Only the term $c_r(l)$ of $Z(l)$ then survives period averaging, giving the formula since $c_r(\overline2 h)=c_r(h)$.
+
+At $h=0$ we have $S_R(0)=\log R+O(1)$ by the elementary convolution in \cite[Section 6]{S}. The difference $S^o_R(0)-S^o_{R/2}(0)$ is $O(1)$ by the same bound and positivity. For positive shifts, averages with weights $2(H-h)/H^2$ of the three main terms tend to $1,1/4,1/2$ respectively. Indeed first truncate at a fixed index and average the periodic sums, including the parity conditions. The remaining tail is uniformly negligible by
+\[
+ \frac1H\sum_{1\le h\le H}|c_r(h)|\le\tau(r),\qquad
+ \sum_r\frac{\mu^2(r)\tau(r)}{\ph(r)^2}<\infty.
+\]
+The first inequality follows from the divisor expansion. The same argument works for negative shifts. This proves \eqref{zz}.
+
+\hd{6. Prime averages}
+By the prime number theorem $\bar B_i=1/(iL)+o(1/L)$. For $0<|h|\le H$ we have
+\begin{align*}
+ \E B_1(n)Z_1(n+h)&=\bar B_1 S_R(h)+o(1/L),\\
+ \E B_2(n)Z_2(n+h)&=\bar B_2\ind_{2\mid h}S_R(h/2)+o(1/L),\\
+ \E B_2(n)Z_1(n+h)&=\bar B_2(S^o_R(h)-(-1)^h S^o_{R/2}(h))+o(1/L),\\
+ \E B_1(n)Z_2(n+h)&=\bar B_1\ind_{2\nmid h}S^o_R(h)+o(1/L).
+\end{align*}
+Here the errors are uniform in $h$. In the first line average $c_r(n+h)$ on reduced classes modulo $r$, giving $\mu(r)c_r(h)/\ph(r)$ by the exponential expression. The second uses the same formula with $n=2p$. The third follows on taking $n=2p$ and using the split between $r$ and $2r$ above. For the fourth take $h$ odd, the only nonzero case. For odd $r$, the reduced average of $c_r((n+h)/2)$ equals that of $c_r(n+h)$. The corresponding average at index $2r$ vanishes since $(-1)^{(n+h)/2}$ has mean zero over odd classes modulo 4 independently of the reduced class modulo $r$.
+
+\newpage
+\textbf{Error terms.}
+In all four formulas one can make the reduced averages termwise in the divisor expansion. Let $E_d$ denote the largest absolute discrepancy of either prime interval $I$ or $I/2$ in a reduced class modulo $d$, using its own total prime count divided by $\ph(d)$. For conditions $k\mid p+h$, $k\mid 2p+h$ or $2k\mid p+h$, a nonreduced class contributes zero as the prime exceeds $2R$. The condition $k\mid2p+h$ reduces to one class modulo $k/(k,2)$ when soluble. The total contribution to any of the four errors is consequently
+\[
+ \ll\frac1m\sum_{k\le R}k(E_k+E_{2k}+E_{k/(k,2)})
+          \sum_{\substack{r\le R\\k\mid r}}\frac1{\ph(r)}
+ \ll \frac{L^2}{m}\sum_{d\le 2R} E_d=o(1/L)
+\]
+by Bombieri--Vinogradov.
+
+\textbf{Diagonal terms.}
+For the primes $p$ at hand, $Z(p)=S_R(0)$ and $Z(2p)=S_R^o(0)-S_{R/2}^o(0)$ by the odd-even split. Also $Z_2(p)=0$. Thus $\E B_i Z_j=\ind_{i=j}\alpha/i+o(1)$. The weighted means of the positive and negative off-diagonal main terms are $\bar B_i/j+o(1/L)$ in each case by the preceding averaging argument. These terms cancel the product of the means up to $o(H)$ in the covariance. This proves \eqref{bz}.
+
+\hd{7. Positivity and its range}
+For $k=1,2$ put $B=\sum_{i=1}^k B_i$, $Z'=\sum_{i=1}^k Z_i$ and $M=\sum_{i=1}^k1/i$. Cauchy--Schwarz applied to the two interval sums gives
+\[
+ \operatorname{Var}(\mathcal B)\ge
+ \frac{\operatorname{Cov}(\mathcal B,\mathcal Z')^2}{\operatorname{Var}(\mathcal Z')}
+ =\frac{H}{L}(\alpha M+o(1)).
+\]
+Since $B^2=B$ on this interval, the diagonal of $\E\mathcal B^2$ is $(H/L)(M+o(1))$. Subtracting it and taking $\alpha\uparrow1/2$ yields
+\[
+ \liminf\frac{2L^2}{H^2}\sum_{1\le h<H}(H-h)\E B(n)B(n+h)
+ \ge M^2-\frac{M}{2c}.
+\]
+For $k=1$ take $g=f$ and for $k=2$ take $g=F$. In either case $L^4g/\epsilon\ge B$ on $I$. The lost endpoints cost $o(1)$, proving the lower bounds for $D_H$.
+
+\newpage
+\textbf{Individual shifts.}
+Under the weights $2(H-h)/H^2$, $\W(h)$ has limiting mean 2, with the even $h$ contributing half. Indeed expand $G(h)$ over odd squarefree divisors $d\mid h$ with coefficients $\prod_{p\mid d}1/(p-2)$. The limiting mean for $G$ is
+$\prod_{p>2}(1+1/(p(p-2)))=1/C_2$ by dominated convergence. The analogous expansion of $G^2$ gives a bounded second moment, since the individual Euler factors after averaging are $1+O(p^{-2})$.
+
+For $f$, odd $h$ give zero and $c=0.5069$ gives $1-1/(2c)>0.0136$. For $F$, $c=0.338$ gives $9/4-3/(4c)>2\cdot0.0136$. Thus for either function the contribution from $R_h(g)>0.0136$ is bounded below by a positive constant eventually. Since $R_h(g)\ll1$ uniformly, Cauchy--Schwarz with the second moment of $G$ gives $\gg H$ such shifts. This argument does not guarantee any particular shift. In fact, for $F$ and odd $h$ the pairs being tested are between primes and doubled primes up to the small cofactor terms. One cannot infer a prime-pair statement at that shorter length from the enlarged test.
+
+\hd{8. Verification of the sign shift}
+Write $U(n)=L^5g(n)/\epsilon$, so that $U(n)\ll L$ in the relevant range. We have $\E U\ll1$ and $\E U\chi=o(1)$. For the first estimate use the cofactor split of Section 3 followed by the prime number theorem at lengths $\gg x^{0.9}$ and $\sum_{u}f(u)/u<\infty$ by Section 4. For the second, only the odd part survives. For $u\le x^{1/10}$, $p$ in $I/u$ is automatically the largest prime, and
+\[
+ \frac{1}{m}\sum_{u\le x^{1/10}} f(u)\chi(u)
+    \sum_{p\in (I/u)\cap\PP}\frac{L^5\chi(p)}{(\log p)^4}
+ =o(1)
+\]
+by the prime number theorem modulo 4 and partial summation, uniformly since $x/u\ge x^{0.9}$. These arguments also apply on shifts of $I$ by $O(H)$ by the pointwise bound.
+
+In the normalized sum, replacing $U$ by $U+b\chi$ has the effect of the perturbation in Section 2 up to $o(1)$, since $(L/\log n)^5=1+O(1/L)$ and $\E U\ll1$. For $h=2$, $\chi(n+2)=-\chi(n)$, so both mixed terms vanish in the limit and the quadratic term contributes $-b^2/(4C_2)$. For $h=4$ the contribution is $+b^2/(4C_2)$ instead. For the shift average, $\sum_{h=1}^{H-1}(H-h)\chi(n\pm h)=O(H)$ uniformly. Apply this to each new term after changing endpoints as necessary. This proves the asserted formulas.
+
+\newpage
+\hd{9. Arbitrarily short positive averages on even shifts}
+We can make the preceding obstruction more pronounced if we allow finite linear combinations of bounded complex-valued multiplicative functions. Given \emph{any} $c,K>0$, there is such a fixed combination $V$ with $0\le V\le1$, supported on odd integers, for which
+\[
+ t-o(1)\le R_2(V)\le R_2(f)\le t+10^{-6}+o(1),\qquad
+ \liminf D_H(V)>K .
+\]
+In particular, $R_h(V)>K$ for $\gg_{c,K}H$ individual even shifts below $H=\lfloor cL\rfloor$. This is a statement about a modified test. Additional terms at other shifts can account for its entire gain.
+
+\textbf{Construction.}
+Choose a finite set $\mathcal D$ of odd multiples of 3. For an integer $Q$ larger than all of them let $W$ be the product of primes through $Q$, and $f_Q=f\ind_{(n,W)=1}$. Put
+\[
+ V(n)=f_Q(n)+\ind_{(n-2,W)>1,\ (n+2,W)>1}
+        \sum_{d\in\mathcal D,\ d\mid n} f_Q(n/d).
+\]
+Only one summand can occur since the full part of $n$ composed of primes through $Q$ must equal $d$. If the extra term is nonzero, neither neighbor at distance two can have a nonzero extra term by reduction modulo 3, and both neighbors are excluded from $f_Q$. Thus $R_2(V)=R_2(f_Q)$, and $f_Q$ retains every prime of $I$ for large $x$.
+
+For each $d$, expand its two neighbor conditions at $n=du$ in Dirichlet characters of $u$ on the units modulo $W$. A summand is then $f_Q(u)\chi'(u)$ together with the requirement that the small-prime part of $n$ be $d$. This can be expressed on $n$ by assigning the large prime powers the values of $f_Q\chi'$ and imposing the required valuations separately at small primes. For a positive required valuation $a$, the indicator of $a$ is the difference of the indicators of $\{0,a\}$ and $\{0\}$. Expanding gives a finite linear combination of bounded complex-valued multiplicative functions.
+
+\textbf{Mass.}
+Let $s_d$ be the proportion of units $u$ for which both neighbor conditions hold. For fixed $d$,
+\[
+ s_d\ge 1-2\prod_{3<p\le Q,\ p\nmid d}(1-1/(p-1))\to1.
+\]
+The prime number theorem in fixed progressions gives mean $(M+o(1))/L$ for the indicator $B$ of primes and selected numbers $dp$ with $p>Q$ prime, where $M=1+\sum_{d\in\mathcal D}s_d/d$. By divergence of the harmonic sum over odd multiples of 3, first choose $\mathcal D$ and then $Q$ so that $M^2-M/c>K$.
+
+Since $L^4V/\epsilon\ge B$ on $I$, using just $\E\mathcal B^2\ge(\E\mathcal B)^2$ and removing the diagonal gives $\liminf D_H(V)\ge M^2-M/c$. Sections 3--4 still give $R_h(V)\ll_{\mathcal D,Q}1$ since the extra multipliers are fixed. Omit primes dividing either multiplier in the sieve at a bounded cost. The individual-shift claim now follows as in Section 7.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{M}Earlier research draft, \emph{Cancellation across the 100-factor cutoff}, \texttt{eighthmain.pdf}.
+\bibitem{S}Earlier research draft, \emph{A positive average of real correlations on logarithmic intervals}, \texttt{seventhscale.pdf}.
+\end{thebibliography}
+\end{document}

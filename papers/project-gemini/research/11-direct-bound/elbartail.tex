@@ -1,0 +1,71 @@
+\section{A polynomial for the small prime factors}\label{sec:elbartail}
+Fix $b=13/1000$. This section uses distinct prime factors. All estimates hold for $1\le n\le x$, with the logarithms of primes measured in units of $L=\log x$.
+
+\begin{lemma}\label{lem:elbartail}
+There is a weight $H_{\rm tail}(n)$ equal to zero when $n$ has no odd prime factor $q\le x^b$ and satisfying
+\[
+ 1\le H_{\rm tail}(n)\le 14/11
+\]
+otherwise. It has an expansion $\sum_{d\mid n}h_d$, supported on odd squarefree $d$ composed of such primes, with
+\[
+ d\le x^{182/375},\qquad \omega(d)=O(\sqrt L),\qquad
+ |h_d|\le (25/22)\,2^{\omega(d)}.
+\]
+The coefficients may depend on $x$.
+\end{lemma}
+
+\begin{proof}
+Let $T_m$ be the Chebyshev polynomial with $T_m(\cos v)=\cos(mv)$. Use the exact decimals $c=1.1058152$, $e=1.4456545$. The bivariate polynomial $P$ specified below has total degree seven and satisfies $P(c,e)>0$ and
+\begin{equation}\label{eq:elbartail}
+ \frac{|P(X,Y)|}{P(c,e)}\le \frac3{25}
+ \quad\text{on}\quad
+ ([-1,1]\cup\{c\})\times([-1,1]\cup\{e\})\setminus\{(c,e)\}.
+\end{equation}
+Pair consecutive bands of prime exponents fourfold apart. For $j\ge0$ set $u_j=b/16^j$ and retain $j$ with $u_jL\ge\log3$. Count the distinct odd prime divisors of $n$ in $(u_j/4,u_j]$ and $(u_j/16,u_j/4]$ by $k_j$ and $l_j$. Their respective upper bounds are $A_j=4/u_j$ and $B_j=16/u_j$, since the sum of all exponents is at most one.
+
+For $M>1$ put $V_{M,m}(k)=T_m((M+1-2k)/(M-1))$. It has absolute value at most one on $1\le k\le M$ and
+\[
+ V_{M,m}(0)=\cosh(2m\operatorname{arctanh}(1/\sqrt M))
+             \ge\cosh(2m/\sqrt M).
+\]
+Set $a_j=4\cdot4^j$ and $d_j=16\cdot4^j$. For the two bands the last lower bound becomes $\cosh(4\sqrt b)>c$ and $\cosh(8\sqrt b)>e$, respectively, by the terms of the series through degree sixteen. Thus
+\[
+ X_j=c\frac{V_{A_j,a_j}(k_j)}{V_{A_j,a_j}(0)},\qquad
+ Y_j=e\frac{V_{B_j,d_j}(l_j)}{V_{B_j,d_j}(0)}
+\]
+lie in the domain in \eqref{eq:elbartail} unless both counts vanish, in which case $(X_j,Y_j)=(c,e)$.
+
+\newpage
+Define
+\[
+ H_{\rm tail}(n)=\frac{25}{22}
+       \left(1-\prod_j\frac{P(X_j,Y_j)}{P(c,e)}\right).
+\]
+When at least one band is occupied, the product has absolute value at most $3/25$. This gives exactly the claimed range. Pairing the bands lets us use the bound $r+s\le7$ for every monomial $X_j^rY_j^s$.
+
+Expand in products of $\binom{k_j}{i_j}\binom{l_j}{t_j}$. Each term surviving from the above monomial has $i_j\le r a_j$, $t_j\le s d_j$. The binomials count subsets of distinct primes, so each product counts squarefree divisors with specified counts in all bands. The selected primes in the $j$th pair contribute exponent at most
+\[
+ i_j u_j+t_j u_j/4\le 28 b/4^j .
+\]
+Summing gives $28 b\cdot4/3=182/375$. The number selected is at most $\sum_j7d_j=O(\sqrt L)$ by the stopping rule. Finally each binomial coefficient in the expansion of the product of normalized polynomials is a mixed forward difference at zero. On the whole rectangular grid used in that difference, $0\le k_j\le 7a_j\le A_j$ and $0\le l_j\le7d_j\le B_j$, so the normalized product has modulus at most one even for count vectors not realized by $n$. The absolute sum of the difference coefficients is $2^{\sum_j(i_j+t_j)}$. This proves the coefficient bound, including $h_1=0$.
+
+There are $\exp(O((\log L)^2))$ binomial monomials since there are $O(\log L)$ bands. The coefficients of $\binom zk$ alternate in sign with absolute sum one, by substitution of $z=-1$. Thus the ordinary monomial coefficients have absolute sum $\exp(O(\sqrt L))$.
+
+\paragraph{Certificate for the polynomial.}
+Take $P(X,Y)=\sum_{i+j\le7}p_{ij}T_i(X)T_j(Y)$ with the following rows, indexed from zero in both directions.
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+30693&$-2061749$&$-1017602$&745304&$-104054$&46815&$-266$&85\\
+1993321&1119399&$-2016086$&$-1136454$&639962&$-13434$&5024&\\
+254616&$-5548771$&$-2303016$&1700823&$-141446$&63478&&\\
+2085776&$-216067$&$-294759$&$-794295$&445578&&&\\
+856945&$-8730183$&$-2508956$&1876607&&&&\\
+$-4109604$&$-4226718$&4742146&&&&&\\
+$-1483448$&6657390&&&&&&\\
+2002747&&&&&&&\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{elbartail\_check.py} verifies \eqref{eq:elbartail} using rational arithmetic on the square and the two segments. In each free variable substitute $2z-1$ and use degree-seven Bernstein coefficients on $[0,1]$. For $z^k$ the coefficient at $i$ is $\binom{i}{k}/\binom7k$. The Bernstein basis is nonnegative and sums to one, so the largest absolute coefficient bounds the modulus. Bisect a free interval using midpoint de Casteljau subdivision, alternating axes on the square, until all coefficients pass. Each subdivision takes successive pairwise averages, using the first and last values of each row of averages as the new coefficient lists in the corresponding order. Integer scaling clears denominators. The three checks close after $215,4,13$ terminal boxes respectively, proving the asserted inequalities.
+\end{proof}

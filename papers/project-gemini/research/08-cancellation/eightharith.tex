@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Grouped switching at adjacent factor counts\\[3pt]
+\large A uniform arithmetic saving for the full even tail}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+In the upper bound for a signed sum, a pointwise saving for certain lists of prime factors need not give a usable uniform improvement. We turn the local sieve of \cite{U} into a uniform improvement by two steps. We group several prime factors on one side of a signed partition and charge a single sieve for the group. We then bound from below the mass that benefits from switching, separately for each sign. The numerical improvement is small. Its order relative to the absolute integral bound is independent of the truncation index.
+
+\section{Result}
+Use the notation of \cite{S}. For $I=(x/2,x]$ let $L=\log x$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$, where $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes. Let $T$ count primes $p\in I$ with $n=p+2$ prime. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I\text{ prime},\, n=p+2\text{ squarefree}\\
+                  \omega(n)\in\{2,4,\ldots,K\}}}W(n).
+\]
+On $\Delta_r=\{x_i>0:\sum x_i=1\}$ write
+\[
+ \dd\nu_r=\frac{\dd x_1\cdots\dd x_{r-1}}{r!\prod_i x_i},\qquad
+ W_r(x)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+       \Big(\sum_i\epsilon_i x_i\Big)_+,\qquad I_r=\int|W_r|\dd\nu_r.
+\]
+\begin{theorem}
+For fixed even $K\ge100$ we have
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}|T/N+S_K-2|
+ \le 1.599977\sum_{\substack{r>K\\r\ \mathrm{even}}}I_r
+   +\frac{252}{13}(8/21)^{K/2}+10^{-20}.}
+\]
+\end{theorem}
+The previous coefficient was $1.6$. This change applies directly to an upper bound for the sum of the absolute integrals. It neither changes their exponential rate nor gives any lower bound for $T$.
+
+\newpage
+\section{The sieve costs}
+Fix either $\varepsilon=1$ or $-1$ throughout. On the simplex use the nonnegative weight $w=(\varepsilon W_r)_+$. For $n$ the coordinates are the prime logarithms divided by $\log n$, in arbitrary order. By \cite{S} one can bound the normalized prime sum with weight $w$ by integrating against $\dd\nu_r$ with multiplier
+\[
+ \frac{2}{5/8-s}\le 3.2+6s,\qquad s=\min_i x_i.
+\]
+Throughout, bounds for prime sums mean upper limits as $x\to\infty$ with the factor counts fixed. We first work on compact subsets away from the faces. The negligible factor $\log n/L=1+O(1/L)$ relating $W(n)$ to $W_r$ can be restored at the end.
+
+On $s<10^{-5}$ let $\theta=0.62499$, $z=\theta/3-d$ and mark primes with exponents in $[z,z+h)$ in the integer $n-2$. Use $z>1/5$, $0<h<3d$, $z+h<1/4$. If $k'$ counts the marked divisors then
+\[
+ \ind_{n-2\ \mathrm{prime}}
+ \le\ind_{P^-(n-2)\ge x^z}\left(1-\tfrac12 k'+\tfrac12\binom{k'}3\right)
+\]
+with $P^-$ the least prime factor. Indeed on the sifted set $k'\le3$ since $1-3(z+h)>z+h$ and $5z>1$. The proof of \cite[Sections 3--4]{U} gives the following costs, which we recall to specify exactly what will be grouped.
+
+\paragraph{First two terms.}
+The cost is at most $3.2-f$, where
+\begin{align*}
+ f={}&3.2-\frac2\theta
+ -\frac1\theta\int_0^{3d/z}\frac{2\log(1+y)}{2+y}\dd y
+ +\int_0^h\frac{\log(1+(3d-v)/z)}{(z+v)(\theta-z-v)}\dd v .
+\end{align*}
+This is the upper linear sieve at level $\theta$ followed by a lower sieve after specifying one marked prime, now at remaining level $\theta-z-v$. The distribution input is Pascadi's convolution estimate \cite[Proposition 4.4]{P} with one prime of $n$ below $x^{10^{-5}}$ and modulus factors of exponents $1/4,3/8-10^{-5}$, with arbitrarily small losses. We may use any smaller positive $f$.
+
+\paragraph{Last term.}
+Up to negligible squares, $n-2=q_1q_2q_3p_4$ with marked primes $q_i$ of exponents $u_i=z+v_i$ and a prime $p_4$ of exponent $b+o(1)$, where
+\[
+ b=1-3z-v_1-v_2-v_3,\qquad
+ \psi(b)=\min(1-b,(2+3b)/5).
+\]
+Indeed $1-3z<2z$ and $b>z+h$. All our choices have $b<1/2$.
+\newpage
+\paragraph{Switch to a quotient.}
+Prescribe some prime slots of $n$ of total exponent $1-B$, with product $D_0$. Suppose the slots split into two groups of total exponents strictly below
+\[
+ H=1-3(z+h),\qquad J=\min(1-2G,(2-2G)/5),\qquad G=1-3z .
+\]
+These fit the two modulus capacities $b,\min(1-2b,(2-2b)/5)$ for every such $b$. Suppose also that $B+\psi(b)-1>0$. If all remaining primes of $n$ exceed the square root of the remaining sieve level, the last term costs at most
+\begin{equation}\label{R}
+ R(B)=\frac16\int_{[0,h]^3}
+ \frac{\dd v_1\dd v_2\dd v_3}{u_1u_2u_3\, b\,(B+\psi(b)-1)}
+\end{equation}
+times the measure of the specified slots, one $\dd x_i/x_i$ per prime on an ordered chamber. Here the costs are for the normalized sum after division by $N$.
+
+In detail, the measure of the four-prime products divided by $P$ is $\dd v_1\dd v_2\dd v_3/(6u_1u_2u_3 b)$ by the prime number theorem and Mertens' theorem. Apply the upper sieve on $n/D_0$ at remaining level of exponent $B+\psi(b)-1$. It gives $2/(B+\psi(b)-1)$ relative to $2C_2/L$, times the reciprocal totient of $D_0$. This uses \cite[Section 2, case 2]{U} with $p_4$ as the chosen variable, after splitting the well-factorable sieve remainder at the capacities left by the two groups of prescribed slots. As in \cite[Section 4]{U}, the combined coefficients are bounded because the slot exponents are bounded away from zero. Repeated prime divisors shared between slots and sieve moduli are negligible, and the squarefree projection is the one in \cite[Lemma 1]{S}. The factor $1/2$ in the triple correction cancels the $2$. Finally summing the reciprocal totients gives \eqref{R} with the specified slot measures. These applications use compact subsets with strict margins, followed by limits from below in the levels.
+
+The quotient here need only be rough. This fact allows us to pay \eqref{R} once for several mutually exclusive factorizations of the same quotient, provided the weight is the same. In our applications $0.4<B\le0.5$, so the square root of the sieve level has exponent at most $1/16$, since $\psi\le5/8$.
+
+\newpage
+\section{A whole class with the same weight}
+For $y\in\Delta_m$ write
+\[
+ G_y(v)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+      \Big(v+\sum_i\epsilon_i y_i\Big)_+ .
+\]
+It vanishes outside $[-1,1]$ by affine cancellation and has parity $(-1)^m$. Our specified slots consist of $m$ small coordinates $ty_i$ of sum $t$, and two distinguished coordinates $a,u$. Let $k$ other coordinates sum to $B$, with
+\[
+ a+u+t+B=1,\qquad v=(a+u-B)/t,\qquad -1<v<1.
+\]
+Thus $B=(1-t(1+v))/2$, $u=1/2-a-t(1-v)/2$. We consider the following two classes.
+\begin{enumerate}
+\item For odd $m\ge K-1$ take $k=1$, $0<t<0.1$, $0.26<a<0.37$ and $u>t$. Then $B>0.4>a>u$, and the three largest slots specify the representation uniquely.
+\item For even $m\ge K$ take $k=2$ or $4$, $0<t<0.07$, $0.285<a<0.37$, $u>0.1$ and all $k$ other coordinates above $0.1$. Among the slots above $0.1$, require that the only subset containing $a$ with sum in $(1/2-t,1/2)$ is the pair $a,u$. Count each such representation with weight $1/2$.
+\end{enumerate}
+In class 2 the $m$ small slots are identified by being below $0.1$. If a partition is unique when its side containing $a$ is designated, it is unique as an unordered partition as well. There are at most two representations, since there are just two sides and a pair of sum at most $1/2$ cannot contain two eligible $a$'s. All slots are below $0.4$ in class 2, so the two classes are disjoint. We ignore equality boundaries of measure zero.
+
+For either class the only signs on the $k+2$ distinguished and remaining large slots that can yield a nonzero term after summation over the small slots have $a,u$ on one side and all $k$ on the other. Indeed either side must have sum in $(1/2-t,1/2)$, which gives this also in class 1 since $a,u<0.4$. Thus, by parity, the two orientations give
+\begin{equation}\label{weight}
+ W_r=2(-1)^k t\,G_y(v),\qquad r=m+2+k .
+\end{equation}
+In particular the two choices of $k$ in class 2 have identical weights for fixed specified slots. Since $r>K$ throughout, we can group those counts in the tail. The choice $k=4$ is possible, for example at $a=0.325$, $t=0.004$, $u=0.173$ and four nearly equal coordinates summing to $0.498$.
+\newpage
+\section{Mass and deduction on each group}
+For the specified slots use
+\[
+ \frac{\dd a\,\dd u}{au}\ \frac{\dd t}{t}\ \dd\nu_m(y).
+\]
+Indeed the $m$ slots are unordered, and the simplex Jacobian $t^{m-1}$ removes all but one power of $t$ in their denominators. Likewise for $k$ unordered remaining slots of sum $B$ one integrates the first $k-1$ and divides by $k!$ and the product of all $k$. These are exactly the factors from $\dd\nu_r$ summed over all choices of slots. Multiplicity in class 2 is treated as above.
+
+The mass of the remaining slots for fixed $a,u,t,y$ is $M_1=1/B$ in class 1. For class 2 we use a lower bound $M_2$ from the two-slot splittings alone. Write the smaller one as $Y\in(0.1,B/2)$. It suffices to avoid the interval $[1/2-a-t,1/2-a]$. Indeed $B-Y\ge B/2>0.215\ge1/2-a$ up to equality, and adding any further large slot to $a,u$ overshoots $1/2$ since its size exceeds $t$. Hence the unique-partition condition holds on this restricted set. Take
+\[
+ M_2=\int_{\substack{0.1<Y<B/2\\Y\notin[1/2-a-t,1/2-a]}}
+ \left(16+256(Y-1/4)^2\right)\dd Y .
+\]
+This works because $1/(Y(B-Y))\ge1/(Y(1/2-Y))\ge16+256(Y-1/4)^2$. The ordering cancels the factorial.
+
+Use the first sieve group for $a$ and the second for $u,t y_1,\ldots,t y_m$. Thus $a<H$, $1-B-a<J$ suffice. For each class $c$ and parameters $a,t,v$ choose the best nonnegative deduction
+\begin{equation}\label{gain}
+ D_c(a,t,v)=\max\big(0,\ \max_{d,h}\{f M_c-R(B)\}\big)
+\end{equation}
+over the admissible choices of Section 6, with $f$ there a lower bound on the saving. Put $D_c=0$ outside the class constraints on $a,u,t,v$. The switched term sees only the specified slots and the quotient, so for class 2 one $R(B)$ covers both possible values of $k$. In applying the sieve the multiplier $w$ is taken from \eqref{weight} before dropping any quotient restrictions.
+
+For $s<10^{-5}$ the resulting deduction from the bound with multiplier $3.2+6s$ is at least the integral of $wD_c/c$ against the specified slot measure. In fact, the forward saving on each admissible representation is at least $fw/c$ per unit full measure, and integration over the remaining slots yields at least $f M_cw/c$ per unit specified measure. The switched cost is at most $R(B)w/c$. On the uncovered fraction use the original bound.
+
+\newpage
+\paragraph{Passage to integrals.}
+It suffices to make the choices of \eqref{gain} on finitely many cells as in Section 6, using only cells with a positive certified gain. A compact interior cutoff may be imposed first on the specified slots. All other slots are above $0.1$ or are the single coordinate $B>0.4$. Partition prime variables as in \cite[Sections 2--4]{U}, using disjoint intervals of ratio at most $1+L^{-10}$ for each product being tested for distribution. On the switched side, $D_0$ uses fixed small exponent intervals. Use suprema for the weights in each box and let their mesh tend to zero. The value of $\log n/L$ differs from one by $O(1/L)$, so the switched weight in \eqref{weight} for fixed specified slots has uniformly vanishing oscillation as the mesh tends to zero. Dropping quotient restrictions is done only after bounding this weight. All specified slots are distinguished by their intervals, with small slots sorted, so each actual quotient is counted at most once per choice of those slots. Boundaries of the finite parameter cells and sign partitions have zero simplex measure and can be removed on the original side by the basic sieve of \cite{S}. The absolute convergence result of \cite{A} permits removal of the face cutoffs. Work first with finitely many $m$, taking a finite upper limit for $r$ containing every corresponding group. Then pass to the full tail by absolute convergence.
+
+\section{A uniform reduction at either sign}
+Temporarily include the deduction also on $s\ge10^{-5}$. Put
+\[
+ A_c(v)=\frac1c\int D_c(a,t,v)\frac{t\,\dd t\,\dd a}{a u}.
+\]
+Section 6 gives, up to endpoints,
+\begin{align*}
+ A_1(v)&\ge10^{-9}(23572-21230v),\\
+ A_2(v)&\ge10^{-9}(4849-3350v).
+\end{align*}
+By $\dd u=(t/2)\dd v$ at fixed $a,t$, the deduction at $m$ using \eqref{weight} is at least
+\[
+ \int_{\Delta_m}\int_{-1}^1
+    A_c(v)\big(\varepsilon(-1)^k G_y(v)\big)_+\,\dd v\,\dd\nu_m(y).
+\]
+The function $|G_y|$ is even, and $\int G_y=\int vG_y(v)\dd v=0$. Indeed integrating each ramp on $[-1,1]$ gives polynomials of degree at most three in the signed sum, killed by $m>3$ differences. Hence for the positive part at either sign, the linear term vanishes and the constant term integrates to one half of
+\[
+ \D_m=\int_{\Delta_m}\int_{-1}^1|G_y(v)|\dd v\,\dd\nu_m(y).
+\]
+These integrals are finite, for instance by differencing in the smallest coordinate and integrating that minimum with the reciprocal weights at fixed $m$.
+
+\newpage
+\paragraph{Comparing the shifted norms.}
+Write $\D_m(h)$ when the inner integral has the additional weight $h(v)$, so $\D_m=\D_m(1)$. Let $h(v)=(1+|v|)^{-2}$. By \cite[Section 4]{S} or directly by inserting $\sum x_i=1$ and using symmetry, $I_r=\D_{r-1}(h)$ for even $r$. We have
+\[
+ \D_{m+1}\le \D_m,\qquad \D_{m+1}(h)\le0.614\,\D_m .
+\]
+To check this, insert $\sum x_i=1$ into the $(m+1)$-variable integral and designate the selected coordinate by $b$. Write the remaining list as $(1-b)y$. The resulting measure is $\dd b\,\dd\nu_m(y)/(1-b)$ and
+\[
+ G_{(b,(1-b)y)}(v)=(1-b)\big(G_y((v+b)/(1-b))-G_y((v-b)/(1-b))\big).
+\]
+For any nonnegative $g$, the triangle inequality and substitution give $\D_{m+1}(g)\le\D_m(Pg)$ with
+\[
+ Pg(v)=\int_0^1(1-b)\sum_{\pm}g((1-b)v\pm b)\dd b .
+\]
+Clearly $P1=1$. For $h$ put $y=v\pm 2b/(1-b)$ in the two terms. Then
+\[
+ Ph(v)=\frac12\int_\mathbb R
+ \frac{\dd y}{(1+|v-y|/2)(1+\max(|v|,|y|))^2}
+ \le Ph(0)=2(1-\log 2)<0.614.
+\]
+Indeed replace the maximum by $|y|$ and use that the convolution of two nonnegative symmetric decreasing profiles is largest at zero by superposition of centered intervals.
+
+Consequently $I_{m+3}\le0.614\D_m$ for odd $m$ and $I_{m+2}\le0.614\D_m$ for even $m$. Summing over $m$ in each class covers every even $r>K$ once in each comparison. The total deduction, at either sign, is therefore at least
+\[
+ \frac{23572+4849}{2\cdot0.614}\,10^{-9}\!\sum_{r>K,\ r\ {\rm even}} I_r
+ >0.000023\!\sum_{r>K,\ r\ {\rm even}} I_r .
+\]
+
+\paragraph{Exception for the minimum.}
+For $s\ge10^{-5}$ the fictitious deduction is at most $0.01$ times the full $w$ integral over that region. Indeed $D_c\le f M_c$, each retained $f<0.01$, and the representation weights sum to at most one. Also $s$ is the minimum of the specified slots in every case. It therefore suffices to pay $10^8\int s^2|W_r|\dd\nu_r$ per factor count.
+\newpage
+For $j=r-2\ge100$ the proof of \cite[Section 4]{S} gives
+\[
+ \int s^2|W_r|\dd\nu_r\le 2(8/33)^{j/2}.
+\]
+Here are the changes in that estimate. In the integral $\D_{r-1}(h)$ pay for the square of the least of the $r-1$ coordinates. Cauchy--Schwarz in position costs $\sqrt{7/12}$, and the radial integral of the homogeneous product of this square and the $L^2$ norm is $\Gamma(7/2)>\sqrt{7/12}$. For the two smallest radial coordinates $s'<t'$ the Fourier factor is unchanged, bounded by $2(3/4)^{-j}$ in the squared estimate. The other factor replaces $(s')^3\sqrt{t'}$ by $(s')^5\sqrt{t'}$, so it is at most
+\[
+ \frac1{5(j-1)!}\int_0^\infty (t')^{11/2} e^{-t'} E(t')^{j-1}\frac{\dd t'}{t'}
+ \le (11/2)^{-j},\qquad E(t)=\int_t^\infty e^{-w}\frac{\dd w}{w}.
+\]
+Indeed with $z=E(t')$ use $t'\le e^{-z}(1+1/z)$ as in \cite{S}. The expansion of $(1+1/z)^6$ costs at most $(1+(11/2)/(j-6))^6<5$. Summing this exception costs below $10^{-22}$.
+
+Finally the initial bound $(3.2+6s)w$ integrates to at most
+\[
+ 1.6(I_r+|J_r|)+12(8/21)^{(r-2)/2},\qquad J_r=\int W_r\dd\nu_r,
+\]
+by \cite[Section 4]{S}. The bound $2\sum_{r\ge102,\ r\ {\rm even}}|J_r|<10^{-20}$ from \cite{A} leaves room for the exception. Subtracting the deduction and using the full-sum identity in \cite{A} proves the theorem.
+
+\section{Rational verification}
+The script \texttt{eightharith\_check.py} uses fractions and integers, with floating point only for display. Take $10^4 d=10,15,20,\ldots,80,83$ and $h/d=1.8,2,2.2,2.4,2.6,2.8$. With $x_0=3d/z$, an upper bound for the first integral in $f$ before the factor $1/\theta$ is $x_0^2/2-x_0^3/3+5x_0^4/24$ by the cubic upper bound for $\log(1+y)$. For the positive integral use the quadratic lower bound for $\log(1+y)$, integrating the numerator exactly on 50 equal intervals, using the right endpoint in the increasing denominator. Retain only positive lower bounds $f$.
+\newpage
+For the switched cost split $y=v_1+v_2+v_3$ into six intervals of length $h/2$. On $[p,q]$ use
+\[
+ u_1u_2u_3\ge z^2(z+p),\qquad b\ge G-q,\qquad
+ \psi(b)\ge T_{pq}:=\min(1-G+p,(2+3(G-q))/5).
+\]
+The volume in the cube $[0,h]^3$ with sum below $y$ is
+\[
+ C(y)=\frac16\big(y^3-3(y-h)_+^3+3(y-2h)_+^3\big)\qquad(0\le y\le3h).
+\]
+Thus a slice costs at most $R_{pq}/(B-(1-T_{pq}))$ where
+\[
+ R_{pq}=\frac{C(q)-C(p)}{6z^2(z+p)(G-q)} .
+\]
+Only strictly positive denominators are used.
+
+\paragraph{Outer calculation.}
+Take 40 equal intervals for $v\in[-1,1]$ and steps of $0.002$ in $t\in[0,0.1]$, $a\in[0.26,0.37]$. For a cell use subscripts 0 and 1 for lower and upper endpoints. The bounds are
+\[
+\begin{aligned}
+ B_0&=(1-t_1(1+v_1))/2,& B_1&=(1-t_0(1+v_0))/2,\\
+ u_0&=1/2-a_1-t_1(1-v_0)/2,& u_1&=1/2-a_0-t_0(1-v_1)/2 .
+\end{aligned}
+\]
+Use $u_0\ge t_1$ and the appropriate class thresholds. Require $a_1\le H$ and $1-B_0-a_0\le J$, rounding the latter left side up and both capacities down to multiples of $10^{-4}$. Cell interiors give strict inequalities. For $M_1$ take $1/B_1$. For $M_2$ integrate its polynomial on the two intervals
+\[
+ [0.1,1/2-a_1-t_1],\qquad [1/2-a_0,B_0/2],
+\]
+ignoring empty intervals. These are contained in the permitted set since $1/2-a_0\le0.215\le B_0/2$ in class 2. Multiply the maximum nonnegative gain by
+$(a_1-a_0)(t_1^2-t_0^2)/(2a_1 u_1)$ and divide by $c$.
+
+At scale $10^{10}$ the script rounds $f,M_c,B_0$ and the integral factor down, and $R_{pq},1-T_{pq}$ up. Each gain is rounded down, with early exit once it cannot beat the current choice. For the two affine comparisons it suffices to use the left endpoint in $v$ since both slopes are negative. This proves the bounds used in Section 5.
+
+\begin{thebibliography}{9}\small
+\bibitem{S}\emph{A sharper sieve for many prime factors}, \texttt{fifthswitch.pdf}.
+\bibitem{U}\emph{Subtracting composites before switching the sieve}, \texttt{seventhswitch.pdf}.
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{P} A.~Pascadi, \emph{On the exponents of distribution of primes and smooth numbers}, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}, Proposition 4.4.
+\end{thebibliography}
+\end{document}

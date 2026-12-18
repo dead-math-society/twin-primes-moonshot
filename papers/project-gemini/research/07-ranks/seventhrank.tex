@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{\color{navy}A weighted inequality for differences\\[3pt]
+\large Using ranks and the exterior of the support}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\section{The inequality for a difference}
+Let $S\subseteq[-1,1]$ be symmetric and a finite union of intervals, and let $f$ be real, even, bounded and measurable, vanishing outside $S$. For $x,y\in\mathbb R$, $0<d\le1$, put
+\[
+ v=(1+|x-y|/2)^{-1},\qquad
+ K(x,y)=\frac{v}{(1+\max(|x|,|y|))^2},\qquad
+ q=\sqrt{\min(1/v,2d)} .
+\]
+Write $U=\{x\in S\ \text{or}\ y\in S\}$ and $O=S\times S$. All double integrals below use $\dd x\dd y$ on $\mathbb R^2$.
+\begin{theorem}\label{rank}
+With $\alpha=0.405$,
+\[
+ \boxed{\displaystyle
+ \left(\iint K|f(x)-f(y)|\right)^2
+ \le\iint \frac{K}{q}(\ind_U-\alpha\ind_O)\,
+       \iint K q(f(x)-f(y))^2 .}
+\]
+\end{theorem}
+Ordinary Cauchy--Schwarz gives this with $\alpha=0$. The improvement comes from the consistency of comparisons of values of $f$. To exploit it we decompose the interior measure into independent pairs, order each component by $f$, and use a correction whose integral against every difference vanishes. We keep more exterior mass near the ends of the support, where variation in $q$ can be costly.
+
+\begin{corollary}\label{interp}
+Set $k=\min(1,1/\sqrt{2d})$ and $\eta=\max(k,0.738)$. Theorem~\ref{rank} also holds with
+\[
+ \alpha_d=0.405+0.26(\eta-0.738).
+\]
+\end{corollary}
+
+\paragraph{Reduction.}
+Normalize $q$ by dividing by $\min(1,\sqrt{2d})$, which leaves the assertion invariant. In the rest of the proof $q$ denotes this normalized function.
+ Thus $1\le q\le\sqrt2$ and $1/\sup q=k$. Given any scale of $f$, we claim
+\begin{equation}\label{deficit}
+ \iint_U\frac{K}q\left(q|f(x)-f(y)|-1\right)^2
+ \ \ge\ \alpha\iint_O K/q .
+\end{equation}
+Expanding and minimizing over nonnegative scalar multiples of $f$ proves the theorem. The cases of a null $S$ or a zero quadratic coefficient are immediate. Write
+\[
+ w(t)=1-(1+t/2)^{-1/2},\qquad z_x=w(|x|)/0.184\in[0,1]\quad(x\in S).
+\]
+In particular $1-1/q=\min(w(|x-y|),1-k)$.
+
+\newpage
+\section{Exterior mass and folded weights}
+Fix $x\in S$. Keep all of $O$ and a constant fraction (depending on $x$) of the mass $K(x,y)\dd y$ on $|y|>1$, amounting to $r_x\int_S K(x,y)\dd y$, where
+\[
+ r=0.445,\qquad r_x=\frac r{1-0.39z_x^2}.
+\]
+Keep these exterior pairs in both orientations. To see that this is possible, integrate directly to obtain
+\begin{align*}
+ M_i&=\int_{-1}^1 K(0,y)\dd y=4(1/2+\log(3/4))<0.8493,\\
+ M_e&=\int_{|y|>1} K(0,y)\dd y=4(1/2+\log(2/3))\in(0.378,0.3782).
+\end{align*}
+The exterior integral at $x$ is at least $M_e$ by convexity of $t\mapsto(1+t/2)^{-1}$ on pairing $y,-y$. Replacing $\max(|x|,|y|)$ by $|y|$ gives an interior upper bound at most $M_i$, since the convolution of two even nonnegative profiles decreasing in radius is largest at zero. This follows by superposing centered intervals. Restoring the maximum saves at least, with $a=|x|$,
+\[
+ \frac{2}{1+a/2}\int_0^a
+ \left((1+y)^{-2}-(1+a)^{-2}\right)\dd y
+ =\frac{2a^2}{(1+a/2)(1+a)^2}
+ \ge \tfrac13 z_x^2 \ge 0.8493\cdot0.39 z_x^2
+\]
+by the same convexity. For $a>0$ the ratio to $z_x^2$ is $8(0.184)^2((1+\sqrt{1+a/2})/(1+a))^2$, decreasing on $[0,1]$ and at least $1/3$ at $1$ since $z_1\le1$. At zero both sides vanish. Now $0.8493r<0.378$, as required.
+
+\paragraph{Interior weights.}
+Fold each coordinate to its absolute value. For folded radii $a\ge b$, restore the two distances $a\pm b$ with probabilities proportional to $v$ at each distance. This gives the correct distribution for symmetric $S$ and even $f$. Write $W=1-\E(1/q\mid x,y)$ for the conditional average deficit at folded $x,y$. We claim on $O$ that
+\begin{equation}\label{W}
+ \frac{1-\eta}{3}\max(z_x,z_y)\ \le W\le\
+ 0.184\min(1,z_x+z_y).
+\end{equation}
+For fixed $a$ the weighted mean of $g(t)=\min(w(t),1-k)$ at $a\pm b$ decreases with $b$ on $[0,a]$. Its unweighted mean decreases by concavity, and the additional downward correction is $b(g(a+b)-g(a-b))/(2(2+a))$, increasing in $b$. The endpoints give
+\[
+ \frac{\min(w(2a),1-k)}{2+a}\le W\le w(a).
+\]
+For $0<a\le1$ rationalization gives
+\[
+ \frac{w(2a)}{w(a)}
+ =\frac{2\sqrt{1+a/2}(1+\sqrt{1+a/2})}{\sqrt{1+a}(1+\sqrt{1+a})}
+ \ge\frac{2(1+a/2)}{1+a}\ge1.5 .
+\]
+Since $1-\eta\le0.262<1.5\cdot0.184$ and $1-\eta\le1-k$, these bounds imply \eqref{W}.
+
+\newpage
+\paragraph{Exterior weights.}
+Let $\rho_x$ denote the probability law proportional to $K(x,y)\dd y$ on $|y|>1$. We have
+\begin{equation}\label{eta}
+ \E_{\rho_x}(1/q)\ge\eta.
+\end{equation}
+Indeed for $y>1$ pair $y,-y$ as above with $a=y$, $b=|x|$. The paired average of $1/q$ is at least $\max(k,(1+y/2)^{-1/2})$. The paired mass differs from its value at $x=0$ by the factor $(1-x^2/(2+y)^2)^{-1}$, decreasing in $y$. Reweighting by this factor increases the mean of a decreasing function, by nonnegative covariance. Thus the mean is at least $k$ and also at least
+\[
+ 0.7071+\frac1{0.3782}\int_1^2\frac{2}{(1+y)^2(1+y/2)}
+ \big((1+y/2)^{-1/2}-0.7071\big)\dd y>0.73835 .
+\]
+Here $1/\sqrt2>0.7071$, and eight equal midpoint rectangles give the stated lower bound, checked rationally in Section~\ref{check}. The integrand is convex on $[1,2]$ as a product of nonnegative decreasing convex factors.
+
+\section{Independent pairs and ranks}
+Fold both coordinates to their absolute values. The resulting measure of $K\dd x\dd y$ on $O$ is a positive mixture of laws $\mu\otimes\mu$ with $\mu$ a nonatomic probability on $S\cap[0,1]$. Indeed
+\[
+ (1+u/2)^{-1}=\int_0^\infty (a-u)_+\,\frac{4\,\dd a}{(2+a)^3}
+\]
+for $u\ge0$. For $u=|x-y|$ the triangle $(a-u)_+$ integrates products of indicators that $x,y$ lie in the same moving interval of length $a$. The other factor in $K$ is a positive mixture of products of indicators of centered intervals. Restrict both factors to $S$ and push each forward under $x\mapsto|x|$, then normalize each nonzero component. Conditional on the folded pair, restore the two possible distances using probabilities proportional to $v$ at each distance. This restores the correct $q$ in the aggregate. Attach the exterior mass in each component in proportion $r_x$ to its first marginal and reflect to the other orientation. The exterior values of $f$ are all zero.
+
+\paragraph{A correction invisible to all differences.}
+Fix a component and use $\E$ for independent $x,y$ of law $\mu$, including the conditional choice of distance in $q$. Use $\E_e$ for $x$ of law $\mu$ paired with an exterior point of law $\rho_x$. All ranks refer to folded coordinates.
+ Order $x$ by $(f(x),x)$ lexicographically, writing $H(x,y)=1$ for the larger first point and $-1$ otherwise. Let $b_x=\E_y H(x,y)$ and $\sigma_x=1$ if $f(x)\ge0$, $-1$ otherwise. Set $m=\E\sigma_x$. Then $b_x$ is uniform on $[-1,1]$ by the probability integral transform, using the nonatomic tie breaker within each atom of the distribution of $f$. Also $\sigma_x=1$ just when $b_x>-m$, up to null sets.
+
+For $R=0.36$ define
+\[
+ C=H-\frac{b_x-b_y+R(\sigma_x-\sigma_y)}{1+R},\qquad
+ Z_x=\frac{\sigma_x-m-b_x}{1+R}.
+\]
+As $\E_y C=-R Z_x$ and $C$ is antisymmetric, for every bounded measurable $\phi$,
+\[
+ \E[C(\phi(x)-\phi(y))]+2R\E[Z_x \phi(x)]=0.
+\]
+\newpage
+\section{An inequality in the rank variables}
+We use
+\begin{align*}
+ D&=\E[CH]+2R\E[Z_x\sigma_x]=1-\frac2{3(1+R)},\\
+ \E Z_x^2&=\frac1{3(1+R)^2},\qquad
+ E=\E C^2=D-\frac{2R}{3(1+R)^2}.
+\end{align*}
+To see the first identity use $\E b_x^2=1/3$ and $2\E b_x\sigma_x=1-m^2$. For the others, $\sigma_x-m-b_x$ is uniform on $[-1,1]$ by splitting at $-m$. Also $H-C$ and $\sigma_x-Z_x$ are differences of the same potential with values $(b_x+R\sigma_x)/(1+R)$ at $x$ and $-m/(1+R)$ outside. The cancellation identity applied with $\phi(x)=\sigma_x-Z_x$ gives $D=\E C^2+2R\E Z_x^2$.
+\paragraph{Completing the squares.}
+Write $\lambda=0.97$, $X=CH$, $Y=Z_x\sigma_x$, $F(t)=2t-t^2$, $\Delta=f(x)-f(y)$. The retained contribution to the left of \eqref{deficit} per unit component is
+\[
+ \mathcal D=\E[(H-q\Delta)^2/q]+2\E_e[r_x(\sigma_x-qf(x))^2/q].
+\]
+Indeed $H\Delta=|\Delta|$ and $\sigma_x f(x)=|f(x)|$. Subtracting the nonnegative square $(H-q\Delta-\lambda C)^2/q$ from the interior integrand gives $F(\lambda X)/q-2\lambda C\Delta$. Subtract the analogous square with correction $\lambda R Z_x/r_x$ outside. The linear terms cancel by the identity above with $\phi=f$. Writing $G=F(\lambda X)-\alpha$ gives
+\[
+ \mathcal D-\alpha\E(1/q)\ge\E[(1-W)G]+2\E_e[r_x F(\lambda RY/r_x)/q].
+\]
+We may now take $m\ge0$ by reversing $H,b,\sigma,m$ together if necessary, leaving $X,Y$ unchanged. Set $s=\sigma_x$, $u=s(b_x+m)$, $t=1-u$, $A=\lambda R/(r(1+R))<1$. The law of $(s,u)$ is $\dd u/2$ on each of the two intervals $0\le u\le1+sm$. Since $(1+R)Y=t$,
+\[
+ 2r_x F(\lambda RY/r_x)=2r F(At)+0.78r A^2t^2 z_x^2.
+\]
+By \eqref{eta} and $1/q\le1$, the deficit $\mathcal D-\alpha\E(1/q)$ is at least
+\begin{align}
+ &L-\E[WG]+0.78r\eta A^2\E[t^2 z_x^2],\label{loss}\\
+ L&=2\lambda D-\lambda^2 V-\alpha-
+ 2r(1-\eta)(A-A^2/3-Am^2/2+A^2m^3/6),\notag\\
+ V&=\E C^2+(2R^2/r)\E Z_x^2=D+(2R^2/r-2R)/(3(1+R)^2).\notag
+\end{align}
+Indeed the last bracket in $L$ equals $\E[(F(At))_+]$, integrating with density $1/2$ on each of $[-m,1]$ and $[m,1]$. The unweighted sum $\E G+2r\E F(At)$ gives the other terms of $L$.
+
+\paragraph{Separating the two points.}
+For parameters $0\le h,\theta\le1$ put
+\[
+ P(s,u)=\E_y[G_+],\qquad
+ N(s,u)=\E_y\big[(1+\theta(s-\sigma_y)/2)(-G)_+\big].
+\]
+In \eqref{W} replace the upper minimum by $1-h+h(z_x+z_y)$ and the lower maximum by the weighted mean of $z_x,z_y$ with weights $(1\pm\theta(s-\sigma_y)/2)/2$. Since $G$ is symmetric,
+\[
+ \E[WG]\le\E[0.184(1-h)P+(0.368hP-(1-\eta)N/3)z_x].
+\]
+Thus \eqref{loss} is at least $L-J$, where
+\begin{equation}\label{J}
+ J=\E\left[0.184(1-h)P+
+ \max_{0\le z\le1}
+ \left(\big(0.368hP-(1-\eta)N/3\big)z-0.78r\eta A^2t^2z^2\right)\right].
+\end{equation}
+For fixed $m,h,\theta$, $J$ is convex in $\eta$ as an average of maxima of affine functions. Hence $L-J$ is concave.
+\newpage
+\section{Rational verification and interpolation}\label{check}
+The accompanying Python 3 program \texttt{seventhrank\_check.py} uses integers and rational arithmetic. For the initial integrals it bounds $\log x$ at $x=4/3,3/2$ by summing $2\sum_{n\text{ odd}}z^n/n$ through $n=15$, $z=(x-1)/(x+1)$, with upper remainder $2z^{17}/(17(1-z^2))$. For the exterior midpoint rule it rounds each square root down to a multiple of $10^{-8}$ using integer square roots.
+
+For \eqref{J} take $M=400$. On the cell $m\in[j,j+1]/M$, $0\le j<M$, use
+\[
+ h=(16M-13j)/(20M),\qquad \theta=\min(1,11j/(5M)).
+\]
+Bound $L$ below at $j/M$, since the bracket multiplying $-2r(1-\eta)$ decreases in $m$. To bound $J$ above, write $(s',u')$ for the second rank coordinate. Direct substitution in $X$ gives
+\[
+ G=0.595-\left(0.03+\frac{97}{136}a\right)^2,\qquad
+ a=\begin{cases}|u-u'|&s=s',\\ u+u'+0.72&s\ne s'.\end{cases}
+\]
+For $u,u'$ in cells $[i,i+1]/M,[i',i'+1]/M$, the smallest $a$ equals $\max(0,|i-i'|-1)/M$ or $(i+i')/M+0.72$, respectively. Use this minimum for \emph{both} the upper bound on $P$ and the lower bound on $N$, since $G$ decreases in $a$. Round the inner integration lengths $1+s'm$ to their largest values in the $m$ cell for $P$, and their smallest for $N$. This is valid by nonnegativity, including the coefficient $1+s\theta$ in the opposite-sign part of $N$.
+
+The script sums these values using prefix sums. In grid units, the same-sign minimum distances to cells left of $i$ are $0,\ldots,i-1$, and those to its right start at zero and increase by one. The central cell has distance zero and gives no negative part. For $t^2$ use the lower bound $\max(0,M-i-1,i-M)^2/M^2$. After scaling by the positive integer
+\[
+ D_c=2M(3400M)^2\cdot20M\cdot3000
+\]
+the constant and linear terms in the integrand are integral. Round the nonnegative quadratic penalty coefficient down. The maximum of $Cz-Bz^2$ for $0\le z\le1$, $B\ge0$, is $0$ if $C\le0$, $C-B$ if $C\ge2B$, and $C^2/(4B)$ otherwise. Round the maximum up. Sum over the largest outer lengths $1+sm$ in the cell, valid since the integrand is nonnegative. The check yields
+\[
+\begin{array}{c|cc}
+ \eta &\text{minimizing cell }j&\text{strict lower bound for } L-J\\ \hline
+ 0.738&78&0.000575\\
+ 1&399&0.069322
+\end{array}
+\]
+Concavity gives $L-J\ge0.000575+0.26(\eta-0.738)$, since the endpoint bounds dominate this line. As $\E(1/q)\le1$, we obtain $\mathcal D\ge\alpha_d\E(1/q)$ on each component. Integrating over the mixture and restoring any discarded nonnegative terms proves \eqref{deficit} with $\alpha_d$, even with an additional $0.000575$. This proves Theorem~\ref{rank} and Corollary~\ref{interp}.\hfill$\square$
+\end{document}

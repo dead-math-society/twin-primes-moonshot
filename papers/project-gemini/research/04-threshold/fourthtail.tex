@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\rad}{\operatorname{rad}}
+\allowdisplaybreaks
+\title{\color{navy}A twin-prime test through eight factors\\[2pt]
+\large Power weights with a superexponentially small truncation error}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\noindent
+A change of divisor weights keeps the main term $2$ and gives a
+limiting error below $0.00566$ after eight prime factors. The new
+signed sums include odd factor counts.
+We also give nonnegative tests using at most six prime factors. All require new bounds on composite shifts to deduce
+twins. We use established sieve and prime distribution results.
+
+\section{Statements}
+Write $L=\log x$, $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$ and
+$N=2C_2P/L$, where $C_2=\prod_{\ell>2}(1-1/(\ell-1)^2)$ over primes.
+Let $T$ count primes $p\in I$ for which $p+2$ is prime.
+For $f$ on the real line define
+\[
+ D_f(n)=\sum_{d\mid n}\mu(d) f\left(\frac{\log(n/d^2)}L\right),\qquad
+ U_K(f)=\frac1N\!\sum_{\substack{p\in I\ \mathrm{prime}\\
+                  2\le\omega(p+2)\le K}}\mu^2(p+2)D_f(p+2),
+\]
+where $\omega$ counts distinct prime factors. Put $f_q(t)=t_+^q$ for
+integers $q\ge2$, with $t_+=\max(t,0)$.
+\begin{theorem}\label{main}
+For fixed integers $K\ge5$ put
+\[
+ g_K=\tfrac{K-2}2 f_{K-3}-\tfrac{K-4}2 f_{K-1}.
+\]
+Then
+\begin{equation}\label{first}
+ \boxed{\displaystyle\limsup_{x\to\infty}
+ \left|\frac{T}{N}+U_K(g_K)-2\right|\le E_K,\qquad
+ E_K\ll K^2(6/K)^K .}
+\end{equation}
+The following are upper bounds for $E_K$.
+\begin{center}
+\small
+\begin{tabular}{c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+$K$ & 6 & 7 & 8 & 9 & 10\\
+$E_K$ & $0.155$ & $0.0276$ & $0.00566$ & $0.00117$ & $0.000227$\\
+\midrule
+$K$ & 12 & 16 & 20 & 40 & 100\\
+$E_K$ & $6.89\cdot10^{-6}$ & $2.69\cdot10^{-9}$ &
+$4\cdot10^{-13}$ & $1.51\cdot10^{-36}$ & $1.72\cdot10^{-128}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+In particular if $U_8(3f_5-2f_7)\le1.99$ along an unbounded
+sequence, then $T/N\ge0.00434-o(1)$ there. This change leaves the error for the original linear ramp
+coefficients unchanged. For that ramp all odd composite counts vanish.
+Here faster decay in the Fourier integral allows one to truncate earlier.
+The smaller error comes with a potential cost in estimating the
+retained sums, which may involve large cancellations.
+
+\newpage
+\begin{theorem}\label{positive}
+The weights in $U_{q+1}(f_q)$ are nonnegative and
+\[
+ \liminf_{x\to\infty}\left(\frac TN+U_{q+1}(f_q)\right)\ge 2q-e_q .
+\]
+Here are certified constants for four choices of $q$. The benchmark
+$M_q$ is the sum of the corresponding simplex integrals, defined below.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$q$ & Maximum count & $e_q$ & Upper bound for $M_q$ & Sufficient factor $c_q$\\
+\midrule
+2 & 3 & $0.519$ & $3.128$ & $1.112$\\
+3 & 4 & $0.0371$ & $5.040$ & $1.182$\\
+4 & 5 & $0.00458$ & $7.010$ & $1.140$\\
+5 & 6 & $0.000667$ & $9.0022$ & $1.110$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $U_{q+1}(f_q)\le c_q M_q+o(1)$ on any unbounded sequence
+would imply a positive lower bound for $T/N$ there.
+\end{theorem}
+All errors refer to limits with the indices fixed. No effective threshold
+in $x$ is claimed. The proofs and numerical constants warrant independent
+review.
+
+\section{Arithmetic inputs}
+We give details of the comparison with a continuous model. For any
+observable $F$ define
+\[
+ \mathcal P F=\frac1N\sum_{p\in I,\ p\ {\rm prime}}F(p+2),\qquad
+ \mathcal A F=\frac{2L}x\sum_{n\in I} F(n).
+\]
+Write $\mathcal B$ for either average. We use the prime number theorem,
+Mertens' estimates, the large sieve, the upper linear and Selberg
+sieves, Brun--Titchmarsh, Siegel--Walfisz and Bombieri--Vinogradov in
+their classical forms \cite{IK,HR}. The shift of $I$ by $2$ in $\mathcal P$
+affects at most two endpoint terms at either end.
+
+\begin{lemma}\label{sum}
+For every fixed $q\ge2$ one has $\mathcal B D_{f_q}=2q+o(1)$.
+\end{lemma}
+\begin{proof}
+Take $D=\sqrt x/L^A$ with $A$ large. Only $d\le\sqrt{x+2}$ enter.
+For $d>D$ the summand is $O_q((\log L/L)^q)$. The contribution to
+$\mathcal P$ there is $O_{q,A}(L\log L\,(\log L/L)^q)=o(1)$
+by Brun--Titchmarsh for odd $d$ and
+$\sum_{D<d\le\sqrt{x+2}}1/\ph(d)\ll_A\log L$, using the standard
+mean bound dyadically. Even $d$ cannot divide $p+2$ for large $x$.
+For $\mathcal A$ use the elementary count of multiples instead.
+
+For $d\le D$ replace the divisibility requirement by density $1/\ph(d)$
+on odd $d$ for primes or $1/d$ for integers. For primes this follows
+from Bombieri--Vinogradov with the maximum over endpoints, using
+partial summation since $f_q(\log(n/d^2)/L)$ has uniformly bounded
+size and variation in $n$. The averaged prime error before dividing by
+$N$ is $O_q(xL^{-4})$ on taking $A$ large enough. The corresponding
+integer error before normalization is $O_q(D)$. Extending the densities
+back to all $d$ costs $o(1)$ as above.
+
+Write $c(d)=\mu(d)\ind_{2\nmid d}/\ph(d)$ or $c(d)=\mu(d)/d$,
+respectively, and $A_c(y)=\sum_{d\le y}c(d)$. Then
+$A_c(y)\ll_B\log^{-B}(2y)$ for every $B$ and
+$\int_1^\infty A_c(y)\dd y/y=C$, where $C=2C_2$ or $1$ respectively.
+Indeed $\sum c(d)d^{-s}=G(s)/\zeta(1+s)$ where in the prime case
+\[
+ G(s)=(1-2^{-1-s})^{-1}\prod_{\ell>2}
+ \left(1-\frac{\ell^{-1-s}}{(\ell-1)(1-\ell^{-1-s})}\right),
+\]
+and in the integer case $G=1$. The coefficients of $G$ are absolutely
+summable with a $1/4$ power moment. Convolve with the classical prime
+number theorem estimate for $\sum_{d\le y}\mu(d)/d$, splitting the
+$G$ variable at $\sqrt y$, and then take the derivative at $s=0$ to
+obtain the integral $G(0)$. Partial summation now gives uniformly for
+$n\in I$ or $I+2$,
+\[
+ L\sum_d c(d) f_q(\log(n/d^2)/L)
+ =2\int_1^\infty A_c(y) f'_q(\log(n/y^2)/L)\frac{\dd y}{y}
+ =2Cq+o(1)
+\]
+by dominated convergence. The normalizations yield the claim.
+\end{proof}
+
+\begin{lemma}\label{tight}
+For some $R>1$ and each fixed $q\ge2$,
+\[
+ \mathcal B\big[R^{\omega(n)}|D_{f_q}(n)|\big]\ll_q1,\qquad
+ \lim_{\delta\downarrow0}\limsup_{x\to\infty}
+ \mathcal B\big[\ind_{P^-(n)<x^\delta}|D_{f_q}(n)|\big]=0 ,
+\]
+where $P^-$ denotes least prime factor. In particular one may
+discard nonsquarefree $n$ at cost $o(1)$ in the unweighted average.
+\end{lemma}
+\begin{proof}
+For real $a_i>0$ and any center $c$ put
+\[
+ W_{r,q}(a;c)=\sum_{\epsilon_i=\pm1}
+ \left(\prod_{i=1}^r\epsilon_i\right)
+ f_q\left(c+\sum_{i=1}^r\epsilon_i a_i\right).
+\]
+Taking $a_i=\log p_i/L$ over distinct prime factors and
+$c=\log(n/\rad(n))/L$, where $\rad(n)$ is their product,
+gives $D_{f_q}(n)$. For $r\le q$ and these parameters one has
+$|W_{r,q}|\ll_q\prod_i a_i$ by the fundamental theorem of calculus
+applied to each difference, using the bounded weak $r$th derivative
+on $[-2,2]$. For $r>q$ Fourier inversion gives
+\begin{equation}\label{four}
+ W_{r,q}(a;c)=\frac{q!}{\pi}\int_0^\infty
+  \Re\left(e^{iuc}i^{r-q-1}\right)
+   \prod_i (2\sin(ua_i))\,\frac{\dd u}{u^{q+1}} .
+\end{equation}
+Indeed $W$ as a function of $c$ is compactly supported since the
+differences kill every polynomial of degree below $r$. Differentiating
+$q+1$ times in distributions gives a signed sum of translated point
+masses multiplied by $q!$. Division of the transform by $(iu)^{q+1}$
+away from zero gives an integrable expression, also at zero since
+$r>q$. This proves the formula.
+
+For the arithmetic bounds take $R=1.05$ and $R_1=1.1$. We can
+discard $r>100\log L$ or $n/\rad(n)>\exp(\sqrt L)$ at cost $o(1)$
+even with $R^r$. Indeed $|D_{f_q}|\ll_q 2^r$ and
+$\sum_{n\le x+2}5^{\omega(n)}(n/\rad(n))^{1/2}\ll xL^5$ by bounding
+$1$ by $(x+2)/n$ and expanding the Euler product. The ratio
+$(2R/5)^r$ or the square root of the excess handles the discard.
+Thus the largest prime $p$ is simple and $\log p\ge L/(2r)$.
+Write $n=mp$ and $Y=x/m$. At fixed $m$ the number of $p$ in
+$[Y/2,2Y]$ with $mp-2$ prime is
+$\ll Y(m/\ph(m))/\log^2 Y$ by the upper sieve in dimension two
+when $m$ is odd, and zero here for even $m$. The correction
+$\prod_{\ell\mid m,\ \ell>2}(\ell-1)/(\ell-2)$
+is $\ll m/\ph(m)$. For $\mathcal A$ just count primes $p$.
+Both normalized masses are therefore $\ll r^2/\ph(m)$.
+
+For $r\le q$ sum the preceding derivative bound with this majorant,
+since $\sum_{\ell\le x+2}(\log\ell/L)\ell/(\ell-1)^2\ll1$ over
+primes, and its restriction to $\ell<x^\delta$ is $O(\delta)$
+for fixed $\delta$ and sufficiently large $x$. We used
+$\sum_{j\ge1}1/\ph(\ell^j)=\ell/(\ell-1)^2$. If $r=1$ the remaining
+$n$ is prime. For $r>q$ absorb $r^2 R^r$ into $O(R_1^r)$.
+In \eqref{four} bound the factor for the largest prime by
+$O(\min(1,u))$. The sum over $m$, after dropping size and ordering
+conditions, is bounded by
+\begin{equation}\label{euler}
+ \prod_{\ell\le x+2}
+ \left(1+\frac{2 R_1\ell}{(\ell-1)^2}
+           |\sin(u\log\ell/L)|\right)
+ \ll_\eps (1+u)^{\sqrt2 R_1+\eps}.
+\end{equation}
+For $u\le1$ retain the restriction $\omega(m)\ge q$ in the expansion.
+The sum is then $O_q(u^q)$ by the bound just used for $r\le q$.
+
+To verify \eqref{euler} for $u\ge1$, primes with
+$\log\ell\le L/(1+u)$ contribute $O(1)$ to the logarithm by the
+linear sine bound. On the rest use
+$2|\sin t|\le(2-\cos(2t))/\sqrt2$. The constant part costs at most
+$\sqrt2 R_1\log(1+u)+O(1)$ by Mertens' theorem.
+The oscillating sum with weight $1/\ell$ is
+$O(1+\log\log(3+u))$. Discard primes below
+$\exp((C\log(3+u))^2)$ at this cost. Above it the classical prime
+number theorem with relative error $O(e^{-c\sqrt{\log y}})$ and
+partial summation replace the sum by an integral with error $O(1)$
+for large absolute $C$, since the derivative of the weight with
+cosine costs $O((1+u)/y^2)$. The integral is bounded by substituting
+$v=2u\log y/L$ to get $\int \cos(v)\dd v/v$ with lower endpoint
+at least one. Replacing $1/\ell$ by $\ell/(\ell-1)^2$ costs $O(1)$.
+
+The integrals are now uniformly convergent since $\sqrt2 R_1<2$.
+Requiring a prime of $m$ below $x^\delta$ reduces the sum on any
+fixed compact $u$ interval inside $(0,\infty)$ to $O_{u}(\delta)$
+uniformly on that interval by marking this prime in the product.
+This proves both bounds. Squares of primes above $x^\delta$ divide
+$O(x^{1-\delta})$ integers in the range, and $2^r$ is bounded for
+fixed $\delta$ on the remaining rough integers. This proves the last claim.
+\end{proof}
+\begin{lemma}\label{density}
+On $a_i>0$, $\sum a_i=1$ write $W_{r,q}(a)=W_{r,q}(a;0)$ and
+\[
+ \dd\nu_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i},
+ \qquad J_{r,q}=\int W_{r,q}\dd\nu_r,\qquad
+ I_{r,q}=\int |W_{r,q}|\dd\nu_r ,
+\]
+with $J_{1,q}=I_{1,q}=1$. Then $\sum_{r\ge1}J_{r,q}=2q$.
+For fixed $r\ge2$ and $F(n)=\mu^2(n)\ind_{\omega(n)=r}D_{f_q}(n)$,
+\begin{equation}\label{sieve}
+ \limsup_{x\to\infty}\mathcal P |F|\le4I_{r,q},\qquad
+ \limsup_{x\to\infty}\mathcal P (F)_+\le 2(I_{r,q}+J_{r,q}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Restrict first to all prime factors at least $x^\delta$ for fixed
+$\delta>0$. For continuous weights of the logarithmic sizes, the
+integer average $\mathcal A$ over squarefree products of $r$ primes
+converges to the indicated simplex integral on this region. Indeed
+summing over the last prime with the product $m$ of the others fixed
+gives $x/(2mL a_r)$ to relative error $o(1)$ away from the cutoff
+boundaries, with $a_r=1-\log m/L$. The other primes have reciprocal
+measures $\dd a/a$ by Mertens' theorem. Partitioning these sizes
+into fixed intervals first justifies the limit since the boundaries
+have zero limiting measure. Repeated primes contribute $o(1)$ by
+the square estimate, and dividing by $r!$ corrects the ordering.
+The endpoint shift by two is harmless. All the integrals converge as
+$\delta\downarrow0$, also directly by pairing terms differing in a
+smallest factor to obtain $|W_{r,q}|\ll_{r,q}\min_i a_i$. Separate
+a largest coordinate, which is at least $1/r$, and bound the minimum
+by the geometric mean of the others. Lemmas~\ref{sum} and \ref{tight}
+now prove the sum formula by taking fixed $r$ limits first.
+
+For $\mathcal P$ and a nonnegative part of $W_{r,q}$, the classical
+upper sieve costs a factor at most four. We give the details since this
+constant enters the truncation. Partition each prime variable into
+intervals of ratio $1+L^{-10}$ and take full boxes meeting the product
+range. Use the supremum of the weight in each box. The oscillation is
+$O_{q,r}(L^{-11})$ and the product endpoint excess costs
+$O_r(x L^{-10}+1)$ before normalization by bounded multiplicity.
+It is harmless to retain repeated primes in the upper bound.
+
+Separate one prime from the product of the others. The two sequences
+have coefficients bounded by $O_r(1)$ on scales $M_1,M_2\gg x^\delta$,
+$M_1M_2\asymp x$. Use character orthogonality for their product
+congruent to $2$ modulo odd $d\le x^{1/2-\eps}$. The principal term
+is the unrestricted mass divided by $\ph(d)$, with error
+$O_{r,\delta}(x^{1-\delta}/\ph(d))$ from terms sharing a prime with
+$d$. For a nonprincipal character write $d=kf$ with conductor $k$ and
+impose coprimality to $f$ on both sequences. For $k\le L^A$ the
+Siegel--Walfisz estimate on the prime variable gives arbitrary
+logarithmic savings despite removing $O_\delta(1)$ primes. For
+$k\asymp D>L^A/2$ the primitive large sieve and Cauchy--Schwarz bound
+the contribution at fixed $f$ by
+\[
+ \ll_r \frac{\sqrt x}{D\ph(f)}
+       \sqrt{(M_1+D^2)(M_2+D^2)}
+ \ll_r \frac{x/D+x^{1-\delta/2}+\sqrt xD}{\ph(f)} .
+\]
+Here $\ph(kf)\ge\ph(k)\ph(f)$. Summing over dyadic $D$, over $f$
+and over the polynomially many boxes gives the required savings on
+choosing $A$ sufficiently large. For the product minus two apply the
+upper linear sieve at cutoff $x^{1/5}$ with densities $1/(\ell-1)$
+at odd primes. The density product is asymptotic to
+$2C_2 e^{-\gamma}/\log(x^{1/5})$ by Mertens. The upper sieve function
+is $2 e^\gamma/s$ for $1\le s\le3$, with $s=5(1/2-\eps)$ here.
+Thus the overall coefficient relative to $2C_2/L$ is
+$2/(1/2-\eps)$. This density times the unsifted count, divided by
+$N$, agrees asymptotically with the normalization of $\mathcal A$.
+Letting $\eps$ and then $\delta$ decrease to zero, using
+Lemma~\ref{tight}, proves \eqref{sieve}.
+\end{proof}
+
+\section{A superexponential bound by varying the power}
+For $r>q$, \eqref{four} shows $W_{r,q}=0$ if $r-q$ is even.
+Otherwise put
+\[
+ A(u)=\int_0^\infty 2|\sin(ut)|e^{-t}\frac{\dd t}{t}.
+\]
+Both integrands are homogeneous of degree $q$. The radial integral
+$\int_0^\infty e^{-v}v^{q-1}\dd v=\Gamma(q)$ therefore lets us
+replace the simplex measure by
+$e^{-\sum a_i}\prod_i(\dd a_i/a_i)/(r!\Gamma(q))$ on the positive
+orthant. Applying \eqref{four} gives
+\begin{align}
+ I_{r,q}&\le \frac{q}{\pi r!}\int_0^\infty A(u)^r\frac{\dd u}{u^{q+1}},
+ \label{abs}\\
+ J_{r,q}&=(-1)^{(r-q-1)/2}
+ \frac{q}{\pi r!}\int_0^\infty(2\arctan u)^r\frac{\dd u}{u^{q+1}}.
+ \label{signed}
+\end{align}
+The signed one-variable transform follows by differentiation. The
+bounds below justify the interchange absolutely and give explicit
+constants. We use
+\[
+ A(u)\le2u\quad (0\le u\le1),\qquad
+ A(u)\le\frac4\pi(\log u+1.26)\quad(u\ge1).
+\]
+The first bound is immediate. For the second, expand $|\sin|$ in
+its cosine series, grouping the constant term to give nonnegative
+multiples of $1-\cos(2kt)$, and integrate. This gives
+\[
+ A(u)=\frac4\pi\sum_{k=1}^\infty
+ \frac{\log(1+4k^2u^2)}{4k^2-1}.
+\]
+Since $\sum_{k\ge1}1/(4k^2-1)=1/2$, for $u\ge1$ write
+$A(u)=(4/\pi)(\log u+C(u))$. The inequality $\log(1+t)\le t$
+gives
+\[
+ C(u)\le C_\infty+\frac1{u^2}\sum_{k\ge1}
+ \frac{1}{4k^2(4k^2-1)}
+ =C_\infty+\frac{1/2-\pi^2/24}{u^2},\qquad
+ C_\infty=\sum_{k\ge1}\frac{2\log(2k)}{4k^2-1}.
+\]
+Summation by parts and $\log(k/(k-1))\le 1/(k-1)$ in the tail
+give the rationally checked bound
+\[
+ C_\infty\le\log 2+\sum_{k=2}^{128}
+ \frac{2\log(k/(k-1))}{4k-2}+\frac1{254}<1.171 .
+\]
+Hence $C(u)\le1.171+0.089/u^2\le1.26$. For $v=\log u$ the
+mean value theorem yields the additional estimate
+\begin{equation}\label{sharpen}
+ (v+C(u))^r\le (v+1.171)^r+
+                 0.089\,r e^{-2v}(v+1.26)^{r-1}.
+\end{equation}
+
+For $s>q$ with $s-q$ odd define
+\begin{align*}
+ D(a,b;s)&=\frac4\pi e^{ab}\left(\frac4{\pi a}\right)^s
+ \left(1-\left(\frac4{\pi a}\right)^2\right)^{-1},\\
+ B(q,s)&=\frac{4q\,2^s}{\pi s!(s-q)}
+ \left(1-\frac4{(s+1)(s+2)}\right)^{-1}\\
+ &\qquad+\min\left\{D(q,1.26;s),\
+ D(q,1.171;s)+0.089\,qD(q+2,1.26;s)\right\}.
+\end{align*}
+Then
+\begin{equation}\label{tail}
+ 4\sum_{r=s,s+2,\ldots} I_{r,q}\le B(q,s).
+\end{equation}
+Indeed below $u=1$ use the power integral and sum the terms by
+bounding successive ratios. Above one put $v=\log u$ and use
+\[
+ \int_0^\infty (v+b)^j e^{-av}\dd v\le
+ e^{ab}\frac{j!}{a^{j+1}}\qquad(a>0,\ b\ge0).
+\]
+Using $C(u)\le1.26$ gives the first option in the minimum after
+summing geometrically. Using \eqref{sharpen} gives the second, since
+the extra factor $r$ cancels in $r(r-1)!/r!$ and the exponential
+in the correction has rate $q+2$.
+The factor $q$ in the exponential decay is the source of the improvement.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $g_K(1)=g'_K(1)=1$, Lemma~\ref{sum} gives
+$\mathcal P D_{g_K}=2+o(1)$ and the prime part is $T/N+o(1)$ by
+the two-class upper sieve $T\ll N$. By Lemma~\ref{tight} we may use
+squarefree shifts only and take fixed-count limits first. The
+$r=K+1$ coefficient vanishes for both powers. Applying
+\eqref{sieve} and \eqref{tail} separately gives \eqref{first} with
+\[
+ E_K=\tfrac{K-2}2 B(K-3,K+2)+\tfrac{K-4}2 B(K-1,K+2).
+\]
+The stated decay follows from $K!\ge(K/e)^K$,
+$2e<6$ and $4e^{1.26}/\pi<6$. The bound holds even if absolute
+values are inserted in the discarded squarefree sums.
+\end{proof}
+
+\section{Signs and the nonnegative tests}
+For $r\le q$, iterating the fundamental theorem of calculus makes
+$W_{r,q}$ an integral of $f_q^{(r)}\ge0$ over a box of increments.
+For $r=q+1$ the derivative is $q!$ times a unit point mass and for
+$r=q+3$ it is $q!$ times its second distributional derivative. Put
+\[
+ B_a=\ind_{[-a_1,a_1]}*\cdots *\ind_{[-a_r,a_r]}.
+\]
+Thus $W_{q+1,q}=q!B_a(0)\ge0$ and
+$W_{q+3,q}=q!B_a''(0)\le0$. Indeed the convolution is $C^{r-2}$
+by successive integration. It is even and decreasing on the positive
+half-line, since the derivative of convolution of an even decreasing
+function $F$ with $\ind_{[-b,b]}$ is $F(t+b)-F(t-b)\le0$ there.
+The derivative identities follow by smoothing first or by convolution
+of distributions. In particular the corresponding sign assertion
+for the original ramp, $W_{4,1}\le0$, holds as well.
+
+Let $M_q=\sum_{r=2}^{q+1}J_{r,q}$. Substituting $t=2\arctan u$
+and integrating by parts gives for $r>q$ of opposite parity
+\[
+ H_{r,q}:=|J_{r,q}|=\frac1{\pi(r-1)!}
+                 \int_0^\pi t^{r-1}\cot^q(t/2)\dd t .
+\]
+The ratio $H_{r+2,q}/H_{r,q}$ is at most $\pi^2/(r(r+1))<1$
+for $r\ge3$. Hence the alternating sum formula from
+Lemma~\ref{density} and \eqref{signed} gives
+\[
+ M_q\le 2q-1+H_{q+3,q}.
+\]
+For $q=2$ the more precise value is $M_2=2+4\log 2-\pi^2/6$.
+Indeed $W_{2,2}=4a_1a_2$ gives $J_{2,2}=2$ and in $H_{3,2}$
+write $\cot^2=\csc^2-1$ and integrate by parts twice, using
+$\int_0^\pi\log\sin(t/2)\dd t=-\pi\log 2$.
+
+\begin{proof}[Proof of Theorem~\ref{positive}]
+In $\mathcal P D_{f_q}=2q+o(1)$ discard the nonpositive
+$r=q+3$ term for an upper bound. The next possible term after it
+is $r=q+5$. By \eqref{sieve}, the upper bound for the remaining
+tail in the limit is at most
+\[
+ 2\sum_{r=q+5,q+7,\ldots}(I_{r,q}+J_{r,q})
+ \le \tfrac12 B(q,q+5)+2H_{q+5,q}.
+\]
+Here the signed terms alternate starting with a positive term.
+Lemma~\ref{tight} justifies passage through finite tails. Subtracting
+the prime contribution as in Theorem~\ref{main} gives the result
+with the numerical bounds below.
+\end{proof}
+
+\paragraph{Numerical certificate.}
+The script \texttt{fourthtail\_check.py} checks the table bounds by
+rational arithmetic, with $3.14159<\pi<3.14160$ from Machin's formula
+and the bounds $e^{1.171}<3.22522$, $e^{1.26}<3.5255$ from Taylor sums with geometric tails. It bounds the logarithms by the series in $(x-1)/(x+1)$
+with a geometric remainder. To enclose $H_{r,q}$ from above one uses
+for $0<t\le\pi$
+\[
+ 0\le\cot(t/2)\le\frac2t
+ \left(1-\frac{t^2}{12}-\frac{t^4}{720}
+ -\frac{t^6}{30240}-\frac{t^8}{1209600}\right).
+\]
+All later terms have negative sign by the Euler partial fractions for
+the cotangent, expanding the denominators geometrically. Integrate
+the resulting polynomial times $t^{r-q-1}$ exactly. Extending the
+upper limit to $3.14160$ is valid since the polynomial in parentheses
+is still positive there (by direct substitution and monotonicity).
+These checks establish the displayed outward bounds and
+$c_q M_q+e_q<2q$. The inequalities on the actual composite sums
+in the sufficient tests remain unproved.
+
+\section{Separating the contribution of the last factor count}
+The last term in each nonnegative test is especially simple.
+Write $V_{q+1}=U_{q+1}(f_q)-U_q(f_q)$ and let $m_{q+1}=J_{q+1,q}$
+be its model mass. Suppose the terms through $q$ satisfy the open
+estimate
+\[
+ U_q(f_q)\le M_q-m_{q+1}+o(1)
+\]
+on an unbounded sequence. No separate bounds on each lower count
+are needed. For $q=2$ this just asks that a semiprime sum have upper
+bound $2+o(1)$, weighting $n=p+2$ with prime sizes $a,b$ by $4ab$.
+The triple weight for sizes $a\le b\le c$ is
+$8ab-2(a+b-c)_+^2$, obtained by removing two corner triangles from
+$[-a,a]\times[-b,b]$ in the convolution formula.
+
+Under this hypothesis Theorem~\ref{positive} gives
+\[
+ \frac TN\ \ge\ 2q-e_q-M_q-(V_{q+1}-m_{q+1})-o(1).
+\]
+For $q=2$, the upper bound $V_3\le1.31\,m_3+o(1)$ would suffice
+on the same sequence, since $m_3<1.128$. For $q=3$, even
+$V_4\le2.40\,m_4+o(1)$ suffices, since $m_4<0.651$.
+For $q=4$ one can dispense with the last estimate altogether.
+Indeed \eqref{sieve} gives $V_5\le4m_5+o(1)$ and
+$m_5<0.291$ by the same cotangent bound, giving
+\[
+ \frac TN\ge 8-0.00458-7.010-3(0.291)-o(1)
+ \ge0.11242-o(1).
+\]
+In this last implication all assumptions concern counts through four
+factors. The tests use different power weights for different $q$.
+
+\begin{thebibliography}{2}
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004.
+\bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods},
+Academic Press, 1974.
+\end{thebibliography}
+\end{document}

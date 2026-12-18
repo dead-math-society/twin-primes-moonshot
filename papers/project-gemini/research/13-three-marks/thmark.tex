@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Three marked prime factors of the predecessor\\[3pt]
+\large A further reduction in the cost of restoring rough composites}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$ and $N=2C_2P/L$ with $C_2$ the twin prime constant. Put $a=.276$. Write $C(a)$ for the number of composite $m\in I+2$ with $P^-(m)\ge x^a$ and $m-2$ prime, divided by $N$. We also estimate the weighted semiprime sum
+\[
+ S_2=\frac1N\sum_{\substack{m=qr\in I+2,\ q<r\\q,r,m-2\in\PP}}\frac{2\log q}L .
+\]
+In both calculations only composite successors are counted.
+\begin{theorem}
+With the distribution estimates used in \cite{A},
+\[
+ \boxed{\limsup C(.276)<3.28681347,\qquad \limsup S_2<4.401878.}
+\]
+With the same lower sieve and tail as in \cite{A}, this gives $\limsup S_{100}<4.6912$.
+\end{theorem}
+The earlier bounds were $3.293313$ and $4.41131$. The new argument adds a negative term for triples of marked factors and permits an error on selected pairs. We pay for all pointwise errors in a single upper sieve in the reverse direction. The new marks use unequal bands, for which we integrate a product of secants by inclusion-exclusion on each simplex cell.
+
+\paragraph{Reduction.}
+For clarity $S_{100}$ sums $\sum_{d\mid m}\mu(d)(\log(m/d^2)/L)_+$ over squarefree $m$ in $I+2$ with $m-2$ prime and $\Omega(m)=2,4,\ldots,100$, then divides by $N$. The signed cancellation of \cite[Section 1]{A} gives
+\[
+ \limsup S_{100}\le 2+.00190886-L_*(a)+\limsup C(a),\qquad
+ L_*(a)=1.17611-2\log\frac{3a}{2-5a}>.59752264 .
+\]
+There is no appeal to the sign of the twin count. In estimating $C(a)$, sum over products $m$ of two or three distinct primes before imposing primality on $l=m-2$. Repeated factors cost $O(x^{1-a})$. In estimating $S_2$, keep smaller exponent $v=\log q/L\ge\epsilon>0$ initially, as in \cite{W}, letting $\epsilon$ decrease to zero last at a cost $O(\epsilon)$.
+
+\newpage
+\section{The coefficients}
+Mark each distinct prime divisor of $l=m-2$ with exponent $t$ in $[.110,.280)$. The band indexed by $i$ is $i\le1000t<R_i$, where $R_i$ is the next left endpoint, using $280$ for the last right endpoint. Put $B=348$ and use the following single coefficients.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+$i$&110&120&130&140&150&160&170&180&186\\
+$c_i/6$&52&50&48&46&44&42&40&38&34\\\midrule
+$i$&190&196&200&204&210&214&220&224&230\\
+$c_i/6$&30&30&30&29&28&28&28&28&28\\\midrule
+$i$&234&240&244&250&254&260&264&270&274\\
+$c_i/6$&26&24&24&22&18&16&14&10&8\\\bottomrule
+\end{tabular}
+\end{center}
+Put $\rho(t)=.6$ through $t=.2$ and $\rho(t)=\min((1+t)/2,1-3t/2)$ above it. Use
+$b_{ij}=(c_i+c_j-B)_+$ for $i\le j$ if
+\[
+ 2R_i+R_j\le1000\min\big(\rho(j/1000),\rho(R_j/1000)\big),
+\]
+and zero otherwise. The triple coefficients $e_{ijk}$ are zero except as listed below. Here $D$ denotes the total level exponent including the three marks.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+$(i,j,k)/10$ & $(11,11,11)$ & $(11,11,12)$ & $(11,11,13)$ & $(11,11,14)$ & $(11,11,15)$\\
+$e_{ijk}$ &228&196&192&152&144\\
+$1000D$ &610&615&615&610&610\\\midrule
+$(i,j,k)/10$ & $(11,11,16)$ & $(11,12,12)$ & $(11,12,13)$ & $(11,12,14)$ & $(11,12,15)$\\
+$e_{ijk}$ &76&204&204&156&144\\
+$1000D$ &610&616&616&615&615\\\midrule
+$(i,j,k)/10$ & $(11,12,16)$ & $(11,13,13)$ & $(11,13,14)$ & $(12,12,12)$ & $(12,12,13)$\\
+$e_{ijk}$ &76&138&121&165&48\\
+$1000D$ &615&615&615&610&610\\\bottomrule
+\end{tabular}
+\end{center}
+Take all unordered subsets of the marks of the indicated sizes, with indices in increasing order allowing equalities. Set
+\[
+ H(l)=\ind_{P^-(l)\ge x^{.110}}
+   \left(B-\sum c_i+\sum b_{ij}-\sum e_{ijk}\right),\qquad G(l)=(-H(l))_+ .
+\]
+A prime has $H=B$. Therefore $\ind_{l\in\PP}\le (H(l)+G(l))/B$. The linear program used to find the coefficients plays no role in the proof. The correction requires at least two marks, so $l$ is composite there. On squarefree $l$ with $G>0$ we have $3\le\Omega(l)\le9$ since $2\cdot.28<1<10\cdot.11$. Repetitions cost $O(x^{1-.11})$.
+
+\newpage
+\section{Estimating the signed polynomial}
+The principal multiplier is measured per unit of unrestricted product mass in units of $P$, with the answer in units of $N$. For the unmarked upper sieve, single lower sieves and pair upper sieves use the terms in \cite[Section 3, equation (1)]{B} with our coefficients and only the initial sifting exponent $.110$. Use the levels of \cite[Sections 2--5]{A} separately on cells of width $.002$ per mark, retaining $\rho$ if no entry improves it. For pairs use the coarser entries of \cite{C,W} only if the smaller mark is below $.190$, or below $.160$ when the larger is at least $.260$. This enforces their caps. The condition for $b_{ij}>0$ ensures the first two square inequalities there. Positive diagonal pairs occur only below $.2$, where the half-square rule applies.
+
+\paragraph{Triple term.}
+For mark exponents $s\le t\le u$, set $h=D-s-t-u$ and $z=.11$. Omit the subtraction for $h\le2z$. Otherwise apply a lower sieve to $l$ divided by the three marked primes. Its gain in the multiplier, before $e_{ijk}/B$, is at least
+\[
+ \int_{h>2z}\frac{2\log(h/z-1)}{h}\frac{\dd s\,\dd t\,\dd u}{stu}
+ \ \ge\ \int_{h>2z}\frac{4(h-2z)}{h^2}\frac{\dd s\,\dd t\,\dd u}{stu}
+\]
+on the specified ordered bands. Here $2<h/z<3$. The first expression follows from the lower sieve function and the densities $1/(q-1)$ at marked primes $q$. The second follows from $\log y\ge2(y-1)/(y+1)$ for $y\ge1$.
+
+\paragraph{Modulus support.}
+In the decreasing list of large modulus exponents $a_j$ prepend $u,t,s$ to the lower sieve slots. We have
+\[
+ \sum_{i<j}a_i+2a_j\le D\quad(j\ge1),\qquad
+ \sum_{i<j}a_i+3a_j\le D\quad(j\ge5\text{ odd}).
+\]
+For the first three square bounds use $s+t+u<D-.22$ and $u\le.17$. At the fourth use $a_4\le z$. The even cubic conditions on the lower sieve give the odd conditions starting at five, implying the remaining square bounds by decreasing order.
+
+The verifier \texttt{thmark\_check.cpp} applies \cite[Section 3]{A} with these caps, starting from the three mark intervals. It tests all $\nu\in[0,1/3]$ on whole intervals of width $.002$ clipped on the right. In units of $1/120000$ it rounds upper caps up. Every proposed level passes with no cubic assumption at the third slot.
+
+\newpage
+\paragraph{Application of the grouping.}
+Thus for each intermediate variable of exponent $\nu$ the three modulus groups can have loads $X,Y,Z$ with
+\[
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2 .
+\]
+Use the distribution proof in \cite[Section 4]{A} including the balanced semiprime decomposition. The marked primes are recoverable as the largest three, so the bounded multiplicity and removal of repeats there apply unchanged. All levels are below $5/8$. First trim the mark bands and $h>2z$ by fixed small margins, omitting the negative triple subtraction on discarded strips. Apply level $(1-2\eta)D$ and sifting exponent $(1-2\eta)z$ with $\eta$ small enough for the divided slots, rescaled by $1/(1-\eta)$, to remain in their bands and meet the support constraints. As in \cite{A}, for a variable of exponent $\nu\in[2\delta,1/3+\delta]$ use $\nu-\delta$ in the interval test, with $\delta$ much smaller than $\eta$, and then take smaller mesh and small-prime losses.
+
+To recover the exact sifting exponent, upper bound those products with an additional prime in $[(1-2\eta)z,z)$ in exponent units. For the four primes of product $d$ we have $d\le x^{.506}$, and the remaining cofactor of $l$ is rough at the reduced cutoff. The ordinary two-class sieve on $l/d$ and $l+2$ gives $O_\epsilon(x/(dL^2))$ by \cite[Section 3]{B}. Reciprocal summation costs $O_\epsilon(\eta N)$. Send the level losses to zero, then shrink the trims.
+
+\section{The positive correction}
+Bound $G/B$ on $l$ by products of $r$ primes with exponents at least $.11$, $3\le r\le9$. For $C(a)$ upper sieve $l+2$ to exponent $.276$ as in \cite[Section 5]{C}. For all $r$ the smallest prime gives level $.6$ since it is at most $1/3+o(1)$ in exponent. For $r\le5$ try every subset of one, two or three primes as the distinguished variable, maximizing the available level $D'$ from \cite{C}. Use the larger of $.6$, the lower bound for $\min(1-\nu,(2+3\nu)/5)$ and the minimum applicable entry of the table \texttt{VR} there. The interval for $\nu$ is obtained by intersecting the sum of the chosen exponent intervals with one minus the sum of the others. The multiplier is $2/D'$ since $.6\le D'\le.625$. For $S_2$ the part of the residual sifted to $5/24$ in \cite{W} has the same multiplier. Its proof for the square and smaller residual also applies to these products since they have a bounded number of prime factors with exponents bounded away from zero.
+
+\newpage
+\section{Integrating the correction on unequal bands}
+Work in thousandths of the exponent. Enumerate the nondecreasing lists of marked bands together with enough unmarked intervals $[i,i+10]$, $i=280,290,\ldots$, to meet the hyperplane of sum $1000$. Endpoints have zero limiting measure. Keep cells of positive excess only. The checker finds the following numbers of cells before subdivision.
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+$r$ &3&4&5&6&7&8&9\\\midrule
+Cells &8&7426&11803&122&379&198&1\\\bottomrule
+\end{tabular}
+\end{center}
+For four factors bisect every interval, retaining all labeled children. The multiplicity divisor throughout is the product of factorials of the original index multiplicities, as in \cite[Section 5]{B}. The same divisor applies after subdivision since all labeled children are included.
+
+Write the resulting intervals as $[a_i,b_i]$ and put $y_i=1000t_i-a_i$, $w_i=b_i-a_i$, $q=1000-\sum a_i$. The unrestricted simplex measure in units of $P$ on this labeled slice before applying the multiplicity divisor has density
+\[
+ 1000\prod_i\frac1{a_i+y_i}\le
+ \frac{1000}{\prod_i a_i b_i}\prod_i(b_i-y_i)
+\]
+in $\dd y_1\cdots\dd y_{r-1}$, by the secant inequality. For each subset $J$ of indices put $q_J=q-\sum_{i\in J}w_i$ and define
+\[
+ P_J(X)=\prod_{i\in J}(a_i-X)\prod_{i\notin J}(b_i-X).
+\]
+An upper bound for the mass is
+\[
+ \frac{1000}{\prod_i a_i b_i}
+ \sum_{J:\,q_J>0}(-1)^{|J|}\sum_{k=0}^r
+ [X^k]P_J(X)\,\frac{q_J^{r-1+k}}{(r-1+k)!}.
+\]
+Indeed, apply inclusion-exclusion to the polynomial integral, translating $y_i$ by $w_i$ for $i\in J$. On the positive simplex of sum $q_J$, the integral of a product of $k$ distinct coordinates is $q_J^{r-1+k}/(r-1+k)!$ by repeated beta integration.
+
+Multiply the resulting bounds by $G/B$ and divide by the multiplicity divisor. Without the sieve multiplier the sum is below $.03899390$. With $2/D'$ selected on each cell it is below $.12740811$. The checker rounds upwards in units of $10^{-18}$ before and after applying the correction coefficients.
+
+\newpage
+\section{Arithmetic and conclusion}
+Use \texttt{thmark\_check.py} with the volume 12 tables and checkers. The uniform upper multiplier for $H/B$ before the triple subtraction is less than $3.07511049$ by the same signed quadrature as in \cite[Section 6]{B}. In the triple integral on page 3 use the right endpoints on cubes of side $.01/80$. The function $4(h-2z)/h^2$ increases for $2z<h<3z$, so these endpoints give a lower bound. Omit cubes with $h\le2z$ there. Divide by the factorials for repeated band indices as the integral is symmetric within such indices. Round each lower contribution down at scale $10^{18}$ before applying its coefficient. The saving exceeds $.00214110$, giving an upper multiplier
+\[
+ K=3.07511049-.00214110=3.07296939.
+\]
+
+As in \cite[Section 5]{A}, maximize each available level over the eligible distinguished primes and compute the saving from using the smaller of the resulting upper cost and the uniform upper cost. The triple-mark estimate is identical for both choices. On the semiprime intervals use the stated lower bounds there for the weighted and unweighted mass. For products of three primes use the same labeled triangles of mesh $.001$, again rounding savings down at scale $10^{14}$. The savings on the unweighted semiprimes and triples exceed $.01121812$ and $.00195314$ respectively. On the weighted semiprimes the saving exceeds $.02011947$.
+
+The unrestricted mass for $C(a)$ is below $1.032414$ by \cite{A}. The weighted semiprime mass is $2\log 2$ in the limit. For the latter use the square and small-residual multiplier $3.46723$ from \cite{W} with the unsieved correction mass, and the remaining coefficient $.21$ with the sieved correction. Thus
+\begin{align*}
+ \limsup C(a)&<1.032414 K-.01121812-.00195314+.12740811\\
+ &<3.28681347,\\
+ \limsup S_2&<2 K\log2-.02011947+3.46723\cdot.03899390+.21\cdot.12740811\\
+ &<4.401878 .
+\end{align*}
+With the original lower bound the total for $S_{100}$ is below $2.00190886-.59752264+3.28681347<4.6912$. The logarithms are enclosed by the rational series of \cite{A}.\hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{A}Project Gemini, \emph{Sharper direct bounds with two marked primes}, volume 12.
+\bibitem{B}Project Gemini, \emph{Five sifting limits and two marked prime factors}, volume 12.
+\bibitem{C}Project Gemini, \emph{Choosing the modulus groups at each marked prime}, volume 12.
+\bibitem{W}Project Gemini, \emph{Two marks with a weighted semiprime successor}, volume 12.
+\end{thebibliography}
+\end{document}

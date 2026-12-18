@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Sharpening the linear ramp test for twin primes\\[2pt]
+\large Support gaps and a second moment with two small factors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+This note improves the truncation constant for the original linear ramp.
+The arithmetic inputs are the fixed-count comparison and absolute
+convergence proved in the earlier draft \cite{A}. We give the new
+continuous estimate and its numerical certificate here. An estimate on
+the retained composite sum is still missing.
+
+\section{Statement and inputs}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and
+$N=2C_2P/L$, where $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes.
+Write $T$ for the number of primes $p\in I$ with $p+2$ prime. Define
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\quad
+ C_r(x)=\frac1N\sum_{\substack{p\in I,\ p\ \mathrm{prime}\\\omega(p+2)=r}}
+          \mu^2(p+2)W(p+2),\quad
+ S_K(x)=\sum_{\substack{2\le r\le K\\ r\ \mathrm{even}}}C_r(x).
+\]
+Here $\omega$ counts distinct prime factors and $t_+=\max(t,0)$.
+\begin{theorem}
+For fixed even $K\ge60$,
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}\left|T/N+S_K(x)-2\right|
+ \le 10.827(8/9)^{K/2}+10^{-20}.}
+\]
+In particular the bound is below $0.02999$ at $K=100$ and below
+$0.00225$ at $K=144$. Hence $S_{100}\le1.96$ on an unbounded
+sequence would give $T/N\ge 0.01001-o(1)$ there.
+\end{theorem}
+For $a_i>0$ put
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}
+ \Big(\prod_i\epsilon_i\Big)\Big(\sum_i\epsilon_i a_i\Big)_+,\qquad
+ I_r=\int_{\sum a_i=1}|W_r(a)|\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod a_i}.
+\]
+Let $J_r$ be the signed version of $I_r$.
+We use two results from \cite[Corollary 1 and proof of Theorem 2]{A}.
+First $\lim_{M\to\infty}\limsup_{x\to\infty}|T/N+S_M-2|=0$.
+Second, for each fixed even $r\ge4$,
+$\limsup_{x\to\infty}|C_r(x)|\le2(I_r+|J_r|)$ and
+$|J_r|\le2\pi^{r-2}/r!$. The comparison for $C_r$ uses the upper linear
+sieve on the positive and negative parts separately. The factorial
+bound for $J_r$ follows by substituting $t=\arctan u$ in its frequency
+integral and using $\sin t\ge2t/\pi$ for $0\le t\le\pi/2$.
+
+\section{Integrating the radial variable first}
+Take even $r\ge62$, $j=r-2$, and write the first coordinate as $a$
+and the other $r-1$ coordinates as $b$. Put
+\[
+ G_b(a)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+                    \Big(a+\sum_i\epsilon_i b_i\Big)_+.
+\]
+Since $r-1$ is odd and at least three, the affine part vanishes, $G_b$
+is odd and supported on $[-\sum b_i,\sum b_i]$, and $W_r(a,b)=2G_b(a)$.
+Plancherel after two distributional differentiations gives
+\[
+ \|G_b\|_2^2=\frac1\pi\int_0^\infty\prod_i4\sin^2(ub_i)\frac{\dd u}{u^4}.
+\]
+By homogeneity we can write $I_r$ on the positive orthant with measure
+$e^{-a-\sum b_i}\dd a/a\prod_i(\dd b_i/b_i)/r!$. Inserting
+$a+\sum b_i$ does not change the integral, since the radial integrals
+$\int_0^\infty t^k e^{-t}\dd t$ for $k=0,1$ both equal one. By symmetry
+this insertion cancels the denominator $a$ and replaces $r!$ by
+$(r-1)!$.
+
+Now put $b=v y$ with $\sum y_i=1$ and $a=vt$. Write
+$\dd\sigma(y)=\dd y_1\cdots\dd y_{r-2}/\prod y_i$.
+Integrating $v$ gives
+\[
+ I_r=\frac{2}{(r-1)!}\int\dd\sigma(y)\int_0^1
+                  \frac{|G_y(t)|}{(1+t)^2}\dd t.
+\]
+Let $M_1\ge M_2$ be the two largest $y_i$ and let $V=1-M_1-M_2$. In $[0,1]$ we can omit the disjoint intervals
+\[
+ (0,2M_1-1),\qquad(1-2M_2,1-2V),
+\]
+ignoring any with endpoints in reverse order. Indeed for fixed signs on the first one or two largest coordinates, the difference over the remaining coordinates vanishes whenever the argument stays on one side of the kink. After fixing the first sign one needs $t$ within $1-M_1$ of $\pm M_1$. After fixing both, $t$ must be within $V$ of one of $\pm M_1\pm M_2$. These restrictions imply the two gaps.
+
+Let $R(y)$ be the fraction of $\int_0^1(1+t)^{-4}\dd t=7/24$ retained after these omissions. By Cauchy--Schwarz and oddness the inner integral including the factor two is at most $\sqrt{7R(y)/12}\|G_y\|_2$. Since $\|G_{vy}\|_2=v^{3/2}\|G_y\|_2$, returning to the exponential measure costs $1/\Gamma(3/2)$. Thus
+\[
+ I_r\le\sqrt{\frac7{3\pi}}\frac1{(r-1)!}
+ \int \sqrt{R(b/\sum b_i)}\,\|G_b\|_2\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Choose the two smallest coordinates $s<t$ among the $b_i$. Write $\dd\mu$ for the last product measure on the region with these two coordinates in specified positions, divided by $(j-1)!$, accounting for the $(r-1)(r-2)$ choices. Cauchy--Schwarz gives
+\[
+ I_r^2\le\frac7{3\pi}A_j^* B_j,\quad
+ A_j^*=\int R(b/\sum b_i)s\sqrt t\,\dd\mu,\quad
+ B_j=\int\frac{\|G_b\|_2^2}{s\sqrt t}\,\dd\mu.
+\]
+
+\section{How much the two gaps save}
+Write $A_j$ for $A_j^*$ with $R$ replaced by one, defining it also for $j\ge 2$ of either parity. We claim
+\begin{align*}
+ A_j^*&=A_j-\tfrac87(C_1 A_{j-1}+C_2' A_{j-2}),\\
+ C_1&=\int_0^1\frac{\sqrt{u}}{(1+u)^{3/2}}
+       \big(1-((1+u)/2)^3\big)\dd u>0.178,\\
+ C_2'&=\frac18\int_{[0,1]^2}\sqrt{uv(1+v+uv)^3}
+       \big((1+uv)^{-3}-(1+v)^{-3}\big)\dd u\dd v>0.024 .
+\end{align*}
+For the first gap remove the coordinate $b$ exceeding the sum $w$ of the others, and put $u=w/b$. For the second remove the largest two $b>c>w$ where $w$ is the sum of the rest, and put $u=w/c$, $v=c/b$. Their labels cancel the corresponding factorials, since neither is among the two smallest. Under the remaining $A_{j-1}$ or $A_{j-2}$ measure normalized to mass one, $w$ has density $e^{-w}w^{1/2}/\Gamma(3/2)$ by homogeneity of $s\sqrt t$. Thus integrating $e^{-b}$ or $e^{-b-c}$ contributes $(u/(1+u))^{3/2}$ or $(uv/(1+v+uv))^{3/2}$. The removed logarithmic differentials give $\dd u/u$ or $(\dd u/u)(\dd v/v)$. The mass fraction of a gap $(l,h)$ is $(8/7)((1+l)^{-3}-(1+h)^{-3})$. Multiplying gives the displayed formulas.
+
+For the numerical lower bounds, on 5200 equal intervals evaluate the increasing numerator $\sqrt u$ of $C_1$ at the left endpoint and both decreasing factors at the right. For $C_2'$ use a square grid of mesh $1/400$. Take the lower left corner for the square root and for the subtracted power, and the upper right corner for the positive inverse cube. Replace a negative lower bound by zero.
+
+\paragraph{The uncorrected integral.}
+Put $E(t)=\int_t^\infty e^{-z}\dd z/z$. Integration over $s$ gives
+\[
+ A_j=\frac1{(j-1)!}\int_0^\infty e^{-t}\sqrt t\,\frac{1-e^{-t}}t E(t)^{j-1}\dd t,
+ \qquad 0.4205<(3/2)^j A_j<0.4208\quad(j\ge58).
+\]
+Indeed for $t\le10^{-5}$ use
+\[
+ E(t)=-\gamma_{\rm E}-\log t+\int_0^t(1-e^{-v})\dd v/v
+ \in[\log(0.56145/t),\log(0.56148/t)].
+\]
+Here $0.57721<\gamma_{\rm E}<0.57722$ follows from the harmonic sum through $1000$ minus $\log 1000$, subtracting between $1/2002$ and $1/2000$ by the elementary harmonic sum bounds. The factor $e^{-t}(1-e^{-t})/t$ lies between $0.99998$ and $1$ on this range. Substitution $v=\log(c/t)$ and extension to $v\ge0$ give $c^{3/2}(3/2)^{-j}$ for the comparison integral. The added part has $v<12$. Likewise on $t>10^{-5}$ we have $E(t)\le\log(1+1/t)<12$. Each error after scaling by $(3/2)^j$ is at most $(3/2)18^{j-1}/(j-1)!<0.00002$ (use $\int_0^\infty e^{-t}\sqrt t\dd t<1$ for the actual tail and $\int_0^{12} e^{-3v/2}\dd v<1$ for the added part). This proves the stated bounds and hence
+\[
+ (3/2)^j A_j^*\le0.4208-\tfrac87\cdot0.4205
+ \big(0.178\cdot\tfrac32+0.024\cdot\tfrac94\big)<0.26654\qquad(j\ge60).
+\]
+
+\section{The Fourier integral}
+For the other integral put
+\[
+ h(y)=4\sin^2 y,\quad H(z)=\int_0^z h(y)\frac{\dd y}{y^2},\quad
+ F(z)=\int_0^z h(y)\frac{\dd y}{y},\quad Q(z)=h(z)z^{-3/2}H(z).
+\]
+Insert Plancherel, set $y=us$, $z=ut$ and drop the two corresponding
+exponential factors. Integrating the other $j-1$ coordinates gives
+\[
+ B_j\le\frac1{\pi(j-1)!}\int_0^\infty Q(z)\dd z
+ \int_0^\infty u^{-5/2}
+ \left(\int_z^\infty h(w)e^{-w/u}\frac{\dd w}{w}\right)^{j-1}\dd u.
+\]
+The innermost integral equals $v=\log(1+4u^2)$ at $z=0$, by
+differentiation in $u$ after rescaling. Also
+$u^{-5/2}\dd u=\sqrt2 e^{-3v/4}(1-e^{-v})^{-7/4}\dd v$.
+We have $\int Q<60$ since $H(z)\le\min(4z,2\pi)$ by the usual
+squared sinc integral and $h(z)\le4\min(z^2,1)$.
+For $u\le10^5$ we have $v<25$. Split at $v=16$ and use
+$(1-e^{-v})^{-7/4}\le(1+1/v)^2$. This part costs at most
+\[
+ \frac{120(16^j+e^{-12}25^j)}{(j-1)!}<10^{-4}(3/4)^{-j}.
+\]
+Indeed $\int_0^a v^{j-1}(1+1/v)^2\dd v\le2a^j$ for $a=16,25$ and $j\ge60$.
+
+For $u>10^5$ the correction $(1-e^{-v})^{-7/4}$ is at most
+$1.000001$. Subtracting the integral over $[0,\min(z,12)]$ saves at
+least $0.99988 F(\min(z,12))$ from $v$. Translate $v$ by this amount
+and extend the remaining gamma integral to $[0,\infty)$. Thus
+\[
+ B_j\le (3/4)^{-j}
+ \left(10^{-4}+\frac{1.000001\sqrt2}\pi D\right),\qquad
+ D=\int_0^\infty Q(z)e^{-0.7499F(\min(z,12))}\dd z,
+\]
+using $0.99988\cdot3/4>0.7499$.
+\section{A rational upper bound for the last integral}
+On $[0,3]$ put $z=3v^2$, $U(z)=(\sin z/z)^2$ and
+$V(z)=H(z)/(4z)$, using continuous values at zero. Then
+\[
+ Q(z)\dd z=32\cdot3^{5/2}v^4 U(3v^2)V(3v^2)\dd v .
+\]
+Both $U$ and its average $V$ are decreasing there, since
+$\sin z-z\cos z$ has nonnegative derivative on $[0,3]$.
+Also $F$ is increasing. Divide $v\in[0,1]$ into 6000 equal cells.
+Use the left endpoint for $U,V$ and the exponential, and integrate
+$v^4$ exactly on each cell.
+
+To bound the left endpoint values put
+\[
+ a_i(z)=\frac{(-1)^{i+1}2^{2i-1}z^{2i-2}}{(2i)!}\quad (i\ge1).
+\]
+The Taylor expansion of $1-\cos(2z)$ with alternating tail gives
+\[
+ U(z)\le\sum_{i=1}^{11}a_i(z),\qquad
+ V(z)\le\sum_{i=1}^{11}\frac{a_i(z)}{2i-1},\qquad
+ F(z)\ge4z^2\sum_{i=1}^{12}\frac{a_i(z)}{2i}.
+\]
+The latter two bounds follow by integrating the corresponding
+Taylor estimates. The terms decrease in magnitude from index 11 onward
+since $4z^2\le36$. For $w\ge0$ use
+$e^{-0.7499w}\le(1+0.7499w/16384)^{-16384}$.
+
+On $[3,12]$ split into cells of length $1/100$. At each left endpoint $z$ use $H\le2\pi$, the left value of $z^{-3/2}$, the same lower bound on $F$ with 50 terms, and bound $\sin^2$ throughout the cell by $\min(1,z^2 U(z)+0.01)$ using 49 Taylor terms for $U(z)$. These alternating tails are decreasing since $4z^2\le576$. Beyond 12, use $H\le2\pi$ and
+\[
+ \int_{12}^\infty\frac{\sin^2z}{z^{3/2}}\dd z\le
+ \frac1{\sqrt{12}}\left(1+\frac1{24}\right)
+\]
+by writing $\sin^2z=(1-\cos(2z))/2$ and integrating the oscillating term by parts once.
+
+The accompanying \texttt{fourthlinear\_check.py} performs these bounds
+with rational arithmetic and outward rounding at scale $10^{-10}$. It gives $D<4.049$. Consequently
+\[
+ I_{j+2}^2\le
+ \frac7{3\pi}\cdot0.26654\cdot
+ \left(10^{-4}+\frac{1.000001\sqrt2}\pi\,4.049\right)
+ (8/9)^j < 0.6015^2(8/9)^j .
+\]
+Apply the fixed-count bound of Section 1 first for $K<r\le M$ even,
+then let $M\to\infty$ using the convergence stated there.
+The $J_r$ terms cost at most $4\sum_{r\ge62}\pi^{r-2}/r!<10^{-20}$.
+The geometric sum for $I_r$ gives $2\cdot0.6015\cdot9=10.827$,
+proving the theorem.
+
+\begin{thebibliography}{1}
+\bibitem{A} \emph{An absolutely summable expansion for twin primes},
+earlier research draft, \texttt{absolute.pdf}. The absolute convergence
+and upper sieve comparisons are inputs from that draft.
+\end{thebibliography}
+\end{document}

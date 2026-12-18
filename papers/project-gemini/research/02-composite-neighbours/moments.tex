@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dx}{\mathcal D_x}
+\newcommand{\dy}{\mathcal D_{x,y}}
+\newcommand{\lx}{\limsup_{x\to\infty}}
+\newcommand{\ind}{\mathbf1}
+\allowdisplaybreaks
+\title{\color{navy}Twin primes from positive moments of composite shifts\\[3pt]\large An expansion with a power saving in the truncation order}
+\author{A continuation of \emph{A compact frequency test for twin primes}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We express the normalized twin count to within $O(M^{-1/16})$ in the limit as the prime scale grows, using only squarefree shifts with $2,4,\ldots,2M$ factors. We also give a sufficient condition involving arbitrarily high positive moments at a sparse set of orders. The reduction uses the sieve estimates in the companion note. The moment estimates needed to finish the problem remain open.
+\end{abstract}
+
+\section{The expansion}
+Let $L=\log x$, $P=\pi(x)-\pi(x/2)$, $T=\#\{x/2<p\le x:p,p+2\text{ prime}\}$, and
+$C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$ over primes. In sums below $p$ runs over primes in $(x/2,x]$, $n=p+2$, $t_d=\log(n/d^2)/L$. For even functions $f$ set
+\[
+ \dx(f)=\frac{L}{P}\sum_p\mu^2(n)\sum_{d\mid n}\mu(d)f(t_d).
+\]
+Define, for positive integers $j,m$,
+\[
+ A_j(x)=\dx(t^{2j}),\qquad B_m(x)=\dx((1-t^2)^m)=
+ \sum_{j=1}^m(-1)^j\binom mj A_j(x),\qquad
+ c_m=\frac{\binom{2m}{m}}{4^m(2m-1)} .
+\]
+The constant term drops out. The $A_j$ are nonnegative. For a squarefree $n$ with $r$ prime factors $\ell_1,\ldots,\ell_r$, put $a_i=\log\ell_i/L$. Then
+\begin{equation}\label{positive}
+ \sum_{d\mid n}\mu(d)t_d^{2j}=
+ (2j)![z^{2j}]\prod_{i=1}^r 2\sinh(a_i z)
+ =2^r(2j)!\!\!\!\!\sum_{\substack{b_1+\cdots+b_r=2j\\b_i\ge1\ {\rm odd}}}\ \prod_i\frac{a_i^{b_i}}{b_i!}.
+\end{equation}
+Indeed this is the expansion of $\sum_{d\mid n}\mu(d)e^{z t_d}$. Only even $2\le r\le 2j$ occur. For example $A_1$ weights products of two distinct primes by $8a_1a_2$ before normalization. No twin pair enters any of the $A_j$.
+\begin{theorem}\label{series}
+For each positive integer $M$,
+\begin{equation}\label{tail}
+ \boxed{\displaystyle
+ \lx\left|\frac{LT}{P}-4C_2-\frac12\sum_{m=1}^{M}c_m B_m(x)\right|
+ \ll M^{-1/16}.}
+\end{equation}
+Also $\lx |B_m(x)|\ll m^{7/16}$. In particular the series of limiting absolute bounds weighted by $c_m$ converges. The constants are independent of $M,m$.
+\end{theorem}
+
+The predicted values are $A_j=8jC_2$, giving $B_1=-8C_2$ and $B_m=0$ for $m\ge2$. Section~\ref{model} verifies the constants on a multiplicative model. The following two alternatives illustrate how accurate a comparison with these values would need to be.
+
+\begin{corollary}\label{loose}
+If, for some real $a,b$ with $a+b<16$, one has
+\[
+ \lx A_1(x)\le a C_2,\qquad
+ \liminf_{x\to\infty}B_m(x)\ge-b C_2
+ \quad\text{for each fixed }m\ge2,
+\]
+then $\liminf_{x\to\infty}LT/P\ge (4-(a+b)/4)C_2>0$.
+\end{corollary}
+Indeed $B_1=-A_1$, $c_1=1/2$, $\sum_{m\ge1}c_m=1$ by the binomial series, and the order of limits in \eqref{tail} permits this deduction without any uniformity assumption in $m$. For example $a=11$, $b=4$ suffice. More generally, for some absolute $M_0$, testing just $2\le m\le M_0$ with these two constants would suffice for infinitude, by taking $M_0$ large enough in \eqref{tail}. We give no useful numerical bound for $M_0$.
+
+\begin{theorem}\label{sparse}
+Take a strictly increasing sequence of positive integers $j_k$ with $\sum_k 1/j_k=\infty$, for example the primes above any chosen threshold. If
+\[
+ A_{j_k}(x)\longrightarrow 8j_k C_2\quad\text{for every fixed }k,
+\]
+then $T\sim 2C_2 P/L$. Even the following one-sided tests suffice. Fix a real $d$ and suppose
+\[
+ \begin{array}{ll}
+ \displaystyle\lx\big(A_{j_k}(x)-8j_k C_2\big)\le d & (k\text{ odd}),\\[2pt]
+ \displaystyle\liminf_{x\to\infty}\big(A_{j_k}(x)-8j_k C_2\big)\ge d & (k\text{ even}).
+ \end{array}
+\]
+Then $LT/P\to 2C_2-d/2$. In particular $d<4C_2$ implies infinitude.
+\end{theorem}
+These one-sided conditions require alternating directions along the selected orders. A mere upper bound at every order, with no corresponding lower bounds, does not provide the argument below.
+
+\section{Two estimates from the frequency argument}
+Use the notation of the companion note \cite{F}. Put $R$ large, $U=R^{7/5}$, $y=x^{1/U}$ and let $\dy$ have the same definition as $\dx$ with the restriction $P^-(n)>y$. Write
+\[
+ Q_{x,y}(v)=\frac{L}{P}\sum_{\substack{p\\P^-(n)>y}}\mu^2(n)\sum_{d\mid n}\mu(d)(t_d+v)_+,\qquad a_+=\max(a,0).
+\]
+The proof of \cite[Sections 3--5]{F} gives
+\begin{equation}\label{one}
+ \lx\sup_{|v|\le 1/R}|Q_{x,y}(v)-4C_2|\ll R^{-1/5}.
+\end{equation}
+In fact one can use the single translate $h(a)=(a+Lv)_+$ there. Its support bound, size, Lipschitz constant and bounds at the discarded moduli are unchanged. All sums of errors use common upper bounds for every translate in the interval. The main-term calculation is uniform for $Y=\sqrt n\,e^{Lv/2}$. Nonsquarefree rough terms cost $o_R(1)$ even with the divisor weight. We also have
+\begin{equation}\label{crude}
+ \lx\sup_{|v|\le 1}|Q_{x,y}(v)|\ll U^2.
+\end{equation}
+Indeed when counting the divisors of squarefree $n$ twice up to $\sqrt n$, the upper sieve in $k=n/d$ gives $O(P/(d\log y))$ for each rough $d\le\sqrt{x+2}$, including $1$. Summing uses $\sum_{d\le\sqrt{x+2},P^-(d)>y}1/d\ll U$.
+
+Set $F_x(u)=\dx(\cos(ut))$, and define $F_{x,y}$ in the same way. With $\alpha=4/\pi$, \cite[Sections 6--7]{F} gives, for $|u|\le L^{1/3}$,
+\begin{align}
+ |F_x(u)|+|F_{x,y}(u)|&\ll (1+|u|)^\alpha,\nonumber\\
+ |F_x(u)-F_{x,y}(u)|&\ll U^{-1}|u|(1+|u|)^\alpha.\label{two}
+\end{align}
+For the second bound at small $u$ the same extraction of one small prime works down to $u=0$. Above $L^{1/3}$ both functions are $O(L^2)$, hence $O((1+|u|)^6)$ globally. We use $\widehat f(u)=\int_{\mathbb R}f(t)e^{-iut}\,dt$.
+
+\section{Proof of Theorem~\ref{series}}
+Set $S=\sqrt M$, $R=S/\log S$ for large $M$. We use the truncated binomial series
+\[
+ g_M(t)=1-\sum_{m=1}^M c_m(1-t^2)^m\quad (|t|\le1),
+ \qquad g_M(t)=|t|\quad (|t|>1).
+\]
+It is continuously differentiable, and
+\begin{equation}\label{density}
+ \frac12 g_M''(v)=M(2M-1)c_M(1-v^2)_+^{M-1}=:\rho_M(v).
+\end{equation}
+To see the cancellation, differentiate the polynomial twice and use
+$2(m+1)c_{m+1}=(2m-1)c_m$. Since $g_M'(\pm1)=\pm1$, this is an even probability density. Matching second derivatives and the linear parts outside $[-1,1]$ gives
+\[
+ g_M(t)=\int |t+v|\rho_M(v)\,dv,\qquad
+ \int (t+v)_+\rho_M(v)\,dv=\frac{t+g_M(t)}2 .
+\]
+Thus the smoothing has an exact finite polynomial formula on the entire relevant interval.
+
+Here are bounds for this density and $f_M(t)=(1-t^2)_+^M$. Stirling gives $c_M\asymp M^{-3/2}$. For $0\le j\le12$ and $M\ge30$ one has
+\[
+ |\rho_M^{(j)}(v)|+S |f_M^{(j)}(v)|\ll_j S^{j+1} e^{-M v^2/4}.
+\]
+Indeed a derivative of $(1-v^2)^h$, $h=M$ or $M-1$, is a sum of terms bounded by $O_j(M^a|v|^{2a-j}(1-v^2)^{h-a})$ for $j/2\le a\le j$ on the support. In particular
+\begin{align*}
+ |\widehat\rho_M(u)|+S|\widehat f_M(u)|&\ll (1+|u|/S)^{-12},\\
+ \int_{|v|>1/R}\left(\rho_M(v)+S^{-1}|f_M''(v)|\right)dv
+ &\ll_A S^{-A}
+\end{align*}
+for fixed $A$. Integrating \eqref{one} against $\rho_M$, using \eqref{crude} outside the central interval and
+$\sum_{d\mid n}\mu(d)t_d/2=\Lambda(n)/L$, gives
+\begin{equation}\label{step}
+ \lx\left|\frac{LT}{P}+\frac12\dy(g_M)-4C_2\right|\ll R^{-1/5}.
+\end{equation}
+Here the twin contribution uses $\log n=L+O(1)$ and $T\ll P/L$ by the upper sieve.
+
+By the Fourier formula for the absolute value and $\dx(1)=\dy(1)=0$,
+\[
+ (\dx-\dy)(g_M)
+ =-\frac2\pi\int_0^\infty \widehat\rho_M(u)
+                 \frac{F_x(u)-F_{x,y}(u)}{u^2}\,du .
+\]
+At $0<u\le1$ we use $|F_x(u)-F_{x,y}(u)|\ll u^2/U$. Indeed a contributing term has at least two prime factors, one at most $y$. Extract $u^2/U$ once, then use prime majorants $2\log\ell/\log y$ for $\ell\le y$ and $2\log\ell/L$ otherwise in the multiplicative upper bound of \cite[Section 6]{F}. Set the majorants to zero above $x+2$. Their reciprocal prime sum is bounded. Using \eqref{two} on the rest up to $L^{1/3}$ gives
+\[
+ \lx |(\dx-\dy)(g_M)|\ll S^\alpha/U .
+\]
+The tail tends to zero for fixed $M$ by the global polynomial bound and the Fourier decay. Since $7/5-\alpha>1/8$, both this bound and $R^{-1/5}$ are $O(S^{-1/8})$. Substitution into \eqref{step} proves \eqref{tail}. For $n>x$ the extension of $g_M$ beyond $1$ affects at most two integers. Their cost is $o_M(1)$ by the divisor bound.
+
+For the absolute bound use $f_M(t)=\int(t+v)_+f_M''(v)\,dv$. Since $\int f_M''=0$ and $\int|f_M''|\ll S$, the same argument gives
+\[
+ \lx|\dy(f_M)|\ll S R^{-1/5},\qquad
+ \lx|(\dx-\dy)(f_M)|\ll S^{1+\alpha}/U
+\]
+by Fourier inversion with $\widehat f_M$ in the second estimate. Thus $\lx|B_M(x)|\ll S^{7/8}$ as claimed. For bounded $M$ all moments are bounded by the global estimate on $F_x$ and Fourier inversion after smoothly cutting the polynomials off beyond $[-2,2]$. Since $c_m\ll m^{-3/2}$, this proves Theorem~\ref{series}.
+
+\section{Proof of Theorem~\ref{sparse}}
+Restrict $\dx$ to $n\le x$, writing $\mathcal L_x$ for the result. On any fixed bounded test the change in the original sum is $o(1)$, and the change for cosines is uniform in $u$. We claim
+\[
+ |\mathcal L_x(f)|\ll \|f\|_{C^8[-1,1]}
+\]
+for every even $f$ with eight continuous derivatives. Extend by Taylor polynomials of degree eight at the two endpoints and multiply by a fixed even smooth cutoff equal to one on $[-1,1]$ and supported on $[-2,2]$. The Fourier transform is bounded by $O(\|f\|_{C^8}(1+|u|)^{-8})$. The claim follows from the global bound for $F_x$ and Fourier inversion.
+
+Along any sequence $x\to\infty$ take a subsequence on which $\mathcal L_x$ converges on a countable dense subset of this space, hence on the whole space, to a bounded functional $\mathcal L$. For $\Re z>5$ the function
+\[
+ H(z)=\frac{\mathcal L(|t|^{2z})-8C_2 z-d}{(1+z)^8}
+\]
+is bounded and holomorphic. In fact the first eight derivatives in $t$ extend continuously across zero with bounds $O((1+|z|)^8)$. Differentiation in $z$ is locally valid in this norm by the spare power of $|t|$ at zero.
+
+The hypotheses imply that $H$ has a real zero between $j_{2k-1}$ and $j_{2k}$ inclusive for each sufficiently large $k$, by continuity and the opposite weak signs. These zeros are distinct and their reciprocals have divergent sum since $\sum_k1/j_{2k}$ diverges. A nonzero bounded holomorphic function on $\Re z>5$ cannot have such zeros. Indeed the map $(z-6)/(z-4)$ sends the half-plane to the disk, and for real $z>6$ the distance from the image to the unit circle is $2/(z-4)$. The Blaschke condition from Jensen's formula gives the contradiction. Thus $H=0$.
+
+Consider the even functional
+\[
+ \mathcal E(f)=\mathcal L(f)-4C_2 f'(1)-d(f(1)-f(0)).
+\]
+It annihilates constants and every monomial $t^{2j}$ with $j>5$. For real $u$ its value on $\cos(ut)$ is therefore an even polynomial in $u$ of degree at most ten, by convergence of the cosine series in $C^8$. For each fixed $u$, pass to the subsequential limit in \eqref{two} to see that this polynomial is $O((1+|u|)^{4/\pi})$. As $4/\pi<2$ and the constant term vanishes, it is zero. Consequently the limiting $A_j$ are $8jC_2+d$ for \emph{every} positive integer $j$. The limits of $B_m$ are $-8C_2\ind_{m=1}-d$. Letting $M\to\infty$ in \eqref{tail} proves the asserted limit on the chosen subsequence. Since we started with an arbitrary sequence, the proof is complete.
+
+\section{Why these values are natural}\label{model}
+We can verify the comparison values independently of any assertion about the simultaneous primality of two linear forms. Replace the average over $p$ of a function of $n=p+2$ by the following weighted integer average over $x/2<n\le x$,
+\[
+ \frac{2}{x}\sum_{x/2<n\le x} v(n)(\cdots),\qquad
+ v(n)=2C_2\ind_{2\nmid n}\prod_{\substack{\ell\mid n\\\ell>2}}\frac{\ell-1}{\ell-2}.
+\]
+For example, the local mean of the odd-prime factor at $\ell$ is $1+1/(\ell(\ell-2))$, the inverse of the corresponding factor in $C_2$. The normalized probability of divisibility by $\ell$ in this model is $1/(\ell-1)$. We show that the model for $F_x(u)$ tends to $-4C_2 u\sin u$.
+
+
+Fix real $u$, put $\tau=u/L$, and divide out $2C_2$. The complex product before taking real parts has the following Dirichlet series, absolutely convergent for $\Re s>1$,
+\[
+ \sum_n \frac{v(n)}{2C_2}\mu^2(n)n^{-s}
+ \prod_{\ell\mid n}(\ell^{i\tau}-\ell^{-i\tau})
+ =\frac{\zeta(s-i\tau)}{\zeta(s+i\tau)}\sum_b h_\tau(b)b^{-s}.
+\]
+Indeed, writing $a=\ell^{i\tau}$ and $z=\ell^{-s}$, the correction at an odd prime is
+\[
+ \left(1+\frac{\ell-1}{\ell-2}(a-\bar a)z\right)\frac{1-az}{1-\bar a z}.
+\]
+Its linear coefficient is $O(1/\ell)$ and higher coefficients are uniformly bounded. At 2 use only the fraction. Thus $\sum |h_\tau(b)|b^{-3/4}\ll1$ uniformly and $h_\tau(b)\to\ind_{b=1}$ for each $b$.
+
+For $x^{1/3}\le Y\le x$ the coefficients of the zeta quotient satisfy
+\[
+ \sum_{rm\le Y}\mu(r)r^{-i\tau}m^{i\tau}
+ =\frac{Y^{1+i\tau}}{1+i\tau}\frac1{\zeta(1+2i\tau)}
+   +O_{u,A}(YL^{-A}).
+\]
+For $r\le\sqrt Y$ insert the integral for the $m$ sum with error $O(1+|\tau|\log Y)$ per $r$. Extend the resulting $r$ series to infinity by the classical Mertens bound $O(t e^{-c\sqrt{\log t}})$ and partial summation. For $r>\sqrt Y$ sum in $r$ first for each $m\le\sqrt Y$ with the same bound. At $\tau=0$ use $1/\zeta(1)=0$ in the sense of the continuous extension.
+
+Apply this at $Y=x/b$ and $x/(2b)$ for $b\le\sqrt x$. Larger $b$ cost $O(x^{7/8}\log x)$ in the convolution by the absolute estimate for $h_\tau$ and the divisor bound on average. Since $\sum_b h_\tau(b)b^{-1-i\tau}\to1$ and $L/\zeta(1+2i\tau)\to2iu$, the limiting complex answer after restoring all factors is $4C_2 iu e^{iu}$. Its real part is $-4C_2 u\sin u$.
+
+For completeness, this computation also implies convergence of every fixed Taylor coefficient. For $|u|\le B$ complex, each prime factor of the product has magnitude at most $C_B\log\ell/L$. The additional odd-prime weight is at most 2. The standard mean-value upper bound for nonnegative multiplicative functions (or \cite[Theorem 1.1]{P} with no excluded classes) bounds the sum of this squarefree majorant by
+\[
+ \ll_B (x/L)\exp\left(2C_B\sum_{\ell\le x}\frac{\log\ell}{\ell L}\right)\ll_B x/L .
+\]
+Hence the normalized holomorphic functions are locally bounded and convergence on the real line gives locally uniform convergence by Montel's theorem. Taking the even part and reading off $(-1)^j(2j)![u^{2j}]$ gives the model values $8jC_2$.
+
+\paragraph{The remaining estimate.}
+The comparison above is an integer average with an explicit local weight. The shift of an actual prime must still be compared with it at order $1/L$ in the prime average. The simpler prime average of Liouville supplies no such comparison for the positive weights in \eqref{positive}.
+
+\begin{thebibliography}{9}
+\bibitem{F} \emph{A compact frequency test for twin primes}, companion research note, especially Sections 3--7. The analytic inputs there include Maynard, \href{https://arxiv.org/abs/2006.06572v2}{arXiv:2006.06572v2}, Corollary 1.2, and \cite{P}.
+\bibitem{P} P. Pollack, \href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Nonnegative multiplicative functions on sifted sets, and the square roots of $-1$ modulo shifted primes}, Glasgow Math. J. 62 (2020), 187--199.
+\end{thebibliography}
+\end{document}

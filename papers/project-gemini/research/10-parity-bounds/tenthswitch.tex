@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Choosing the switched prime for each sieve remainder\\[3pt]
+\large An interval certificate for the three possible factorizations}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+For primes $p\in(x/2,x]$ write $n=p+2$, $P=\#\{p\}$ and $N=2 C_2P/\log x$, with $C_2$ the twin prime constant. Let $R_a$ count those $n$ having least prime factor at least $x^a$, and let $Q_a$ denote the same sum weighted by $(-1)^{\Omega(n)}$, counting prime factors with multiplicity. Write $T,B_a,C_a$ for the contributions to $R_a$ from primes, semiprimes and triples of primes. For $1/4\le a<1/3$,
+\[
+ R_a=T+B_a+C_a+O(1),\qquad 2T+Q_a=R_a-2C_a+O(1).
+\]
+Only the at most two integers $n\ge x$ need be discarded.
+
+\begin{theorem}
+The following upper bounds on $\limsup C_a/N$ hold.
+\[
+\begin{array}{c|ccccc}
+ a&1/4&0.26&0.267&0.281&2/7\\ \hline
+ \text{bound}&0.48136&0.36828&0.29899&0.18398&0.15188
+\end{array}
+\]
+Using the lower sieve of \cite{K}, uniformly on each indicated interval $I$ one has
+\[
+ \boxed{2T+Q_a-cR_a\ge (0.02636-o(1))N\qquad(a\in I).}
+\]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$I$&$c$\\\midrule
+$[0.260,0.274]$&$0.174$\\
+$[0.265,0.268]$&$0.1855$\\
+$[0.267,0.269]$&$0.187$\\
+$[0.2675,0.2685]$&$0.1877$\\
+$\{2/7\}$&$0.0158$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also $2T+Q_{0.26}\ge (0.18777-o(1))N$, $2T+Q_{2/7}\ge(0.03169-o(1))N$ and $T+B_{0.29715}\ge(0.00010-o(1))N$.
+\end{theorem}
+
+Thus $\liminf_{x\to\infty}\inf_{a\in I}Q_a/R_a\le c$ in any row would give $\limsup T/N\ge0.01318$. Here $R_a/N$ is bounded above by the upper sieve at $1/4$ and below by \cite{K} at $2/7$. The one-sided condition remains open.
+
+\newpage
+\section{Allowing the prime to depend on the remainder}
+Let $v\le u\le w$ be the limiting logarithmic prime sizes of a triple, $v+u+w=1$. In the upper linear sieve on the triple product minus two, we seek a limiting level $D\in(0.6,0.625)$, in exponent notation. Each individual convolution in the sieve remainder has large prime slots with decreasing exponents $t_i>0$ satisfying
+\begin{equation}\label{support}
+ \sum_{i<j}t_i+3t_j\le D\quad(j\ \text{odd}),\qquad
+ \sum_{i<j}t_i+2t_j\le D\quad(\text{all }j).
+\end{equation}
+The second follows from the first by monotonicity. For each such list it suffices to choose $\nu$ among $v,u,w$ and divide the slots into three groups whose sums $X,Y,Z$ satisfy
+\begin{equation}\label{test}
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2.
+\end{equation}
+The choice of $\nu$ may differ between convolutions within a single prime box. The main term is common to all these choices.
+
+\paragraph{Arithmetic justification.}
+Apply the argument of \cite[Section 2]{A} and \cite[Sections 3 and 5]{P}, using Iwaniec's factorable upper linear sieve \cite[Theorem 2.10 and Section 5]{L} and Pascadi's convolution estimate \cite[Proposition 4.4, (4.15)]{D}. Take separated prime boxes of ratio $1+(\log x)^{-10}$, omitting strips near equalities and cell boundaries. The middle-prime estimate in \cite{P} bounds strips at arbitrarily small cost as their width shrinks. Use a fixed level slightly below $D$ and cutoff the square root of this level. The large slots in each sieve convolution satisfy \eqref{support} with a fixed loss in $D$ by \cite[Definition 5.1 and Section 5]{D} and the finer mesh allowed by \cite{L}. The small-prime part has arbitrarily small positive exponent.
+
+Specifically, for level exponent $(1-2\eps)D$ one may arrange support with $(1-\eps)D$. Divide the slot exponents by $1-\eps$, apply \eqref{test}, then multiply the group loads back by $1-\eps$. This leaves slack at least $\eps\min(\nu,1-2\nu)$, positive uniformly since our certificates use $1/4\le\nu\le1-D$. The small-prime part, slot mesh, dyadic losses and vanishing variations of the actual logarithms fit within this slack. Apply \cite[Proposition 4.4]{D} with a sufficiently small parameter to that convolution, taking the prime of size $x^{\nu+o(1)}$ as the Siegel--Walfisz variable and the product of the others as the bounded second sequence. The latter has unique factorization in disjoint intervals. Siegel--Walfisz follows by subtraction at interval endpoints. Group coefficients are bounded for fixed sieve parameters. As in \cite{P}, the squarefree projection by small square divisors and removal of noncoprime principal terms cost negligible errors. Arbitrary logarithmic savings suffice for all boxes. This gives the limiting multiplier $2/D$ after sending $\eps$ to zero. The same argument works for semiprimes using the smaller prime alone.
+
+\newpage
+\section{A certificate for all lengths of modulus}
+Put $L=2D-1$, $U=(2-2D)/3$, $H=U-L>0$. For $\nu\le1-D$ any capacities
+\[
+ (\nu,\ z,\ D-\nu-z),\qquad L\le z\le U,\quad z\le D-\nu
+\]
+imply \eqref{test}. If $\nu\ge D-U$, take $z=D-\nu$. The first two bins suffice by \eqref{support}, since at every step the total free space in those bins is at least twice the incoming size. Otherwise use the following larger capacities temporarily,
+\[
+ (\nu,\ U,\ 1-D-\nu).
+\]
+Their sum is $D+H$. During a placement in decreasing order, stop the first time one of
+\[
+ Y\ge L\qquad\text{or}\qquad Z\ge D-U-\nu
+\]
+holds. If the first occurs set $z=Y$ and close the second bin. Otherwise set $z=D-\nu-Z$ and close the third. In either case the other bins have respected the corresponding capacities because their loads were below the stopping thresholds or within the unchanged first capacity. The two open bins now accept the remaining slots greedily by \eqref{support}. If neither threshold is reached, any incoming size $t\le H$ fits one of the enlarged bins, since their total free space is at least $2t+H$. If the list ends before either threshold, one can take $z=L$.
+
+Thus it suffices to certify the initial slots strictly larger than $H$. Our interval search uses the following rules, implemented in \texttt{tenthswitch\_check.cpp}. Work in units of $1/120000$. For each permitted prime exponent range $[n,m]$, ignoring those with $m>1-D$, the recursive routine \texttt{rec} tries every assignment of a given prefix into
+\[
+ (n,\ U,\ 1-D-m)
+\]
+using the upper endpoints of the slot intervals. If the lower loads reach $Y\ge L$ or $Z\ge D-U-n$, every realization can finish by the stopping rule, possibly stopping earlier. If an assignment fits the whole prefix, record this even if neither threshold has been certified.
+
+\paragraph{Covering the prefixes.}
+The function \texttt{solve} starts with the empty prefix. Slot intervals are open on the left and closed on the right. Tighten each lower bound by subsequent lower bounds, each upper bound by earlier upper bounds and by \eqref{support} using lower bounds on the preceding slots. Round upper bounds upwards. An empty interval or a certified stop closes the node. A placement of the prefix covers all lists with no further slots larger than $H$. For these nodes compute an upper bound $B$ on the next slot by the same rule. If $B\le H$ we are done. Otherwise one may append $(H,B]$ to cover the remaining cases. Alternatively bisect a slot interval and require both children to pass. Without a placement only bisection is allowed. The choice between appending and bisecting affects cost only. A resolution or search limit can only reject a proposed level. Every accepted node therefore gives a certificate by induction on the finite search tree.
+
+\newpage
+\section{Levels and integration}
+For $i=\lfloor1000v\rfloor$, $j=\lfloor1000u\rfloor$ the certificate \texttt{tenthswitch.raw} supplies integers $h_{ij}$ in rows starting at $j=i$ and ending at $\lfloor(1000-i)/2\rfloor$. Each positive entry certifies $D_{ij}=(600+h_{ij})/1000$ with three choices
+\[
+ 1000\nu\in [i,i+1],\ [j,j+1],\ [998-i-j,1000-i-j].
+\]
+For zero entries take $D_{ij}=3/5$ by \cite{A}. The main-term measure for triples from \cite[Section 5]{P} then gives
+\[
+ \limsup C_a/N\le
+ \int_a^{1/3}\int_v^{(1-v)/2}
+ \frac{2\dd u\dd v}{vuw\max(D_{ij},\psi(u),\psi(w))},
+ \; w=1-v-u,\quad \psi(t)=\min(1-t,(2+3t)/5).
+\]
+The two additional choices of level use the ordinary two-factor switching argument of \cite{P} applied to the full sieve.
+
+Take $K=336000$. On each square of side $1/K$ starting at $(l/K,k/K)$ take the integrand upper bound times the full area to be
+\[
+ \frac{10K^2}{lk(K-l-k-2)J},\quad
+ J=\max\{5KD_{ij},\min(5(K-k-1),2K+3k),\min(5(l+k),2K+3(K-l-k-2))\}.
+\]
+This uses separate lower bounds on each denominator. Include $k\ge l$, $s=K-l-2k\ge0$. Multiply by $1/2$ on $l=k$, and by $0,1/4,3/4$ for $s=0,1,2$ respectively, using the smaller bound where both apply. These fractions follow from cutting the unit square by $x+2y\le s$ and by $x\le y$ on the diagonal. Round contributions upwards at scale $10^{17}$ and denote the resulting sum from $l/K\ge a$ by $C^+(a)$ at grid points.
+
+For $a\le2/7$ in our range use the lower constant $R^-(a)=1.14074-2\log(3a/(2-5a))$ from \cite{K}. For each cell $[l/K,(l+1)/K]$ the checker verifies
+\[
+ (1-c)R^-((l+1)/K)-2C^+(l/K)>0.02636
+\]
+in the indicated interval rows. Monotonicity and the finite mesh give uniformity. With $c=0$ the same expression exceeds $0.1705$ throughout $[0.265,0.267]$.
+
+\newpage
+\section{Semiprimes near the upper end}
+For semiprimes with smaller exponent $t\in[j/1000,(j+1)/1000]$, $281\le j\le297$, the same certificate with the single choice $\nu=t$ gives level
+\[
+ D_j=\big(609-\lfloor (j-280)/2\rfloor\big)/1000.
+\]
+Starting at cutoff $0.281$ and subtracting the lost semiprimes as in \cite{K}, we get for $0.281\le a\le0.298$
+\[
+ \liminf (T+B_a)/N \ge
+ W(a):=R^-(0.281)-C^+(0.281)
+ -\int_{0.281}^{a}\frac{2\,\dd t}{D_{\lfloor1000t\rfloor}\,t(1-t)} .
+\]
+The upper endpoint $0.298$ in the integral may be ignored. For $a=2/7$ use
+\[
+ 2T+Q_a-cR_a=(1-c)(T+B_a)-(1+c)C_a+O(1).
+\]
+The checker verifies
+\[
+ W(2/7)>0.18356,\quad
+ W(2/7)-C^+(2/7)>0.03169,\quad
+ W(0.29715)>0.00010 .
+\]
+For the last row apply the two coefficients $1-c,1+c$ directly to the unrounded bounds. This completes the proof.\hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{python3 tenthswitch\_check.py} with assertions enabled and a C++17 compiler supporting 128-bit integers. The Python program compiles the C++ checker, verifies the level table, and uses rational arithmetic for the remaining bounds. For each logarithm of $x\in[1,2]$, it uses the series for $2\operatorname{arctanh} z$ through degree 19 at $z=(x-1)/(x+1)$, adding $2z^{21}/(21(1-z^2))$.
+
+\begin{thebibliography}{9}\small
+\bibitem{K} Project Gemini, \emph{A stronger lower sieve for the rough parity test}, \texttt{tenthpacking.pdf}.
+\bibitem{A} Project Gemini, \emph{A parity test with a variable cutoff}, \texttt{ninthadaptive.pdf}, Section 2.
+\bibitem{P} Project Gemini, \emph{A rough Liouville test at shift two}, \texttt{ninthparity.pdf}, Sections 3 and 5.
+\bibitem{D} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{\emph{On the exponents of distribution of primes and smooth numbers}}, arXiv:2505.00653v2, Sections 4--5.
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}{\emph{A modification of the linear sieve, and the count of twin primes}}, arXiv:2109.02851v2, Theorem 2.10 and Section 5.
+\end{thebibliography}
+\end{document}

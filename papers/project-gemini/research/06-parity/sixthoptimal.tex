@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The signed position after every deletion\\[2pt]
+\large A weighted probability bound for the Fourier integral}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\section{Statement}
+Let $V_i$ be independent with density $\beta(v)=\frac32\sqrt v$ on $(0,1)$.
+Let $\epsilon_i$ be independent fair signs independent of the ratios. Write
+\[
+ w_i=\prod_{a=1}^i V_a,\quad w_0=1,\quad
+ D_n=\min_{0\le i\le n}2^i w_i,\quad
+ T_n(t)=\sum_{i=1}^n\epsilon_i(w_{i-1}-w_i)+w_n t.
+\]
+The signed position uses all $n$ steps, even those after the minimum.
+Put $h(t)=(1+|t|)^{-2}$ and
+\[
+ F(n)=\sup_{|t|\le1}\E[\sqrt{D_n}\,h(T_n(t))],\qquad
+ M(k)=\frac19\sum_{i\ge0}(8/9)^i F(\min(160,k+2i)).
+\]
+\begin{theorem}
+The following are upper bounds for $M(k)$.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\quad}rr@{\quad}rr@{\quad}rr@{\quad}rr@{}}
+\toprule
+$k$&$M(k)$&$k$&$M(k)$&$k$&$M(k)$&$k$&$M(k)$&$k$&$M(k)$\\
+\midrule
+76&.19040754&81&.18784684&86&.18547429&91&.18327015&96&.18121750\\
+77&.18987928&82&.18735792&87&.18502065&92&.18284787&97&.18082412\\
+78&.18935919&83&.18687647&88&.18457340&93&.18243176&98&.18043584\\
+79&.18884729&84&.18640206&89&.18413278&94&.18202124&99&.18005324\\
+80&.18834316&85&.18593482&90&.18369827&95&.18161670&100&.17967553\\
+\bottomrule
+\end{tabular}
+\end{center}
+Increasing any of the step counts preserves the bounds.
+\end{theorem}
+Indeed $D_{n+1}\le D_n$. After this replacement, conditioning on the last ratio and sign just changes the terminal position to another point of $[-1,1]$, proving $F(n+1)\le F(n)$. Even if $t$ depends on the whole path, comparison with $t=0$ costs at most $2\E w_n=2(3/5)^n<3\cdot10^{-17}$ for $n\ge76$.
+
+\section{Prepending ratios}
+Start with $(d,t)\in(0,1]\times[-1,1]$ and prepend $s$ independent steps.
+Each step takes $(d,t)$ to $(d',t')=(\min(1,2vd),\epsilon(1-v)+vt)$.
+For the final state $(d_s,t_s)$ let
+\[
+ L_s(d,t)=\E[\sqrt{d_s/d}\,h(t_s)],\qquad R=\E\sqrt{2V_1}=3\sqrt2/4.
+\]
+Prepending to an existing list shows that $F(s)=\sup_{|t|\le1}L_s(1,t)$.
+The functions are even in $t$, bounded by $R^s$, and independent of $d$ for $d\le2^{-s}$. Conditioning on the first step applied gives
+\begin{equation}\label{eq:rec}
+ L_s(d,t)=\frac34\int_0^1\sqrt{v d'/d}
+ \sum_{\pm} L_{s-1}(d',|1-v\pm vt|)\dd v.
+\end{equation}
+
+\section{Bounds on curvature}
+To certify linear interpolation we need only lower bounds on second derivatives. To certify midpoint quadrature we need only upper bounds. We use distributional derivatives, allowing downward or upward corners as appropriate. If $f''\ge-C$, then $f$ is at most its chord plus $C\ell^2/8$ on an interval of length $\ell$, by convexity after adding $Cx^2/2$. If $f''\le C$, the interval average is at most the midpoint value plus $C\ell^2/24$, by concavity after subtracting $Cx^2/2$.
+
+\paragraph{Dependence on $d$.}
+For $s\ge1$ we claim
+\begin{equation}\label{eq:cur}
+ \partial_{dd}L_s(d,t)\ \ge\ -d^{-2}\min(R^s,3/(4\sqrt d)).
+\end{equation}
+Condition on all draws except the first ratio $v$ applied. With $A=2^s$ times the product of the other ratios, the multiplier of $h$ is
+$\min(\sqrt{Av},\sqrt{B/d})$ for some $0<B\le1$ independent of $v$. This follows by expanding the successive minima. For fixed $v$, the only negative curvature is the derivative jump $-\sqrt{Av}/(2d_*)$ at $d_*=B/(Av)$. Since $t_s$ is independent of $d$ and $h\le1$, the negative density after averaging over $v$ is at most
+\[
+ \frac{3}{4d^2}\sqrt A\,v_*^2,\qquad v_*=\frac B{Ad},
+\]
+when $0<v_*<1$, and zero otherwise. Here $|\dd v_*/\dd d|=v_*/d$. Use $\E\sqrt A=\sqrt2 R^{s-1}$ for the first bound, and $\sqrt A\,v_*^2\le\sqrt{Av_*}\le1/\sqrt d$ for the second.
+
+\paragraph{Dependence on $t$.}
+We have
+\begin{equation}\label{eq:tcur}
+ \partial_{tt}L_s(d,t)\ \ge\ -3\sqrt2(R/2)^{s-1}\qquad (s\ge1).
+\end{equation}
+Condition now on the first $s-1$ steps applied, leaving the last step with ratio $v$ and sign $\epsilon$. The position before this step is $u=c+Wt$, with $W$ the product of those $s-1$ ratios. In $h''(x)=6(1+|x|)^{-4}-4\delta_0$ only the atom contributes negatively. At almost every $t$ exactly one sign admits an interior root of $\epsilon(1-v)+vu=0$, and the absolute derivative in $v$ at that root is $1+|u|\ge1$. There is no residual atom since $W>0$ and the root in $t$ varies strictly with $v$ for each fixed sign. The chain rule gives $(vW)^2$, the density is at most $3/2$, and the last multiplier is at most $\sqrt2$. Thus the loss is bounded by
+\[
+ 4\cdot\tfrac12\cdot\tfrac32\sqrt2\,
+ \E\Big[\prod_{a=1}^{s-1}\sqrt{2V_a}\,V_a^2\Big]
+ =3\sqrt2(R/2)^{s-1}.
+\]
+For $s=0$, $h$ is convex on $[0,1]$.
+
+\paragraph{Quadrature in $v$.}
+Condition as in the proof of \eqref{eq:cur}. The integrand of \eqref{eq:rec} before averaging the other draws is
+\[
+ \tfrac32\min(\sqrt A\,v,\sqrt{Bv/d})h(c+ev),\qquad |e|\le2.
+\]
+The minimum is concave with slope between $0$ and $\sqrt A$, and is at most $\sqrt A$. The second factor has slope bounded in magnitude by $4$, and second derivative at most $24$. All derivative jumps of the product are downward. Averaging therefore gives a second derivative bounded above by
+$\tfrac32(24+8)\sqrt2 R^{s-1}$. The midpoint rule on $V$ equal intervals has one-sided error at most $2\sqrt2 R^{s-1}/V^2$.
+
+\section{Finite verification}
+The files \texttt{sixthoptimal\_check.cpp} and \texttt{sixthoptimal\_check.py} give the computation. Run \texttt{python3 sixthoptimal\_check.py} with a C++17 compiler supporting signed 128-bit integers. Here are the details for reproducing the bounds.
+
+For $s=0,\ldots,11$ use the knots
+\[
+ d_i=2^{\lfloor i/N\rfloor-s}(1+(i\bmod N)/N),\quad 0\le i\le sN,
+ \qquad t_j=j/T,\quad 0\le j\le T,
+\]
+with $N=T=128$. Extend by constants below the first $d$ knot.
+Start at $s=0$ with the values of $h$ rounded up. At each later step evaluate the midpoint sum for \eqref{eq:rec} at the knots using $V=256$ and the bilinear interpolant of the stored upper bounds. Add
+\[
+ \frac{R^s}{8N^2}+\frac{3\sqrt2(R/2)^{s-1}}{8T^2}
+ +\frac{2\sqrt2 R^{s-1}}{V^2}
+\]
+at each knot. The first two terms pay for interpolation by \eqref{eq:cur} and \eqref{eq:tcur}, since each $d$ interval has relative length at most $1/N$. The third term pays for quadrature applied to the exact integrand, before using the previous upper bounds at the midpoints. Thus the resulting interpolant bounds $L_s$ everywhere by induction.
+
+At $s=11$ take the maximum over $t$ at each $d$ knot, and linearly interpolate on a refinement with $U=4096$ in place of $N$. Write $Q_s(d)$ for this bound and its successors. When passing to $s+1$ evaluate at the new $d$ knots the positive operator
+\[
+ (\mathcal H Q_s)(d)=
+ \frac{3\sqrt2}{8d^2}\int_0^{\min(1,2d)}zQ_s(z)\dd z+
+ \frac{(1-(2d)^{-3/2})_+}{\sqrt d}Q_s(1),
+\]
+which is \eqref{eq:rec} for an input independent of position. Interpolate the new values linearly, again extending by constants on the left. Then
+\begin{equation}\label{eq:err}
+ L_s(d,t)\le Q_s(d)+\frac{s}{8U^2\sqrt d}\qquad(11\le s\le160).
+\end{equation}
+Indeed $\mathcal H$ preserves $d^{-1/2}$. Hence at the next knots one still has the error for $s$. On an interval with left endpoint $d_0$, interpolation adds at most $3/(32U^2\sqrt{d_0})$ by \eqref{eq:cur}. The total is at most the new allowance since
+$\sqrt{1+1/U}(s+3/4)\le s+1$. The constant extension is valid since $L_{s+1}$ is constant there. This proves \eqref{eq:err}.
+
+All stored values use units of $2^{-40}$ with upward rounding. Square roots use an integer inequality to certify the upper bound after a floating point guess. For the subtracted term in the second coefficient of $\mathcal H$, use $\sqrt2/(4d^2)$ rounded down. For clarity, the scalar prefix sums represent
+$6 b_i^2\int_0^{d_i} zQ_s(z)\dd z$, with $b_i=U2^{s-\lfloor i/U\rfloor}$. They start at $3U^2Q_s(d_0)$. At each interval ending at $n/b_{i-1}$ add
+\[
+ (3n-2)Q_s(d_{i-1})+(3n-1)Q_s(d_i),
+ \qquad n=U+1+((i-1)\bmod U),
+\]
+then divide by four when $i$ is a multiple of $U$ to account for the change of scale. This integrates the linear interpolant exactly before rounding. The upper limit $\min(1,2d_i)$ for the next grid corresponds to index $\min(i,sU)$ on the old grid. Finally the checker evaluates \eqref{eq:err} at $d=1$, sums the geometric weights as rationals, and rounds the resulting bounds up to eight places.
+\end{document}

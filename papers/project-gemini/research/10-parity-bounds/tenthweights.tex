@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A Liouville test using the two smallest prime factors\\[3pt]
+\large Separate cutoffs for the lower sieve and the parity sum}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We first lower-bound a weighted count of primes and semiprimes. This uses a band ending at exponent $2/7$, where the available progression estimate changes. We then impose a higher cutoff on the second prime factor in a Liouville sum. This removes many triples while preserving every semiprime in the lower bound. The two cutoffs can be chosen separately because the triple contribution in the first step is subtracted in full.
+
+\section{The new sufficient conditions}
+Let $I=(x/2,x]$, $P=\#(I\cap\PP)$, $L=\log x$, $N=2C_2P/L$, with $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes. Sum over primes $p\in I$, put $n=p+2$ and let $T$ count prime $n$. Let $q_1\le q_2$ be the first two prime factors of $n$ with multiplicity and take $q_2=\infty$ for a prime. Set $\beta=2/7$, $1/2\le w\le1$ and
+\[
+ W(n)=\ind_{q_1\ge x^a,\ q_2\ge x^b}\big(1-(1-w)\ind_{q_1<x^\beta}\big),
+ \qquad R=\sum_p W(n),\qquad Q=\sum_p(-1)^{\Omega(n)}W(n).
+\]
+Here $\Omega$ counts prime factors with multiplicity. In particular $w=1$ is an ordinary count subject to two lower bounds on prime sizes.
+\begin{theorem}\label{test}
+For every row of the table on the next page, with $c$ from the appropriate column, one has unconditionally
+\[
+ \boxed{\displaystyle 2T+Q-cR\ge (0.026-o(1))N.}
+\]
+It is enough for $b$ to lie anywhere from the listed value to $2/5$, inclusive. The bounds are uniform on these intervals.
+\end{theorem}
+
+\newpage
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$a$ & minimum $b$ & $K$ & $U$ & $c$ for $w=1$ & $c$ for $w=1/2$ \\\midrule
+$3/25$ & $73/200$ & 1.2128 & 0.6515 & 0.286 & 0.559\\
+$3/25$ & $3/8$ & 1.2128 & 0.5005 & 0.400 & 0.639\\
+$3/25$ & $2/5$ & 1.2128 & 0.2026 & 0.695 & 0.825\\\midrule
+$5/37$ & $73/200$ & 1.1655 & 0.5037 & 0.380 & 0.625\\
+$5/37$ & $3/8$ & 1.1655 & 0.3733 & 0.497 & 0.704\\
+$5/37$ & $19/50$ & 1.1655 & 0.3152 & 0.556 & 0.741\\
+$5/37$ & $2/5$ & 1.1655 & 0.1270 & 0.783 & 0.875\\\bottomrule
+\end{tabular}
+\end{center}
+For example, in the unweighted test with $a=5/37$, $b=3/8$, an upper bound of $0.497$ on the lower limit of $Q/R$ would suffice. Indeed, $R/N$ stays bounded above by the upper linear sieve and bounded away from zero by the proof below. Thus $\liminf Q/R\le c$ implies $\limsup T/N\ge0.013$. One may select the row, weight column and admissible $b$ at each scale and ask for $\liminf(Q/R-c)\le0$. Either way, the estimate in \cite[Theorem 1]{M} gives $\liminf S_{100}<1.98891$, where
+\[
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n=p+2\ {\rm squarefree}\\
+ \Omega(n)\in\{2,4,\dots,100\}}}\sum_{d\mid n}\mu(d)\big(\log(n/d^2)/L\big)_+.
+\]
+The bias estimate is open. The single-cutoff test in \cite{A} permits a bias of $0.161$ on one interval. Our larger numbers use different sets of integers. The second-factor condition still admits an open region of triples throughout the table, for example first two exponents in $(0.14,0.15)$ and $(0.40,0.41)$ on the limiting simplex.
+
+To compare the amount of triple contamination, consider the simplex model of Section 4 with no sieve multiplier. In the single-cutoff test at $4/15$ in \cite{A} the triple mass is below $0.093$. The first row with $w=1/2$ permits $c=0.559$ while retaining weighted triple mass above $0.099$. The respective model integrals are
+\[
+ \int_{4/15}^{1/3}\log\frac{1-2u}{u}\frac{\dd u}{u(1-u)},\qquad
+ \frac12\int_a^{1-2b}\log\frac{1-u-b}{b}\frac{\dd u}{u(1-u)}.
+\]
+The semiprime masses also change, from $\log(11/4)$ to $\tfrac12\log(55/3)$ by integration of $\dd u/(u(1-u))$. These model comparisons give no estimate of the actual bias.
+
+\section{Two estimates that imply the test}
+Write $B_w$ for the part of $R$ on semiprimes. For large $x$ this part is independent of $b$ since $q_2\ge\sqrt{x/2}$. Let $C_{a,b}$ be the unweighted count of triples in $R$. Four factors are impossible since $a+3b>1$. Every triple has $q_1<x^\beta$, up to $n>x$, since $1-2b<\beta$. Consequently
+\[
+ 2T+Q-cR=(1-c)(T+B_w)-(1+c)wC_{a,b}+O(1).
+\]
+
+\newpage
+We will prove, with $K,U$ from the table,
+\begin{equation}\label{basic}
+ T+B_{1/2}\ge(K-o(1))N,\qquad C_{a,b}\le(U+o(1))N.
+\end{equation}
+Since $B_w\ge B_{1/2}$ and $C_{a,b}$ decreases with $b$, this suffices whenever
+\[
+ 0\le c\le\frac{K-wU-0.026}{K+wU}.
+\]
+This also gives a continuum of intermediate weight choices.
+
+\paragraph{Simultaneous variation of both cutoffs.}
+In fact, over the full rectangle $3/25\le a\le5/37$, $3/8\le b\le2/5$ one can use $K=1.1655$ and $U=0.5005$. Indeed $T+B_{1/2}$ decreases with $a$, and $C_{a,b}$ decreases with either parameter. Hence the theorem holds uniformly throughout this rectangle for $c=0.383$ if $w=1$ and $c=0.628$ if $w=1/2$. Both cutoffs may be chosen after observing the counts at each scale. The proof uses the distribution inputs in the preceding drafts \cite{P,A}. We detail the changes to their supports.
+
+\section{The lower sieve}
+Use $\theta=22/37$, $a_0=5/37$, $r=7/37$ and
+\[
+ \rho(u)=\begin{cases}
+ \theta&u<r,\\
+ \min((1+u)/2,1-3u/2)&r\le u<\beta.
+ \end{cases}
+\]
+Use the linear sieve functions $f_0,F_0$ multiplied by $e^{-\gamma_{\rm E}}$ relative to the usual normalization. Let $m$ count distinct primes dividing $n$ in $[x^a,x^\beta)$. The first estimate we need is
+\begin{align*}
+ \sum_p \ind_{q_1\ge x^a}(1-m/2)&\ge(A(a)-o(1))N,\\
+ A(a)&=\frac{f_0(\theta/a)}a-
+ \frac{1}{2a}\int_a^\beta F_0\left(\frac{\rho(u)-u}a\right)\frac{\dd u}u.
+\end{align*}
+The first term is a lower sieve for $p+2$, the second an upper sieve for each marked divisor $q\in[x^a,x^\beta)$ with $u=\log q/L$. Crucially, the sifting limit on $(p+2)/q$ is always $x^a$, even for $q$ much larger. The model masses are $P$ and $P\sum_q 1/(q-1)$ on a cell, and the common local product over odd primes is $\sim2C_2e^{-\gamma_{\rm E}}/(aL)$.
+
+Here are the support checks for the argument of \cite[Sections 2--4]{P}. Take the lower level just below $\theta$. For an upper cell ending at exponent $v$, use a level just below the minimum of $\rho$ on the cell minus $v$. In the lower sieve every prime slot of the remainder has exponent at most $a\le a_0$. In an upper sieve prepend the marked prime, which is the largest. This changes the odd cubic conditions of the remaining slots into the even cubic conditions for the full list. The square condition at the first slot holds since $2u<\rho(u)$ inside the range. All later square conditions follow by decreasing order as in \cite{P}.
+
+\newpage
+Below $r$ the combined list has first exponent at most $r$ and second at most $a_0$, so the packing lemma of \cite{P} applies with arbitrarily small level losses and the first slot kept slightly below $r$. This covers the extra marked cells starting at $3/25<a_0$ as well. Above $r$ the first part of \cite[Proposition 5.5]{D} applies as in case 3 of \cite[Section 3]{P}. The smaller sifting limit only restricts the allowed prime slots. Use the same Iwaniec factorable weights, box subdivision, small-prime factor and prime decomposition of \cite[Section 3]{P} for the resulting lists. This gives arbitrary logarithmic savings against progression errors in the fixed residue $-2$. The transition strips may first be omitted, using the dimension-two upper sieve bound $O(N/q)$ from that section for each marked prime there. Taking the level losses, mesh and strip widths to zero gives $A(a)$ by Mertens' theorem.
+
+\section{Subtracting triples and quadruples}
+Discard $n>x$ and nonsquarefree rough products at cost $O(1+x^{1-a})=o(N)$. For $m\ge2$ the weight $1-m/2$ is nonpositive. The other cases consist of primes, semiprimes with weight as in $B_{1/2}$, triples with weights $1$ or $1/2$, and quadruples with weight $1/2$. Indeed $4\beta>1$, and $a+4\beta>1$ excludes five factors when $m=1$.
+
+The switched upper sieve on a product of three or four primes minus two gives multiplier $10/3$ against the ordered simplex measure
+\[
+ \frac{\dd t_1\cdots\dd t_{j-1}}{t_1\cdots t_j},\qquad
+ a\le t_1\le\cdots\le t_j,\quad\sum_i t_i=1,
+\]
+in units of $N$. Here $t_i$ are the limiting logarithmic sizes. For triples with middle exponent $1/3\le v\le2/5$ we may instead use $2/\psi(v)$, $\psi(v)=\min(1-v,(2+3v)/5)$.
+
+To see the first bound, follow \cite[Section 2]{A} on prime boxes of ratio $1+L^{-10}$, with the smallest prime distinguished. Its exponent is in $[a,1/3+o(1)]$ also for four factors, within the range of \cite[Proposition 5.2]{D}. That proposition groups the large prime slots of the upper linear sieve at level $3/5-100\eps$ using support at $3/5-50\eps$. Attaching the small-prime part and subdividing finely gives the inequalities of \cite[Proposition 4.4]{D} with slack, exactly as in \cite{A}. The distinguished prime satisfies roughness and Siegel--Walfisz, and the other two or three primes give a bounded product coefficient by uniqueness on disjoint ordered intervals. The squarefree projection and the removal of common factors with the modulus in \cite[Section 5]{P} use only the fixed number of factors and their positive lower exponent bound.
+
+\newpage
+Endpoint boxes cost $O(xL^{-10}+1)$. Pairs of comparable factors in the same short interval cost $o(N)$ even for integers. Fixing the product $t$ of the other factors, sum $O(yL^{-10}+1)$ over $y\ll\sqrt{x/t}$ for the smaller member of the pair, then sum over $t\le x^{1-2a}$ with bounded multiplicity. This costs $O(xL^{-9}+x^{1-a})$. Thus the box argument applies throughout. The upper linear sieve with cutoff the square root of its level gives $2/(3/5)$ in the limit. For the second bound use the middle prime in \cite[Section 5]{P}, with modulus exponents $v-2\eps,\ \min(1-2v,(2-2v)/5)-20\eps,\ 0$. The conditions of \cite[Proposition 4.4]{D} hold with slack on the indicated compact interval. The prime number theorem in the last factor and Mertens' theorem in the others yield the displayed measure. The piecewise boundaries have measure zero.
+
+Define the saving
+\[
+ D_a(t)=\int_t^{2/5}\left(\frac{10}3-\frac{2}{\psi(v)}\right)
+ \log\frac{(1-2v)(1-v-a)}{av}\frac{\dd v}{v(1-v)}.
+\]
+Indeed, at fixed $v\ge1/3$ integrate the smallest exponent $u$ from $a$ to $1-2v$. In the lower-sieve triple deduction every such product has weight at least $1/2$. Thus a sufficient upper cost for the weighted triples is
+\begin{align*}
+ V_3={}&\frac{5}3\int_a^\beta \log\frac{1-u-\beta}{\beta}\frac{\dd u}{u(1-u)}
+ +\frac{10}3\int_\beta^{1/3}\log\frac{1-2u}{u}\frac{\dd u}{u(1-u)}
+ -\frac{D_a(1/3)}2.
+\end{align*}
+The two terms integrate the middle exponent from $\max(u,\beta)$ to $(1-u)/2$ in the cases $m=1$ and $m=0$. For quadruples the smallest exponent is in $[a,1-3\beta]$. At fixed $u$ the ordered region of the remaining three exponents has area $(1-u-3\beta)^2/12$ in the first two free coordinates. Bounding the denominator below by $a\beta^3$ gives the upper cost
+\[
+ V_4=\frac{5(1-3\beta-a)^3}{108a\beta^3}.
+\]
+It follows that $T+B_{1/2}\ge(A(a)-V_3-V_4-o(1))N$. For the triples in the parity sum all weights are removed in defining $C_{a,b}$. The corresponding upper estimate is
+\[
+ C_{a,b}/N\le \frac{10}3\int_a^{1-2b}\log\frac{1-u-b}{b}\frac{\dd u}{u(1-u)}-D_a(b)+o(1).
+\]
+
+\newpage
+\paragraph{A continuous choice of the bias allowance.}
+On the rectangle in Section 2 one can also take $K$ to be the larger of $1.1655$ and $A(a)-V_3-V_4$, and $U$ to be the smaller of $0.5005$ and the last integral expression including the saving. These are continuous functions. To see uniformity in \eqref{basic}, fix a finite rectangular mesh. On each cell take the lower bound at the largest $a$ and the upper bound at the smallest $a,b$. The errors vanish for each fixed mesh, and the variation of the bounding functions tends uniformly to zero as the mesh shrinks. This allows $c=(K-wU-0.026)/(K+wU)$ even for parameters varying with $x$.
+
+\section{Rational enclosures}
+The accompanying \texttt{tenthweights\_check.py} checks \eqref{basic} and every table margin using integer or rational arithmetic. Its mesh denominator is $D=155400$ and its scale is $10^{14}$. Here are intermediate bounds, rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$a$ & $A(a)$ lower & $V_3$ upper & $V_4$ upper & $A(a)-V_3-V_4$ lower\\\midrule
+$3/25$ & 2.42577 & 1.21248 & 0.000198 & 1.21310\\
+$5/37$ & 2.21651 & 1.05061 & 0.000007 & 1.16590\\\bottomrule
+\end{tabular}
+\end{center}
+The final column uses the full precision. The table in Theorem~\ref{test} allows additional slack.
+
+For the linear sieve let $F^*(s)=sF_0(s)$ and $f^*(s)=sf_0(s)$. The initial values are $2$ up to $3$ and $0$ up to $2$ respectively. Thereafter their derivatives are $f_0(s-1)$ and $F_0(s-1)$. Bound the increasing numerators and positive denominators separately on each cell of the mesh $s=i/(2aD)$. This gives lower and upper enclosures by integration, since all delayed cells have already been computed. The function $\rho(u)-u$ is continuous decreasing, and its values at the mesh endpoints $i/D$ are multiples of $1/(2D)$, using the left limit at $\beta$. In the integral for $A(a)$ use the upper numerator at the left endpoint and lower bounds for each denominator.
+
+For the remaining integrals tabulate $\log(i/(D/20))$ by integrating $1/t$ on each unit interval from $D/20$ to $i$. Convexity gives the midpoint lower bound and trapezoid upper bound. All logarithms use ratios of mesh integers at least $D/20$. In the positive costs take upper bounds on each numerator and lower bounds on each denominator separately. For the subtracted saving take lower bounds on the logarithm and on $\psi$ and upper bounds on the denominator factors. Round outwards throughout. The model comparison in Section 1 uses upper and lower rectangles respectively by the same endpoint rules. The analytic sieve inputs remain separate from these numerical checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{P} \emph{A rough Liouville test at shift two}, \texttt{ninthparity.pdf}.
+\bibitem{A} \emph{A parity test with a variable cutoff}, \texttt{ninthadaptive.pdf}.
+\bibitem{D} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{\emph{On the exponents of distribution of primes and smooth numbers}}, Sections 4--5.
+\bibitem{M} \emph{The 100-factor error with a moving cutoff}, \texttt{ninthmain.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={The 100-factor error with a moving cutoff}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The finite calculations have been checked by computer. The proofs await peer review.}
+\titleline{1}{The 100-factor error with a moving cutoff}
+The proposed upper bound on the truncation error falls from $0.00259588$ to \textbf{$0.00190886$}, a reduction of about $26.5\%$. We also give a new test for reaching $1.989$ along an unbounded sequence. The estimate needed to pass that test remains open.
+\head{What the estimate measures}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, and let $T$ count primes $p\in I$ for which $n=p+2$ is prime. Set $N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. This is the leading term predicted for $T$. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,100\}}} W(n).
+\]
+Here $\mu$ is the M\"obius function, $\omega$ counts distinct prime factors and $a_+=\max(a,0)$. For $n=qr$ with primes $q<r$, the weight is $2\log q/L$. Other weights can be negative.
+\boxline{\centering The main estimate is
+$\displaystyle\qquad\limsup_{x\to\infty}|T/N+S_{100}-2|<0.00190886.$\par\smallskip
+It gives $S_{100}<2.00190886$ for all sufficiently large $x$.}
+\head{The error budget}
+Call $q$ small if $\log q/\log n<1/2250$. First sum with signs over all counts with at least 89 small prime factors. To restore the cutoff at 100 we must subtract some of the terms already included and add others. The bounds below include all density multipliers.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Contribution & Upper bound\\\midrule
+Signed sum with at least 89 small factors & $0.0000433019$\\
+Correction through 100 factors & $0.0008754778$\\
+102 factors, fewer than 89 small & $0.0006447615$\\
+104 or more factors, fewer than 89 small & $0.0003453161$\\
+Other terms & $10^{-14}$\\\bottomrule
+\end{tabular}
+\end{center}
+\head{Where the proof stops}
+The strict bound would make \textbf{$S_{100}\le1.99809114$} along an unbounded sequence sufficient for infinitely many twin primes. We have not proved this. Even zero truncation error would allow $S_{100}\to2$ if $T/N\to0$. Reaching $1.989$ on an unbounded sequence requires $\limsup T/N>0.00909114$, and $\limsup T/N\ge0.01290886$ suffices.
+
+\newpage
+\where{The first two proofs use earlier results from the cancellation and rank reports.}
+\titleline{2}{How the error decreases}
+\head{Stop fixing factors at the 89th}
+Put $a_i=\log q_i/\log n$ for the primes in a squarefree product $n$. The sum over divisors becomes a signed sum over choices of signs on the $a_i$. Along a subsequence the omitted terms have a limiting integral with density $f_r$ for each count $r$. The upper sieve gives $0\le f_r\le3.2+6\min_i a_i$ in the relevant range. Subtract $1.6$ as a model density, whose contribution is negligible. For $j$ small factors among $r$ use
+\[
+ \one_{r>100}=\one_{j\ge89}+\one_{r>100,\,j<89}-\one_{r\le100,\,j\ge89}.
+\]
+In the first group fix the smallest 89 coordinates and use the last one as the cutoff. At very small sizes use a fixed floor instead, keeping every factor below the floor. The rest of the factors can now be summed over all possible counts.
+
+\sk Separate the two signs on the remaining prime factors. Fix one list and use a linear sieve for the other. The moduli can exceed $\sqrt{x}$. We use a divisor condition of \Maynard\ and a separate result of \href{https://www.numdam.org/item/ASENS_1987_4_20_4_617_0/}{Fouvry} for products with two independently weighted parts. Trying several sieve levels limits the loss on exceptional lists. Integrating over the size of the last fixed factor saves much of the earlier cost of summing over all small-factor counts.
+
+\head{Remember the size of a marked prime}
+For the two correction terms choose a prime with probability $a_i$. If its size is $z/(1+z)$, a remaining coordinate is large exactly when its share of the remaining mass is at least $(1+z)/2250$. The former calculation used the two extreme thresholds. We divide $0\le z\le1$ into 32 bands and enforce the appropriate inequality in each band.
+
+\sk Delete 64 more factors successively with probability proportional to size. Use the first 36 to count large entries and all 64 to bound the support of a signed difference. Cauchy--Schwarz separates support from squared size. Fourier integration by parts permits replacing the ratios of successive remaining masses by independent variables with density $\tfrac32\sqrt v$ on $(0,1)$, with an explicit error. These are auxiliary variables in an integral.
+
+\head{Check the boundary separately}
+A path with zero spare room at one step may still continue because the next barrier rises. The calculation includes those paths. A separate count of all prefixes up to their first failed barrier checks the boundary at each of the 64 steps. The final error sum uses rational arithmetic.
+
+\newpage
+\where{Select a page range in the combined report to open the corresponding article.}
+\titleline{3}{What could force a sequence below 1.989}
+\head{A parity test at shift two}
+Count primes $p\in I$ with $P^-(p+2)\ge x^a$, where $P^-$ denotes the least prime factor. Call the count $R_a$ and the same sum weighted by $(-1)^{\Omega(p+2)}$ instead of one $Q_a$. Here $\Omega$ counts prime factors with multiplicity. The proposed new inequality is
+\[
+ \boxed{2T+Q_a-0.16R_a\ \ge\ (0.02664-o(1))N
+       \qquad(0.265\le a\le0.268).}
+\]
+\sk At most three prime factors occur. If $C_a$ counts the triples then $2T+Q_a=R_a-2C_a$. Grouping the prime factors of a sieve modulus into three parts gives a lower bound for $R_a$ at level $22/37$ on restricted support. To bound $C_a$ from above, choose which of the three primes to single out in each box. The smallest is always eligible for \href{https://arxiv.org/abs/2505.00653v2}{Pascadi's} upper sieve factorization at level $3/5$ in the limit. A finite grid of rational upper and lower bounds covers the full interval.
+
+\boxline{If $\displaystyle\liminf_{x\to\infty}\inf_{0.265\le a\le0.268}Q_a/R_a\le0.16$, then $\limsup T/N\ge0.01332$ and $\liminf S_{100}<1.98858886$. The cutoff can depend on $x$. Proving this one-sided bias bound is open.}
+
+\head{Other approaches}
+The growth test uses only composite successors and asks for cancellation at discrete arguments. A different test uses the completely multiplicative function $f(2)=0$, $f(p)=10^{-10}/(\log p)^4$ on odd primes. Its normalized correlation $R_2(f)$ on page 55 differs from $T/N$ by at most $10^{-6}+o(1)$. Thus $\limsup R_2(f)\ge0.013$ would suffice. We obtain lower bounds for short averages over shifts, which do not isolate shift two.
+
+\head{Contents of the combined report}
+\begin{center}
+\begin{tabular}{@{}rl@{}}\toprule
+Pages & Article\\\midrule
+4--13 & The 100-factor error with a moving cutoff\\
+14--20 & Stopping at the last prescribed small factor\\
+21--27 & A separate absolute estimate at 102 factors\\
+28--35 & A rough Liouville test at shift two\\
+36--38 & A parity test with a variable cutoff\\
+39--45 & Complementary signs on the prime factors of $p+2$\\
+46--54 & A growth obstruction for the 100-factor sum\\
+55--63 & A fixed multiplicative test at every scale\\\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

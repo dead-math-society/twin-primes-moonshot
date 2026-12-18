@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A stronger lower sieve for the rough parity test\\[2pt]
+\large Level $3/5$ and three improvements for a marked prime}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We raise the limiting level $22/37$ of the restricted lower sieve
+in \cite{P} to $3/5$. For part of the subsequent Buchstab subtraction
+we go as high as $31/51$. The main device is to allow extra space
+in three groups of factors, then give up the extra space as soon
+as one group is sufficiently large. We also switch to a semiprime
+estimate near the upper end of the range.
+
+\section{Results}
+For primes $p\in (x/2,x]$ write $n=p+2$. Let $P$ count the $p$,
+$T$ count prime $n$, and $N=2C_2P/\log x$ for the twin constant
+$C_2=\prod_{\ell>2,\ \ell\ {\rm prime}}(1-1/(\ell-1)^2)$. Put
+\[
+ R_a=\sum_p\ind_{P^-(n)\ge x^a},\qquad
+ Q_a=\sum_p(-1)^{\Omega(n)}\ind_{P^-(n)\ge x^a},
+\]
+where $P^-$ denotes least prime factor and $\Omega$ counts factors
+with multiplicity. Write $B_a,C_a$ for the two- and three-factor
+parts of $R_a$.
+
+\begin{theorem}\label{main}
+For $1/4\le a\le 2/7$ we have
+\[
+ R_a/N\ \ge\ L(a)-o(1),\qquad L(a)=1.14074-2\log\frac{3a}{2-5a}.
+\]
+Also $T+B_{0.2969}\ge(0.001-o(1))N$ and
+$2T+Q_{0.26}\ge(0.1822-o(1))N$.
+Uniformly in each row,
+\[
+ \boxed{\displaystyle 2T+Q_a-cR_a\ge(D_*-o(1))N,\qquad a\in I.}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$I$&$c$&$D_*$&$D_*/2$\\\midrule
+$[0.260,0.272]$&0.167&0.0275&0.01375\\
+$[0.265,0.271]$&0.178&0.0272&0.01360\\
+$[0.266,0.270]$&0.180&0.0268&0.01340\\
+$[0.267,0.269]$&0.181&0.0267&0.01335\\
+$\{2/7\}$&0.010&0.0260&0.01300\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Thus $\liminf_{x\to\infty}\inf_{a\in I} Q_a/R_a\le c$ in any row
+would imply $\limsup T/N\ge D_*/2$ and $\liminf S_{100}<1.989$
+by \cite{M}. Here $R_a\ll N$ uniformly by the upper sieve at $1/4$.
+The bias estimate remains open.
+
+\newpage
+\section{A packing argument}
+For $d\in[4.5,4.65]$ put $b=1/(d+3)$ and $\theta=db$. Normalize
+exponents of decreasing prime factors of a sieve modulus by dividing
+by $b$. Thus the list $s_1\ge\cdots\ge s_r$ is nonnegative.
+The support conditions we need are
+\begin{equation}\label{conditions}
+ s_1\le1.5,\qquad s_2\le1,\qquad
+ \sum_{i<j}s_i+3s_j\le d\quad(j\le r\text{ even}),
+\end{equation}
+with conditions on missing entries omitted. In particular
+$\sum_{i<j}s_i+2s_j\le d$ for every $j$, by decreasing order.
+Set $v=d-3$ and $h=2-v=5-d$.
+
+\begin{lemma}\label{pack}
+For each row below, provided $s_1$ is in the indicated range,
+the list can be partitioned into three groups of sums at most
+\[
+ (m,z,d-m-z),\qquad v\le z\le 2,
+\]
+for every $0\le m\le d-2$, with $z$ chosen for the list and $m$.
+\[
+\begin{array}{c|cccc}
+d&4.5&4.56&4.60&4.65\\\hline
+s_1&[0,1.5]&[1.07,1.47]&[1.11,1.45]&[1.17,1.42]
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The empty list is immediate. First allow the larger capacities
+$(m,2,3-m)$, as in the proof of \cite[Proposition 5.2]{D}.
+It is enough to fit the prefix of entries exceeding $h$ into these
+larger capacities. To see this, follow such an assignment in decreasing
+order and stop as soon as the second load reaches $v$ or the third
+reaches $d-2-m$ (possibly at the start). If the second reaches its threshold first, take
+$z$ equal to its load. If the third does so, take $d-m-z$ equal to
+its load. In either case $z\in[v,2]$, the other loads still fit,
+and the two groups with space left suffice. Indeed, before each
+remaining $s_j$ their total free space is at least $2s_j$.
+
+If neither threshold has been reached at the end of the prefix,
+continue in any available group until the first crossing. Before
+a crossing, the second group alone has room for any next
+$s_j\le h$. If there is no crossing, take $z=v$.
+In seeking a packing in the larger capacities we can exchange
+the outer groups, thus taking $0\le m\le1.5$ for that step.
+Restore their order before testing for crossings.
+
+\newpage
+\paragraph{The case $d=4.5$.}
+Here $h=1/2$. If there are at most two entries exceeding $h$,
+put the first in group three and the next in group two.
+Otherwise $s_3>1/2$. A prefix with sum in $[1.5,2]$ can fill
+group two to its threshold, so in particular we are done if
+$1.5\le s_1+s_2\le2$.
+
+If $s_1+s_2<1.5$, then $s_1+s_2+s_3>1.5$, so we may assume
+$s_1+s_2+s_3>2$. The sixth entry, if present, satisfies
+$5s_6\le4.5-s_1-s_2-s_3<2.5$ by \eqref{conditions}.
+Put the first two in group two. There are at most three more
+entries above $1/2$, each below $0.75$. They fit successively
+in the larger free space of groups one and three, whose total
+free space before the last placement exceeds $1.5$.
+
+It remains to consider $s_1+s_2>2$. If the fourth entry is
+absent or at most $1/2$, put $s_1$ in group three and
+$s_2,s_3$ in group two. Otherwise $s_4>1/2$ and $s_1>1$.
+If $s_1+s_4\le2$, put these two in group two, reaching its
+threshold on the fourth placement. The entries $s_2,s_3\le1$
+fit into the outer groups. If $m<1$ they both fit in group three,
+and if $m\ge1$ one fits in each. If $s_1+s_4>2$, then
+\[
+ s_2+s_3+2s_4\le4.5-s_1-s_4<2.5,\qquad
+ 1.5<s_2+s_3+s_4<2 .
+\]
+Put $s_1$ in group three and the next three in group two, reaching
+its threshold. Whenever we force a threshold by a specified prefix,
+an earlier crossing suffices as well.
+
+\paragraph{The higher levels.}
+These use finite certificates in \texttt{tenthpacking\_check.py}.
+The prefix of entries exceeding $h$ has length at most $7,7,9$
+respectively. Indeed for any even $j$, $s_1+(j+1)s_j\le d$
+by \eqref{conditions}. Lengths at most two are immediate.
+Here are the leaf counts in the verification for each remaining length.
+\[
+\begin{array}{c|rrrrrrr}
+ d\backslash r' &3&4&5&6&7&8&9\\\hline
+ 4.56&1&3&95&8&506&&\\
+ 4.60&1&3&104&16&760&&\\
+ 4.65&1&3&174&45&1867&16&109
+\end{array}
+\]
+The following describes the exact check, including how it covers
+real exponents and every value of $m$.
+
+\newpage
+Start with the stated interval for $s_1$ and $[h,1]$ for each later
+entry. In a box $a_i\le s_i\le b_i$, cap each upper endpoint by the
+preceding one and by all the inequalities in \eqref{conditions}
+that contain that entry, using the lower endpoints for all other
+terms. Round every upper cap upwards to a multiple of $1/1000$.
+Discard empty boxes. For the vector of upper endpoints enumerate
+assignments to the three groups with respective loads $A,B,C$.
+When $B\le2$, the assignment works throughout the box for every
+$m\in[A,3-C]\cap[0,1.5]$. Check whether the union of these
+closed intervals covers $[0,1.5]$ by sorting left endpoints.
+
+If coverage fails, bisect a widest coordinate at the midpoint
+rounded down to a multiple of $1/1000$, retaining both closed
+children. In the upper child increase the lower endpoints of
+preceding coordinates to at least the splitting point by decreasing
+order. The program verifies termination with each leaf empty or
+covered. No discretization of the actual prime sizes is assumed.
+\end{proof}
+
+\section{Distribution and the marked prime}
+To verify the distribution hypotheses as in \cite[Section 3]{P},
+allow a small fixed loss and use $b'=(1-\eps)b$ as the exponent
+unit. For $2\delta\le\nu\le1/3+\delta$, $0<\delta<\eps/100$,
+choose $m=\min(d-2,(\nu-\delta)/b')$.
+If the second value attains the minimum, the grouped exponents
+$e_1,e_2,e_3$ in the original units satisfy
+\begin{align*}
+ e_1&\le\nu-\delta,\\
+ 2\nu+e_2+2e_3&\le 2\delta+b'(2d-v)=2\delta+1-\eps,\\
+ 2\nu+5e_2+2e_3&\le 2\delta+b'(2d+6)=2\delta+2(1-\eps).
+\end{align*}
+If the minimum is $d-2$, use capacities $(d-2,2,0)$, which
+suffice by the two-group argument following \eqref{conditions}.
+Now $2\nu+5e_2\le 2/3+2\delta+10b'\le2-\delta$,
+and $2\nu+e_2\le1-\delta$ since $b\le2/15$.
+These are the bounds in \cite[(5.3)]{D}. They allow the same
+box subdivision, small-prime component and prime decomposition
+as in \cite[Section 3]{P}. In particular the argument uses
+Iwaniec's factorable sieve with the ordinary linear support and
+Pascadi's convolution estimate \cite[Proposition 4.4]{D}.
+
+\paragraph{Why the unmarked level stops at $3/5$.}
+The obstruction already occurs in the three inequalities of \cite[(5.3)]{D}.
+Suppose $4.5<d\le4.65$, and measure all exponents in units $b=1/(d+3)$.
+Take five equal slots $s=d/6$ in the lower support and choose
+$1.5<m<2s$ for the normalized exponent of the short variable,
+so $\nu=bm<1/3$. The first group can take at most one slot.
+If the second takes at most two, the second inequality would require
+$2m+6s\le d+3$, which fails. If it takes at least three,
+the third inequality requires $2m+17s\le2(d+3)$, also false.
+Both failures persist on perturbing to slightly smaller distinct slots
+in the strict support. Thus one cannot raise this level simply by
+regrouping every modulus of the same support.
+\newpage
+Start with $R_{2/15}$ in the limit, lowering the initial cutoff exponent to $(1-2\eps)2/15$ before taking limits. Use the lower sieve at limiting level
+$3/5$. All prime slots of its remainder have normalized exponent
+at most one and satisfy \eqref{conditions} by the lower sieve
+support. Now subtract by the least prime $q$ as in \cite{P},
+writing $t=\log q/\log x$. For $2/15\le t<1/5$ use the following
+choices on the cofactor $(p+2)/q$.
+\[
+\begin{array}{c|l}
+d&\text{ranges of }t\\\hline
+4.56 &[0.15,0.155),\ [0.19075,0.1944)\\
+4.60 &[0.155,0.16),\ [0.1855,0.19075)\\
+4.65 &[0.16,0.1855)\\
+4.50 &\text{all remaining }t\text{ in }[2/15,1/5)
+\end{array}
+\]
+Sieve up to $x^b$ at remaining level $x^{\theta-t}$ in the limit.
+Indeed $b\le t$ and prepending $q$ to the upper sieve slots
+converts their odd cubic conditions into the even ones of
+\eqref{conditions}. The table keeps $t/b$ in the allowed first
+interval and the later slots are at most one. In applying the
+bounds, reduce the total level exponent by $3\eps$ and the
+sifting exponent to $(1-2\eps)b$. Use the upper exponent of
+a small cell for the cost of $q$ in the level. The finer box
+losses can be taken arbitrarily small compared with $\delta$.
+The endpoints at $2/15,1/5$ can be moved by $O(\eps)$, at cost
+$O(\eps N)+o(N)$ by the two-class estimate in \cite{P}.
+For $t\ge 1/5$ use the same varying exponent
+$\min((1+t)/2,1-3t/2)$ as in \cite{P}. This proves the
+remainder estimates by the cited argument.
+
+\section{Evaluation}
+Let $K(y)=\int_0^y\log(1+z)/(2+z)\dd z$. With $d,b,\theta$ chosen
+as functions of $t$ in the preceding table, the linear sieve formulas
+of \cite[Section 4]{P} give
+\begin{align*}
+ \liminf R_{1/4}/N\ \ge\
+ &\frac{10}{3}\left(\log(7/2)+\int_0^{1/2}\frac{K(y)}{3+y}\dd y\right)\\
+ &-\int_{2/15}^{1/5}
+ \frac{2(1+K((\theta-t)/b-3))}{t(\theta-t)}\dd t -4\log(4/3)
+ >1.14074 .
+\end{align*}
+The starting sieve argument is $4.5$, and the cofactor arguments
+on the table lie in $[3,3.5]$. From $1/4$ to $a$ the additional
+cost is $2\log(3a/(2-5a))$ as before. Monotonicity and continuity
+of the lower bound give uniformity by finite subdivision.
+
+\newpage
+For the numerical enclosure the coefficient of $y^{j+1}$ in $K$
+has sign $(-1)^{j+1}$ and magnitude
+\[
+ \frac{1}{j+1}\sum_{k=1}^j\frac{1}{k2^{j-k+1}}.
+\]
+This follows by multiplying the two series. The inner sums are
+nonincreasing since their next value is half the current sum
+plus $1/(2(j+1))$ and the current sum is at least $1/(j+1)$
+by induction. On $[0,1/2]$ take $j\le12$ for a lower bound and
+$j\le11$ for an upper bound. For the positive integral multiply
+the lower polynomial by the geometric expansion of $1/(3+y)$
+through degree seven, also a nonnegative lower bound, and integrate
+exactly. For the subtracted integral use left rectangles of width
+$1/3000000$ on each band. The integrand decreases on each band,
+and the argument of $K$ is rounded up to the next multiple of
+$1/20000$. Use the positive atanh series for logarithms through
+degree 59 with its geometric remainder.
+
+\section{Parity and a second subtraction}
+Write $U(a)$ for the upper integral for $C_a/N$ in
+\cite[Section 2]{A}. We use its upper rectangles as in
+\cite[Section 3]{A}, now at mesh $1/42000$.
+For $1/4\le a\le2/7$ at most two integers $n\ge x$ need to be
+discarded, so
+\[
+ 2T+Q_a-cR_a=(1-c)R_a-2C_a+O(1).
+\]
+Thus the first four interval tests follow on each mesh cell
+by using $L$ at the right endpoint and $U$ at the left.
+For $a=0.26$ the checker gives
+$L(a)-2U(a)>0.1822$.
+
+For the last row we can improve the subtraction near $2/7$.
+Start the semiprime count earlier at $a_0=0.281$. Since
+$T+B_{a_0}=R_{a_0}-C_{a_0}+O(1)$, for $a_0\le a<1/3$ we have
+\[
+ \frac{T+B_a}{N}\ \ge\
+ H(a)-o(1),\qquad
+ H(a)=L(a_0)-U(a_0)-\frac{10}{3}\log\frac{719a}{281(1-a)}.
+\]
+Indeed we now subtract only semiprimes with smaller exponent
+$t\in[a_0,a)$. Distinguish the smaller prime and use the switched
+upper sieve of \cite[Section 3]{A}. Its level $3/5$ is valid
+throughout since $t<1/3$, and its cost density is
+$10/(3t(1-t))$. The checker gives $H(0.2969)>0.001$ and
+\[
+ H(2/7)>0.1817,\qquad U(2/7)<0.15231,\qquad
+ 0.99H(2/7)-1.01U(2/7)>0.026 .
+\]
+The last inequality proves the last row by the identity
+$2T+Q_a-cR_a=(1-c)(T+B_a)-(1+c)C_a+O(1)$.
+This completes the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{9}\small
+\bibitem{P}Project Gemini, \emph{A rough Liouville test at shift two},
+\texttt{ninthparity.pdf}, Sections 2--5.
+\bibitem{A}Project Gemini, \emph{A parity test with a variable cutoff},
+\texttt{ninthadaptive.pdf}.
+\bibitem{D}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, Sections 4--5.
+\bibitem{M}Project Gemini, \emph{The 100-factor error with a moving cutoff},
+\texttt{ninthmain.pdf}, Theorem 1.
+\end{thebibliography}
+\end{document}

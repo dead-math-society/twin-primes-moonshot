@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A parity test with a variable cutoff\\[3pt]
+\large Using the least factor in the switched sieve}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We strengthen the three-factor estimate of \cite{P}. The smallest prime of a triple is always in the range of Pascadi's upper sieve factorization, even when the other two are outside that range. This gives uniform lower bounds for the signed count at shift two. In particular, the roughness cutoff in a sufficient test may be chosen \emph{after} seeing the data at each scale.
+
+\section{Uniform inequalities}
+For primes $p\in(x/2,x]$ let $n=p+2$. Let $P$ be the number of such $p$, $T$ the number with $n$ prime, $N=2C_2P/\log x$ with the twin prime constant $C_2$. Define
+\[
+ R_a=\sum_p\ind_{P^-(n)\ge x^a},\qquad
+ Q_a=\sum_p(-1)^{\Omega(n)}\ind_{P^-(n)\ge x^a}.
+\]
+Here $P^-$ is the least prime factor and $\Omega$ counts factors with multiplicity. Denote the two- and three-factor parts of $R_a$ by $B_a,C_a$ respectively.
+\begin{theorem}\label{main}
+Uniformly over every interval $I$ in the table, with the indicated constants,
+\[
+ \boxed{\displaystyle 2T+Q_a-cR_a\ \ge\ (d-o(1))N\qquad(a\in I).}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$I$& $c$ & $d$ & $d/2$\\\midrule
+$[0.260,0.272]$ & $0.150$ & $0.02736$ & $0.01368$\\
+$[0.265,0.268]$ & $0.160$ & $0.02664$ & $0.01332$\\
+$[0.266,0.2675]$ & $0.161$ & $0.02636$ & $0.01318$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also $2T+Q_{0.26}\ge(0.1633-o(1))N$, $2T+Q_{2/7}\ge(0.0061-o(1))N$ and $T+B_{0.294}\ge(0.0229-o(1))N$.
+\end{theorem}
+
+In particular, for \emph{any} row, the open condition
+\[
+ \liminf_{x\to\infty}\inf_{a\in I} Q_a/R_a\le c
+\]
+implies $\limsup T/N\ge d/2$. Indeed $R_a/N$ is bounded above uniformly by the upper sieve at $a=0.26$ and bounded below away from zero by \cite{P} at $0.272$ (lower bound $0.635$). Thus the last column suffices for $\liminf S_{100}<1.989$ by \cite{M}. The theorem itself does not give this condition.
+
+\newpage
+\section{A third choice of factor}
+Let $v\le u\le w$ be the limiting logarithmic prime sizes in a triple, with $v+u+w=1$. For $1/4\le a\le2/7$ put $\psi(t)=\min(1-t,(2+3t)/5)$. We claim
+\[
+ \limsup C_a/N\le U(a):=
+ \int_a^{1/3}\int_v^{(1-v)/2}
+ \frac{2\,\dd u\,\dd v}{vuw\max(3/5,\psi(u),\psi(w))}.
+\]
+Use the prime boxes and sieve on the product minus two from \cite[Section 5]{P}. That argument supplies the levels $\psi(u),\psi(w)$ at an arbitrarily small loss. We add the choice $3/5$ by distinguishing the smallest prime. As in that argument the choice is made before sieving in each box.
+
+Here are the details of the additional level. Restrict first to triples with product at most $x$ and with exponents separated from each other and from the faces by a small fixed width. The endpoint cost is negligible, and the strips may be treated by the middle-prime estimate of \cite{P} before shrinking their width. For the least prime in a box its dyadic size $V$ satisfies
+$x^{2\delta}\le V\le x^{1/3+\delta}$ for small fixed $\delta>0$. Apply the factorable upper linear sieve with level $x^{3/5-100\delta}$ and sifting limit the square root of the level.
+
+As in \cite[Section 3]{P}, split each sieve remainder into its boxes of large prime factors and the single small-prime component. For the large slots use the ordinary odd cubic support $\mathcal D^+(x^{3/5-50\delta})$ of \cite[Definition 5.1]{D}, permissible by the level slack and a sufficiently fine mesh. Apply \cite[Proposition 5.2]{D} at $N'=V$ to a representative modulus, the product of the primes in these slots. This groups the slots into three lists of products $d_i$ with
+\[
+ d_1\le Vx^{-\delta},\qquad V^2d_2d_3^2\le x^{1-\delta},\qquad
+ V^2d_2^5d_3^2\le x^{2-\delta}.
+\]
+Empty lists have product one. Make the mesh and small-prime exponent sufficiently small relative to $\delta$. Attach the small-prime component to group three. After dyadic subdivision the three bounds still hold with $\delta/2$, sufficient for \cite[(4.15)]{D} with parameter $\delta/100$. The grouped coefficients are bounded for the fixed mesh as in \cite{P}. This use of Proposition 5.2 is specific to the upper sieve.
+
+The prime in the first variable of \cite[Proposition 4.4]{D} satisfies Siegel--Walfisz by subtraction at box endpoints. The other two primes give a bounded product coefficient. The squarefree projection, removal of common factors with the modulus and summation of errors are those of \cite[Section 5]{P}. Thus the upper constant for this choice tends to $2/(3/5)$ as $\delta\downarrow0$, giving the claimed maximum.
+
+\newpage
+\section{Certifying the intervals}
+Let $L(a)$ be the last displayed lower constant of \cite[Section 4]{P}, using the upper rectangle rule there for the integral from $5/37$ to $7/37$. The same proof as for triples supplies level $3/5$ for two factors with smaller exponent in $[2/7,0.294]$ by using that factor. Hence
+\begin{align*}
+ \liminf(T+B_{0.294})/N
+ &\ge L(2/7)-U(2/7)-\int_{2/7}^{0.294}\frac{2\,\dd v}{(3/5)v(1-v)}\\
+ &\ge0.1583-\tfrac{49}3(0.294-2/7)>0.0229.
+\end{align*}
+This only bounds a sum in which the semiprimes may account for the entire lower bound.
+
+For $a\in[1/4,2/7]$ the identity
+\[
+ 2T+Q_a-cR_a=(1-c)R_a-2C_a+O(1)
+\]
+holds uniformly, since the at most two integers $n\ge x$ in the interval can be discarded. Use $M=84000$. For $a\in[i/M,(i+1)/M]$ use the lower bound for $R$ at the right endpoint and the upper bound for $C$ at the left. There are finitely many grid points, so the $o(1)$ after division by $N$ is uniform. The checker verifies
+\[
+ (1-c)L((i+1)/M)-2U(i/M)>d
+\]
+for every mesh cell in each row. The two additional fixed-cutoff estimates use $L(a)-2U(a)$ without an endpoint shift.
+
+For clarity the upper enclosure of $U(i/M)$ is the sum over grid squares indexed by $j\ge i$, $k\ge j$, $j+2k\le M$, with $v,u$ in the cells starting at $j/M,k/M$. Put
+\begin{align*}
+ H=\max\{3M,&\ \min(5(M-k-1),2M+3k),\\
+             &\ \min(5(j+k),2M+3(M-j-k-2))\}.
+\end{align*}
+The maximum in the integrand is at least $H/(5M)$. Use $10M^2/(jk(M-j-k-2)H)$ per square rounded upwards at scale $10^{16}$. This includes every cell of positive area meeting the integration region. The program \texttt{ninthadaptive\_check.py} implements this sum and reuses the rational logarithm and integral checks of \cite{P}.\hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{P}A rough Liouville test at shift two, \texttt{ninthparity.pdf}.
+\bibitem{D}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, Sections 4--5.
+\bibitem{M}The 100-factor error with a moving cutoff, \texttt{ninthmain.pdf}.
+\end{thebibliography}
+\end{document}

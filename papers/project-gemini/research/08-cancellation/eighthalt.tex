@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Cancellation after fixing the small prime factors\\[3pt]
+\large A signed estimate for the tail of the linear ramp}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We group the terms according to their small primes. After this grouping, the alternating signs of the remaining divisors are available to us. The relevant moduli can exceed the square root, but their prime factors often supply a divisor in Maynard's range. The exceptional moduli have a small density. The resulting extra saving increases exponentially in the logarithmic width of the complementary prime range.
+
+\section{Statement}
+Set $L=\log x$, $I=(x/2,x]$, $P=\#(I\cap\PP)$ and $N=2C_2P/L$, where $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes $q$. On $\Delta_r=\{a_i>0:\sum a_i=1\}$ put
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(\sum_i\epsilon_i a_i)_+,
+ \qquad \dd\nu_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+For $r\ge76$ take any simultaneous symmetric subsequential densities $f_r$ for $n=p+2$ with $p\in I\cap\PP$, as in \cite[Section 2]{H}. Thus for symmetric continuous $H$ compactly supported in $\Delta_r$,
+\[
+ \frac1N\sum_{\substack{p\in I\cap\PP,\ n=p+2\\ n=q_1\cdots q_r\ {\rm squarefree}}}
+ H\left((\log q_i/\log n)_i\right)
+ \longrightarrow \int H f_r\dd\nu_r.
+\]
+Here $q_i$ are prime and each $n$ is counted once. These limits are obtained by further extraction from any sequence $x\to\infty$. We use the box estimate of \cite[Section 3]{P}, valid also for odd $r$ since its sieve argument applies to any nonnegative test, to get
+\begin{equation}\label{fr}
+ 0\le f_r(a)\le 2/(5/8-\min_i a_i)\quad\text{almost everywhere}.
+\end{equation}
+Indeed the proof on compact subsets uses only that $r\ge10$ and that the test is uniformly continuous. For fixed $r$ the ramp integral extends to the faces by \cite[Theorem 1]{A}. Also $W_r=0$ for odd $r\ge3$ by pairing opposite signs and summing the affine part.
+\newpage
+Let $D\ge12$, $\delta=e^{-D}$ and $j=j(a)=\#\{i:a_i<\delta\}$. For each $j$ let $w_j$ be any symmetric measurable function bounded by one in modulus, evaluated on the $j$ small coordinates. Write $\beta=\sqrt{8/9}$.
+
+\begin{theorem}\label{result}
+For integers $J\ge76$, $s\ge7$ with $s\delta\le10^{-4}$, put
+\[
+ \eps_7=1.2\cdot10^{-5},\quad \eps_8=4.6\cdot10^{-7},\quad
+ \eps_s=2\cdot10^{-8}\cdot9!/s!\quad(s\ge9).
+\]
+Take $A=3.84$, or any constant valid for every $j\ge J$ in the first bound of \eqref{norms}. Define
+\[
+ E_s=\frac A2\left[\left(0.1+\frac{1.601\cdot 0.57^3}{0.099}(2s+2)\right)\delta+
+ 0.57\cdot0.562\cdot\frac{\eps_s}{2}\right]+1.1\cdot10^{-9}e^{-4(s-9)} .
+\]
+Then
+\[
+ \boxed{\displaystyle
+ \left|\sum_{r\ge J}\int_{j\ge J} w_j(f_r-8/5)W_r\dd\nu_r\right|
+ \le E_s\frac{\beta^J}{1-\beta}+200\beta^{\lfloor 1/(4\delta)\rfloor}.}
+\]
+\end{theorem}
+With $A=3.84$ this gives
+\[
+ E_7\le93\delta+7.1\cdot10^{-6},\quad E_8\le104\delta+2.1\cdot10^{-7},\quad
+ E_9\le116\delta+10^{-8}.
+\]
+Taking $s=\lceil D\rceil$ gives $E_s\ll (1+D)e^{-D}$. One may take $w_j$ to select any subset of the small configurations or to align the signs of their separate contributions. The grouping still sums over \emph{all} choices of the large primes. A restriction to $r>K$ must be handled separately if $J\le K$.
+
+\paragraph{Removing an extreme range.}
+For even $r\ge76$ we have $\int|W_r|\dd\nu_r\le2.2\beta^{r-2}$ by \cite[proof of Theorem 2]{A}. Thus all series above converge absolutely. Discard $j\ge\lfloor 1/(4\delta)\rfloor$, using $r\ge j$, $|f_r-8/5|\le1.7$ and a geometric sum, at the cost of the final term in Theorem~\ref{result}. Henceforth fix $J\le j<\lfloor 1/(4\delta)\rfloor$ and write $b=(b_1,\ldots,b_j)$ for the small coordinates. Set
+\[
+ \sigma=\sum b_i=\delta S<1/4,\qquad
+ G_b(y)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(y+\sum\epsilon_i b_i)_+,
+ \qquad \dd\mu_j(b)=\frac1{j!}\prod_i\frac{\dd b_i}{b_i}.
+\]
+The function $G_b$ is supported on $[-\sigma,\sigma]$, with $G_b(-y)=(-1)^jG_b(y)$. Both assertions follow because the differences annihilate affine functions.
+
+\paragraph{How the cancellation arises.}
+For each signed term split the large coordinates into the list $c$ carrying minus signs and the list carrying plus signs. With $u=\sum c_i$ the summand after combining the small signs is $(-1)^{\# c}G_b(1-\sigma-2u)$. On its support both large lists are nonempty and their totals belong to $[1/2-\sigma,1/2]$. We will fix $b,c$ and count all completions, without restricting the length of the second large list.
+
+
+\newpage
+\section{Densities for the two large lists}
+For $y>0$ write $R_y(u)$ for the density at $u>0$ of nonempty lists of coordinates $c_i\ge y$ under the measure $\sum_{k\ge1}\prod_{i=1}^k(\dd c_i/c_i)/k!$, projected onto the sum. Let $M_y(u)$ use the additional sign $(-1)^k$. The Buchstab function $\omega$ has initial segment $\omega(t)=1/t$ on $[1,2]$, with $(t\omega(t))'=\omega(t-1)$ afterwards. The Dickman function $\rho$ is one on $[0,1]$ and satisfies $t\rho'(t)=-\rho(t-1)$ afterwards. For $u\ge y$,
+\begin{equation}\label{rough}
+ R_y(u)=\frac1y\omega(u/y),\qquad M_y(u)=-\rho(u/y-1)/u .
+\end{equation}
+Indeed multiplying the density by $u$ and summing the coordinates cancels one reciprocal, giving $1+\int_0^{u-y}R_y(t)\dd t$ or $-1-\int_0^{u-y}M_y(t)\dd t$. Both densities vanish below $y$. In particular $|M_y(u)|\le1/u$ since $t\rho(t)=\int_{t-1}^t\rho(v)\dd v$ for $t\ge1$ and $0\le\rho\le1$.
+
+For $t\ge2$ we use
+\begin{equation}\label{omega}
+ 0.5\le\omega(t)\le0.57 .
+\end{equation}
+On $[2,3]$ use $t\omega(t)=1+\log(t-1)$, concavity for the lower bound, and $\log(1/0.57)<0.57$ for the upper bound by the tangent at $t-1=1/0.57$. Beyond 3, $\omega(t)$ is a weighted average of $\omega(3)$ and earlier values at arguments at least two.
+
+Put $v=1-\sigma-u$ and let $k$ be the length of $c$. Define the completion density
+\[
+ \FF(b,c)=\sum_{h\ge1}\frac1{h!}
+ \int_{\substack{e_i\ge\delta\\ \sum_{i=1}^h e_i=v}}
+ f_{j+k+h}(b,c,e)\frac{\dd e_1\cdots\dd e_{h-1}}{\prod_i e_i}.
+\]
+For $h=1$ this means $f_{j+k+1}(b,c,v)/v$ when $v\ge\delta$. By \eqref{fr} one has $0\le\FF\le3.201 R_\delta(v)$ since $\min a_i\le\delta$. The contribution at the fixed $j$ is
+\begin{equation}\label{decomp}
+ \int_{(0,\delta)^j} w_j(b)\dd\mu_j(b)
+ \sum_{k\ge1}\frac{(-1)^k}{k!}
+ \int_{c_i\ge\delta} G_b(1-\sigma-2u)
+ \left(\FF(b,c)-\tfrac85 R_\delta(v)\right)\prod_i\frac{\dd c_i}{c_i}.
+\end{equation}
+The combinatorial factor follows by partitioning the $r$ labels into three lists, giving $r!/(j!k!h!)$ choices before division by $r!$. For fixed $j,\delta$ the sum over lengths on the support is finite. Absolute integrability after this expansion follows also from Section~\ref{norm} below.
+
+\newpage
+\section{Counting completions beyond the square root}
+In this section assume $S\le2s$ and put $t=(1-\sigma-2u)/\delta$, so $|t|\le S$. Write $C=2s+1+S-t$. Call the lists $b,c$ good if some sublist of their concatenation has sum in
+\[
+ (C\delta,0.099).
+\]
+We claim that for almost every good pair,
+\begin{equation}\label{good}
+ |\FF(b,c)-\nu_*|\le\eps_s\nu/2,\qquad
+ \nu=e^{-\gamma_{\rm E}}/\delta,\qquad
+ \nu_*=\tfrac12(F(s)+f(s))\nu .
+\end{equation}
+Here $\gamma_{\rm E}$ is Euler's constant and $F,f$ are the upper and lower linear sieve functions. Work away from the faces $b_i=0$, with $b_i\ge\zeta>0$ fixed, and test against a nonnegative continuous function of $b,c$ compactly supported inside the indicated ranges. We can symmetrize in each list. Boundary hyperplanes may be discarded as null. We also subdivide by $l=\lceil2(S-t)\rceil$, $0\le l\le8s$, working inside each open cell.
+
+\paragraph{Arithmetic counts.}
+Use prime lists with logarithms divided by $L$, their products denoted by $m$ for $b$ and $d$ for $c$. Primes are distinct and odd. Require $md\mid n=p+2$ for $p\in I\cap\PP$, and exclude all odd primes below $x^\delta$ not dividing $m$ from $n$. Thus $m$ gives exactly the desired small primes. The cost of any repeated prime divisor of $n$ in this count is $O_{\zeta}(x^{1-\zeta})$ for $\zeta<\delta$, by summing multiples of squares, since the sifted integers have boundedly many prime factors. After division by $N$, summing the counts against the test over all $m,d$ gives in the limit precisely the integral of $\FF$ against that test and $\dd\mu_j(b)\prod_i(\dd c_i/c_i)/k!$. Indeed this is the same assignment of labels as in \eqref{decomp}, now without signs or $G_b$. Replacing $L$ by $\log n$ in the coordinates changes each by $O(1/L)$, harmless by weak convergence, compact support and the null boundaries.
+
+The dimension-one linear sieve \cite{FI} at level $x^{s\delta}$ bounds each count above and below by the respective main terms
+\[
+ \frac{P}{\ph(md)}\prod_{\substack{2<q<x^\delta\\q\nmid m}}\left(1-\frac1{q-1}\right)
+ \begin{cases}F(s)+o(1)&\text{above},\\ f(s)+o(1)&\text{below},\end{cases}
+\]
+with absolute remainder bounded by the sum of the absolute progression errors at moduli $md a$, where $a\le x^{s\delta}$ is squarefree, composed of those sieve primes. Mertens' theorem gives the dimension condition uniformly since omitting primes can only decrease the inverse product. The omitted primes of $m$ are all at least $x^\zeta$, so the displayed product equals $(2C_2 e^{-\gamma_{\rm E}}+o(1))/(\delta L)$ uniformly.
+
+
+\newpage
+\paragraph{Validity of the progression range.}
+Set $\theta=(s+l/4+0.05)\delta$ and $\eta=0.1\delta$. Since $\sigma+u=1/2+\delta(S-t)/2$,
+\[
+ md a\le x^{1/2+\theta-0.05\delta},\qquad
+ 2\theta+\eta<C\delta,\qquad
+ 0.099<\min(1/10-7\theta/5-\eta,1/2-19\theta-\eta).
+\]
+For the second inequality use $l/2<S-t+1/2$. The third follows from $s\delta\le10^{-4}$, $s\ge7$. We have $0<\theta<1/42$ and $0<\eta<(1-42\theta)/4$. The sublist supplies a divisor of $md a$ in the interval of Maynard's Corollary 1.2 \cite{M}, at both $x$ and $x/2$ for large $x$ by strict margins. The residue is $-2$, coprime to every modulus here. Thus the total absolute discrepancy is $O_A(xL^{-A})$ for every fixed $A$ before multiplicities. Each modulus occurs at most $3^{\omega_0(md a)}$ times, where $\omega_0$ denotes the number of distinct prime divisors. This costs only logarithms by Cauchy--Schwarz with the trivial bound $O(x/\ph(md a))$ for a single discrepancy and $\sum_{q\le x}9^{\omega_0(q)}/\ph(q)\ll L^9$ by the Euler product. Summing over the finitely many cells is harmless.
+
+Finally $1/\ph(md)=(1+o(1))/(md)$ uniformly. Mertens' theorem yields the reciprocal prime integrals, and division by $N$ contributes the factor $\nu$ stated in \eqref{good}. As the tests were arbitrary, we have $f(s)\nu\le\FF\le F(s)\nu$ almost everywhere on the good set after $\zeta\downarrow0$.
+
+\paragraph{Explicit accuracy of the sieve.}
+The linear sieve functions satisfy $f(s)\le1\le F(s)$ and $F(s)-f(s)=2e^{\gamma_{\rm E}}\rho(s-1)/s$ for $s\ge1$. The latter follows from the initial values on $[1,2]$ and the differential-delay equations for $sF(s),sf(s)$. To check $\rho(8)<5\cdot10^{-8}$, start with $R_i=1$ for $0\le i\le64$ and use
+\[
+ R_i=\frac1i\sum_{k=1}^{64}R_{i-k},\qquad 64<i\le512 .
+\]
+This upper bounds $\rho(i/64)$ by the integral identity after \eqref{rough} and monotonicity, with rational verification in the accompanying program. Since $\rho(a)\le\rho(a-1)/a$ for $a\ge1$, this proves \eqref{good} for every integer $s\ge9$. For $s=7,8$ use $R_{384}<2.21\cdot10^{-5}$ and $R_{448}<1.02\cdot10^{-6}$ directly. We also have $R_{192}<0.055$ and $0.56<\delta\nu_*<0.562$.
+
+\newpage
+\section{The cost of the exceptions}
+Suppose $S\le2s$, so that $u,v>0.49$ throughout the support apart from endpoints. Call a list exceptional if the $c_i<0.099$ have sum at most $B\delta$, where $B=2s+1-t\ge1$. This includes every bad pair. Indeed in a bad pair each $c_i$ is either at most $C\delta$ or at least $0.099$. The sum of those in the first group and all $b_i$ is at most $C\delta$, for otherwise a first partial sum exceeding $C\delta$ would lie in $(C\delta,2C\delta]$, with $2C\delta<0.099$. Subtract $\sigma$ to obtain the assertion.
+
+At fixed $b,u$, the $c_i\ge0.099$ in an exceptional list total more than $0.48$. Thus the density at $u$ of the exceptional lists without signs is at most
+\begin{equation}\label{exc}
+ \frac{0.57}{0.099}\left(1+\int_\delta^{B\delta}R_\delta(w)\dd w\right)
+ =\frac{0.57}{0.099}(B+1)\omega(B+1)
+ \le\frac{0.57^2}{0.099}(2s+2-t).
+\end{equation}
+Indeed use \eqref{omega} for the larger list and sum the smaller one, including the empty list. The two factorials arise by choosing the labels for each group.
+
+\paragraph{Keeping the signs when changing the center.}
+The signed exceptional density equals
+\[
+ M_{0.099}(u)+\int_\delta^{B\delta}M_{0.099}(u-w)M_\delta(w)\dd w,
+\]
+since $B\delta<0.099$. Its modulus is at most $2\rho(3)/0.48$, since $1+\int_\delta^{B\delta}|M_\delta(w)|\dd w=2-\rho(B)\le2$ by \eqref{rough}. On the whole range $|M_\delta(u)|\le\rho(8)/0.49$. Subtract the exceptional part to bound the signed density on the remaining lists by $0.24$.
+
+On those remaining lists write
+\[
+ \FF-\tfrac85 R_\delta(v)=(\FF-\nu_*)+(\nu_*-\tfrac85 R_\delta(v)).
+\]
+The second term depends on $c$ only through $u$, and has modulus at most $0.36/\delta$. Thus after the signed summation it costs at most $0.1/\delta$ per unit $u$. The first uses \eqref{good} and $R_\delta(u)\le0.57/\delta$. On exceptional lists keep the original center and use $|\FF-\tfrac85 R_\delta(v)|\le1.601 R_\delta(v)$. Since $|G_b(\delta t)|$ is even, the term linear in $t$ from \eqref{exc} integrates to zero on $[-S,S]$. Changing from $u$ to $1-\sigma-2u$, the sum of inner integrals in \eqref{decomp} therefore has modulus at most
+\begin{equation}\label{fixb}
+ \frac{\|G_b\|_1}{2\delta}
+ \left(0.1+\frac{1.601\cdot0.57^3}{0.099}(2s+2)
+     +\frac{0.57\cdot0.562}{2\delta}\eps_s\right).
+\end{equation}
+For $S>2s$, use only $u,v\ge1/4$ and
+$|\FF-\tfrac85 R_\delta(v)|\le1.61R_\delta(v)$.
+By \eqref{omega} the corresponding bound is
+\begin{equation}\label{far}
+ \frac{\|G_b\|_1}{2\delta^2}\cdot1.61\cdot0.57^2 .
+\end{equation}
+
+
+\newpage
+\section{The norm of the inner differences}\label{norm}
+We prove
+\begin{align}
+ \int_{(0,\delta)^j}\|G_b\|_1\dd\mu_j(b)&\le 3.84\delta^2\beta^j,\notag\\
+ \int_{(0,\delta)^j}\ind_{S>2s}\|G_b\|_1\dd\mu_j(b)
+ &\le 3.84\delta^2\beta^j\cdot10^{-9}e^{-4(s-9)}.\label{norms}
+\end{align}
+By dilation the factor $\delta^2$ is exact, so work on $(0,1)^j$ with $S=\sum b_i$. Let $p_j$ be the smallest coordinate times the square root of the next smallest, defining $p_0=1$ and $p_1(b_1)=b_1$. Deleting coordinates can only increase it. Integrating the two smallest coordinates first, then substituting the negative logarithm of the second smallest, gives
+\[
+ \int p_j\dd\mu_j=\int_0^1 z^{1/2}\frac{(-\log z)^{j-2}}{(j-2)!}\dd z=(2/3)^{j-1}\quad(j\ge2).
+\]
+Mark a coordinate in $S$ and bound $p_j$ by the weight with this coordinate deleted. Then expand the exponential on the other coordinates as a product of $1+(e^{\lambda b_i}-1)$ and delete the marked terms of the expansion as well. For $\lambda\ge0$ this gives
+\[
+ \int S e^{\lambda S} p_j\dd\mu_j
+ \le e^\lambda(2/3)^{j-2}
+ \exp\left(\frac32\int_0^1(e^{\lambda v}-1)\frac{\dd v}v\right).
+\]
+Indeed each further deletion gives the integral in the exponent and a factor $3/2$, with division by the factorial of the number deleted. For zero remaining coordinates we used $1\le(2/3)^{-1}$.
+
+We claim the second moment bound
+\begin{equation}\label{second}
+ \int\frac{\|G_b\|_2^2}{p_j}\dd\mu_j\le4.31(4/3)^{j-1}.
+\end{equation}
+Accepting this, use $\|G_b\|_1\le\sqrt{2S}\|G_b\|_2$ and Cauchy--Schwarz to obtain the first bound in \eqref{norms}, since $\sqrt{3\cdot4.31}/\beta<3.84$. For the second, take $\lambda=4$ in the first factor and multiply by $e^{-8s}$ before taking the square root. This costs a factor at most
+\[
+ \exp\left(2-4s+\tfrac34\int_0^1(e^{4v}-1)\frac{\dd v}v\right)
+ < 10^{-9}e^{-4(s-9)}.
+\]
+
+\newpage
+\paragraph{Proof of \eqref{second}.}
+Use the functions $g(z)=4\sin^2 z$, $H(z)=\int_0^z g(y)\dd y/y^2$, $J_0(z)=\int_0^z g(y)\dd y/y$ and $Q(z)=g(z)z^{-3/2}H(z)$. After two distributional derivatives of the ramp, Plancherel gives $\|G_b\|_2^2=\pi^{-1}\int_0^\infty\prod_i g(ub_i)\dd u/u^4$. Mark the two smallest coordinates, integrate the smallest and use $z=u$ times the second smallest. Thus the left side of \eqref{second} is
+\[
+ \frac1{\pi(j-2)!}\int_0^\infty Q(z)
+ \int_z^\infty (J_0(u)-J_0(z))^{j-2}\frac{\dd u}{u^{5/2}}\dd z.
+\]
+Here $\int Q<60$ by $H(z)\le\min(4z,2\pi)$ and $g(z)\le4\min(z^2,1)$. For $u\ge10^4$ use
+\[
+ J_0(u)=2(\gamma_{\rm E}+\log(2u)-\operatorname{Ci}(2u))\le 2\log u+2.541
+\]
+by integration by parts in the cosine integral. For $u<1$ use $J_0(u)\le2u^2$ and for $1\le u<10^4$ use $J_0(u)\le22$. The part below $10^4$ costs at most
+\[
+ \frac{60\,(2^{j-2}+22^{j-2})}{\pi(j-2)!}
+ <0.001(4/3)^{j-1}
+\]
+by $j\ge76$. On the rest change variables to $2\log u+2.541-J_0(z)$ and enlarge to the whole positive axis. The gamma integral gives at most
+\[
+ (4/3)^{j-1}\frac{e^{0.75\cdot2.541}}{2\pi}
+       \int_0^\infty Q(z)e^{-0.75 J_0(z)}\dd z .
+\]
+The integral is at most $4.01729$ by the larger integral certified in \cite[Section 4]{E}, where $J_0(z)$ is replaced by $J_0(\min(z,64))$ and the exponent coefficient is $0.749999$. This proves \eqref{second}.
+
+\paragraph{Conclusion.}
+Insert \eqref{norms} into \eqref{fixb} and \eqref{far} to get $E_s\beta^j$ at fixed $j$. For comparison, retaining the same center $\nu_*$ on all lists would give $|\FF-\nu_*|\le1.266/\delta$ on the exceptions. This allows $163\delta+2\cdot10^{-8}$ at $s=9$, $A=3.84$, using $|M_\delta(u)|\le2.05$. The program \texttt{eighthalt\_check.py} verifies the constants. Summing over $j\ge J$ and restoring the discarded range proves Theorem~\ref{result}.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{M}J. Maynard, \emph{Primes in arithmetic progressions to large moduli I}, \href{https://arxiv.org/abs/2006.06572v2}{arXiv:2006.06572v2}, Corollary 1.2.
+\bibitem{FI}J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010. Linear sieve.
+\bibitem{A}Earlier draft, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{P}Earlier draft, \emph{A sharper sieve for many prime factors}, \texttt{fifthswitch.pdf}.
+\bibitem{E}Earlier draft, \emph{Following the Fourier energy in space}, \texttt{sixthmain.pdf} and \texttt{sixthmain\_check.py}.
+\bibitem{H}Earlier draft, \emph{A narrower range of moduli for the finite sum}, \texttt{seventhshape.pdf}.
+\end{thebibliography}
+\end{document}
+

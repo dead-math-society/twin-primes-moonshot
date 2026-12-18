@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Recovering the parity bias from a sparse set of moments\\[2pt]
+\large Analytic continuation below the mean degree}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Assume the prime comparison specified in Section 2 of \cite{H}, drawn from Hughes \cite[Theorem 36]{Hu}. We use the companion signed column \cite{C} to reconstruct the twin prime ratio from a small selection of its entries. Every selected degree is below the mean by a growing number of standard deviations. The interpolation cost is smaller than any fixed power of $\log\log x$. The extra cancellation needed on the selected entries is open.
+
+\section{The tests}
+Use the notation of \cite{C}. For primes $p\in(x/2,x]$ let $n=p+2$ and let $T$ count prime $n$. Write $L=\log x$, $\ell=\log L$ and $N=2C_2(\pi(x)-\pi(x/2))/L$ with $C_2$ the twin prime constant. Fix $0\le\theta<1/2$. Put $Y=2$ for $\theta=0$ and $Y=\exp(L^\theta)$ otherwise. Let $\B$ be the primes in $(Y,z]$ with $z=\exp(L/\ell^4)$. For $q\in\B$ set $g_q=1/(q-1)$ and $h_q=1/(q-2)$. Put
+\[
+ t=\sum_{\B}g_q\sim (1-\theta)\ell,\quad V=\prod_{\B}(1-g_q),\quad
+ k=\lfloor t\rfloor,\quad S(n)=\{q\in\B:q\mid n\}.
+\]
+Define $P_S(v)=(1-v)^{|S|}\prod_{q\in\B\setminus S}(1+h_qv)$, $a_i(S)=[v^i]P_S(v)$, $e_i=a_i(\varnothing)$ and $w_i=\sqrt{Ve_i}$. With $U,R$ exactly as in \cite[Section 1]{C}, write
+\[
+ b_i=\frac{\sqrt t\,w_i}{w_k}c_i
+   =\frac1N\sum_p\lambda(n)U(n)R(n)
+     \left[\sqrt t V a_i(S(n))\right]\frac{a_k(S(n))}{e_k}.
+\]
+Here $\lambda=(-1)^\Omega$ counts parity with multiplicity. Each $b_i$ is a linear combination of $\sum_{p:\ d\mid n}\lambda(n)$ with no restriction on the other factors of $n$. For $|i-t|\le4\sqrt{t\log t}$ the moduli are odd squarefree,
+\[
+ d\le x^{1/2-1/(8\ell)},\qquad
+ \omega(d)\le i+k+O_\theta(\log\ell).
+\]
+This follows by expanding the divisibility polynomials as in \cite{C}. Choosing $\theta=0$ simplifies the tests to $U=1$. The comparison assumption is used here also in that case.
+
+\newpage
+\section{Reconstruction}
+Let $H=H(t)$ and $m=m(t)$, with $m$ an integer, satisfy
+\[
+ 1\le H\to\infty,\qquad H=o(\sqrt m),\qquad m=o(\log t).
+\]
+For $0\le j\le m$ use
+\[
+ i_j=\left\lfloor t-H\sqrt t\,(1+j/m)\right\rfloor,\qquad
+ \xi_i=(i-t)/\sqrt t,\qquad
+ L_j(u)=\prod_{a\ne j}\frac{u-\xi_{i_a}}{\xi_{i_j}-\xi_{i_a}} .
+\]
+Set $\alpha_j=t^{-1/2}\sum_{|\xi_i|\le H} L_j(\xi_i)$, summing over nonnegative integer $i$.
+\begin{theorem}\label{sparse}
+Under the stated comparison,
+\[
+ \boxed{\displaystyle\sum_{j=0}^m\alpha_j b_{i_j}=2-2T/N+o(1),
+ \qquad\sum_{j=0}^m|\alpha_j|\le 3H(16e)^m=t^{o(1)}.}
+\]
+All $b_i$ in the central window $|i-t|\le4\sqrt{t\log t}$ satisfy $b_i=O_\theta(1)$.
+\end{theorem}
+Consequently an upper bound of $1.95$ on the signed expression along an unbounded sequence would imply $T/N\ge0.025-o(1)$, hence eventually $S_{100}<1.9841$ by the strict numerical margin in \cite{M}. A bound $\max_j|b_{i_j}|\ll t^{-\varepsilon}$ for any fixed $\varepsilon>0$ there would imply $T\sim N$. Neither estimate is proved. In fact the comparison sets with no prime successors of \cite[Theorem 4]{C} warn against inferring cancellation from the order of magnitude alone.
+
+For example, for all sufficiently large $t$, take
+\[
+ H=\frac{\sqrt{\log t}}{\log\log t},\qquad m=\left\lceil\frac{\log t}{\log\log t}\right\rceil .
+\]
+Then the reconstruction uses $m+1$ entries out of order $\sqrt{t\log t}$. Every modulus used has
+\[
+ \omega(d)\le 2t-\frac{\sqrt{t\log t}}{2\log\log t}.
+\]
+Indeed $O_\theta(\log\ell)=o(H\sqrt t)$. The savings here concern the number of grouped tests and the allowed factor counts. A single entry can involve many divisibility sums.
+
+\section{A uniform analytic approximation}
+Write $\I=\{i:|i-t|\le4\sqrt{t\log t}\}$. We will construct an entire function $B_x$ and a constant $C$ depending only on the fixed parameters with
+\begin{equation}\label{approx}
+ \sup_{i\in\I}|B_x(\xi_i)-b_i|\ll t^{-7},
+ \qquad |B_x(u)|\le C\exp(C|\operatorname{Im}u|^2).
+\end{equation}
+The first error has considerable slack. The growth bound is uniform even though the number of available primes and the degrees change with $x$.
+
+\newpage
+\paragraph{The unmarked part.}
+Replace $U$ in the sum by $\ind_{P^-(n)>Y}$, where $P^-$ denotes the least prime factor. Retain only the unmarked integers of the second marking in the proof of \cite[Theorem 3]{C}, with $\rho=(\theta+1/2)/2$. More explicitly, partition the primes in $(Y,\exp(L^\rho)]$ into the full bins of that proof, retaining the same conventions on endpoints and partial bins. An integer is marked if some residue class of bin indices modulo four has at least $K'$ occupied bins for the fixed $K'$ there. Further require that the full part of $n$ supported on $\B$ be at most $x^{1/10}$ and that the complementary factor be squarefree.
+
+These changes cost $O(\ell^{-10})$ per entry $c_i$, uniformly on $\I$, by the proof of \cite[Theorem 3]{C}. Since $w_i\le1$ and $w_k\asymp t^{-1/4}$, this suffices for \eqref{approx}. Group the retained terms by their exact set $S$. With
+\[
+ \mu_S=\frac1N\sum_{\substack{p\ \mathrm{retained}\\S(n)=S}}\lambda(n)R(n),
+\]
+the fixed-factor estimate in \cite[Lemma 1]{C} gives $|\mu_S|\ll \prod_{q\in S}h_q$. Indeed $R$ is unchanged on removing the band part, and summing over positive exponents at a given $q$ costs $\sum_{a\ge1}1/\varphi(q^a)\le h_q$.
+The unmarked-set estimate in the same proof of Theorem 3 gives constants $\delta<1$ with $\delta>0$ and $J_0$ independent of $x$ such that
+\begin{equation}\label{thin}
+ \sum_{|S|=r}|\mu_S|\ll(1+r)^{J_0}\delta^r t^r/r! .
+\end{equation}
+The loss of a fixed fraction of the available harmonic mass in this estimate is the key to controlling complex arguments.
+
+\paragraph{Fourier interpolation.}
+For complex $u$ define the entire function
+\[
+ A_S(u)=\frac{\sqrt t V}{2\pi}\int_{-\pi}^{\pi}
+    P_S(e^{\mathrm i s})\exp(-\mathrm i(t+u\sqrt t)s)\dd s ,
+\]
+where $\mathrm i=\sqrt{-1}$ denotes the imaginary unit, also in $e^{\mathrm i s}$. Thus $A_S(\xi_i)=\sqrt t V a_i(S)$. For $r=|S|$ and each fixed $0<\eta<1$ we claim
+\begin{equation}\label{bound}
+ |A_S(u)|\ll_\eta (1+r)\,e^{C_\eta|\operatorname{Im}u|^2}
+       (1-\eta)^{-r/2}t^{-r/2}\sqrt{r!}.
+\end{equation}
+Write $P_S(v)=(1-v)^r e^{tv}D_S(v)$. For $|v|=1$ the product of $(1+h_qv)e^{-g_qv}$ over $q\notin S$ is bounded since $\sum g_q^2\ll1$ and $h_q-g_q=O(g_q^2)$. The remaining exponential is at most $\exp(\sum_{q\in S}g_q)\ll1+r$ by distinctness. This proves $|D_S|\ll1+r$.
+
+\newpage
+Set $y=2\sqrt t\sin(|s|/2)$, so $|1-e^{\mathrm i s}|=y/\sqrt t$ and $|s|\sqrt t\le\pi y/2$. As $Ve^t\le1$, after extracting $(1+r)t^{-r/2}$ we have to bound a constant times
+\[
+ \sqrt t\int_0^\pi y^r \exp(-y^2/2+(\pi/2)|\operatorname{Im}u|y)\dd s .
+\]
+Absorb the linear term with $\eta y^2/4+C_\eta|\operatorname{Im}u|^2$. For $s\le1$ the measure $\sqrt t\,\dd s$ is bounded by a constant times $\dd y$, and $\int_0^\infty y^r e^{-y^2/2}\dd y\ll\sqrt{r!}$ by the gamma integral and Stirling. Rescaling gives \eqref{bound} on this part. For $s\ge1$ use $y\gg\sqrt t$ to absorb the prefactor with $e^{-\eta y^2/4}$ and bound the remaining integrand by its maximum $(r/(e(1-\eta)))^{r/2}$, interpreted as 1 at $r=0$. This proves \eqref{bound}.
+
+Now set $B_x(u)=\sum_S\mu_S A_S(u)a_k(S)/e_k$. For the last factor use $A_S(\xi_k)/(\sqrt t Ve_k)$ where $\sqrt t Ve_k\to1/\sqrt{2\pi}$. Choose $\eta$ so small that $\delta/(1-\eta)<1$. Applying \eqref{bound} to both factors, then \eqref{thin}, bounds the sum by a constant times
+\[
+ e^{C_\eta|\operatorname{Im}u|^2}
+ \sum_{r\ge0}(1+r)^{J_0+2}(\delta/(1-\eta))^r .
+\]
+This completes \eqref{approx}, including the claimed uniform bound on the real samples.
+
+\section{Recovering the full projection}
+By Theorems 1 and 3 of \cite{C},
+\[
+ \frac1{\sqrt t}\sum_{i\in\I}b_i=2-2T/N+o(1),\qquad
+ \|(c_i)_{i\in\I}\|_2\ll w_k .
+\]
+We can restrict this sum to $|\xi_i|\le H$ at cost $O(1/H)$, by Cauchy--Schwarz and $\sum_{|\xi_i|>H}w_i^2\le H^{-2}$. The latter follows because $w_i^2$ is the distribution of a sum of independent Bernoulli variables with mean $t$ and variance at most $t$. The selected and central indices all belong to $\I$ for large $x$.
+
+On $|u|\le H$ we have $|u-\xi_{i_a}|\le4H$ and $|\xi_{i_j}-\xi_{i_a}|\ge |j-a|H/(2m)$ for large $x$. Therefore
+\[
+ \sum_j|L_j(u)|\le\sum_{j=0}^m \frac{(8m)^m}{j!(m-j)!}
+ \le(16e)^m .
+\]
+This gives the stated bound on the coefficients. For $B_x$ apply the complex interpolation remainder formula on the circle of radius $\sqrt m$. Namely, for $P(z)=\prod_{j=0}^m(z-\xi_{i_j})$, integrate $B_x(z)P(u)/(P(z)(z-u))$ with the Cauchy factor. The residues give $B_x(u)-\sum_j B_x(\xi_{i_j})L_j(u)$. Uniformly for real $|u|\le H$ the error is bounded by
+\[
+ 2C e^{Cm}(8H/\sqrt m)^{m+1}=o(1/H)
+\]
+since the distance from every node to the circle is at least $\sqrt m/2$ eventually and $H/\sqrt m\to0$. At a node use continuity. Replacing the samples by $b_i$ at the target and interpolation points costs $O(t^{-7}(1+(16e)^m))=o(1/H)$ by \eqref{approx}. Summing over the at most $3H\sqrt t$ target points and dividing by $\sqrt t$ gives Theorem~\ref{sparse}.
+
+\paragraph{What would make the test fail?}
+If $T/N\to0$ on a sequence, then on that sequence
+\[
+ \max_{0\le j\le m}|b_{i_j}|\ \ge\
+ \frac{2-o(1)}{3H(16e)^m}.
+\]
+In particular none of the admissible choices of $m,H$ can yield a fixed power saving on all the selected entries. Controlling only their order of magnitude leaves both possibilities for $T/N$.
+
+\newpage
+\section{A quantitative limit of this interpolation}
+For $\theta=0$, the companion Gaussian estimate \cite{G} improves the uniform bound in Section~2 to
+\[
+ |b_i|\ll_\varepsilon\exp\big(-(2/5-\varepsilon)\xi_i^2\big).
+\]
+In particular, every selected entry $b_{i_j}$ tends uniformly to zero since $|\xi_{i_j}|\ge H$. For the explicit choice of $H,m$ on page two and $0<\varepsilon<2/5$ this gives
+\[
+ \max_j |b_{i_j}|\ll_\varepsilon
+ t^{-(2/5-\varepsilon)/(\log\log t)^2}.
+\]
+The exponent here tends to zero. More generally, inserting only the common upper bound $\exp(-(2/5-\varepsilon)H^2)$ into the absolute coefficient estimate costs a factor
+\[
+ 3H\exp\big(m\log(16e)-(2/5-\varepsilon)H^2\big).
+\]
+This tends to infinity throughout the regime $H^2=o(m)$. It explains why proving decay for every selected entry does not yet control the signed reconstruction. A bound for the actual linear combination could avoid the cost of taking absolute values.
+
+The final two articles examine a different choice of indices, with squared distance from the center in arithmetic progression. This permits a criterion at a fixed Gaussian exponent, using the limit in $x$ for each distance first. Examples with no prime successors realize both the proved limiting exponent and the boundary of that criterion.
+
+\begin{thebibliography}{9}\small
+\bibitem{G}\emph{A Gaussian bound and a discrete parity test}, companion research draft, \texttt{sixthhardy.pdf}.
+\bibitem{C}\emph{A column of signed moments for twin primes}, companion research draft, \texttt{sixthtransfer.pdf}.
+\bibitem{H}\emph{Reducing the parity tests for twin primes}, earlier draft, \texttt{fifthtransfer.pdf}.
+\bibitem{Hu} S.~D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, Theorem 36.
+\bibitem{M}\emph{Following the Fourier energy in space}, companion draft, \texttt{sixthmain.pdf}.
+\end{thebibliography}
+\end{document}
+

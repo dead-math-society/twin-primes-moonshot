@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Five sifting limits and two marked prime factors\\[3pt]
+\large A direct upper sieve for predecessors of rough products}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+We combine several upper sieves with a negative term for each marked prime and a positive term for each unordered pair. Choosing the latter coefficients to prevent any loss at two marks produces a small correction supported, up to a negligible error, on products of four or five primes. This gives a direct improvement for the composite sum of \cite{V}.
+
+\section{The estimate}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2 P/L$, where $C_2$ is the twin prime constant. Set
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n=p+2\ {\rm squarefree}\\
+                  \Omega(n)\in\{2,4,\ldots,100\}}}W(n).
+\]
+Let $\mathcal A$ consist of products $m\in I+2$ of two or three distinct primes at least $x^{1/5}$. For a weight $h$ on the exponents $\log q/L$ of their ordered prime factors, put
+\[
+ M_h=\lim_{x\to\infty}\frac1P\sum_{m\in\mathcal A} h,\qquad
+ C_h=\frac1N\sum_{\substack{m\in\mathcal A\\m-2\in\PP}}h.
+\]
+Assume $0\le h\le1$, fixed and piecewise continuous, with discontinuities of measure zero on each limiting simplex.
+\begin{theorem}
+Using the distribution estimates of \cite[Section 4]{V}, we have
+\[
+ \boxed{\displaystyle\limsup C_h\le 3.0975287M_h+0.1349306.}
+\]
+Together with the signed part and tail in \cite{V}, this gives $\limsup S_{100}<4.77262$.
+\end{theorem}
+Indeed take $h$ to restrict the least exponent to $[.276,1]$. Then $M_h<1.032414$ and \cite[Sections 1--2]{V} gives
+\[
+ \limsup S_{100}\le 2-.562152+\limsup C_h+.00190886 .
+\]
+Repeated factors cost $o(N)$ here. The coefficient of divisor one vanishes in the signed part. The estimates below treat only composite successors or composite predecessors.
+
+\newpage
+\section{An inequality on the predecessor}
+Let $l=m-2$ and $R_b=\ind_{P^-(l)\ge x^{b/100}}$, with $P^-$ the least prime factor. Use five coefficients
+\[
+ (w_{11},\ldots,w_{15})=(87,33,36,68,80),\qquad B=\sum w_b=304 .
+\]
+For $11\le i\le27$ mark every distinct prime divisor of $l$ with exponent in $J_i=[i/100,(i+1)/100)$. Give a mark in band $i$ the coefficient $c_i$ from
+\begin{align*}
+ (c_{11},\ldots,c_{18})&=(58,80,104,160,228,216,200,176),\\
+ (c_{19},\ldots,c_{27})&=(152,152,152,152,128,128,104,68,36).
+\end{align*}
+Put $A_i=\sum_{b\le i}w_b$ and $b_{ij}=(c_i+c_j-A_i)_+$ for $i\le j$. For each pair of distinct marked primes order their band indices increasingly, allowing equality. Define
+\[
+ H(l)=\sum_b w_bR_b-R_{11}\sum_{\rm marks}c_i+
+                  R_{11}\sum_{\rm pairs} b_{ij},\qquad
+ G(l)=(-H(l))_+ .
+\]
+A prime has $H=B$, hence
+\[
+ \ind_{l\in\PP}\le \frac{H(l)+G(l)}{B}.
+\]
+When $R_{11}=1$ and the first mark is in band $i$, the first term of $H$ is $A_i$. Since $c_i\le A_i$, one mark leaves $H\ge0$ and the pair coefficient guarantees $H\ge0$ at two marks. Therefore the positive correction needs at least three marks. A repeated prime on the rough set costs $O(x^{1-.11})$ by summing over multiples of squares. For squarefree $l$ in the correction we have $4\le\Omega(l)\le9$ since $3\cdot.28<1<10\cdot.11$.
+
+\paragraph{Choice of coefficients.}
+The coefficients arose from a finite linear program with constraints for each multiset of bands and each sieve bound. Only the displayed witness is needed. We prove the inequality exactly, retaining the full correction with no assumption of optimality.
+
+\paragraph{Sieve functions.}
+Write $U(s)=s e^{-\gamma}F(s)$ and $V(s)=s e^{-\gamma} f(s)$ for the ordinary upper and lower linear sieve functions, with $\gamma$ Euler's constant. Here $U=2$ for $s\le3$, $V=0$ for $s\le2$, and beyond these ranges use
+\[
+ U'(s)=V(s-1)/(s-1),\qquad V'(s)=U(s-1)/(s-1).
+\]
+
+\newpage
+\section{The signed contribution}
+Put $\theta=.6$, $z=.11$ and
+\[
+ \rho(t)=
+ \begin{cases}.6&t\le.2,\\
+ \min((1+t)/2,1-3t/2)&t>.2,
+ \end{cases}
+ \qquad v(t)=\rho(t)-t .
+\]
+With all multipliers in units of $M_hN$ the upper cost of $H/B$ is
+\begin{align}
+ K={}&\frac1B\sum_b w_b\frac{U(100\theta/b)}{\theta}
+ -\frac1B\sum_j c_j\int_{J_j}\frac{V(v(t)/z)}{t v(t)}\dd t \notag\\
+ &+\frac1B\sum_{\substack{i\le j\\ b_{ij}>0}}\frac{b_{ij}}{1+\ind_{i=j}}
+ \int_{J_j}\int_{J_i}
+ \frac{U((v(t)-s)/z)}{st(v(t)-s)}\dd s\,\dd t .\label{cost}
+\end{align}
+In other words, $\sum_{\mathcal A}h H/(BN)\le K M_h+o(1)$. The checker gives $K<3.0975287$.
+
+\paragraph{Remainders.}
+Use the same boxes and limiting levels as \cite[Sections 3--4]{V}, with residue 2 for $m$. For the unmarked terms sift $l$ from above at level $\theta$ to $x^{b/100}$. For a single marked prime of exponent $t$ lower sieve its cofactor to $x^z$ at remaining level $v(t)$. This is the grouping of \cite{V}. For $t\le.2$ the combined list has odd cubic support after prepending the marked prime. For $t>.2$ the square constraints hold since $2t<\rho(t)$ and $2z<v(t)$.
+
+For a pair, let $s\le t$ be its exponents. Upper sieve the cofactor to $x^z$ at remaining level $v(t)-s$. When $t<.2$ the total list has odd cubic support by $3t<.6$ and the inherited upper support after the two marked primes. Above $.2$ the first two square constraints are $2t\le\rho(t)$ and $t+2s\le\rho(t)$, verified on every cell with $b_{ij}>0$ by \texttt{support()}. The later square constraints are inherited. In particular $v(t)-s\ge s\ge z$. Equal band indices with a positive pair coefficient occur only below $.2$, where the integrand is symmetric. This explains the diagonal factor. All cases use the same grouping results of \cite[Propositions 5.2 and 5.5]{P} as in \cite{V}. The two marked primes exceed the unmarked slots and are recoverable up to bounded multiplicity.
+
+\newpage
+\paragraph{Endpoint losses.}
+Take a fixed small loss on all levels and work in fine, fixed exponent cells before taking limits. In these arguments exact equality at the support boundaries can be handled by trimming small strips about the relevant hyperplanes, including $t=.2$. In fact one can first replace all marks in such strips by a separate error in the \emph{count} with $R_{11}=1$. For one or two marked primes of product $d$, write $l=da$. Ignore $m\in\mathcal A$ except for its roughness. An ordinary two-dimensional upper sieve on $a,da+2$ bounds the count by
+$O(x/(dL^2))$ uniformly. Indeed $x/d\ge x^{.44}$, so sieve at a sufficiently small fixed positive power of $x$ below $x^z$. Away from $2d$ the two excluded residues are distinct, and primes dividing $d$ are large and bounded in number. The interval remainders are $O(2^{\omega(e)})$ at squarefree modulus $e$, summable at a small positive power level. Reciprocal prime summation on the marks then makes the strip cost arbitrarily small in units of $N$. This argument counts only composite $l$.
+
+Apply \cite[Section 4]{V} to the remaining cells, using the minimum total level and the upper cost of each marked exponent per cell. The local densities at odd primes $q$ are $1/(q-1)$, giving $\dd t/t$ per mark in the limit. The factor $2C_2 e^{-\gamma}/(zL)$ in the sieve product gives \eqref{cost}. As in \cite{V}, first majorize $h$ by upper step functions on the original nonnegative sum. Apply the same step function to all terms of the signed expression before refining the approximation.
+
+\section{Reversing the direction for the correction}
+For $G/B$ drop $h$ and retain only $P^-(l+2)\ge x^{1/5}$. The upper sieve on $l+2$ for products $l$ of four through nine primes in the correction gives multiplier $10/3$ by the argument of \cite[Section 3]{V}. Indeed all prime exponents are at least $.11$, and the smallest is at most $1/4+o(1)$. This permits the same distinguished prime, level $.6$ and sifting argument $3$ in the limit. A bounded number of additional slots in the product causes only polynomial logarithmic losses since the ordered prime boxes are disjoint. Thus the total cost in units of $N$ is at most
+\[
+ \frac{10}3\sum_{r=4}^9\int_{\sum t_j=1,\ t_j\ge z}
+    \frac{G}{B}\frac{\dd t_1\cdots\dd t_{r-1}}{r!\prod t_j}+o(1).
+\]
+Here $G$ depends just on the exponent bands. Fixed band boundaries have zero simplex measure, and the corresponding strips have vanishing cost by the same upper sieve.
+
+\newpage
+\section{A bound on each simplex cell}
+The computation in \texttt{twmarks\_check.py} uses every sorted list of integers $i_1\le\cdots\le i_r$, $i_j\ge11$, with
+\[
+ \sum_j i_j=100-k,\qquad 1\le k\le r-1 .
+\]
+These need not all be marked bands. The multiplicity of an index $i$ is $m_i$. In each cell put $100t_j=i_j+y_j$, so $0\le y_j\le1$ and $\sum y_j=k$. If $k=0,r$ we have a null cell, and all other integer $k$ outside the stated range are impossible. The volume in the first $r-1$ variables $y_j$ is
+\[
+ V_{r,k}=\frac1{(r-1)!}\sum_{h=0}^{k-1}(-1)^h\binom rh(k-h)^{r-1}.
+\]
+This follows by differentiating the volume with $\sum y_j\le k$ obtained by inclusion-exclusion in the cube.
+
+After accounting for all permutations, an upper bound for the integral on this cell before the multiplier $10/3$ is
+\begin{equation}\label{cell}
+ \frac{100G V_{r,k}}{B\prod_i m_i!}
+   \prod_{j=1}^r\frac{(i_j+1)r-k}{r i_j(i_j+1)} .
+\end{equation}
+Indeed convexity gives
+\[
+ \frac1{i+y}\le\frac1{i+1}+\frac{1-y}{i(i+1)} .
+\]
+Under the uniform measure on the slice, for any fixed $d$ distinct indices the mean product of their $1-y_j$ is at most $(1-k/r)^d$. By symmetry it equals the mean of the normalized $d$th elementary symmetric polynomial in all the $1-y_j$. Apply Maclaurin's inequality pointwise using their fixed sum. Expanding the product of the secants with positive coefficients now gives \eqref{cell}. The scale factor $100$ comes from $r$ denominators and $r-1$ differentials.
+
+Rounding each cell up at scale $10^{18}$ gives
+\begin{center}
+\begin{tabular}{crr}\toprule
+Factor count & Cells with positive correction & Upper mass before $10/3$\\\midrule
+4 & 2060 & $0.037400966627$\\
+5 & 2002 & $0.003078213369$\\
+6 through 9 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Their combined cost is below $0.1349306$, independent of $M_h$. This completes the proof of the theorem subject to the arithmetic check of \eqref{cost}.
+
+\newpage
+\section{Rational integration of the marked terms}
+We describe the check also for optional larger levels. The routine \texttt{initial} computes an upper bound for $U(100\theta/b)/\theta$ with $\theta=d/1000$. For fixed largest band $j$, \texttt{marked} bounds its two signed terms together, including $1/B$, with $\rho(t)$ replaced by $\max(\rho(t),d/1000)$. Here $d\le625$ is integral. The baseline uses $600$ for the initial terms and $0$ for the marked terms. Improvements require separate distribution justifications.
+
+\paragraph{Sieve tables.}
+Bound $U,V$ from both sides on the grid of step $1/Q$ with $Q=200000$ up to argument six. Since both are nondecreasing, on an interval ending at index $i>2Q$ the increment for $U$ is bounded above by $V((i-Q)/Q)/(i-Q-1)$ and below by $V((i-Q-1)/Q)/(i-Q)$. For $V$ exchange the roles. Use outward rounding at scale $10^{15}$, including when evaluating at a point between nodes by monotonicity.
+
+\paragraph{Single marks.}
+Split each band into intervals of width $1/3000$. All breaks of $v(t)$ lie on this grid. Use a lower chord for $V(v(t)/z)$, whose argument lies in $[2,5]$. Here $V$ is concave since $U(y)/y$ decreases for $1\le y\le4$. Indeed $U=2$ through 3 and $U'(y)=2\log(y-2)/(y-1)$ from 3 to 4, where $yU'(y)<2$ by monotonicity of $U'$ and $4U'(4)<2$. Multiply the chord by the midpoint tangent to $1/(tv(t))$, convex by log-convexity. This gives a lower integrand since the chord is nonnegative. Integrate the product using the second moment $1/3$ on $[-1,1]$ and round down.
+
+\paragraph{Pairs.}
+Use the product trapezoidal rule on the same grid. The integrand is separately convex since $U$ is log-convex on $[1,4]$, the verified argument range. For $3\le y\le4$,
+$U''(y)=2((y-1)/(y-2)-\log(y-2))/(y-1)^2$.
+Thus $U U''\ge4(3/2-\log2)/9>(2\log2/3)^2\ge (U')^2$. Since the remaining factors are reciprocals of positive affine functions the trapezoids bound the integral from above. Round each weighted cell contribution outwards.
+
+\begin{thebibliography}{9}\small
+\bibitem{V} Project Gemini, \emph{A direct upper bound for the 100-factor sum}, \texttt{elevenmain.pdf}, volume 11.
+\bibitem{P} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, Sections 4--5.
+\end{thebibliography}
+\end{document}

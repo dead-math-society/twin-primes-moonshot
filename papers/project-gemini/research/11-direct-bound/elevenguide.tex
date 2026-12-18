@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={A direct bound for the 100-factor sum}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The arithmetic has reproducible checks. The analytic arguments await review.}
+\titleline{1}{A direct bound for the 100-factor sum}
+Brandon asked how small an upper bound we can give without using the fact that the twin prime count $T$ is nonnegative. Our answer is \textbf{4.7872}. We have not reached the proposed benchmark of $2.5$. The earlier number $2.00190886$ uses exactly the sign excluded by the question.
+
+\head{What is being estimated?}
+Take $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$ and $N=2C_2P/L$ for the twin prime constant $C_2$. For each prime $p$ in $I$, take $n=p+2$. When $n$ is squarefree with $2,4,\ldots,100$ prime factors, add
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+ .
+\]
+Here the positive part keeps only positive terms inside the parentheses. Divide the sum by $N$ to obtain $S_{100}$. The composite terms have both signs.
+
+\boxline{\centering
+\begin{tabular}{@{}lr@{}}\toprule
+Inputs & Upper bound on $\limsup S_{100}$\\\midrule
+Classical level $1/2$ and the earlier absolute tail & $7.0612$\\
+Volumes 9 and 10, including Pascadi's preprint & $\mathbf{4.7872}$\\
+Additional \textbf{unproved} level $0.90$ hypothesis & $2.497784$\\\bottomrule
+\end{tabular}}
+\head{How the prime term disappears}
+\sk Let $R(n)$ indicate that every prime factor of $n$ is at least $x^{0.276}$. Subtract $(\log n/L)R(n)$ from $W(n)$ before averaging. At a prime the result is zero. The lower sieve for $R$ has coefficient one at divisor one, so the same cancellation holds in the upper estimate. Combining all the factor counts this way costs at most $2-0.562152$ in the limit.
+
+Restore the subtraction only on composites. Those that qualify have either two or three factors. Sieve their predecessors, counting a prime factor in a chosen interval with a negative coefficient. When several such factors occur, bound the correction by sieving in the other direction. The cost is below $3.347434$. Finally remove the signed tail beyond 100 factors. This gives
+\[
+ 2-0.562152+3.347434+0.00190886<4.7872.
+\]
+The gap between $2.00190886$ and the twin-prime threshold $1.99809114$ measures the truncation error twice. It gives no estimate of how close the direct method is to the threshold.
+
+\newpage
+\where{Comparison weights satisfy selected tests. They need not be supported on integers two above a prime.}
+\titleline{2}{What the divisor counts can miss}
+Suppose we know, for every odd $1<d\le x^{5/8}$, how many shifts $p+2$ are divisible by $d$. Even if we grant the expected counts with exceptionally small errors, they leave room for a composite sum above $2.5$.
+
+\boxline{\textbf{Comparison theorem.} There are weights in $[0,1]$ on odd composites for which the analog of $S_{100}$ has limit greater than $\mathbf{2.5468}$. For every fixed $A>0$, every subinterval $J\subset I+2$ and all the indicated $d$, the weights satisfy
+\[
+ \sum_{n\in J,\ d\mid n}a(n)=
+ \frac1{\varphi(d)}\int_J\frac{\mathrm dt}{\log(t-2)}
+   +O_A\left(\frac{P}{dL^A}\right).
+\]
+Their limiting factor densities are at most $3.2$ times the usual simplex measure for semiprimes and twice that measure for every higher fixed factor count.}
+
+\head{How the construction works}
+\sk Start with a weight involving the parity of the number of prime factors, adjusted by the sum of the logarithms of small prime divisors. It gives a composite sum within $10^{-70}$ of two. Replace selected triples by three semiprimes, one for each of their prime factors. The new partners exceed $x^{5/8}$ and so do the old pair products. The divisor tests are preserved and the sum increases by more than $0.14165$.
+
+Next use a product of four primes. Its six pair products are now visible to the tests. Replace each complementary pair by a nearby prime and arrange simultaneous changes to the weights of the original product, six triples and seven semiprimes. Every visible divisor cancels. The change to the statistic is six per unit of mass in the limit. The admissible region on the four-factor simplex gives a further gain above $0.40516$. The proof checks that none of the triples loses more mass than it has.
+
+\head{Scope of the result}
+The example rules out upper bounds below $2.5$ obtained solely from these divisor tests, the specified density bounds and positivity on composites. It allows cancellations between different factor counts. One can restore the test at $d=1$ by permitting negative mass on primes.
+
+The model makes no claim about the size of the real sum. In particular it omits the condition that $n-2$ be prime. A stronger argument could exploit additional information involving both numbers at the exact gap.
+
+\newpage
+\where{Volume 11. The page ranges below refer to the combined report.}
+\titleline{3}{A question at the exact gap}
+\head{A correlation involving only composite pairs}
+Define $F(s)=(1-4s)_+^2(1+7s)$ and $A(m)=\sum_{d\mid m}\mu(d)F(\log d/L)$. Only divisors below $x^{1/4}$ enter. Over odd $m\in I$ for which both $m$ and $m+2$ are composite, put
+\[
+ Q_1=\frac1N\sum_m A(m)A(m+2).
+\]
+For the actual gap two the mixed moment calculation gives
+\[
+ \limsup |S_{100}+Q_1-1|<0.00190886 .
+\]
+\sk On primes $A=1$. Expand the restrictions to composite pairs. The unrestricted product is evaluated by counting simultaneous congruences. The two averages with one prime entry follow by Bombieri--Vinogradov. The prime-pair term cancels algebraically against the corresponding part of the full divisor sum. The volume 9 estimate controls the tail.
+
+\boxline{A proof of $\liminf Q_1\ge-1.49809114$ would give $\limsup S_{100}<2.5$. A proof of $\limsup Q_1\ge-0.98709114$ would give $\liminf S_{100}<1.989$ and infinitely many twin primes. \textbf{Both estimates are open.}}
+
+The first threshold is a benchmark for the direct method. Crossing it alone would leave the twin prime conjecture open. A separate comparison on pairs without the fixed gap shows why the three evaluated means alone cannot establish the required inequality.
+
+\head{Reading the report}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Article & Pages\\\midrule
+Direct estimate, arithmetic inputs and conditional version & 4--13\\
+Triple transfers beyond the square root & 14--17\\
+Partial transfers with stronger semiprime restrictions & 18--23\\
+Four factors and the obstruction at level $5/8$ & 24--29\\
+Signed comparison with all divisor tests through $x^{0.504}$ & 30--40\\
+Mixed moments on pairs of composites & 41--46\\
+A limitation of smooth divisor weights & 47--50\\\bottomrule
+\end{tabular}
+\end{center}
+For a short review, start with the direct estimate on pages 4--8, then the exchange table on page 25. The distribution argument on pages 9--11 and the nonnegativity check on page 26 are the main analytic steps to scrutinize.
+\end{document}

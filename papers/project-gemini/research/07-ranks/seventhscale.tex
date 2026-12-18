@@ -1,0 +1,324 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Twin primes $\cdot$ A real correlation on logarithmic intervals}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\W}{\mathfrak S}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\begin{document}
+{\color{navy}\LARGE\bfseries A positive average of real correlations\\[3pt] on logarithmic intervals\par}
+\smallskip
+A completely multiplicative function can be chosen to encode a signed difference of primes and almost primes on one dyadic interval. We prove positivity on average for shifts up to $0.53\log x$, below the mean prime spacing. Nonnegative upper limit at shift two would imply a positive proportion of the expected twins on a sequence. That last step is open. The statistic differs from \cite{S}. Section 9 also constructs a single fixed function on a sparse sequence of scales.
+
+\hd{1. The statement}
+Let $I=(x/2,x]$, $m=\#(I\cap\mathbb Z)$, $L=\log x$, $P=\#(I\cap\PP)$ and
+$N=2C_2 P/L$, with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes.
+Let $T$ count $p\in I$ with $p,p+2$ prime. Write $t=T/N$ and $t^*=\limsup_{x\to\infty}t(x)$. Set $\eta=10^{-6}$ and fix $b\in[0.01135,0.13]$. At primes $q$ define the real completely multiplicative function
+\[
+ f_x(q)=
+ \begin{cases}
+ 0&q<x^{1/10},\\
+ \eta/2&x^{1/10}\le q<x^{1/3},\\
+ \eta&x^{1/3}\le q\le x^{9/10},\\
+ -\eta^2/b&q>x^{9/10}.
+ \end{cases}
+ \qquad A(n)=-b\,f_x(n)/\eta^2 .
+\]
+The normalization $A$ equals $1$ on primes of $I$. Write
+\[
+ R_2=\frac1N\sum_{n\in I} A(n)A(n+2),\qquad
+ D_H=\frac{2L^2}{mH^2}\sum_{h=1}^{H-1}(H-h)\sum_{n\in I}A(n)A(n+h).
+\]
+The factors in front reflect the local density $2C_2$ at shift two and the mean density one across all shifts. Odd shifts contribute zero. Take $H=\lfloor cL\rfloor$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$b$&$c$&Upper bound on $R_2$ &$\liminf D_H$&If $\limsup R_2\ge0$\\
+\midrule
+$0.012$&$0.53$&$1.024144\,t-0.020863+o(1)$&$>0.00219$&$t^*>0.02037$\\
+$0.13$&$1$&$1.2769\,t-0.133207+o(1)$&$>0.03406$&$t^*>0.10432$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row even $\limsup(R_2-D_H)\ge-0.14$ would imply $t^*>0.02135$.
+By $\liminf S_{100}\le2.0083167-t^*$ in \cite{M},
+each of these open conditions would give $\liminf S_{100}<1.989$.
+The second sign condition would give $\liminf S_{100}<1.903997$.
+
+\newpage
+\hd{2. The unsigned part and its distribution}
+Write $\Omega$ for the number of prime factors with multiplicity,
+$P^-$ for the least prime factor and $j(n)$ for the number of prime
+factors below $x^{1/3}$, counted with multiplicity. Put
+\[
+ Y(n)=\ind_{P^-(n)\ge x^{1/10},\,\Omega(n)\ge2}
+                 \eta^{\Omega(n)-2}2^{-j(n)} .
+\]
+On $I$ one has $A(n)=\ind_{n\in\PP}-bY(n)$. Indeed, a composite with all factors at least $x^{1/10}$ has no prime factor exceeding $x^{9/10}$. We may use this relation on shifts up to $H+2$ too, with a total endpoint error $O_b(H+2)$ per sum. Even just outside $I$, $|A|\le b/\eta^2=O_b(1)$.
+
+For $B=\ind_{\PP},Y,A$, let $\bar B=m^{-1}\sum_{n\in I} B(n)$. For every fixed $0<\alpha<1/2$ and $J>0$,
+\begin{equation}\label{bv7}
+ \sum_{d\le x^\alpha}\max_{(a,d)=1}
+ \left|\sum_{\substack{n\in I\\n\equiv a\bmod d}}B(n)
+       -\frac{m\bar B}{\ph(d)}\right|\ll_{\alpha,J,b}xL^{-J}.
+\end{equation}
+For primes use Bombieri--Vinogradov. For $Y$ there are only $2\le k\le10$ factors. Here is the large sieve argument, following \cite[Section 5]{F}.
+
+Count ordered $k$-tuples, dividing by $k!$. Repetitions cost $O(x^{9/10}L+x^{1/2+\alpha})$ in the summed discrepancy, by counting multiples of $q^2$ in the residue class for each $x^{1/10}\le q\le\sqrt x$. The count is at most $x/(dq^2)+1$ for $(d,q)=1$ and zero otherwise. Multiplicity is bounded and $\sum_{d\le x}1/\ph(d)\ll L$. Split the prime intervals into boxes of ratio at most $1+L^{-K}$ with endpoints at the weight thresholds, for $K>J+3$. The two product boundary strips contribute $O_K(xL^{1-K}+x^\alpha)$ by counting integers in those strips in each residue class. Use full boxes, whose number is polynomial in $L$.
+
+On each box take one prime as the first sequence and the product of the remaining factors as the second. Their coefficients are bounded, with lengths $U,V\gg x^{1/10}$ and $UV\asymp x$. In the principal character term, excluding products sharing a factor with $d$ costs $O(x^{9/10}/\ph(d))$ per modulus, since at most ten primes dividing $d$ can interfere. For nonprincipal characters use conductor $k>1$ and $d=kf$, restricting both sequences to arguments coprime to $f$.
+
+\newpage
+For $k\le L^B$ Siegel--Walfisz on the first sequence gives arbitrary logarithmic savings. At most ten prime terms were removed for $f$. The cost of summing over such conductors and all $f$ is polynomial in $L$, since $\ph(kf)\ge\ph(k)\ph(f)$.
+For each fixed $f$ and $D<k\le2D$ above the cutoff, character orthogonality, Cauchy--Schwarz and the multiplicative large sieve bound the total by
+\[
+ \ll \frac{\sqrt x}{D\ph(f)}\sqrt{(U+D^2)(V+D^2)}
+ \ll\frac{x/D+x^{19/20}+\sqrt xD}{\ph(f)} .
+\]
+This is uniform in the choice of reduced residue for each modulus.
+Sum over boxes, $f$, and dyadic $D\le x^\alpha$, taking $B$ sufficiently large in terms of $J,K$. This proves \eqref{bv7}.
+
+\hd{3. Constants for almost primes}
+The needed mean bounds are
+\begin{equation}\label{mom7}
+ L\bar Y\le 1.4452+o(1),\qquad L\,\overline{Y^2}\le1.07+o(1).
+\end{equation}
+For squarefree semiprimes $n=qr$ with $q<r$, the limiting measure in $u=\log q/L$, scaled by $L/m$, is $\dd u/(u(1-u))$ for $1/10\le u\le1/2$. This follows by summing over $r$ using the prime number theorem, then over $q$ using Mertens' theorem. Explicitly, for $q\le\sqrt{x/2}$ the count is asymptotic uniformly to $m/(q\log(x/q))$. For larger $q$ the count of pairs is $O(x/L^2)$. Repetitions are negligible. The contributions to the two moments are therefore
+\[
+ M_1=\tfrac12\log(9/2)+\log 2,\qquad
+ M_2=\tfrac14\log(9/2)+\log 2.
+\]
+All other contributions are bounded by $6\eta+o(1)$, since by the dimension one upper linear sieve
+\[
+ \#\{n\in I:P^-(n)\ge x^{1/10}\}\le (6+o(1))m/L.
+\]
+For clarity, one may take level $x^{1/2}$ on the integers with densities $1/p$. The resulting constant is $10 F_0(5)<5.626$, where $F_0=e^{-\gamma_{\rm E}}F$ denotes the usual upper sieve function after the Mertens factor. In particular,
+\[
+ sF_0(s)=2\ \ (1\le s\le3),\qquad
+ 5F_0(5)=2\left(1+\int_2^4\frac{\log(v-1)}{v}\dd v\right).
+\]
+This proves \eqref{mom7}. All uses of the linear sieve here are ordinary dimension one applications in the normalization of \cite[Sections 4--6]{F}.
+
+\newpage
+\hd{4. An upper bound for the fixed shift}
+For either sign $\delta=\pm2$ apply the upper linear sieve to $n+\delta$ with nonnegative weight $Y(n)$ on $I$. At odd primes the densities are $1/(q-1)$, and the remainder at squarefree $d$ is controlled by \eqref{bv7} with residue $-\delta$. Two causes no loss. For $a=1/10,1/3$, taking level $x^{1/2-\epsilon}$ and then $\epsilon\downarrow0$ gives
+\[
+ \frac1N\sum_{n\in I}Y(n)\ind_{P^-(n+\delta)\ge x^a}
+ \le 1.4452\,\frac{F_0(1/(2a))}{a}+o(1).
+\]
+Indeed $\prod_{2<q<z}(1-1/(q-1))\sim2C_2 e^{-\gamma_{\rm E}}/\log z$ and $N\sim2C_2m/L^2$. Both shifted integers are odd on the support of $Y$. Define
+\[
+ W(n)=\tfrac12\big(\ind_{P^-(n)\ge x^{1/10}}+\ind_{P^-(n)\ge x^{1/3}}\big).
+\]
+Thus for either orientation the sum with weight $W(n+\delta)$ is at most $(1.4452\cdot4.813+o(1))N$, since $3F_0(3/2)=4$. Moreover $Y+\ind_\PP\le W$ on $I$. On squarefree semiprimes with $q<r$, $Y$ is exactly the Chen weight
+$\ind_{q\ge x^{1/10}}(1-\tfrac12\ind_{q<x^{1/3}})$.
+
+Let $Q$ be $1/N$ times the sum of
+$\ind_{n\in\PP}Y(n+2)+Y(n)\ind_{n+2\in\PP}$ over $n\in I$.
+The estimate of \cite[Sections 2 and 7]{S}, using \cite{F}, yields
+\[
+ Q\ge 2(0.905598-t)-o(1).
+\]
+The discarded endpoint terms for changing orientations are $O(1)$ before normalization. By averaging the two upper sieve bounds with $W$, then subtracting the prime part,
+\[
+ \frac1N\sum_{n\in I}Y(n)Y(n+2)
+ \le 1.4452\cdot4.813-\tfrac12 Q+o(1).
+\]
+Expanding $A(n)A(n+2)$ now gives
+\begin{equation}\label{r7}
+ \boxed{\displaystyle
+ R_2\le(1+b)^2t-(2b+b^2)\,0.905598+b^2\cdot 1.4452\cdot4.813+o(1).}
+\end{equation}
+The negative term comes entirely from the prime--semiprime pairs. These bounds do not imply positivity at shift two.
+
+\newpage
+\hd{5. Projection onto a truncated divisor sum}
+Write $\E$ for $m^{-1}\sum_{n\in I}$. Fix $0<\alpha<1/2$, take $R=x^\alpha$ and use the Ramanujan sums
+\[
+ c_d(n)=\sum_{\substack{1\le a\le d\\(a,d)=1}}e^{2\pi i an/d}
+       =\sum_{k\mid(d,n)} k\mu(d/k),
+ \qquad
+ Z(n)=\sum_{d\le R}\frac{\mu(d)c_d(n)}{\ph(d)},\qquad
+ S_R(h)=\sum_{d\le R}\frac{\mu^2(d)c_d(h)}{\ph(d)^2}.
+\]
+The proxy $Z$ is the classical truncated Ramanujan expansion of the von Mangoldt function. We give the correlations needed here. Uniformly for $|h|\le H$,
+\begin{align}
+ \bar Z&=1+o(1),&
+ \E Z(n)Z(n+h)&=S_R(h)+o(1),\label{zz7}\\
+ \E A(n)Z(n+h)&=\bar A S_R(h)+o(1/L),\quad h\ne0.&&\label{az7}
+\end{align}
+For \eqref{zz7}, expand the finite divisor sums. Full period means give $1$ for $Z$ and $\ind_{d=e}c_d(h)$ for $c_d(n)c_e(n+h)$ by orthogonality. Each product of two divisibility indicators has a discrepancy at most $1/m$ by the Chinese remainder theorem, including incompatible congruences. The resulting error is
+\[
+ O\left(\frac1m\left(\sum_{d\le R}\frac{\sum_{k\mid d}k}{\ph(d)}\right)^2\right)=o(1)
+\]
+since $R^2=x^{2\alpha}$ and the sum is $O(RL^3)$, for example by $d/\ph(d)\ll L$ and $\sum_{d\le R}\tau(d)\ll RL$. One factor suffices for the mean.
+
+For \eqref{az7}, average over reduced residue classes for each $d$ with $A$ weight. In the divisor expansion for $c_d(n+h)$, terms with $(k,h)>1$ vanish, since $0<|h|<x^{1/10}$ and $A$ is supported on rough numbers. Other terms use \eqref{bv7} at modulus $k$. If $E_k$ is the maximal discrepancy in \eqref{bv7}, the total normalized error is
+\[
+ \le\frac1m\sum_{k\le R} k E_k
+            \sum_{\substack{d\le R\\ k\mid d}}\frac1{\ph(d)}
+ \ll\frac{L^2}m\sum_{k\le R} E_k=o(1/L).
+\]
+As the mean of $c_d(n+h)$ over reduced classes is $\mu(d)c_d(h)/\ph(d)$ by the exponential formula, this proves \eqref{az7}.
+
+\newpage
+\hd{6. The diagonal and the weighted mean over shifts}
+We have
+\[
+ S_R(0)=\sum_{d\le R}\frac{\mu^2(d)}{\ph(d)}=\log R+O(1),
+ \qquad
+ \frac2{H^2}\sum_{h=1}^{H-1}(H-h)S_R(h)=1+o(1).
+\]
+For the first formula, the Dirichlet series of $\mu^2/\ph$ factors as $\zeta(1+s)$ times an Euler product with local factors $(1+p^{-s}/(p-1))(1-p^{-1-s})$. The remaining product converges absolutely for $\Re s>-1/2$ and equals one at zero, so convolution with the harmonic sum suffices. For the second, $d=1$ gives $1-1/H$ and each fixed $d>1$ has periodic mean zero. The tail is uniformly negligible since
+\[
+ \frac1H\sum_{h=1}^H |c_d(h)|\le
+ \sum_{k\mid d}\frac{k}H\lfloor H/k\rfloor\le\tau(d),
+ \qquad
+ \sum_{d\ge1}\frac{\mu^2(d)\tau(d)}{\ph(d)^2}<\infty .
+\]
+
+We next prove the lower bound
+\begin{equation}\label{diag7}
+ \E A(n)Z(n)\ge\alpha-0.438b-o(1).
+\end{equation}
+On the rough support, expanding by $k\mid n$ gives uniformly
+\[
+ Z(n)=\sum_{\substack{k\mid n\\k\le R}}
+ \frac{\mu(k)k}{\ph(k)}\sum_{\substack{u\le R/k\\(u,k)=1}}\frac{\mu^2(u)}{\ph(u)}
+ =L\sum_{k\mid n}\mu(k)(\alpha-\log k/L)_++O(1).
+\]
+Indeed at most $2^{10}$ divisors occur, and removing multiples of any prime divisor of $k$ costs $O(Lx^{-1/10})$ in the inner sum. Also $k/\ph(k)=1+O(x^{-1/10})$ there. On primes $Z(n)=\alpha L+O(1)$. On $n=qr$ with distinct primes $q<r$, one has $r>R$ for large $x$ and hence $Z(n)\le\log q+O(1)$. The semiprime contribution to $\E YZ$ is therefore bounded above by
+\[
+ \frac12\int_{1/10}^{1/3}\frac{\dd u}{1-u}+\int_{1/3}^{1/2}\frac{\dd u}{1-u}+o(1)
+ =\tfrac12\log(27/20)+\log(4/3)+o(1).
+\]
+Repeated primes cost $o(1)$. For $\Omega(n)=k\ge3$, the product $Y(n)|Z(n)|$ is at most $2^k\eta^{k-2}(L/2+O(1))\le4\eta L+O(1)$ on rough integers. This costs at most $24\eta+o(1)$ by Section 3. The combined upper bound is below $0.438$ in the limit, proving \eqref{diag7}.
+
+\newpage
+\hd{7. Lower bound for the average}
+Write $\mathcal A=\sum_{j=1}^H A(n+j)$ and $\mathcal Z=\sum_{j=1}^H Z(n+j)$.
+Replacing shifted endpoints in any moment below costs a negligible amount, since the divisor expansion gives $|Z(n)|\ll L^2\tau(n)\ll x^{o(1)}$ throughout the enlarged interval. In particular $\E\mathcal A=H\bar A+o(1)$ and $\E\mathcal Z=H\bar Z+o(1)$.
+By \eqref{zz7}, \eqref{az7} and Section 6,
+\[
+ \operatorname{Var}\mathcal Z=H(\alpha L+o(L)),\qquad
+ \operatorname{Cov}(\mathcal A,\mathcal Z)\ge H(\alpha-0.438b-o(1)).
+\]
+Indeed the off-diagonal terms in the two uncentered moments are $H^2(1+o(1))$ and $H^2(\bar A+o(1/L))$, respectively. For $\alpha$ close to $1/2$, Cauchy--Schwarz now gives
+\[
+ \liminf_{x\to\infty}\frac{L}H\operatorname{Var}\mathcal A
+ \ \ge\ \frac{(\alpha-0.438b)^2}{\alpha}.
+\]
+Let $\alpha\uparrow1/2$. Since $\E \mathcal A^2=H\,\overline{A^2}+(H/L)^2D_H+o(1)$,
+$L\bar A\ge1-1.4452 b-o(1)>0$ eventually and $L\,\overline{A^2}\le1+1.07b^2+o(1)$ by \eqref{mom7}, we conclude
+\[
+ \boxed{\displaystyle
+ \liminf_{x\to\infty} D_H\ge (1-1.4452 b)^2-
+ \frac{1+1.07b^2-2(1/2-0.438 b)^2}{c}.}
+\]
+The variance term is what permits $H$ smaller than $L$. Combining this with \eqref{r7} gives the table. The file \texttt{seventhscale\_check.py} verifies the numerical inequalities by rational arithmetic, using the series for $\log r=2\operatorname{arctanh}((r-1)/(r+1))$. For the integral in Section 3 it uses 100 midpoint cells and $|(\log(v-1)/v)''|\le1.3$ on $[2,4]$ by differentiation.
+
+\hd{8. Many individual shifts}
+The lower bound actually supplies $\gg H$ even shifts with positive correlation at each sufficiently large $x$. Here the implicit constant may depend on the row of the table. To see this, set $V_h=L^2\E A(n)A(n+h)$. For even $0<h<H$ we have uniformly
+\[
+ |V_h|\ll \prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}.
+\]
+\newpage
+Indeed, apply the dimension two upper sieve on $I$ to the two roughness conditions $P^-(n),P^-(n+h)\ge x^{1/10}$, sieving only to $x^{1/100}$ at level $x^{1/2}$. Outside the $O(H)$ endpoints the weights have modulus at most one. There are two excluded classes per prime except that primes dividing $h$ exclude one. The dimension bound is uniform by Mertens' theorem and the remainder is $O(\sum_{d\le \sqrt x}2^{\omega(d)})=O(\sqrt x L)$, where $\omega$ counts distinct prime divisors. This proves the displayed bound by multiplying the local densities. The square of the product has bounded mean, since expanding it over odd squarefree divisors and counting multiples gives an upper bound
+\[
+ \prod_{p>2}\left(1+\frac{((p-1)/(p-2))^2-1}{p}\right)<\infty .
+\]
+Odd $h$ give $V_h=0$. Thus $H^{-1}\sum_{h<H}|V_h|^2\ll1$, summing over positive shifts. For the first row put $d=0.00219$ and for the second put $d=0.03406$. If $\mathcal H=\{0<h<H:V_h>d/2\}$, then
+\[
+ d\le D_H\le \frac d2+
+ \frac2H |\mathcal H|^{1/2}\left(\sum_{0<h<H}|V_h|^2\right)^{1/2}
+\]
+for all sufficiently large $x$. This proves the assertion. It gives no guarantee that the same shift belongs to $\mathcal H$ on an unbounded sequence.
+
+\hd{Two refinements for the 100-factor test}
+For $b=0.13$ a negative upper limit at shift two could still suffice. Indeed
+\[
+ \limsup R_2\ge-0.10854\ \Longrightarrow\
+ t^*\ge\frac{0.133207-0.10854}{1.2769}>0.0193178
+ \ \Longrightarrow\ \liminf S_{100}<1.989 .
+\]
+In the other direction a failure to cross $1.989$ forces $\limsup R_2<-0.10854$ despite the positive shift average. A direct use of Section 7 with $b=0.01135$, $c=0.5272$ gives $\liminf D_H>0.000029$. By \eqref{r7} the corresponding open condition $\limsup R_2\ge0$ would imply
+\[
+ t^*\ge 0.0197776/(1.01135)^2>0.019336,
+\]
+again sufficient for $\liminf S_{100}<1.989$. The positive proportion argument above applies with $d=0.000029$.
+
+\hd{Scope}
+The test is designed to be sensitive to primes. The negative local factor is supported on primes larger than $x^{9/10}$, and on the rough support any number of $I$ with such a factor is itself prime. Complete multiplicativity alone gives no way here to remove the shift average. These results do not settle the twin prime conjecture.
+
+\newpage
+\hd{9. Using one fixed completely multiplicative function}
+
+There is an alternative form of both rows of the table. For each row, one can fix a \emph{single} real completely multiplicative $f$, $|f|\le1$, and an increasing sequence $x_j$ so that the estimates in the row hold at all those scales with
+\[
+ A(n)=-b\,f(n)/\eta_j^2,\qquad \eta_j=\gamma 2^{-j}
+\]
+for a sufficiently small fixed $\gamma>0$. In particular, the open sign condition
+\[
+ \sum_{x_j/2<n\le x_j} f(n) f(n+2)\ge0
+ \quad\text{for infinitely many }j
+\]
+would imply the stated lower bound for $t^*$. The normalization is immaterial for this sign. The inferences for $t^*$ and $S_{100}$ in Section 1 still concern the original counts of primes. We do not assert the sign condition, nor any bounds for this $f$ at the intervening scales.
+
+\textbf{Construction.}
+Fix $0<\gamma\le10^{-6}$. Choose $x_1$ sufficiently large and set $x_{j+1}=\lceil\exp(x_j)\rceil$. On the disjoint sets of primes in $[x_j^{1/10},x_j]$, define $f$ by the local rule of Section 1 with $x=x_j$ and $\eta=\eta_j$. Put $f(q)=0$ at all other primes. The total mass at the active primes satisfies
+\[
+ \sum_q\frac{|f(q)|}{q}\ll\sum_j\eta_j=\gamma
+\]
+by Mertens' theorem, since $\eta_j^2/b\le\eta_j$.
+The implied constants below are independent of $\gamma$, with $j$ tending to infinity after $\gamma$ has been fixed.
+
+Let $x=x_j$, $A_*(n)=-bf(n)/\eta_j^2$, and let $A_j$ denote the normalized test of Section 1 using only the current scale with $\eta=\eta_j$. All estimates for $A_j$ above remain valid. Indeed the proof uses only $\eta\le10^{-6}$ for the composite weights and their distribution, and even the crude bound $b/\eta_j^2=x^{o(1)}$ suffices at $O(H+2)$ endpoints. The numerical upper bound \eqref{r7} and the displayed lower bound in Section 7 have strict slack before rounding to the table.
+
+\textbf{Large factors supported on past primes.}
+For positive $n$ let $u(n)$ be its full part composed of primes at most $x_{j-1}$, where $j\ge2$. For $n\le 2x$ the number with $u(n)>x^{1/100}$ is at most
+\[
+ 2x^{1-1/200}\prod_{q\le x_{j-1}}(1-q^{-1/2})^{-1}=x^{1-1/200+o(1)}.
+\]
+Indeed sum the upper bounds $2x/u$ over such $u$, using a half power to remove the cutoff. The logarithm of the product is $O(\sqrt{x_{j-1}})=o(L)$.
+These exceptions are negligible in normalized pair sums since $\eta_j^{-4}=x^{o(1)}$.
+
+\newpage
+\textbf{Small factors supported on past primes.}
+Take an even $0<h\le H+2$. Discard the upper endpoint $n+h>x$ at negligible cost and put $u=u(n)$, $v=u(n+h)$. For $u=v=1$ the two pair weights agree. Otherwise the $A_j$ pair weight vanishes. For $u,v\le x^{1/100}$ and nonzero $A_*$ pair weight, both $n/u$ and $(n+h)/v$ have no prime divisor below $x^{1/10}$ and are greater than $x^{9/10}$. Each is either prime or has at least two current prime factors, all at most $x^{9/10}$. Hence
+\[
+ |A_*(n)A_*(n+h)|\le |f(u)f(v)|.
+\]
+For these $u,v$ the conditions $u\mid n$ and $v\mid n+h$ give at most one residue class modulo $[u,v]$, the least common multiple. On this progression sieve $n,n+h$ by primes below $x^{1/100}$ not dividing $uv$. As in Section 8, the bound for the count is
+\[
+ \ll \frac{x\, G(h) J(uv)}{[u,v]L^2}+x^{1/2}L,\qquad
+ G(h)=\prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2},\qquad
+ J(w)=\prod_{p\mid w}(1-2/p)^{-1}.
+\]
+Here $u,v$ are odd. The progression step is invertible at every sieving prime, so the same dimension bound and remainder apply. The factor $J$ pays for all omitted primes dividing $uv$. Summing the remainders costs $O(x^{0.52}L)$.
+
+In the main term we can extend the sum to all pairs of odd integers other than $(1,1)$, since
+\[
+ \sum_{(u,v)\ne(1,1)}\frac{|f(u)f(v)|J(uv)}{[u,v]}
+ =\prod_{p>2}\left(1+\frac1{1-2/p}
+ \sum_{\substack{a,d\ge0\\a+d>0}}
+ \frac{|f(p)|^{a+d}}{p^{\max(a,d)}}\right)-1\ll\gamma .
+\]
+Indeed each inner sum is at most $|f(p)|\sum_{k\ge1}(2k+1)p^{-k}\ll |f(p)|/p$. Therefore the change in $L^2\E A(n)A(n+h)$ is $O(\gamma G(h))+o(1)$ uniformly in the stated range. For odd shifts both tests vanish in the product. The function $G$ has bounded second moment on average by Section 8. Consequently the changes in $R_2$ and $D_H$ are $O(\gamma)+o(1)$, and the argument giving many individual shifts still applies. Choose $\gamma$ sufficiently small to preserve the strict numerical margins of both rows. This proves the fixed-function claim.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{F} \emph{Semiprimes and one signed progression estimate}, earlier draft, \texttt{fourthsieve.pdf}.
+\bibitem{S} \emph{A sign test for one multiplicative correlation}, earlier draft, \texttt{sixthscale.pdf}.
+\bibitem{M} \emph{A sharper absolute tail for the 100-factor test}, companion draft, \texttt{seventhmain.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A direct upper bound for the 100-factor sum\\[3pt]
+\large A divisor expression with zero coefficient at one}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, and $N=2C_2P/L$ with $C_2$ the twin prime constant. For $p\in I$ prime put $n=p+2$, $\ell(n)=\log n/L$, and
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\ell(n)-2\frac{\log d}{L}\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+                \Omega(n)\in\{2,4,\ldots,100\}}}W(n).
+\]
+Here $\Omega$ counts factors with multiplicity. We address Brandon's question about estimating this sum independently of the nonnegativity of the twin count. The main divisor expression on the original shifted primes has zero coefficient at $d=1$ after collecting terms. The remaining estimates count composites on the successor side or involve only composite predecessors.
+
+\begin{theorem}\label{main}
+With the analytic inputs of volumes 9 and 10, including Pascadi's preprint \cite{P}, we obtain
+\[
+ \boxed{\limsup_{x\to\infty} S_{100}<4.7872.}
+\]
+The two-factor summand alone has limit superior below $4.54555$ by the same direct method. With classical level-one-half estimates and the earlier absolute tail \cite{A} we obtain $7.0612$ for the full sum. Under the additional distribution hypothesis in Section~\ref{higher} at level $0.9$ we obtain $2.497784$.
+\end{theorem}
+The last hypothesis is open. We have no direct unconditional bound below $2.5$. The usual argument using the sign of the twin count in \cite{M} gives a smaller upper bound. It is excluded here.
+
+\paragraph{Outline.}
+Subtract a roughness indicator from the ramp \emph{before} averaging. The difference can be estimated by divisor sums supported entirely on composites. This keeps cancellations between the even factor counts in one expression. The cost of this subtraction is the number of surviving composites. We bound it by sieving the predecessor of a product of two or three primes. A second change of direction estimates the loss from several marked factors at once.
+
+\newpage
+\section{Cancelling the empty divisor}
+Let $R_a(n)=\ind_{P^-(n)\ge x^a}$, where $P^-$ is least prime factor. Write
+\[
+ C(a)=\frac1N\sum_{\substack{p\in I\cap\PP\\ n\ {\rm composite}}} R_a(n),
+ \qquad E(a)=\frac1N\sum_{p\in I\cap\PP}\big(W(n)-\ell(n)R_a(n)\big).
+\]
+At a prime successor the summand of $E(a)$ is identically zero. At the fixed exponents used below $C(a)=O(1)$ by the product sieve of \cite[Section 3]{F}. Hence
+\begin{equation}\label{split}
+ S_{100}=E(a)+C(a)-\mathcal T_{100}+o(1),
+ \quad \mathcal T_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+                                      \Omega(n)>100}}W(n).
+\end{equation}
+For squarefree $n$ with odd $\Omega(n)\ge3$ the divisor pairs give $2W=\sum_{d\mid n}\mu(d)(\ell(n)-2\log d/L)=0$. The nonsquarefree composite terms cost $o(1)$ by \cite[Sections 1--4]{A}.
+
+We use only the bound on $\mathcal T_{100}$ from \cite[Sections 2 onward]{M}. It is the sum of limiting integrals with $r>100$ there. The estimate following the split at 89 small coordinates gives $\limsup|\mathcal T_{100}|<0.00190886$ and involves only composite strata. The classical alternative from \cite[Section 7]{A} is $39.6(8/9)^{50}+10^{-20}<0.110$. Absolute convergence justifies passing from finitely many strata to the entire tail. Neither calculation requires a prime term.
+
+\paragraph{The exact zero coefficient.}
+Let $\mathcal L(n)=\sum_{d\mid n}\lambda_d$ be a lower approximation to $R_a(n)$ with $\lambda_1=1$ and support below $x/2$. It may be formed by starting with a lower sieve then subtracting upper sieves multiplied by prime-divisor indicators. Pointwise,
+\[
+ W(n)-\ell(n)R_a(n)\le
+ \sum_{\substack{d\mid n\\d>1}}
+ \left[\mu(d)(\ell(n)-2\log d/L)_+-\ell(n)\lambda_d\right].
+\]
+Both sides vanish on primes. A lower approximation with coefficient zero at one would be inadmissible. We use the ordinary linear sieve or its factorable form \cite[Theorem 2.10 and (5.17)]{L}. In the latter construction the empty list with the unit term of the small-prime sieve contributes one, and every other term contains a prime. All levels below are limiting exponents, reached from below with fixed losses followed by limits.
+
+\newpage
+\section{Evaluating the signed part}
+For the ramp use \cite[Section 5]{A} with a smooth removal of a strip of width $O(\log L/L)$ at the square root. Its error is $o(1)$ after normalization and has no empty-divisor term. Partial summation and Bombieri--Vinogradov give the main term of the remaining divisor sum by replacing a count at odd $d$ by its prime measure divided by $\ph(d)$. The smooth ramp equals $\ell(n)$ at one. Hence this replacement for $d>1$ gives
+\[
+ 2-\frac1N\sum_{p\in I\cap\PP}\ell(p+2)+o(1).
+\]
+Indeed the completed main term is $2+o(1)$ by the Euler product calculation in \cite{A}. The large subtracted quantity here cancels \emph{exactly} with the empty-divisor subtraction on the sieve side. Keep the factor $\ell(n)$ through this cancellation.
+
+Use $a=0.276$. The lower sieve from \cite[Sections 2--4]{K} has limiting normalized main term at least
+\[
+ L_a=1.14074-2\log\frac{3a}{2-5a}>0.562152.
+\]
+It starts by lower sieving at exponent $2/15$ in the limit with level $3/5$, then upper sieves the terms removed by the least prime up to exponent $a$. The initial lower weights have coefficient one at one and the removed terms all contain a prime. The marked upper levels are those verified there. The factor $\ell(n)$ changes the completed main term by $o(1)$ by partial summation. The progression estimates are uniform on partial intervals, using differences of cumulative estimates with the same level losses. Consequently
+\begin{equation}\label{cost}
+ E(0.276)\le 2-L_a+o(1).
+\end{equation}
+This argument transfers the sieve computation, including its errors at $d>1$. It does not use the sign of a remainder count of primes.
+
+\paragraph{Cost of restoring the rough composites.}
+For $a>1/4$ a contributing composite has either two or three factors for large $x$. Repeated primes cost $O(x^{1-a})$ by summing over multiples of squares. Its unshifted mass in units of $P$ tends to
+\[
+ M(a)=\log\frac{1-a}{a}+
+ \int_a^{1/3}\log\frac{1-2v}{v}\,\frac{\dd v}{v(1-v)} .
+\]
+This follows by ordering the factors and applying the prime number theorem to the largest and Mertens' theorem to the others, as in \cite[Section 3]{F}. We next prove $C(0.276)\le3.133M(0.276)+0.11288+o(1)$.
+
+\newpage
+\section{Sieving the predecessor of a composite}
+Let $\mathcal A$ consist of products $m$ in $I+2$ of two or three distinct primes, all at least $x^{1/5}$, with a weight $0\le h\le1$ on their exponents. Use fixed piecewise continuous weights with boundaries of measure zero on the limiting simplices and write $M_h=\lim\sum h/P$. In this section $p'=m-2$ may be composite. Set
+\[ z=.155,\qquad u=.260,\qquad k=\#\{q\mid p':q\in\PP,\ x^z\le q<x^u\}. \]
+\begin{lemma}\label{switch} With the distribution justification in the next section,
+\[ \limsup\frac1N\sum_{m\in\mathcal A,\ p'\ {\rm prime}} h\le 3.133 M_h+0.11288 .\]
+\end{lemma}
+\begin{proof}
+It suffices to sieve $p'$ to $x^u$. On $P^-(p')\ge x^z$ use
+\[ \ind_{k=0}\le 1-\tfrac12 k+(k/2-1)_+ .\]
+For the first two terms we use the same levels as in the marked subtraction of \cite[Sections 4--6]{U}. Sieve $p'$ from above at level exponent $\theta=3/5$. For a marked prime of exponent $t$ lower sieve the quotient to $x^z$ at level exponent
+\[ v(t)=\begin{cases}3/5-t & t\le1/5,\\ \min((1+t)/2,1-3t/2)-t & 1/5<t\le u .\end{cases}\]
+The local density on odd primes is $1/(q-1)$ as there. The initial mass changes from $P$ to $(M_h+o(1))P$. Thus the first two terms cost at most the following multiple of $M_h$, up to $o(1)$,
+\[\frac{2}{\theta}\left(1+\int_0^{\theta/z-3}\frac{\log(1+y)}{2+y}\dd y\right)-\int_z^u\frac{\log(v(t)/z-1)}{t v(t)}\dd t <3.72739-0.59439.\]
+Here $3<\theta/z<4$ and $2<v(t)/z<3$. These constants are verified in \texttt{tenthanalytic\_check.py}.
+
+\newpage
+\paragraph{Changing direction again.}
+In the positive correction $k\ge3$, the predecessor $p'$ is necessarily composite. Drop the weight $h$ and retain only $P^-(p'+2)\ge x^{1/5}$ on its neighbor. This can introduce prime neighbors but cannot introduce a pair of primes. Squares above $x^z$ cost $o(N)$, and $p'$ has between four and six factors since $3u<1<7z$.
+For such products distinguish the smallest prime, with exponent at most $1/4+o(1)$. The upper sieve argument on the correction in \cite{U} gives level $3/5$ for $p'+2$ with the opposite residue. Here the sifting exponent is $1/5$ instead of half the level. The normalized upper sieve function at argument $s\le3$ is $2/s$ for $1\le s\le3$, so the multiplier is still $10/3$. At the endpoint approach the level from below. The reduced sifting limit preserves the upper sieve support. Thus, writing $j$ coordinates in $[z,u)$ and $r-j$ in $[u,1]$, the same certificate gives the absolute cost
+\[\frac{10}3\sum_{r=4}^6\sum_{j=3}^r\frac{j/2-1}{j!(r-j)!}\int_{\sum t_i=1}\frac{\dd t_1\cdots\dd t_{r-1}}{\prod t_i}<0.11288 .\]
+This bound is paid just once across all of $\mathcal A$. It is independent of $M_h$.
+\end{proof}
+\paragraph{Combining the costs.}
+For the full rough composite set at $a=.276$ we have $M(a)<1.032414$. Hence
+\[ \limsup C(a)<3.133\cdot1.032414+0.11288=3.347433062 .\]
+Equations \eqref{split} and \eqref{cost} now give the announced result,
+\[\limsup S_{100}<2-0.562152+3.347433062+0.00190886=4.787189922 .\]
+For the two-factor row alone take $h=2t$ on semiprimes with smaller exponent $t\ge1/5$. Below $1/5$ use the ordinary switched multiplier $10/3$ by distinguishing that smaller prime as in \cite{U}. First work away from zero and then use the small-factor estimate of \cite{A}. Integrating $2\dd t/(1-t)$ gives
+\[\limsup S_2\le\tfrac{20}3\log(5/4)+2\cdot3.133\log(8/5)+0.11288<4.54555 .\]
+The direct estimate for $S_{100}$ never inserts this individual bound. The smaller number $3.4809$ in volume 6 bounds a combination including $2T/3$. Dropping that term would use the excluded sign.
+
+\newpage
+\section{Distribution for the composite input}
+We justify transporting the two linear sieve calculations in Lemma~\ref{switch} to products of primes. The prime distribution theorem alone would not justify this step. We use the underlying convolution estimate. First majorize $h$ on the original nonnegative sum by upper step functions on fixed exponent boxes, disjoint on the ordered simplex, and send this mesh to zero last. The same step function occurs with both signs.
+
+\paragraph{The required remainders.}
+Subdivide into intervals of ratio $1+L^{-B}$ for a sufficiently large fixed $B$, splitting at the box boundaries. Endpoint strips for the whole product and coincident prime intervals cost $o(N)$ before sieving. Indeed the product has bounded multiplicity, and the sum of reciprocal products of two primes in the same interval is $O(L^{1-B}+L x^{-1/5})$ even by counting integers in each interval. Take disjoint ordered boxes inside the product interval, discarding those losses. The number of boxes is polynomial in $L$. In each we need arbitrary logarithmic savings against the sieve coefficients multiplying
+\[
+ \sum_{m\ {\rm in\ box}}\left(\ind_{m\equiv2\bmod d}
+                 -\frac{\ind_{(m,d)=1}}{\ph(d)}\right)
+\]
+for odd $d$ including a marked prime when present. In the main term we can then omit coprimality, since for each prime $q\mid m$,
+$\sum_{q\mid d,\ d\le x}1/\ph(d)\ll L/q\ll Lx^{-1/5}$.
+
+\paragraph{Grouping the factors of the modulus.}
+Use the construction of \cite[Section 3]{D} and \cite[Section 4]{U}, with the same fixed level losses. On the initial upper sieve the large slots in decreasing order have odd cubic support, i.e.\ $p_1\cdots p_{i-1}p_i^3$ is below the level at odd $i$. In the marked lower sieve prepend the marked prime to the even cubic support. For $t<1/5$ this gives the odd cubic inequalities since $3t<3/5$. For $t>1/5$ we have the square inequalities at every position at exponent $v(t)+t$, since $2t<v(t)+t$, the next slot is below $x^{v(t)/2}$ and the later constraints follow by decreasing order. Work away from $1/5$ by an arbitrarily small margin in this subtraction and use the minimum level on each small cell.
+
+For any $x^{2\delta}\le H\le x^{1/3+\delta}$ with $0<\delta<10^{-5}$ sufficiently small compared with the losses, \cite[Propositions 5.2 and 5.5]{P} thus give groups of sizes $Q_i$ with
+\[
+ Q_1\le H x^{-\delta},\quad H^2Q_2Q_3^2\le x^{1-\delta},\quad
+ H^2Q_2^5Q_3^2\le x^{2-\delta}.
+\]
+
+\newpage
+Allow $\delta/2$ in place of $\delta$ in these three margins after attaching the small-prime component to group three and subdividing dyadically. As in \cite{D}, take its exponent and the relative mesh loss much smaller than $\delta$. Group coefficients are bounded at fixed mesh by unique factorization with boundedly many large slots. If repeated large slots are introduced by taking convolutions, their total error is negligible. For a repeated prime above $x^\kappa$ with fixed $\kappa>0$, summing $O(x/\ph(d))$ over moduli with such a square divisor costs $O(x^{1-\kappa}L^{O(1)})$ on the original products. We can therefore use \cite[Proposition 4.4]{P} at residue 2 with its parameter $\eps<\delta/100$ whenever one variable at scale $H$ has the required support and Siegel--Walfisz property. If the smallest prime is at most $x^{1/3}$, take that prime, as in the correction argument. This includes all triples up to an immaterial constant factor in the scale.
+
+\paragraph{Balanced semiprimes.}
+It remains to treat two primes each of size at least a constant times $x^{1/3}$. Replace each prime indicator by
+$\Lambda(l)\ind_{P^-(l)\ge z_0}/\log l$ with $z_0=x^{1/(\log\log x)^3}$. Higher powers are negligible. In a slot of size $Y$ they give $O(\sqrt Y L)$ choices, with $O(x/Y)$ for the other slot, at cost $x^{o(1)}$ per product by counting divisors of $m-2$ and summing reciprocal totients. Use partial summation in both intervals for the logarithmic denominators. Expand each $\Lambda$ separately by the Heath--Brown identity of order three as in \cite[Lemma 5.3]{Y}. Each block now has at most six variables with coefficients $1$, $\log$ or $\mu$. All $\mu$ variables are at most $2x^{1/3}$. The roughness restriction holds separately on every variable.
+
+We can use independent rectangular intervals in the expanded sums. Within dyadic ranges split each variable at ratio $1+L^{-B'}$ and keep full boxes satisfying both block restrictions. On a boundary box the block product lies in a strip of relative width $O(L^{-B'})$ about an endpoint. For a block of size $Y$ there are $O((YL^{-B'}+1)x/Y)$ pairs of integer block products there. Their multiplicities are divisor bounded. Cauchy--Schwarz and the ordinary fixed divisor moments give arbitrary log savings for sufficiently large $B'$. Indeed after summing over moduli the absolute cost at $m$ is bounded by $L^{O(1)}\tau(m)^{O(1)}\tau(m-2)^{O(1)}$. Here and below use a larger saving on each remaining box to pay for the polynomial number of boxes.
+
+\newpage
+\paragraph{A variable at an intermediate scale.}
+If any slot has dyadic scale $H$ in the stated range, use it as the first sequence of \cite[Proposition 4.4]{P}. Divide the log weight by $L$ if needed. Group all other variables into a divisor-bounded second sequence. Its terms exceeding a sufficiently large fixed log power can be discarded with arbitrary log savings by the same divisor moments, since the argument of that sequence divides $m$. Rescale the remaining sequence to be bounded by one.
+
+For clarity, the rough coefficients meet \cite[Definition 4.3]{P}. For $f=1$ or $\mu$ use the convolution identity
+\[
+ f\ind_{P^-\ge z_0}=(f^{-1}\ind_{P^+<z_0})*f,
+\]
+where $f^{-1}$ is the Dirichlet inverse, $P^+$ the greatest prime factor and both restrictions allow one. The part with first argument $a>x^\delta$ costs at most
+\[
+ O\left(H \sum_{a>x^\delta,\ P^+(a)<z_0}1/a\right)
+ \ll H\exp\{-\delta(\log\log x)^3+O(\log\log x)\}
+\]
+by Rankin's bound at $1/\log z_0$ and Mertens' theorem. For smaller $a$ the remaining variable has scale $\gg x^\delta$. Use the ordinary Siegel--Walfisz estimate for $1$ or $\mu$ on intervals with the additional coprimality restriction $(l,d')=1$, allowing a divisor power of $d'$. For $\mu$ this follows by convolving $\mu$ with the indicator of numbers supported on primes of $d'$, discarding factors above $x^{\delta/2}$ by Rankin at $1/2$ with loss $\prod_{p\mid d'}(1-p^{-1/2})^{-1}\le\tau(d')^2$. Large progression moduli beyond a sufficiently large log power are trivial by counting. Summing over $a$ loses only a log power. Partial summation gives the log coefficient.
+
+\paragraph{No such variable.}
+Each block needs one variable larger than $x^{1/3+\delta}$ in scale, as six small ones cannot supply it. There are exactly two, neither carrying $\mu$. The other variables have product of scale $M\ll x^{20\delta}$. Apply \cite[Proposition 5.2 and its proof in Section 7]{Y} to the two long rough variables and this remaining divisor-bounded coefficient. The proof treats arbitrary rectangular subintervals, so two partial summations allow both log factors. It sums absolute discrepancies over dyadic moduli up to $(x/M)^{2/3-3\delta}>x^{5/8}$, enough for all our bounded modulus weights. This completes the distribution argument.
+
+\newpage
+\section{Classical version and a stronger hypothesis}\label{higher}
+For $1/2\le\theta<1$ consider the following statement for every fixed $A,\eta>0$,
+\[
+ \sum_{\substack{1<d\le x^{\theta-\eta}\\ d\ {\rm odd,\ squarefree}}}
+ \max_{J\subset I}
+ \left|\#\{p\in J\cap\PP:p\equiv-2\bmod d\}
+       -\frac{\#(J\cap\PP)}{\ph(d)}\right|
+ \ll_{A,\eta}xL^{-A}.
+\]
+Here $J$ runs over intervals. This follows from Bombieri--Vinogradov at $\theta=1/2$. At $\theta=0.9$ we use it only as a hypothesis.
+
+For $\theta/2\le a\le1/2$ with $a<\theta$ we claim
+\[
+ E(a)\le 2+\frac2\theta\log\frac{a}{\theta-a}+o(1).
+\]
+Indeed take $b$ just below $\theta/2$. Start with ordinary lower linear sieve weights at limiting level $\theta$ to sift up to $x^b$, giving normalized main term $(2/\theta)\log((\theta-b)/b)$. As in Section 2, subtract by least prime of exponent $b\le t<a$. For the cofactor use upper weights of level exponent $\theta-t$, weakening the sifting exponent to $\min(t,(\theta-t)/2)$. The upper sieve argument is between one and three, so the multiplier is $2/(\theta-t)$. Use fixed narrow cells with the upper endpoint in the level cost and the lower endpoint for the least-prime constraint, with sifting primes strictly below the marked one. Thus the marked prime is recoverable as the largest, and the assumed absolute remainder estimate suffices. The few level losses are removed after taking $x$ to infinity. The main term subtracted is
+$\int_b^a 2\dd t/(t(\theta-t))$. The claim follows by integration and the empty-divisor cancellation.
+
+At $\theta=1/2$, $a=.266$ use $C(a)\le4M(a)+o(1)$ by \cite[Section 3]{F} and the classical tail to obtain
+\[
+ \limsup S_{100}\le 2.110+4\log(.266/.234)+4M(.266)<7.0612.
+\]
+At $\theta=.9$ take $a=1/2$. A rough composite is at least $x$ and there are only $O(1)$ such integers in $I+2$. With the volume 9 tail the \emph{conditional} result is
+\[
+ \limsup S_{100}\le2.00190886+\frac{20}{9}\log(5/4)<2.497784 .
+\]
+Even this hypothetical improvement would not prove twin primes.
+
+\newpage
+\section{Checks and dependencies}
+The script \texttt{elevenmain\_check.py} uses rational arithmetic. For $M(a)$ use 40000 left rectangles on $[a,1/3]$ since both positive factors of the integrand decrease. The logarithm has the form $2\operatorname{arctanh}((1-3v)/(1-v))$. Keep terms through degree 13 and use a geometric upper bound on the rest, rounding each integrated rectangle upward at scale $10^{14}$. Other logarithms use the same expansion through degree 79. The remaining constants are inputs. The script \texttt{tenthanalytic\_check.py} repeats the numerical integrations of \cite{U}. The lower constant $1.14074$ is checked in \texttt{tenthpacking\_check.py} of volume 10. The tail has its own separate checks in volume 9.
+
+The comparison examples elsewhere in this volume are independent of Theorem~\ref{main}. They explain why a zero coefficient at one imposes a real restriction. They do not provide a matching lower bound on the cost of our specific argument, which also uses primality on the other side of the shift.
+
+\begin{thebibliography}{10}\small
+\bibitem{A} Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{M} Project Gemini, \emph{The 100-factor error with a moving cutoff}, \texttt{ninthmain.pdf}.
+\bibitem{D} Project Gemini, \emph{A rough Liouville test at shift two}, \texttt{ninthparity.pdf}.
+\bibitem{K} Project Gemini, \emph{A stronger lower sieve for the rough parity test}, \texttt{tenthpacking.pdf}.
+\bibitem{F} Project Gemini, \emph{A one-sided parity bound at gap two}, \texttt{tenthfixed.pdf}.
+\bibitem{U} Project Gemini, \emph{An upper sieve and a phase estimate for rough shifts}, \texttt{tenthanalytic.pdf}.
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}{A modification of the linear sieve, and the count of twin primes}, Section 5.
+\bibitem{P} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, preprint, Sections 4--5.
+\bibitem{Y} J. Maynard, \href{https://arxiv.org/abs/2006.07088v1}{Primes in arithmetic progressions to large moduli II. Well-factorable estimates}, Sections 5--7.
+\end{thebibliography}
+\end{document}

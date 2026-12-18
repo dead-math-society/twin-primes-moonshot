@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\rap}{O_{\rm rap}}
+\allowdisplaybreaks
+\title{\color{navy}Reducing the parity tests for twin primes\\[3pt]\large Signed cancellation after revealing a vector of factor counts}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+Assuming a prime comparison estimate from Hughes, we reduce the sufficient number of prime factors of the test moduli from $(2+o(1))\log\log x$ to $(1+o(1))\log\log x$. A uniform saving of just over $3/2$ powers of $\log x$ in a corresponding family of unconditioned Liouville sums would suffice. The key is an absolute sum estimate on shifted primes with many occupied intervals of small prime factors, even with the count in every interval revealed. Two infinite comparison sets show why these leading thresholds arise. The required cancellation on the remaining integers is open.
+\end{abstract}
+
+\section{Which moduli are still needed?}
+Write $I=(x/2,x]$, $L=\log x$, $\ell=\log L$, $P=\pi(x)-\pi(x/2)$,
+$N=2C_2P/L$, $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes, and $T=\#\{p\in I:p,p+2\text{ prime}\}$. Let $\lambda(n)=(-1)^{\Omega(n)}$ where factors are counted with multiplicity, and $\omega(n)$ count distinct prime factors. For a set $\A$ of integers put
+\[
+ Q_d(\A)=\sum_{\substack{b\in I\cap\A\\d\mid b+2}}\lambda(b+2),\qquad Q_d=Q_d(\pr)
+\]
+where $\pr$ denotes the primes. No roughness restriction is imposed inside these sums. Write $P^-$ for the least prime factor and $P^+$ for the largest, with $P^-(1)=\infty$ and $P^+(1)=1$. Fix $0<\theta<1/2$ and put
+\[
+ Y=e^{L^\theta},\quad z=e^{L/\ell^4},\quad
+ t=\sum_{Y<q\le z,\ q\in\pr}\frac1{q-1}
+ =(1-\theta)\ell-4\log\ell+O(1).
+\]
+Define a family of moduli by
+\[
+ \mathcal D_\theta=\{d\le x^{1/2-1/(8\ell)}:\ d\ \text{odd squarefree},\
+ \omega(d)\le 2t+9\sqrt{t\log t}\}.
+\]
+\begin{theorem}\label{main}
+Assume the prime comparison \eqref{input} below. There are real $b_d$ on $\mathcal D_\theta$, specified in Section~\ref{reduce}, such that
+\begin{equation}\label{test}
+ \boxed{\displaystyle
+ \frac TN=1-\frac{1}{2N}\sum_{d\in\mathcal D_\theta} b_d Q_d+o(1),
+ \qquad \sum_d \frac{|b_d|}{\ph(d)}\ll_\theta L^{1-\theta}\ell^{C_\theta}.}
+\end{equation}
+The support has at most $O_\theta(\log\ell)$ prime divisors up to $Y$ per modulus. The factors in $(e^{\ell^2},Y]$ occupy at most $4(K-1)$ full bins and one partial bin in intervals of the form $\{q:2^i\ell^2<\log q\le2^{i+1}\ell^2\}$.
+\end{theorem}
+
+In particular, for any fixed $\eta>0$, suppose along an unbounded sequence one has
+\begin{equation}\label{suff}
+ \max_{\substack{d\le x^{1/2-1/(8\ell)},\ d\ {\rm odd\ squarefree}\\
+                  \omega(d)\le (1+\eta)\ell}}
+   \frac{\ph(d)}{P}|Q_d|\ll L^{-3/2-\eta}.
+\end{equation}
+Taking $\theta<1/2$ with $1/2-\theta<\eta/3$ gives $T\sim N$ on that sequence. This uses only one fixed choice of parameters for each fixed $\eta$. The $o(1)$ formulation in the abstract follows by choosing $\theta$ tending to $1/2$ sufficiently slowly by a diagonal argument. The rate in \eqref{suff} is open. For a one-sided test it is enough to have $\sum b_dQ_d\le1.70N$ on the support of \eqref{test}. This would give $T/N\ge0.15-o(1)$ and eventually $S_{100}<1.88$ by \cite{R}.
+
+\paragraph{Relation to the earlier threshold.}
+In \cite{T} a reduction similar to \eqref{test} with the same factor budget uses
+$\sum_{p\in I,\ d\mid p+2,\ P^-(p+2)>Y}\lambda(p+2)$ in place of $Q_d$. Removing the last condition is essential here. At $Y=2$ the earlier sufficient power of $L$ was $2$, using about twice as many allowed prime factors in a modulus. The present argument uses the earlier estimates in \cite{T,W} and the additional input below. We treat this recent preprint input as a hypothesis.
+
+\section{The input and a signed estimate}
+Use all full bins
+\[
+ \mathcal P_i=\{q\in\pr:2^i\ell^2<\log q\le2^{i+1}\ell^2\},
+ \qquad i\ge0,\quad 2^{i+1}\ell^2\le L^\theta .
+\]
+For $n$ let $\mathbf v(n)$ record the number of distinct prime divisors in each bin together with the complete list of distinct prime divisors up to $Y$ outside the bins. Call $n$ marked, with indicator $M_K(n)$, if one residue of the bin indices modulo four has at least $K$ occupied bins. Otherwise at most $4(K-1)$ bins are occupied. For any set $\mathcal J$ of $K$ indices in the same residue class modulo four let $\A_{\mathcal J}$ consist of all products of one prime per chosen bin.
+
+\paragraph{Prime comparison.}
+For $2^{j-1}<b\le 2^j$, put
+\[
+ L_j=\log(2^j),\quad \ell_j=\log L_j,\quad w_j=e^{\ell_j^2},\quad
+ \C(b)=\ind_{P^-(b)>w_j}\prod_{q\le w_j,\ q\in\pr}(1-1/q)^{-1}.
+\]
+The choice by dyadic block makes the centering independent of $x$. For each fixed $D>0$ assume there is a fixed $K$ such that for every eligible $\mathcal J$ and every $|\Gamma|\le1$,
+\begin{equation}\label{input}
+ \left|\sum_{b\in I\cap\mathbb Z}
+   \left(\ind_{b\in\pr}-\frac{\C(b)}{\log b}\right)
+   \sum_{\substack{a h=b+2\\a\in\A_{\mathcal J}}}\Gamma(h)\right|
+ \ll_{\theta,D} xL^{-D}.
+\end{equation}
+Only one sufficiently large fixed $D$ is needed for Theorem~\ref{main}.
+
+We explain the link to \cite[(2.2), Theorem 36]{H}. In that estimate on $(X,2X]$ take $X=x/2$, shift $2$, coefficient of the first linear form $1$, $c=2$, $\theta<\vartheta<1/2$, and $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$. Bins in a given residue class of indices are a subsequence of a permitted sequence with starting logarithmic endpoint $2^r\ell^2$, $0\le r<4$, and ratio $16$. The admissibility inequalities $C_\flat\log\log X\le 2^r\ell^2\le(\log X)^\kappa$ and $L^\theta\le(\log X)^\vartheta$ hold eventually. For either dyadic block meeting $I$, the corresponding $w_j$ lies between $(\log X)^B$ and $\exp((\log X)^{1-\kappa})$ for any fixed $B$ and large $x$. The prime estimate there permits multiplicative weights $\xi(a)$ of modulus one.
+
+To restrict $b$ to either block and divide by $\log b$, let $u=\log(b+2)$. Interpolate the desired cutoff times $1/\log(e^u-2)$ smoothly across gaps between consecutive sample points of width $\asymp 1/x$. More precisely multiply the smooth reciprocal by two step cutoffs with transitions of width $1/(10x)$ around the logarithms of half-integers separating the included and excluded points. This gives a function supported on an interval of bounded length with $L^1$ norms of itself and its first two derivatives $\ll1,1,x$ respectively. Its Fourier transform has $L^1$ norm $O(L)$ by two integrations by parts. Fourier inversion inserts $\xi(a)=a^{i\tau}$ and changes $\Gamma(h)$ to $\Gamma(h)h^{i\tau}$. Apply the cited estimate with accuracy $D+3$ and sum over both blocks. Prime powers of exponent at least two contribute $O(x^{1/2+o(1)})$ by the divisor bound. This proves the stated implication.
+
+\begin{theorem}[Signed transfer]\label{profile}
+Under \eqref{input}, for every fixed $A>0$, integer $C\ge0$ and $0<\delta<1$ there is a fixed $K$ such that
+\begin{equation}\label{prof}
+ \sum_{\substack{d\le x^{1-\delta}\\d\ {\rm odd}}}\ 
+ \sum_{\mathbf v}2^{C|\mathbf v|}
+ \left|\sum_{\substack{p\in I\cap\pr,\ d\mid p+2\\
+            \mathbf v((p+2)/d)=\mathbf v}}M_K((p+2)/d)\lambda(p+2)\right|
+ \ll_{\theta,A,C,\delta} P L^{-A},
+\end{equation}
+where $|\mathbf v|$ counts all recorded prime divisors, including those in the bins. The cutoff $K$ can be taken the same for all fixed $\delta$. For $P^-(d)>Y$ the profile of $(p+2)/d$ is the profile of $p+2$.
+\end{theorem}
+\begin{proof}
+Use duality, assigning arbitrary phases $\alpha_{d,\mathbf v}$ to the inner sums. Put $n=b+2$. First compare $\ind_{b\in\pr}$ with $\C(b)/\log b$. For a pair $d\mid n$, put $v=n/d$. When $v$ is marked choose the first successful residue class of indices, then its first $K$ occupied bins $\mathcal J$. Extract one prime divisor of $v$ per chosen bin, giving $v=ar$, $h=d r$ and $n=ah$. Provided no bin prime divides $n$ twice, $\mathbf v(v)$ is reconstructed from $\mathbf v(r)$ by adding one in each chosen bin. Denote the resulting vector by $\mathbf v'(r)$. Use the cofactor weight
+\[
+ (-1)^K\lambda(h)
+ \sum_{\substack{dr=h,\ d\le x^{1-\delta}\\d\ {\rm odd}}}
+ \ind_{\mathcal J\ {\rm chosen\ by}\ \mathbf v'(r)}
+ \left(\prod_{i\in\mathcal J}\frac{1}{1+v_i(r)}\right)
+      2^{C|\mathbf v'(r)|}\alpha_{d,\mathbf v'(r)} .
+\]
+The product compensates exactly for the choices of $a$. The weight has magnitude at most $2^{CK}\tau(h)^{C+1}$, where $\tau$ is the divisor function. Terms with repeated bin primes in either the original or the reconstructed sum are negligible to every logarithmic accuracy. Indeed there are $O(x\exp(-\ell^2))$ such $n$, by counting multiples of squares. The weights, including the number of factorizations, are $O_{K,C}(L\tau(n)^{C+2})$. Apply Cauchy--Schwarz and $\sum_{m\le 2x}\tau(m)^k\ll_k x L^{2^k-1}$ for fixed positive integers $k$ (by comparison with the $2^k$-fold divisor function).
+
+To use \eqref{input} truncate the cofactor weight at $L^B$, setting larger values to zero. The discarded sum is
+\[
+ \ll_{K,C} L^{1-B}\sum_{a\in\A_{\mathcal J}}\sum_{h\le 2x/a}
+               \tau(h)^{2C+2}
+ \ll_{K,C} x L^{2^{2C+2}-B}
+\]
+since $\sum_{a\in\A_{\mathcal J}}1/a\ll_K1$ by Mertens' theorem. Choose $B=A+2^{2C+2}+10$, then $D=B+A+10$, and only then $K$ from \eqref{input}. The cost of all $\mathcal J$ is $O_K(\ell^K)$, eventually at most $L$. This gives the desired comparison.
+
+In the model, for each fixed $d$ the phase and weight apart from $\lambda(n)$ depend only on the vector of divisibility of $n/d$ by primes at most $Y$. Truncate $2^{C|\mathbf v|}$ at a sufficiently large fixed power of $L$ as before, with negligible total error by the same divisor moment bound. Apply \cite[Lemma 2, signed estimate]{T} in the form
+\[
+ \sum_{\substack{b\in J\cap\mathbb Z\\d\mid b+2}}\C(b)\lambda(b+2)F((b+2)/d)
+ \ll_{D',\delta} \frac{x}{d}L^{-D'}
+\]
+for every $D'>0$, each subinterval $J$ of $I$ in one dyadic block, and any function $|F|\le1$ of those divisibility indicators. Its proof expands in the divisibility indicators of the cofactor and applies directly to the displayed formulation. To recall why the interval is uniform, Boolean inversion gives coefficients $\le2^{\omega(r)}$ on squarefree $r$ supported on primes up to $Y$. The range $r>x^{\delta/4}$ costs arbitrary log savings by the Rankin bound with exponent $1/\log Y$ and counting multiples in the full interval. For smaller $r$, put $b+2=drv$ and truncate the sieve on $b$ by adjacent orders $\asymp_{D'}\ell$, giving moduli $w_j^{O_{D'}(\ell)}=x^{o(1)}$. The signed sum over $v$ uses Bombieri--Vinogradov for $\lambda$ with a maximum over endpoints, as proved in \cite[Sections 4--5]{T}. The elementary counts for the truncation error use the full interval as well. Partial summation for $1/\log b$, increasing $D'$ to absorb the truncation power and using $\sum_{d\le x}1/d\ll L$ finish the proof.
+\end{proof}
+
+
+\section{A smaller family of unrestricted sums}\label{reduce}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We start from the explicit coefficients of \cite[Theorem 1 and Section 2]{T} for this $Y$, recalling the needed properties. For $n=p+2$ that formula reads
+\begin{equation}\label{start}
+ 2N-2T=\sum_{p\in I\cap\pr}
+    \lambda(n)\ind_{P^-(n)>Y}
+    \left(\sum_{m\mid n,\ m\in\M}e_m\right) H(n)^2+o(N).
+\end{equation}
+Here $\M$ consists of squarefree $m\le x^{1/2-1/(5\ell)}$ with $P^-(m)>z$ and $\omega(m)\le16\log\ell$, including $1$. The coefficients are
+$e_m=\mu(m)F(1-2\log m/L)$, with $F(u)=u_+(1-\chi(\ell u))$ for a fixed smooth cutoff $0\le\chi\le1$ equal to one on $[-1/2,1/2]$ and vanishing off $[-1,1]$. Let $\B$ be the set of primes in $(Y,z]$, $g_q=1/(q-1)$ for odd primes and $k=\lceil t+4.25\sqrt{t\log t}\rceil$. Define
+\[
+ H(n)=
+ \frac{\displaystyle\sum_{\substack{S\subseteq\B\\ |S|\le k}}
+       \prod_{q\in S}\frac{g_q-\ind_{q\mid n}}{1-g_q}}
+      {\displaystyle\sum_{\substack{S\subseteq\B\\ |S|\le k}}
+       \prod_{q\in S}\frac{g_q}{1-g_q}},\qquad
+ H(n)^2=\sum_{u\mid n}a_u.
+\]
+These last coefficients are supported on squarefree products of at most $2k$ band primes and satisfy $|a_u|\le3^{\omega(u)}$. For independent divisibility with probabilities $g_q$ the mean of $H^2$ is $\ll(\log Y)/\log z$ by orthogonality. Also
+\[
+ \sum_{m,u}\frac{|e_m a_u|}{\ph(mu)}\ll L^{1-\theta}
+\]
+by \cite[equation (2)]{T}, using Mertens. The starting formula uses the earlier absolute estimate for the linear ramp \cite{W}.
+
+Take $K$ from Theorem~\ref{profile} for $A=20,C=1,\delta=1/3$. Put $J=\lceil100(K+1)\log\ell\rceil$. Let $\U$ consist of odd squarefree $s$ with $P^+(s)\le Y$, $M_K(s)=0$ and $\omega(s)\le J$, including $1$. We will replace $\ind_{P^-(n)>Y}$ in \eqref{start} by
+\[
+ U(n)=\sum_{\substack{s\mid n\\s\in\U}}\mu(s).
+\]
+On marked $n$ the old indicator is zero. The new signed contribution is $o(N)$ by \eqref{prof}. Indeed $U(n)$ depends only on $\mathbf v(n)$ since permuting primes inside any bin leaves the set of allowed subsets unchanged. Its modulus is at most $2^{|\mathbf v|}$. The moduli $d=mu$ in the expansion of the remaining weight satisfy $d\le x^{2/3}$ and $P^-(d)>Y$, each splitting is unique, and $|e_ma_u|\le 3^{2k}\le L^3$ eventually.
+
+On unmarked $n$ all squarefree divisors supported up to $Y$ are unmarked. Thus the error of the replacement is bounded by $\binom{|\mathbf v(n)|}{J}$ by the alternating binomial identity. Fix at most $4(K-1)$ bins and let $\mathcal S$ consist of their primes and all odd primes up to $Y$ outside the full bins. Write $\mathcal R$ for the remaining odd primes up to $Y$. By Mertens,
+\[
+ \sum_{q\in\mathcal S}g_q\le2\log\ell+O_K(1),\qquad
+ \prod_{q\in\mathcal R}(1-g_q)\ll_K \ell^2 L^{-\theta}.
+\]
+There are $O_K(\ell^{4(K-1)})$ choices. For each choice bound the absolute error by the unsigned sum of
+\[
+ \sum_{m\mid n,\ m\in\M}1\ \cdot H(n)^2
+ \binom{\sum_{q\in\mathcal S}\ind_{q\mid n}}{J}
+ \prod_{q\in\mathcal R}(1-\ind_{q\mid n}).
+\]
+We can replace this sum by $P$ times its independent-divisibility mean with total error $o(N)$ over all choices. In detail, expand the binomial as the sum over $J$-element subsets, and use adjacent Bonferroni truncations of orders $2\lceil100\ell\rceil$ and $2\lceil100\ell\rceil+1$ for the last product. Every other weight is nonnegative before expansion. The remainders in the independent means are bounded by $(2\ell)^j/j!$ for order $j=2\lceil100\ell\rceil+1$, times at most $L^{6}$ by the Euler products for the expanded coefficients. The resulting moduli have a unique splitting into four disjoint prime sets. They are bounded by
+\[
+ x^{1/2-1/(5\ell)}z^{2k} Y^{J+2\lceil100\ell\rceil+1}
+ \le x^{1/2-1/(8\ell)}.
+\]
+The coefficients are bounded by $L^3$ per choice. The ordinary Bombieri--Vinogradov theorem at the residue $-2$ with sufficiently large fixed log saving proves the asserted replacement.
+
+Since $\sum_{m\in\M}1/\ph(m)\ll\ell^4$, the combined main term is at most
+\[
+ \ll_K P\,\ell^{4(K-1)}\ell^4\,
+ \frac{\log Y}{\log z}\frac{\ell^2}{L^\theta}
+ \frac{(2\log\ell+O_K(1))^J}{J!}=o(N)
+\]
+by $J!\ge(J/e)^J$. This completes the replacement.
+
+We may now put $b_{mus}=e_ma_u\mu(s)$ for $s\in\U$ and zero elsewhere. The factor budget follows from
+$2k+16\log\ell+J\le2t+9\sqrt{t\log t}$ eventually. Finally
+\[
+ \sum_{s\in\U}1/\ph(s)\ll_K\ell^{4(K-1)}\ell^2
+\]
+by the same enumeration and $\prod_{q\in\mathcal S}(1+g_q)$. This proves \eqref{test} with $C_\theta=4(K-1)+2$.
+\end{proof}
+
+
+\paragraph{How large can the absolute sum still be?}
+For the coefficients just constructed, the signed transfer also yields
+\[
+ \sum_d |b_d Q_d|\ll_\theta P L^{1-2\theta}\ell^{2C_\theta}.
+\]
+Indeed the terms in which $(p+2)/d$ is marked cost $O(P L^{-17})$ by \eqref{prof} and $|b_d|\le L^3$. Otherwise choose at most $4(K-1)$ occupied bins as above. For fixed $d$ and a fixed choice, $v=(p+2)/d$ lies in an interval of length $x/(2d)$ and avoids all primes in $\mathcal R$. By the two-class upper sieve, requiring $dv-2$ prime gives an upper bound
+\[
+ \ll \frac{x}{d}\frac{d}{\ph(d)L}
+            \prod_{q\in\mathcal R}(1-1/q)
+ \ll_K\frac{P}{\ph(d)}\ell^2 L^{-\theta}.
+\]
+To see the first inequality, sieve $dv-2$ through $x^{1/100}$, omitting primes dividing $d$. The forbidden classes are distinct when both occur, since $2\notin\mathcal R$. The upper sieve with two possible classes applies uniformly as in \cite[Section 3]{W}, since $d\le\sqrt x$ and $Y=x^{o(1)}$. The displayed absolute bound follows by summing over choices and using \eqref{test}. This saves nearly half a power of $L$ over estimating $Q_d$ by Brun--Titchmarsh alone for $\theta$ near $1/2$. Even at that endpoint the remaining gap to the scale $N$ in the absolute bound is a full logarithm.
+
+\section{A comparison valid at every scale}
+We now quantify what the prime comparison \eqref{input} and ordinary progression data can leave undetermined. For clarity define
+\[
+ S_{100}(\A)=\frac1N
+ \sum_{\substack{b\in \A\cap I,\ n=b+2\\ \mu^2(n)=1,\ 
+              \omega(n)\in\{2,4,\ldots,100\}}}
+ \sum_{d\mid n}\mu(d)\big(\log(n/d^2)/L\big)_+ .
+\]
+
+\begin{theorem}\label{contra}
+For every prescribed function $h(u)\ge0$ with $h(u)=o(u)$ as $u\to\infty$, there exist two fixed infinite sets of positive integers $\A_1,\A_2$ with the following properties, as $x\to\infty$ through all real scales. Every $b+2$ with $b\in\A_i$ is composite. Both sets satisfy \eqref{input} with $\ind_{b\in\pr}$ replaced by $\ind_{b\in\A_i}$, for every fixed $\theta<1/2$ in the stated range. For every fixed $0<\delta<1$ and $A>0$, both satisfy, uniformly for odd $d\le x^{1-\delta}$,
+\[
+ \#\{b\in\A_i\cap I:d\mid b+2\}=\frac P{\ph(d)}
+     +O_{A,\delta}\left(\frac P{d L^A}\right).
+\]
+Their signed sums on the same range satisfy
+\begin{align*}
+ \frac{\ph(d)}P |Q_d(\A_1)|&\ll_{A,\delta} L^{-A}
+     &&\text{if }\omega(d)\le\ell+h(\ell),\\
+ \frac{\ph(d)}P |Q_d(\A_2)|&\ll_\delta e^{-h(\ell)} L^{-3/2}
+     &&\text{for all odd }d\le x^{1-\delta}.
+\end{align*}
+Yet for each $i$,
+\[
+ \left|\lim_{x\to\infty} S_{100}(\A_i)-2\right|<10^{-20}.
+\]
+\end{theorem}
+The two signed estimates are separate and the implied constants can depend on $h$. Both examples also satisfy the ordinary Bombieri--Vinogradov bound over all reduced classes up to $x^{1/2-\delta}$, as shown below. In particular, even passing \eqref{input} for every fixed admissible $\theta$, the indicated data cannot force the desired bound for $S_{100}$ with a fixed leading factor-count constant below $1$, or with a fixed power saving below $3/2$ in \eqref{suff}. These statements concern integers sampled at prime density, with no claim of primality of the sampled integers.
+
+\paragraph{Order of the quantifiers.}
+The diagonal approaching $\theta=1/2$ after \eqref{suff} depends on the rate of convergence in \eqref{input}. For a fixed sequence enjoying that estimate one may take $\theta$ approaching $1/2$ sufficiently slowly for that sequence. The models vary with $h$. Even a prescribed subpower improvement at the endpoint of either leading threshold can hold for sets missing every prime successor by choosing a suitable sequence and allowing the comparison constants to depend on the sequence.
+
+\begin{proof}
+On the block $(X/2,X]$ with $X=2^j$ sufficiently large, take the two models of \cite[Theorems 2--3]{T} at scale $X$, modifying the roughness cutoff to
+\[
+ H_j=\sup_{|u-\ell_j|\le1}h(u),\qquad
+ \log Y_j=\sqrt{L_j}\exp\left(-H_j-8\sqrt{\ell_j\log\ell_j}\right).
+\]
+Since $H_j=o(\ell_j)$, we have $\log Y_j=L_j^{1/2-o(1)}$. In particular $w_j<Y_j$, and $Y_j$ exceeds the top of the bins in \eqref{input} for every fixed $\theta<1/2$ eventually. We check the uniformity needed from \cite{T} below. For each model sample $b$ independently with probability
+\[
+ \beta_i(b)=\frac{\C(b)}{\log b}\left(1+\lambda(b+2)G_{i,j}(b+2)\right).
+\]
+Take no integers from the finitely many excluded blocks. Besides the new cutoff, the change in the probabilities from \cite{T} is the use of $1/\log b$ instead of $2(\pi(X)-\pi(X/2))/X$. To recall the perturbations, both are bounded by one and vanish when $P^-(n)\le Y_j$. In the first, on $P^-(n)>Y_j$, use the function of the number of distinct prime divisors in $(Y_j,\exp(L_j/\ell_j^4)]$ constructed in \cite[Lemma 1 and Section 4]{T}. In the second use
+\[
+ G_{2,j}(n)=\prod_{\substack{q\mid n,\ q\ {\rm prime}\\
+                         Y_j<q\le\exp(L_j/\ell_j)}}
+                   \frac{1-q}{1+q}
+ \quad\text{on }P^-(n)>Y_j .
+\]
+Both are one if $n>X/2$ is prime. This verifies the exclusion of prime successors. The probabilities are valid since $\C(b)\ll\ell_j^2$.
+
+\paragraph{Counts and limit on two adjacent blocks.}
+All expected count estimates from \cite[Section 4]{T} hold on subintervals with the error measured at the full block length. Indeed in its Lemma 2 replace $X/(2d)$ by the subinterval length divided by $d$, leaving the error unchanged, by the same endpoint argument used after \eqref{prof}. Partial summation inserts $1/\log b$. The unsigned main terms add over the at most two blocks meeting $I$ to $\int_I \dd u/\log u$ divided by $\ph(d)$, up to arbitrary logarithmic savings. This gives the claimed count by the classical prime number theorem. For the first signed estimate the available cutoff in that construction is
+\[
+ 2t_j-7\sqrt{t_j\log t_j},\qquad
+ t_j=\tfrac12\ell_j+H_j+8\sqrt{\ell_j\log\ell_j}-4\log\ell_j+O(1).
+\]
+Here $t_j$ is the sum of $1/(q-1)$ over the first model's band, by Mertens' theorem. The cutoff exceeds $\ell+h(\ell)$ for large $x$ since $L_j=L+O(1)$ and $t_j\sim\ell_j/2$. The interpolation in \cite[Lemma 1]{T} takes the Poisson mean $\tau_j=\sum 1/q$ over that band and annihilates every translate through $\lfloor 2\tau_j-6\sqrt{\tau_j\log\tau_j}\rfloor-1$. This covers the stated cutoff because $t_j-\tau_j\ll 1/Y_j$. The coupling error from replacing the remaining divisibility indicators by a Poisson variable and restoring those omitted at primes dividing $d$ is $O((1+\omega(d))/Y_j)$, negligible for every logarithmic accuracy. The factor count on the whole modulus bounds the count in the required band. The second estimate follows from the factor $(\log Y_j)\ell_j^2/L_j^2$ in \cite[Theorem 3]{T}. Indeed the local roughness factor through $Y_j$ is $O(1/\log Y_j)$ for $P^-(d)>Y_j$, and the perturbation is zero otherwise. The local mean at each band prime $q$ has absolute value $(q-1)/(q+1)$ whether or not $q\mid d$, with product $O((\ell_j\log Y_j/L_j)^2)$. This proves the bound uniformly with the varying cutoff.
+
+The argument in \cite[Theorem 4]{T} for ordinary distribution in reduced classes uses only that each perturbation is bounded by one and depends on prime divisibility through $\exp(L_j/\ell_j)$. Its stopped expansion and signed progression estimate are uniform over subintervals for the same reason as above. With partial summation and addition of the two blocks we obtain, in expectation,
+\[
+ \sum_{d\le x^{1/2-\delta}}\max_{(a,d)=1}\left|
+ \#\{b\in\A_i\cap I:b\equiv a\bmod d\}-P/\ph(d)\right|
+ \ll_{A,\delta}P L^{-A}
+\]
+for each $0<\delta<1/2$, with the count inside the absolute value replaced by its expectation.
+
+For the expected statistic \cite[Section 6]{T} applies with the same subinterval change. More explicitly, for a fixed even $r\le100$, first require all $r$ prime factors of $n$ to exceed $x^\alpha$ for a fixed small $\alpha>0$. Both perturbations are then one. The weighted count against $\C(b)$ on a subinterval $J$ of $I$ in the given block is
+\[
+ \frac{2C_2 |J|}{L} J_r(\alpha)+o_{\alpha,r}(x/L),
+\]
+where $J_r(\alpha)$ is the truncated simplex integral in \cite[Section 6]{T}. The proof there sums over the largest prime with uniform endpoint errors. Its prime number theorem main term has the interval length $|J|$ in place of $x/2$, since all logarithmic sizes vary by $O(1/L)$ at the last coordinate. Boundary orderings have vanishing mass as before. Insert $2/\log b=(2/L)(1+O(1/L))$ by partial summation. Summing the two main terms and dividing by $N$ gives $2J_r(\alpha)+o(1)$. The absolute bound $O_r(\alpha(1+|\log\alpha|)^{r-2})$ for the excluded factors is unchanged by use of subintervals. Thus summing the resulting limits gives $2\sum_{j=1}^{50}J_{2j}$, within $10^{-20}$ of $2$ by \cite[Section 7]{W}.
+
+\paragraph{Simultaneous sampling.}
+Hoeffding's inequality and a union bound allow errors $(X/d)^{2/3}$ simultaneously for all the unsigned and signed subinterval counts in all classes at all $d\le X e^{-\sqrt{L_j}}$, as in \cite[Section 6]{T}. Including all subintervals multiplies the failure probability by $O(X^2)$, still summable over the dyadic blocks. The errors for the reduced-class distribution summed over $d\le\sqrt{X}$ are $O(X^{5/6})$ on each block. The same argument gives error $O(X^{2/3})$ for the unnormalized statistic, using $L_j$ in the denominator of its weight, which bounds every summand by $2^{101}$. Changing that denominator to $L$ just multiplies the result by $L_j/L$.
+
+Finally the following stronger concentration holds almost surely. For each positive integer $D$, set $B=2D+10$ and $R=X/L_j^B$. Uniformly over subintervals $J$ of the block and real sequences $|\xi|,|\Gamma|\le1$,
+\[
+ \left|\sum_{b\in J\cap\mathbb Z}
+  (\ind_{b\in\A_i}-\beta_i(b))
+   \sum_{\substack{ah=b+2\\a,h\le R}}\xi(a)\Gamma(h)\right|
+ \ll_D X L_j^{-D}.
+\]
+Indeed the supremum over sequences occurs at sign vectors by separate linearity. There are at most $2^{2\lfloor R\rfloor}$ pairs. The sum of squared coefficients is at most $\sum_{n\le2X}\tau(n)^2\ll X L_j^3$. The union bound gives failure probability at most
+$O(X^2)\exp(2R\log 2-c X L_j^{-2D-3})$, summable in $j$. Complex sequences follow by taking real and imaginary parts. Borel--Cantelli and the countable intersection over $D$ allow one fixed realization satisfying all these conclusions.
+
+For \eqref{input} take $\xi$ to be the indicator of $\A_{\mathcal J}$. For every fixed $\theta<1/2$ and fixed $K\ge1$, all the selected primes are $\le Y_j$ eventually, and $e^{\ell^2}<a\le\exp(KL^\theta)$. Hence $a,h\le R$ for all relevant pairs. Each such $b+2$ has a prime divisor at most $Y_j$, so the perturbation is zero. The expectation in this comparison is therefore exactly $\C(b)/\log b$. Adding the two subinterval estimates proves \eqref{input} for both sets.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{H} S.~D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, (2.2) and Theorem 36.
+\bibitem{T} \emph{How many prime divisors must a parity test see?}, previous draft, \texttt{threshold.pdf}.
+\bibitem{W} \emph{An absolutely summable expansion for twin primes}, previous draft, \texttt{absolute.pdf}.
+\bibitem{R} \emph{Sharpening the linear ramp test for twin primes}, previous draft, \texttt{fourthlinear.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{164F63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{\color{ink}\bfseries Gowers uniformity of shifted products\\[3pt]
+\large A proposed extension of ordinary two-point Chowla}
+\author{Research note on Conjectures 2 and 4}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+Let $e(t)=\exp(2\pi i t)$, $[N]=\{1,\dots,N\}$, and $L_i(n)=a_i n+b_i$
+with $a_i\ge1$, $b_i\ge0$ fixed integers and $a_1b_2\ne a_2b_1$.
+Take fixed complex multiplicative functions $|f_i|\le1$ and put
+$z(n)=f_1(L_1(n))f_2(L_2(n))$. The Gowers norms on $[N]$ use the
+normalization of Green--Tao--Ziegler \cite{GTZ}, so $\|1\|_{U^s[N]}=1$.
+\begin{theorem}\label{main}
+Assume that for all fixed positive integers $q$ and residues $b$,
+\begin{equation}\label{ap}
+ \E_{n\in[N]}\ind_{n\equiv b\bmod q}z(n)=o(1).
+\end{equation}
+Then $\|z\|_{U^s[N]}=o(1)$ for every fixed $s\ge 2$. In fact
+$\E_{n\in[N]}z(n)F(g(n)\Gamma)=o(1)$ uniformly over polynomial
+nilsequences on each fixed degree-filtered nilmanifold $G/\Gamma$ in the conventions of \cite[Section 4]{GTZ}
+and with a fixed Lipschitz norm bound on $F$.
+\end{theorem}
+\begin{corollary}\label{chow}
+For the Liouville function $\lambda$ and each fixed $h\ge1$,
+$z_h(n)=\lambda(n)\lambda(n+h)$ has all these conclusions. In particular
+for any fixed $r$,
+\[
+ \sup_{\deg P\le r}\left|\frac1N\sum_{n\le N}
+ \lambda(n)\lambda(n+h)e(P(n))\right|=o(1)
+\]
+over all real polynomials $P$, allowed to depend on $N$.
+The theorem also applies to all the affine pairs in the binary corrected
+Elliott theorem of \cite{O}, including mixed M\"obius and Liouville pairs.
+\end{corollary}
+\noindent
+Indeed \eqref{ap} follows by applying \cite[Theorem 1.1 or Corollary 1.3]{O}
+to the two forms after parametrizing the progression. A polynomial phase
+of degree $r$ has a fixed circle model of degree $r$.
+
+This is a research argument for review. We rely on the specific
+combinatorial lemmas of OpenAI \cite{O}, result 007, and the symbol calculus
+of \cite{GTZ}. The point of the proof is to leave the divisibility
+indicators on the dilation graph \emph{uncentered}. Oscillation of a trace
+in its starting point forces an exact rational identity between inverse
+powers of the dilation labels. That identity excludes every prime used
+exactly once. This argument treats only genuinely oscillating tests.
+The input \eqref{ap} is essential for the remaining tests.
+Section~\ref{sec:four} gives an application to four-point parallelograms
+with one fixed side and one polynomial side.
+
+\section{Which tests can survive a closed path?}
+Use the ultralimit conventions of \cite[Appendix A]{GTZ}, taking an
+unbounded limit integer $N$ along any putative counterexample. Averages
+tending to zero in this limit are called negligible. Every parameter of
+our graph is a standard integer or real independent of $N$, however large.
+Thus all sums over paths and residues are finite standard sums.
+The order of limits is essential.
+
+Suppose there is a correlation of appreciable magnitude with a
+bounded-complexity nilsequence. Take the least such degree $r$.
+Degree zero is excluded by \eqref{ap}. If $r=1$, Fourier approximation
+on a fixed torus gives correlation with $\phi(n)=e(\alpha n)$ for a
+limit frequency $\alpha$. For each standard positive integer $m$,
+\begin{equation}\label{minor}
+ N\|m\alpha\|_{\T}\quad\text{is unbounded}.
+\end{equation}
+Otherwise on residue classes modulo $m$ the phase, apart from a constant,
+has bounded total variation on $[N]$. The maximum of the prefix sums
+in \eqref{ap} through $N$ is $o(N)$ by the ordinary limit there. Partial
+summation contradicts the correlation. This argument does not require a
+fixed limiting irrational frequency.
+
+For $r\ge2$, by \cite[Corollary 6.5]{GTZ} take $\phi$ to be one component of a
+degree $r$ nilcharacter $\chi$ correlating with $z$, conjugating the
+nilcharacter if necessary. Thus $|\phi|\le1$ and in both cases we have
+\begin{equation}\label{biased}
+ \abs{\E_{m\in[N]}z(m)\phi(m)}\ge c>0
+\end{equation}
+for standard $c$. We use the defining polynomial model to extend $\chi$
+to all limit integers. For every fixed integer $C\ge1$, its symbol on
+$[-CN,CN]$ is nonzero. A zero symbol would represent $\chi$ by
+nilsequences of degree $<r$ there, hence also on $[N]$, contradicting
+minimality.
+
+\begin{lemma}\label{vanish}
+Let $I\subseteq [CN]$ be an interval of length comparable to $N$.
+Take fixed positive integers $a_i'$, fixed integer translates $b_i'$,
+and signs $\epsilon_i\in\{-1,1\}$. Use $\phi^+=\phi$ and
+$\phi^-=\overline\phi$. Then
+\[
+ \E_{v\in I}\prod_i\phi^{\epsilon_i}(a_i' v+b_i')
+ \quad\text{is negligible if}\quad
+ \sum_i\epsilon_i(a_i')^r\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+For $r=1$ this is the geometric sum bound and \eqref{minor}. Otherwise
+the product is a component of the tensor nilcharacter obtained by
+the indicated composition and conjugation. By \cite[Lemma E.8(iii)--(v)]{GTZ}
+its symbol on $[-CN,CN]$ is
+$(\sum_i\epsilon_i(a_i')^r)[\chi]$. This is nonzero by the torsion-free
+lemma \cite[Lemma E.13]{GTZ}. An appreciable average over $I$ would make
+the tensor character biased on a dense subprogression, forcing a zero
+symbol by \cite[Lemma E.11 and Corollary E.12]{GTZ}. Here the density
+may be any positive standard constant depending on the entire path.
+\end{proof}
+
+For the polynomial-phase special case one can instead take the least
+degree giving appreciable correlation on some interval in $[N]$ of
+length comparable to $N$, pass to a prefix by subtraction and rename its
+endpoint $N$. If $N^r\|m\alpha_r\|$ is bounded for some fixed $m\ge1$
+and leading coefficient $\alpha_r$, remove the smooth part by partial
+summation on prefixes and expand the periodic part in linear phases.
+This contradicts minimality for $r\ge2$, and \eqref{ap} for $r=1$.
+Otherwise the Weyl inverse theorem for polynomial sums
+\cite[Proposition 4.3]{GT} gives Lemma~\ref{vanish} directly on the circle.
+
+\section{Transferring the correlation to a graph}
+Interchange the forms if necessary so $h=a_1 b_2-a_2 b_1>0$. Set
+$\ell=a_1a_2$ and $b=a_2 b_1$, so
+\[
+ \ell m+b=a_2 L_1(m),\qquad \ell m+b+h=a_1 L_2(m).
+\]
+For each $i$ we can assume
+$\sum_p(1-|f_i(p)|)/p<\infty$. Indeed, if the sum diverges, bound
+$|f_i(L_i(m))|$ by the product of $|f_i(p)|$ over primes in any
+fixed finite set avoiding $a_i$ that divide $L_i(m)$ exactly once.
+The mean of this upper bound tends to
+$\prod_p(1-(1-|f_i(p)|)(1/p-1/p^2))$ over that set, which can
+be arbitrarily small, contradicting \eqref{biased}.
+
+\paragraph{Graph parameters.}
+Choose a large fixed cutoff $Z$ and exclude all primes up to $Z$ as
+well as divisors of $\ell h$. Use \cite[Part I, Section 2]{O} with a
+large standard graph scale $L$, independent of $N$. Explicitly let
+\[
+ \delta=1/200,\quad W\ge10,\quad J=\lfloor\delta\log L/(6W)\rfloor,
+ \quad \eta=e^{-J},\quad K=e^{4J},\quad Y_i=L^{1-\delta}e^{6Wi}.
+\]
+In column $i=1,\ldots,J$, take $\PP_i$ to be the permitted primes
+$1\bmod 5$ with $Y_{i-1}\le\log p<Y_i$. Write
+$\PP=\bigcup_i\PP_i$, $V_i=\sum_{p\in\PP_i}1/p\in[W,2W]$,
+$V_*=\prod_i V_i$. Let $\DD$ consist of products $d$ of one prime
+from each column. Padding primes are permitted primes at most $e^L$
+outside $1\bmod5$. Write $\QQ$ for their squarefree products, including
+$1$, and define
+\[
+ u(q)=4^{\om(q)},\quad S=\sum_{q\in\QQ}\frac{u(q)}q,\qquad
+ w(x)=\sum_{q\in\QQ,\ q\mid x}u(q)=5^{\om_Q(x)}.
+\]
+Here $\om_A(x)$ counts distinct prime factors from $A$, with $Q$
+denoting the padding primes. In each bin $0\le j\eta\le100L$ take
+\[
+ \mathcal S_j=\{(d,q)\in\DD\times\QQ:\om(q)\le100\log L,\
+ j\eta\le\log(dq)<(j+1)\eta\},\quad T_j=\ell N e^{j\eta}.
+\]
+The mass $S_0=\sum_j\sum_{(d,q)\in\mathcal S_j}u(q)/(dq)$ satisfies
+$SV_*/2\le S_0\le SV_*$ by \cite[Lemma 2.2]{O}. All fixed prime
+exclusions here are allowed by including their product in the auxiliary
+modulus of \cite{O}. The actual edge congruence modulo $\ell$ below can
+be discarded in all positive bounds.
+
+\paragraph{Edge weights.}
+Write $D=dq$, and let $c_D$ be the unit phase making
+$c_D f_1(D)f_2(D)$ real and nonnegative, choosing $1$ if zero. Set
+$F_1(x)=\ind_{a_2\mid x}f_1(x/a_2)$ and
+$F_2(x)=\ind_{a_1\mid x}f_2(x/a_1)$, with zero at nonintegral arguments.
+Take
+\[
+ C_j=\frac1{T_j}\sum_{1\le x\le T_j}\sum_{(d,q)\in\mathcal S_j}
+ u(q)\ind_{D\mid x}\ind_{x\equiv bD\bmod\ell}c_D
+ \phi\left(\frac{x/D-b}{\ell}\right) F_1(x)F_2(x+hD),
+\]
+where terms failing the tests are omitted. On putting $x=D(\ell m+b)$
+one obtains
+\begin{equation}\label{raw}
+ \frac{\ell\sum_j C_j}{S_0}
+ =\E_{m\in[N]}z(m)\phi(m)+O(\eta+E_Z)+o_{N\to\infty}(1),
+ \quad E_Z=\sum_{p>Z}\frac{2/p+\sum_i(1-|f_i(p)|)}p.
+\end{equation}
+In fact the upper endpoint in $m$ is $N e^{j\eta}/D+O(1)$, within
+$O(N\eta+1)$ of $N$ and the lower endpoint is $O(1)$.
+For each fixed $D$ the proportion where $D$ intersects either form
+in a prime factor is at most $\sum_{p\mid D}2/p+o(1)$. Elsewhere the
+only loss is at most $\sum_{p\mid D}\sum_i(1-|f_i(p)|)$ by multiplicativity.
+In the unrestricted reciprocal distribution normalized by $SV_*$, a
+padding prime occurs with probability $4/(p+4)$ and a tuple prime
+with probability $1/(pV_i)$. Restriction to the bins costs at most
+a factor two. This proves \eqref{raw} with an absolute constant in
+front of $E_Z$.
+
+\section{A trace with no singleton labels}
+We give the details connecting the new weights to the combinatorial
+lemmas of \cite{O}. Keep $W$ fixed while increasing $L$. Put
+$k=\lfloor L\rfloor$ and $M=\lceil e^{103L}\rceil$.
+At a site $x$ let
+\[
+ \rho_j(x,d)=\frac1{w(x)}
+ \sum_{\substack{q\in\QQ,\ q\mid x\\j\eta\le\log(dq)<(j+1)\eta}}u(q).
+\]
+Use exactly the deleted event $B_j$ of \cite[Definition 5.1]{O}. In
+detail a positive word has steps $\pm hq_i d_i$ in the bin with
+$q_i d_i$ dividing the departure at each step. A forward prohibited
+word has length between $3$ and $\lfloor L^{1/10}\rfloor$, adjacent
+tuples unequal, interval-shaped occurrences for each tuple prime,
+and a prime of the first tuple absent from the last dividing the sum
+of a suffix of length between two and the length minus one. Minimality
+excludes shorter contiguous prohibited subwords in either direction.
+Delete starts of positive minimal forward prohibited words.
+Write
+\[
+ \tau(x,d)=\ind_{x\notin B_j}\ind_{\omega_Q(x)\le400\log L}
+             \ind_{\rho_j(x,d)\le K/L},\qquad
+ E(x)=\ind_{\omega_{\PP}(x)\le 6WJ}.
+\]
+Let $C_j^\circ$ insert $\tau(\cdot,d)E(\cdot)$ at both endpoints.
+The proof of \cite[Lemmas 4.6 and 5.3]{O} gives
+\begin{equation}\label{deletion}
+ \frac{1}{SV_*}\sum_j|C_j-C_j^\circ|
+ \ll_{Z,\ell,h}2^J(K^{-1}+L^{-100}+e^{-2WJ}+e^{-L^{0.9}})+o_{N\to\infty}(1).
+\end{equation}
+Indeed its positive deletion majorant uses
+$\prod_{p\mid d}(\ind_{p\mid x}+1/p)$, which dominates $\ind_{d\mid x}$.
+All other factors have the required bounds. The joint law of the
+residues for each fixed $L$ is exactly the independent product in the
+limit in $N$, by periodicity, so one needs no circuit approximation.
+
+\paragraph{Hermitian matrices.}
+On the $M$ sites $t+1,\dots,t+M$ take two copies, left and right.
+For $d\in\DD$ define $A_d$ by the following entries from a left site
+$x$ to a right site $y=x+hD$ where $(d,q)\in\mathcal S_j$,
+\[
+ \frac{Lu(q)\tau(x,d)\tau(y,d)}{\sqrt{w(x)w(y)}}
+ \ind_{D\mid x}\ind_{x\equiv bD\bmod\ell}\,
+ c_D\phi\left(\frac{x/D-b}{\ell}\right).
+\]
+The reverse entries are conjugates, and other entries vanish. Define
+$\mathcal H_{d,d'}=\ind_{d\ne d'}A_{d'}$ on the tuple-indexed direct sum.
+Let $t$ range uniformly over $0\le t<\lfloor T_j\rfloor$. We claim, with
+an absolute $C$,
+\begin{equation}\label{moment}
+ \limsup_{N\to\infty}\E_t\|\mathcal H^k\|_{\mathrm{HS}}^2
+ \le \big[K(C\sqrt W)^J\big]^{2k},
+\end{equation}
+where the limit here and below is along the chosen ultralimit.
+
+Expand the squared norm as in \cite[Section 5.2]{O}. The two paths
+with equal endpoints join, after reversing the second, to a closed
+word of $2k$ steps with unequal consecutive tuples inside each half.
+There are at most $2M|\DD|^2$ external choices of the site and copy
+indices. For a fixed word let $x_i=t+r_i$ be the lower endpoint of
+edge $i$, $D_i=d_iq_i$, and $\epsilon_i$ its orientation sign.
+Apart from the factors $\phi^{\epsilon_i}((x_i/D_i-b)/\ell)$,
+the product is periodic in $t$, since membership in the block is
+independent of $t$. Split $t$ into residue classes modulo
+$R=\ell\prod_{p\in\PP\cup Q}p$. On any surviving class $t=Rv+t_0$
+the arguments of $\phi$ have integer slopes $R/(\ell D_i)$ and
+integer intercepts. The range of $v$ has length comparable to $N$
+for the fixed graph, with $O(1)$ endpoint adjustments harmless.
+By Lemma~\ref{vanish} the contribution vanishes in the limit unless
+\begin{equation}\label{key}
+ \sum_{i=1}^{2k}\epsilon_i\left(\frac R{\ell D_i}\right)^r=0.
+\end{equation}
+\textbf{No tuple prime can occur just once.} If it did, exactly one
+summand would be nonzero modulo that prime. This uses squarefreeness
+and disjoint supplies.
+
+\paragraph{The positive trace majorant.}
+For the remaining words discard the phase in absolute value and drop the extra congruence modulo $\ell$. Over a
+uniform residue origin the majorant is precisely the all-indicator
+case in the proof of \cite[Lemma 5.5]{O} with zero singleton labels and zero scalar
+choices. To check this, closure converts the square roots into
+$\prod_i w(t+\xi_i)^{-1}$ at the successive departures $t+\xi_i$.
+Divisibility by $D_i$ is unchanged on reversal. Each distinct tuple
+prime forces one residue, contributing its reciprocal, or inconsistent
+requirements give zero. All occurrences are therefore \emph{lit} in the
+terminology of that paper. The surviving tests $\ind_{x\notin B_j}$
+are evaluated at those forced residues, with the other residues
+independent. They can be nonzero only on an actual surviving positive
+path. Restriction to the two copies only reduces the set of allowed
+orientations.
+
+For clarity the remaining cited counting steps are as follows.
+In a column put an independent formal basis vector $e_z$ at each
+distinct prime label $z$, of numerical value $p_z$. Let
+$v(i)=\sum_{a<i}(\epsilon_a h D_a/p_{z_a})e_{z_a}$, where $z_a$ is
+the label in that column. If $\lfloor L^{1/50}\rfloor$ pairs
+$(e_z,v(i)-v(i'))$ for repeated labels $z=z_i=z_{i'}$ have all their
+vectors jointly independent, the total of such words, including the
+external choices, is negligible as $L$ grows by \cite[Lemma 6.2]{O}.
+Its hypotheses hold for the majorant just described, dropping
+\eqref{key} if desired after imposing absence of singletons.
+Otherwise \cite[Lemmas 7.1 and 7.2]{O} bound the full set of possible
+column equality patterns by $\exp(O(Jk))$ with an absolute constant.
+The needed positive paths are provided by the preceding residue
+conditions. Each column has at most $k$ distinct primes, so the
+reciprocal sum for any fixed pattern is at most $(2W)^{Jk}$ over
+all columns. The padding sum is at most $K^{2k}$ by \cite[Lemma 7.3]{O},
+since at each departure the sum of $Lu(q)/w(x)$ over admissible
+padding divisors with the departure cut is at most $L\rho_j(x,d)\le K$
+when retained. For this last estimate one drops closure and the
+arrival cuts after using the denominator identity. The orientation
+and external costs are $\exp(O(k))$, proving \eqref{moment}.
+
+\paragraph{Spectral transfer.}
+Write $E$ also for the diagonal projection on both copies. On every
+block the absolute weighted row sums, with weights $\sqrt w$, are
+at most $2K\ind_{d\mid x}$ for $A_d$. Its support is on multiples
+of $d$ at both ends, so Schur's inequality gives
+\[
+ \|A_d\|\le 2K,\qquad
+ \sum_d\norm{A_d v}^2\le4K^2(6W)^J\norm v^2\quad(v=Ev).
+\]
+Indeed $\prod_i\omega_{\PP_i}(x)\le(6W)^J$ on the retained sites.
+Using $\rho(\mathcal H)^{2k}\le\|\mathcal H^k\|_{\rm HS}^2$,
+Markov's inequality and \cite[Lemma 8.1]{O}, outside a limiting
+fraction at most $e^{-2k}$ of blocks,
+\[
+ \norm{E(\sum_d A_d)E}\le K(C'\sqrt W)^J
+\]
+with absolute $C'$. Test the off-diagonal block between the vectors
+$\sqrt w\,\overline{F_1}$ and $\sqrt w\,F_2$, both cut to
+$\omega_Q\le400\log L$ and projected by $E$. Each squared norm
+averages at most $MS+o(1)$ by periodicity. The exceptional blocks
+cost $e^{-2k} M L^{O(1)}$ in the limiting average by the row bounds
+and $w\le5^{400\log L}$ on the vectors' supports.
+
+Each increasing edge tested this way contributes exactly $L$ times
+the summand in $T_j C_j^\circ$. On averaging the blocks and dividing
+by $LM$, an interior edge has multiplicity factor $1-hD/M$. The
+boundary sites give $o(1)$ for fixed $L$, and $hD/M\le h e^{1-3L}$
+times a polynomial row bound is $O(e^{-L})$. Consequently
+\[
+ |C_j^\circ|\ll SK(C'\sqrt W)^J/L+e^{-L}+o_{N\to\infty}(1).
+\]
+Sum over $O(L/\eta)$ bins and apply \eqref{deletion}.
+The graph contribution after division by $S_0$ is bounded by
+\[O((K/\eta)(C'/\sqrt W)^J)+o_{L\to\infty}(1)\qquad\text{in the limit in }N.\]
+Choose $W$ so large that $e^5 C'/\sqrt W<1$.
+In \eqref{raw} take $Z$ sufficiently large for the error from $E_Z$
+to be smaller than $c/4$, and then take $L$ arbitrarily large with
+these parameters fixed. This contradicts \eqref{biased}.
+
+Thus there is no nilsequence correlation. The inverse theorem
+\cite[Theorem 1.3 and Section 5]{GTZ} gives the Gowers conclusion,
+finishing Theorem~\ref{main}. The argument gives no uniformity in
+growing $h$ and no quantitative rate.
+
+\newpage\section{Parallelograms with a sparse set of side lengths}\label{sec:four}
+\begin{corollary}
+Let $h\ge1$ be fixed, and let $P\in\mathbb Z[t]$ have degree $d\ge1$.
+For $Y=\lfloor N^{1/d}\rfloor$ one has
+\[
+ \frac1Y\sum_{j\le Y}\frac1N\left|
+ \sum_{\substack{1\le n\le N\\1\le n+P(j)\le N}}
+ \lambda(n)\lambda(n+h)\lambda(n+P(j))\lambda(n+h+P(j))
+ \right|=o(1).
+\]
+In particular this allows the second side to range over squares.
+\end{corollary}
+\begin{proof}
+Extend $z_h$ by zero outside $[N]$. Write
+\[C(k)=N^{-1}\sum_n z_h(n)\overline{z_h(n+k)},\qquad
+f(\alpha)=N^{-1}|\sum_n z_h(n)e(\alpha n)|^2.\]
+The function $f$ is a probability density on $\T$, with
+$\|f\|_\infty=o(N)$ by Corollary~\ref{chow}.
+Then $|C(k)|^2$ is the $k$th Fourier coefficient of
+$g=f*f(-\cdot)$, another probability density with $\|g\|_\infty=o(N)$.
+For any fixed $\eps>0$, the set on which
+$|\E_{j\in[Y]} e(\alpha P(j))|>\eps$ lies in
+$O_{P,\eps}(1)$ arcs of length $O_{P,\eps}(Y^{-d})$ by the
+Weyl inverse theorem \cite[Proposition 4.3]{GT}, applied to the
+leading coefficient. Integrating against $g$ shows
+$\E_{j\in[Y]}|C(P(j))|^2\le\eps+o_{P,\eps}(1)$.
+Let $\eps\to0$ and apply Cauchy--Schwarz.
+\end{proof}
+
+The same proof works for any $z$ from Theorem~\ref{main}, using its
+conjugate in the second copy and $\int f\le1$.
+The range $Y^d\asymp N$ is important. Replacing it by an arbitrarily
+slowly growing range would require concentration control on wider
+arcs. This result leaves local Fourier uniformity in Conjecture 4 open.
+
+There is also a direct use of the higher norms. For any fixed $h\ge1$,
+$r\ge2$ and arbitrary functions $|a_i|\le1$, they give
+\[
+ \frac1N\sum_{k=1}^N\left|\frac1N\sum_{n=1}^N z_h(n)
+              \prod_{i=1}^{r-1}a_i(n+ik)\right|=o(1).
+\]
+Taking all $a_i=z_h$ gives $2r$ Liouville values on two parallel
+arithmetic progressions with a fixed gap $h$. To prove the bound,
+remove the absolute value with a phase depending only on $k$. Embed in
+$\mathbb Z/p$ for a prime $2^{r+2}rN<p<2^{r+3}rN$.
+Extend $z_h$ and the phase by zero off $[N]$, and the $a_i$ by zero
+off $[rN]$. There is no wraparound for the original sum.
+The normalized group average is bounded by $\|z_h\|_{U^r(\mathbb Z/p)}$.
+Indeed eliminate the phase and then the $r-1$ other factors by
+Cauchy--Schwarz along the directions $(1,0)$ and $(-i,1)$ in the
+$(n,k)$ plane. At each step average the remaining product over translations
+along that direction, square and drop the invariant factor of modulus
+at most one. Translating back one copy doubles the remaining factors
+with conjugation and an independent shift. The resulting cube shifts
+of $n$ are independent uniform elements since the first coordinates of
+the directions are nonzero. The group norm tends to zero by the interval
+norm conclusion and its zero-extension definition. Changing normalization
+costs only $(p/N)^2=O_r(1)$.
+
+\section{Local Fourier peaks with moving restrictions}
+The nilsequence conclusion allows the admissible frequencies in the
+question to depend on the starting point through a polynomial orbit.
+Let $Y=G/\Gamma$ be any fixed filtered nilmanifold and let
+$\mathcal E\subseteq Y\times\T$ be closed. Set
+$\mathcal E_y=\{\alpha:(y,\alpha)\in\mathcal E\}$ and let $m$ be Haar
+probability on $\T$. Write $d$ for distance on the circle and take a
+supremum over an empty fiber to be zero.
+
+\begin{corollary}
+For $H\to\infty$, $H\le X$, $\delta_X\downarrow0$, uniformly in
+polynomial sequences $g$ adapted to the filtration,
+\[
+ \limsup_{X\to\infty}\frac1{HX}\int_X^{2X}
+ \sup_{d(\alpha,\mathcal E_{g(\lfloor x\rfloor)\Gamma})\le\delta_X}
+ \left|\sum_{x<n\le x+H}\lambda(n)e(\alpha n)\right|\,dx
+ \ \le\ \sqrt{\sup_{y\in Y}m(\mathcal E_y)} .
+\]
+In particular there is cancellation whenever every fiber is null.
+This includes any translates $P_X(\lfloor x\rfloor)+E$ of a fixed
+compact null set $E$ by arbitrary polynomials of bounded degree, and
+finite unions of such families. No bound on their derivatives is needed.
+\end{corollary}
+
+\begin{proof}
+Put $b=\lfloor x\rfloor$, $D=\lfloor H\rfloor$,
+$S_b(t)=\sum_{r=1}^D\lambda(b+r)e(rt)$ and $y_b=g(b)\Gamma$.
+Use uniform $b$ among integers in $[X,2X)$, changing the normalized
+average by $O(1/H+1/X)$. Consider the probability measure
+\[
+ \mu_X=\E_b\left[\delta_{y_b}\otimes D^{-1}|S_b(t)|^2\,dt\right].
+\]
+Every weak subsequential limit has the form $\nu\otimes m$ for
+some probability $\nu$ on $Y$. Indeed, test against $F(y)e(ht)$ with
+$F$ fixed Lipschitz and $h>0$ fixed. The integral is
+\[
+ \frac1D\sum_{r=1}^{D-h}\E_b F(g(b)\Gamma)z_h(b+r)=o(1).
+\]
+After $n=b+r$ the test uses the polynomial sequence $g(n-r)$,
+still adapted to the same filtration. Uniformity in $r$ follows
+from Corollary~\ref{chow} applied to the two prefixes, each of
+length between $X-O(1)$ and $3X$. Negative indices follow by conjugation.
+Approximation by finite sums of these product tests and the zero mode
+proves the assertion.
+
+Use the reproducing formula with $\sum_{j=1}^{D}e(jt)$, of squared
+norm $D$ and pointwise size $\ll1/\|t\|_{\T}$ off zero. By
+Cauchy--Schwarz inside and outside the arc of radius $\eta$ about
+$\alpha$,
+\[
+ |S_b(\alpha)|/D\le
+ \left(D^{-1}\int_{\|t-\alpha\|_{\T}\le\eta}|S_b(t)|^2\,dt\right)^{1/2}
+ +O((D\eta)^{-1/2}).
+\]
+For $\delta_X\le\eta$ the whole arc lies in the section at $y_b$
+of the closed $2\eta$ neighborhood of $\mathcal E$ in the product
+metric. Take the supremum, average, and apply Jensen's inequality.
+Along a convergent subsequence the limsup is at most the square root
+of the limiting measure of this closed neighborhood. Let $\eta$ decrease
+to zero and use $(\nu\otimes m)(\mathcal E)=\int m(\mathcal E_y)\,d\nu(y)$.
+\end{proof}
+This bound is silent for unrestricted frequencies. A maximizing
+frequency chosen directly from the signs in the interval need not
+obey any of the indicated restrictions.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{O} OpenAI, \emph{Ordinary two-point correlations of multiplicative
+functions}, 24 September 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{result 007}.
+\bibitem{GTZ} B. Green, T. Tao and T. Ziegler, \emph{An inverse theorem
+for the Gowers $U^{s+1}[N]$-norm},
+\href{https://arxiv.org/abs/1009.3998v5}{arXiv:1009.3998v5}.
+\bibitem{GT} B. Green and T. Tao, \emph{The quantitative behaviour of
+polynomial orbits on nilmanifolds},
+\href{https://arxiv.org/abs/0709.3562}{arXiv:0709.3562}.
+\end{thebibliography}
+\end{document}

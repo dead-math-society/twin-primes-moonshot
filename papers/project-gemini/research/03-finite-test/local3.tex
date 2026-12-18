@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164F63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks
+\title{\color{ink}\bfseries A sparse four-point test for local Fourier uniformity}
+\author{Research draft on Conjecture 4}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+A signed average over just $\lceil (\log H)^2\rceil^2$ ordinary four-point
+correlations detects local Fourier uniformity at length $H$. The lags can
+all be large and well separated, each divisible by its own prescribed
+prime near $\sqrt H$. In fact one needs only a little more
+than $\log H$ lags per axis, and this threshold is sharp among tests of
+this form for arbitrary signs. The argument uses elementary harmonic
+analysis for the forward construction and a Gaussian process for the
+optimality example. The arithmetic estimate for Liouville remains open.
+
+\section{The criterion}
+Let $a\colon\mathbb Z\to[-1,1]$ and let $I$ be an interval of $N$
+consecutive integers. Write $e(t)=\exp(2\pi it)$. For integers $H\ge 3$ put
+\[
+ A_H(n)=\sup_{t\in\T}\left|\frac1H\sum_{j=1}^H a(n+j)e(jt)\right|,
+ \qquad F_H=\E_{n\in I}A_H(n).
+\]
+For nonempty finite sets $U,V$ of positive integers put
+\[
+ C(U,V)=\E_{h\in U,\ k\in V}\E_{n\in I}
+ a(n)a(n+h)a(n+k)a(n+h+k).
+\]
+All finite averages are uniform and the two lags are chosen independently. The prime number theorem
+provides enough primes in the interval used below.
+\begin{theorem}\label{main}
+For all sufficiently large $H$ and $\log H\le m\le 2(\log H)^2$ an
+integer, there are disjoint $U,V\subset[1,2H]$ each of cardinality $m$
+such that distinct elements of $U\cup V\cup\{0\}$ differ by at least
+$H/(\log H)^6$. Moreover one may prescribe any $2m$ distinct primes
+$p_i\in[2\sqrt H,4\sqrt H]$ in advance and require the $i$th lag in
+the two lists together to be divisible by $p_i$. One may also prescribe
+its Liouville sign separately at every index. Simultaneously for
+all $a$ and $I$,
+\begin{equation}\label{both}
+ c F_H^4-O(\Delta)\le C(U,V)\le C F_H+O(\Delta),
+ \qquad \Delta=\sqrt{(\log H)/m}+H/N,
+\end{equation}
+with positive absolute constants. The sets can be sampled before seeing
+$a$ with probability of success tending to one.
+\end{theorem}
+
+\begin{corollary}\label{criterion}
+Fix any such family with $m/\log H\to\infty$, for example
+$m=\lceil(\log H)^2\rceil$. For $a=\lambda$ and $I=(X,2X]\cap\mathbb Z$,
+Conjecture 4 is equivalent to
+\[
+ \lim_{H\to\infty}\limsup_{X\to\infty} C(U_H,V_H)=0 .
+\]
+It even suffices to have a zero lower limit in $H$ in this display.
+\end{corollary}
+\begin{proof}
+Changing the integral in Conjecture 4 to the discrete average and
+rounding the length down costs $O(1/X+1/H)$. If the displayed
+double limit has positive upper limit, \eqref{both} gives a diagonal
+sequence $X\gg H^2$ violating Conjecture 4. Conversely a zero lower
+limit supplies arbitrarily large fixed lengths $r$ with
+$\limsup_{X\to\infty}F_r$ arbitrarily small. For $H\to\infty$,
+$H=o(X)$, split each interval into blocks of length $r$ with a remainder.
+Averaging the triangle inequality and shifting the starting interval gives
+$F_H\le F_r+O(H/X+r/H)$. For $H\gg X$, Davenport's uniform exponential
+sum estimate for M\"obius gives the result for Liouville by
+$\lambda(n)=\sum_{d^2\mid n}\mu(n/d^2)$, first restricting to finitely
+many $d$ and then bounding the normalized tail by $O(\sum_{d>D}d^{-2})$.
+Indeed the two endpoints are $O(H)$, so the uniform bound on partial
+sums there is $o(H)$. These cases exhaust subsequences.
+\end{proof}
+
+\section{Dense test and compression}
+For $H\le j\le 2H$ let
+\[
+ w_j(h)=(j-|h|)_+/j^2,\qquad
+ w=\frac1{H+1}\sum_{j=H}^{2H}w_j,\qquad
+ W(t)=\sum_h w(h)e(ht).
+\]
+The weights have sum one, $w(h)\ll H^{-1}$ everywhere and
+$w(h)\gg H^{-1}$ for $|h|\le H$. Write $D_j(t)=\sum_{i=1}^j e(it)$.
+Then
+\begin{equation}\label{envelope}
+ W(t)=\E_{H\le j\le2H}\frac{|D_j(t)|^2}{j^2}
+ \gg \min\{1,(H\|t\|_{\T})^{-2}\}.
+\end{equation}
+For $H\|t\|_{\T}\le1/4$ use the sine quotient directly. For
+$H\|t\|_{\T}\ge 2$, averaging $\sin^2(\pi jt)$ gives a positive lower
+bound by the geometric sum. On $1/4\le s=H\|t\|_{\T}\le2$ the same
+average converges uniformly to $\int_1^2\sin^2(\pi us)\dd u$,
+positive on this compact interval. In particular
+$|D_b(t)|^2/H^2\ll W(t)$ whenever $1\le b\le H$.
+
+First work cyclically on $I$, extending its values periodically
+with period $N$. This changes $F_H$ and all relevant averaged products
+by $O(H/N)$ because their offsets are $O(H)$. Define
+\[
+ b_h(n)=a(n)a(n+h),\qquad
+ C_w=\sum_{h,k} w(h)w(k)\E_n b_h(n)b_h(n+k).
+\]
+On the cyclic group all norms and Fourier coefficients use normalized
+counting measure on the original variable. Thus
+\begin{align}
+ C_w&=\sum_h w(h)\sum_{\xi\bmod N}
+ |\widehat b_h(\xi)|^2 W(\xi/N) \label{spec}\\
+ &=\sum_h w(h)\E_{H\le j\le 2H}\E_n
+ \left|\frac1j\sum_{i=1}^j a(n+i)a(n+i+h)\right|^2 .\label{corr}
+\end{align}
+In particular $C_w\ge0$.
+
+For the lower bound, expand the square of a linear exponential sum and
+group terms by their difference $h$. Cauchy--Schwarz gives
+\[
+ A_H(n)^4\le \frac2H\sum_{|h|<H}
+ \left|\frac1H\sum_{\substack{1\le i\le H\\1\le i+h\le H}}
+ b_h(n+i)\right|^2.
+\]
+The inner interval has length $H-|h|$. By Parseval and
+\eqref{envelope}, its squared average over $n$ including normalization
+is $\ll\sum_\xi |\widehat b_h(\xi)|^2 W(\xi/N)$.
+Thus $F_H^4\le\E_n A_H(n)^4\ll C_w$ by \eqref{spec}.
+
+For the reverse bound fix $n,j$ in \eqref{corr}. Regard the arrays
+$a(n+i)$ restricted to $1\le i\le j$ and to
+$1-2H\le i\le j+2H$ as two sequences on the integers, padded with
+zeros. The sum inside \eqref{corr} before division by $j$ is their
+cross-correlation at $h$ for $|h|\le2H$. Parseval on the circle gives
+\[
+ \sum_h w(h)\left|\frac1j\sum_{i=1}^j a(n+i)a(n+i+h)\right|^2
+ \ll \frac{1}{Hj^2}(jA_j(n))^2(j+4H)\ll A_j(n)^2.
+\]
+For every $1\le b\le H$,
+\begin{equation}\label{partial}
+ \sup_t\left|\frac1H\sum_{i=1}^b a(n+i)e(it)\right|^2\ll A_H(n).
+\end{equation}
+Indeed the shorter sum is the convolution of the full sum with $D_b$.
+Within distance $K/H$ of zero the kernel has $L^1$ norm
+$O(\sqrt K)$ by Cauchy--Schwarz, and outside it has $L^2$ norm
+$O(\sqrt{H/K})$ by the geometric sum. After dividing by $H$ this gives
+$O(A_H(n)\sqrt K+1/\sqrt K)$. Take $K=1/A_H(n)$, the zero case being
+immediate. Splitting $j$ at $H$ and using \eqref{partial} on the
+remainder gives $A_j(n)^2\ll A_H(n)^2+A_H(n+H)$. Hence $C_w\ll F_H$.
+
+\paragraph{Prescribing the large prime factors.}
+Fix the $2m$ primes and independently draw $T_i$ from the integer
+distribution $w$ for each index $i$. Use the lag $h_i=p_i\lfloor |T_i|/p_i\rfloor$,
+taking the first $m$ as $U$ and the rest as $V$. It differs from
+$|T_i|$ by $O(\sqrt H)$. Since $w\ll 1/H$, a union bound shows that
+a forbidden spacing, including a zero, has probability
+$O(m^2((\log H)^{-6}+H^{-1/2}))=o(1)$. Each surviving cofactor
+is at most $\sqrt H$ and has no prime factors in the prescribed range.
+
+We check that each list still models $W$ in uniform norm. Put
+$P=\sqrt H$, $K=\sqrt m$ and take $|t|\le1/2$.
+If $|t|\le K/H$, rounding changes the expected cosine at each index
+by $O(K/P)$. Otherwise $W(t)\ll K^{-2}$ by the geometric sum.
+For each $i$ the integer $\lfloor |T_i|/p_i\rfloor$ has a probability
+mass function of total variation $O(1/P)$, including the endpoint
+jumps. Indeed each mass is $O(1/P)$ and the masses are decreasing
+after the first by monotonicity of $w$ on the positive integers.
+Partial summation against the geometric progression gives
+\[
+ |\E e(h_i t)|\ll \min(1,1/(P\|p_i t\|_{\T})).
+\]
+At most $O(K)$ of the chosen primes can have
+$\|p_i t\|_{\T}\le K/P$. To see this take one such $p_0$ and its nearest
+integer $u_0$ to $p_0 t$. Since $|t|>K/H$ and $p_0\ge 2P$,
+we have $0<|u_0|<p_0$. For any other such $p$ and nearest integer $u$
+one has $|p u_0-p_0 u|\le8K$. Each possible integer value specifies
+one residue for $p$ modulo $p_0$, hence $O(1)$ choices in $[2P,4P]$.
+This proves the count. Thus the bias of either list average against
+$W(t)$ is $O(K/P+K/m+1/K)=O(m^{-1/2})$ uniformly.
+
+\paragraph{Optional parity restrictions.}
+To require $\lambda(h_i)=\epsilon_i$ independently for any fixed list
+of signs, condition each draw on a positive cofactor $b_i=h_i/p_i$
+with $\lambda(b_i)=-\epsilon_i$. By Davenport's estimate and the square
+divisor identity used above,
+\[
+ \sup_{t,\,Y\le P}
+ \left|\sum_{1\le b\le Y}\lambda(b)e(bt)\right|
+ \ll_A P(\log P)^{-A}
+\]
+for every fixed $A$. Indeed restrict $d$ in that identity to
+$d\le (\log P)^{A+1}$ and apply Davenport at lengths at least
+$\sqrt P$, using the trivial estimate below that length.
+The variation bound on the cofactor weights and partial summation
+therefore give $\E[\lambda(b_i)e(h_i t)\mathbf1_{b_i>0}]
+\ll_A(\log P)^{-A}$, interpreting the summand as zero at zero.
+The zero mass is $O(1/P)$, so conditioning has probability
+$1/2+O_A((\log P)^{-A})$ and changes the Fourier expectations by
+$O_A((\log P)^{-A})$. Taking $A=3$ suffices. The draws remain
+independent and the spacing bound changes by at most a constant factor.
+
+\paragraph{Compression.}
+Hoeffding's inequality and a union bound on
+a mesh of step $H^{-2}$ give, with probability $1-o(1)$,
+\[
+ \sup_{t\in\T}\left|\E_{h\in U}\cos(2\pi ht)-W(t)\right|
+ \ll\sqrt{(\log H)/m}
+\]
+and likewise for $V$. Both sides of the approximation have Lipschitz
+constant $O(H)$ before subtraction, justifying interpolation between mesh
+points. One may also choose the lists deterministically by enumeration.
+For instance stop at the first admissible pair of lists whose errors on the
+mesh are at most $20\sqrt{(\log H)/m}$. The preceding proof with
+Hoeffding's inequality guarantees success for all sufficiently large
+$H$. Testing to additive precision $H^{-1}$ and accepting within this
+tolerance gives the same asymptotic bound.
+
+On the cyclic group the averaged four-point product is invariant
+under changing the sign of either lag separately, by translating $n$.
+Replace the $k$ weights in \eqref{spec} by the symmetrized second list.
+The error is bounded by the uniform approximation error, since
+$\sum_\xi|\widehat b_h(\xi)|^2\le1$. Exchange the roles of $h,k$
+and repeat with the first list. Returning to the original interval proves
+Theorem~\ref{main}.
+\hfill$\square$
+
+\section{Why logarithmically many lags are insufficient}
+\begin{theorem}\label{optimal}
+Fix $B>0$. For each large $H$, let $\rho_H$ be any probability measure on
+ordered pairs of distinct positive lags $h,k\le 2H$, whose first
+projection has at most $B\log H$ elements. On any interval $I$ there
+are signs $a$, allowed to depend on $I,H,\rho_H$, with
+\[
+ F_H=o_B(1),\qquad
+ \E_{(h,k)\sim\rho_H}\E_{n\in I}
+ a(n)a(n+h)a(n+k)a(n+h+k)\ge c_B>0 .
+\]
+The same is true with the projections interchanged.
+\end{theorem}
+This proves sharpness per axis for universal Cartesian tests. It makes
+no assertion that Liouville itself requires so many lags.
+\begin{proof}
+Let $S$ be the first projection and choose $0<\eta<1/2$ with
+$B\eta<1/4$. On $\mathbb Z/H\mathbb Z$ form the probability measure
+\[
+ \mu(t)=\frac1{HZ}\prod_{s\in S}
+ (1+\eta\cos(2\pi st/H)),
+\]
+where $Z$ is the mean of the product. Its Fourier expansion has only
+nonnegative coefficients, so $Z\ge1$ and
+$\max_t\mu(t)\le H^{-3/4}$. Write
+$r(d)=\sum_t\mu(t)e(dt/H)$. We have $r(d)\ge0$ for every $d$, and
+$r(s)\ge\eta/(2(1+\eta))=:b$ for $s\in S$. Indeed remove the
+factor indexed by $s$. Its restoration adds at least $\eta/2$ times
+the previous constant coefficient to the coefficient at $s$ and
+increases the constant coefficient by at most a factor $1+\eta$.
+
+Let $G(n)$ be a real, centered, periodic Gaussian process of period $H$
+with covariance $r(n-m)$. Such a process exists since the covariance
+matrix has eigenvalues $H\mu(t)\ge0$. Each marginal is standard normal.
+The fourth moment identity gives
+\[
+ \E G(n)G(n+h)G(n+k)G(n+h+k)
+ =r(h)^2+r(k)^2+r(h+k)r(h-k)\ge b^2 .
+\]
+Choose a constant $D=D_B$ large and put
+$Y(n)=\max(-D,\min(G(n),D))/D$. Clipping before division changes the
+fourth product expectation by at most $b^2/2$, uniformly, by
+Cauchy--Schwarz, the Gaussian eighth moment and the union bound on the
+four tails. Given $G$, choose signs at distinct integers independently
+with means $Y(n)$, including independent choices on different lifts
+of the same residue. All four sites are distinct, so the expected
+test is at least $b^2/(2D^4)$.
+
+For completeness, each real or imaginary part of
+$H^{-1}\sum_{j=1}^H Y(n+j)e(jt)$ is centered, and as a function of a
+standard Gaussian vector it is $D^{-1}\sqrt{\max\mu}$-Lipschitz.
+Indeed a square root of the covariance has operator norm
+$\sqrt{H\max\mu}$, coordinatewise clipping followed by division is
+$1/D$-Lipschitz and the row defining the Fourier sum has norm at most
+$1/\sqrt H$. The Gaussian concentration inequality for a Lipschitz
+function with constant $L$ gives a two-sided tail at most
+$2\exp(-u^2/(2L^2))$ at deviation $u$. The corresponding sum for
+$a-Y$ has conditional tails $O(\exp(-cHu^2))$ by Hoeffding's inequality.
+Take $u=H^{-1/4}$ and use a mesh of step $H^{-2}$ and a derivative
+bound $O(H)$. Thus $\E A_H(n)\ll_B H^{-1/4}$ uniformly, and the same
+holds for $\E F_H$. The event $F_H>H^{-1/8}$ has probability $o_B(1)$.
+Since the test is bounded by one, some realization outside that event
+has test at least $b^2/(4D^4)$.
+\end{proof}
+
+\paragraph{Scope and standard inputs.}
+The compression theorem holds for every bounded real sequence, with
+no correlation or multiplicativity hypotheses. For the optional parity restrictions and long intervals
+in Corollary~\ref{criterion} we use H.~Davenport, \emph{On some infinite
+series involving arithmetical functions. II}, Quart. J. Math. Oxford
+\textbf{8} (1937), 313--320. The probability estimates in the optimality
+argument use standard Gaussian concentration and Hoeffding's inequality,
+as in S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration
+Inequalities}, Oxford University Press, 2013. The threshold refers to
+universality over signs and the indicated lag projections, without any
+claim of priority.
+\end{document}

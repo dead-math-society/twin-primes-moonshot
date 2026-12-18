@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A third mark and a smaller progression hypothesis\\[3pt]
+\large Reducing the main correction to the five-factor simplex}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.35em}
+We improve the sufficient exponent $0.874$ of \cite{V} to $0.8724$ with the same absolute-error hypothesis on moduli, and to $0.8703$ with different restrictions. These results reduce a direct estimate of the composite sum to a signed error in arithmetic progressions. We have no proof of the required cancellation.
+
+\section{Bounds with the errors retained}
+Put $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$ and $N=2C_2P/L$, with $C_2$ the twin prime constant. For prime $p\in I$ put $n=p+2$. All sums over $p$ use this range. The sum in question is
+\[
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+               \Omega(n)\in\{2,4,\ldots,100\}}} W(n),\qquad
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+ .
+\]
+Let $\Delta_d=\#\{p\in I\cap\PP:d\mid p+2\}-P/\ph(d)$ for odd squarefree $d$. For either of the two sets $\mathcal H_\theta$ of Section 3 write
+\[
+ J_\theta=-\frac1N\sum_{d\in\mathcal H_\theta}\mu(d)\Delta_d .
+\]
+\begin{theorem}
+Using the volume 9 tail estimate and the switched sieves of volume 12, the following are strict upper bounds on $\limsup_{x\to\infty}(S_{100}-J_\theta)$.
+\begin{center}
+\begin{tabular}{ccc}\toprule
+$\theta$ & All triples & Restricted triples\\\midrule
+$.8703$ & $2.499973$ & \textemdash\\
+$.8724$ & $2.488498$ & $2.499821$\\
+$.874$ & $2.479937$ & $2.491347$\\
+$7/8$ & $2.474665$ & $2.486129$\\
+$.880$ & $2.449190$ & $2.460920$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+At $7/8$, a limit superior of the signed error at most $.0253$ in the first version or $.0138$ in the second would suffice for a direct upper bound below $2.5$. With a limit inferior assumption the same conclusion holds along an unbounded sequence. Even this would leave twin primes open.
+
+\newpage
+\section{A five-factor correction}
+Set $b=.14$, $u=.53$, $t=1-u=.47$ and $R(n)=\ind_{P^-(n)\ge x^b}$. By the direct decomposition of \cite[Section 2]{V},
+\[
+ S_{100}=\frac1N\sum_{p\in I\cap\PP}\left(\frac{LW(n)}{\log n}-R(n)\right)
+      +\frac1N\sum_{p,\ n\ {\rm composite}}R(n)-\mathcal T+o(1),\quad
+ \limsup|\mathcal T|<.00190886 .
+\]
+The first summand vanishes on prime successors. The normalized ramp has completed mean $2+o(1)$ in units of $N$. This uses the absolute expansion of \cite{A}, and the tail involves only composites. In the restoration of $R$ discard $n>x$ and repeated prime factors, at cost $O(1+x^{1-b})=o(N)$ before normalization.
+
+For a surviving composite use exponents $v_i=\log q_i/\log n$ for its $r$ prime factors. Thus $2\le r\le7$ and $\sum v_i=1$. Let $k,D,Q$ count, respectively, singles of exponent below $1/2$, unordered pairs with sum below $1/2$, and unordered triples with sum at most $u$. Then
+\[
+ 1\le k-D+Q+X,\qquad X=(1-k+D-Q)_+ .
+\]
+In the term $k-D+Q$ we can increase $k$ by counting primes through $\sqrt x$, decrease $D$ by counting products through $\sqrt x/2$ and increase $Q$ by counting products through $x^u$. Restore the discarded integers here at negligible cost, using distinct marked primes. All three counts are zero on prime successors.
+
+\paragraph{Why only five factors remain.}
+There is no equality at $1/2$ by squarefreeness. For $r=2$ we have $k=1,D=0$, and for $r=3$ we have $(k,D)=(3,0)$ or $(2,1)$. At $r=4$ complementary splitting gives $D=3$. If $k=3$, the three smaller factors make a counted triple. Thus $X=0$ throughout these cases.
+
+For $r\ge5$ all primes have exponent below $1/2$ since $4b>1/2$. For $r\ge6$ each six-element subset contains at least ten counted triples by complementary splitting. Double counting gives $Q\ge\binom r3/2$, and
+\[
+ 1-r+\binom r2-\frac12\binom r3=\frac{(r-1)(r-2)(6-r)}{12}\le0 .
+\]
+This leaves exactly the five-factor expression $X=(D-4-Q)_+$ to bound.
+
+\newpage
+\section{The two modulus sets}
+For odd squarefree $x^{.49}<d\le x^\theta$ put $d=ah$, taking in $a$ all prime divisors at least $x^b$. Write $j=\Omega(a)$ and $h=q_1\cdots q_s$ in decreasing prime order. Use all $d$ satisfying
+\[
+ j\le3,\qquad
+ a\le
+ \begin{cases}
+ 1&j=0,\\
+ \sqrt x&j=1,\\
+ \sqrt x/2&j=2,\\
+ x^u&j=3,
+ \end{cases}
+ \qquad
+ a q_1\cdots q_{i-1}q_i^3\le x^\theta
+ \quad(1\le i\le s,\ i+j\ \text{even}).
+\]
+For the restricted version omit $j=3$ when every factor of $a$ is at least $x^{b_0}$, where $b_0=4/27$. In this version we replace $Q$ by the count of retained triples and pay for omitted triples in Section 5.
+
+The restricted set is contained in the set of \cite[Section 3]{V} at the same exponent. Indeed the old marked product of primes at least $x^{b_0}$ has at most two factors. If $j=3$, that product is at most $x^{u-b}$. Otherwise its size condition follows immediately. The extra cubic tests after moving the smaller marks into $h$ hold since $u+2b_0<.8703$. The remaining tests use the same positions in the full list. In particular the volume 12 absolute error $\mathcal E_{.8724}$ bounds the restricted $J_{.8724}$. Inclusion alone does not compare the signed sums.
+
+\paragraph{Linear sieves.}
+Use ordinary Rosser weights on the cofactor $n/a$ at level $x^\theta/a$ and sifting limit $x^b$. Use lower weights in $-R$ and $-RD$, upper in $Rk$ and $RQ$, with the adjusted mark cutoffs of Section 2. As in \cite[Section 3]{V}, these give exactly the stated cubic tests. The first square bound for the lower weights holds automatically since $\theta-u>2b$. The unit term of $-R$ cancels pointwise against that of the normalized ramp. Every modulus has unique marks, hence coefficient $(-1)^{1+j}\mu(h)=-\mu(d)$. Bombieri--Vinogradov below $x^{.49}$ leaves the single signed error $J_\theta+o(1)$.
+
+Write $F,f$ for the upper and lower linear sieve functions divided by $e^\gamma$, with $\gamma$ Euler's constant. Define $H_1(y)=\ind_{y\ge1}$ and $H_r(y)=0$ for $y<r$. For $r\ge2$ and $y\ge r$ use
+\[
+ H_r(y)=\int_r^y H_{r-1}(z-1)\frac{\dd z}{z-1}.
+\]
+This is the mass of the unit simplex with all coordinates at least $1/y$ under $\dd\nu_r=\dd v_1\cdots\dd v_{r-1}/(r!\prod v_i)$, by fixing the least coordinate as in \cite[Section 4]{V}.
+
+\newpage
+\section{Evaluating the signed and positive parts}
+In the all-triples case the upper cost of the four sieve main terms together, in units of $N$, is
+\[
+ A_\theta=-\frac1b f(\theta/b)
+ +\sum_{j=1}^3\frac{(-1)^{j+1}}b
+   \int_{jb}^{u_j} H_j(w/b)
+   \,F_j\left(\frac{\theta-w}b\right)\frac{\dd w}w ,
+\]
+where $u_1=u_2=1/2$, $u_3=u$, $F_1=F_3=F$ and $F_2=f$. Indeed the mark density $H_j(w/b)\dd w/w$ at total exponent $w$ follows from reciprocal prime summation and scaling the $j$ marked exponents to sum one. The factor $1/2$ in the actual pair cutoff does not affect the integral. The unmarked density is as in \cite{V}. All sieve arguments stay in a compact subinterval of $(2,\infty)$.
+
+Put $C=\int X\dd\nu_5$ on the simplex with minimum $b$. For the signed integral of $D-4-Q$, the complementary pairs to the triples have sum at least $t$. Thus its value is
+\[
+ C_0=\left(\int_{2b}^t-\int_{1/2}^{1-3b}\right)
+ H_2(w/b)H_3((1-w)/b)\frac{\dd w}{w(1-w)}-4H_5(1/b).
+\]
+Boundary equalities have zero simplex measure throughout.
+
+\paragraph{Exact loss from taking a positive part.}
+Join two of the five coordinates when their sum exceeds $t$. Write $e$ for the number of edges and $a$ for the number whose sum exceeds $1/2$. Then $D-4-Q=6-a-e$. Disjoint edges are impossible since $2t+b>1$. If $e\le3$ no correction is needed. Otherwise the edges form a star with one centre and four neighbours. Indeed any edge avoiding the common vertex of two incident edges must close a triangle, and no fourth edge meets all three sides of a triangle.
+
+For centre $x_0$ set $h=\max(b,1/2-x_0)$ and $g=\max(b,t-x_0)$. The correction is $(a-2)_+$. It is two when all neighbours exceed $h$, and one when just three do and the fourth lies between $g$ and $h$. The centre then exceeds $1/4$. Consequently
+\[
+ C=C_0+\int_{1/4}^{1-4b}\left(
+ \frac{2H_4((1-x_0)/h)}{1-x_0}
+ +\int_g^h \frac{H_3((1-x_0-y)/h)}{y(1-x_0-y)}\dd y
+ \right)\frac{\dd x_0}{x_0}.
+\]
+The choices of centre and exceptional neighbour cancel the corresponding factors in $5!$.
+
+\newpage
+\section{Two changes to the cost}
+\paragraph{Grouping the five factors.}
+The switched upper sieve for products minus two bounds the normalized contribution of $X$ by $(10/3)C+o(1)$ as in \cite[Section 4]{V}. Use disjoint ordered prime boxes, refining to the given weight and discarding vanishing strips around boundaries by the same upper estimate. We improve this by choosing the product of two primes as the distinguished variable. At their combined exponent $v$ we can use level
+\[
+ d=\min(1-v,(2+3v)/5)
+\]
+whenever $d>.6$. Indeed the modulus slots satisfy the square constraints of \cite[Sections 2--3]{G}. The two capacities $v,d-v$ suffice by greedy assignment. With zero third load the two other conditions are $2v+(d-v)\le1$ and $2v+5(d-v)\le2$, exactly the two inequalities above. The distinguished product satisfies the required Siegel--Walfisz property by \cite[Section 5]{G}. Apply \cite[Proposition 4.4]{P} at residue $2$ with the same fixed losses and limiting procedure as in \cite{G}. Sifting up to exponent $d/2$ in the limit gives multiplier $2/d$. With $d\le5/8$ the saving over $(10/3)C$ exceeds $.00385965$ by Section 6. This improves the cost for the positive part before using its signed integral representation.
+
+\paragraph{Dropping the triples with three old marks.}
+Omitting triples whose three exponents are at least $b_0$ reduces $A_\theta$ by at least
+\[
+ B_\theta=\int_{3b_0}^{u} H_3(w/b_0)\frac{2\dd w}{w(\theta-w)},
+\]
+since $sF(s)\ge2$. To bound the increased positive correction count all omitted triples in products of five or more factors. For four factors we need only count those with sum below $1/2$. Indeed $k-D\ge1$ unless the largest factor has exponent above $1/2$, when the only necessary triple consists of the three smallest factors. On the normalized simplex the condition $v_i<b_0$ guarantees the actual prime is below $x^{b_0}$ for $n\le x$.
+
+The omitted triples leave fewer than four other factors since $3b_0+4b>1$. By the same switched upper sieve with the smallest prime, the additional cost is at most $(10/3)E+o(1)$, where
+\[
+ E=\int_{3b_0}^u H_3(w/b_0)
+ \left(\ind_{w<1/2}+\sum_{r=2}^3 H_r((1-w)/b)\right)
+ \frac{\dd w}{w(1-w)} .
+\]
+Thus the all-triples upper cost is $2.00190886+A_\theta+(10/3)C-.00385965$. In the restricted case add $(10/3)E-B_\theta$.
+
+\newpage
+\section{Verification by integers}
+In \texttt{thlev\_check.py} use mesh $1/m$, $m=210000$, for sieve arguments and $H_r$. Apply the endpoint recurrences of \cite[Section 5]{V} with all lower increments rounded down and upper increments rounded up at scale $10^{15}$. In each integral use separate endpoint bounds for each factor, using monotonicity of $sf(s),sF(s),H_r$ and reversing the bounds on subtracted terms. Use mesh $1/1500000=b/m$ in $w$, rounding the argument of $H_3(w/b_0)$ outwards. For the star terms use mesh $1/10000$ on both axes. Include the whole cell when it meets the domain, bounding $h$ in the arguments below by its right endpoint value and rounding each resulting argument up. These computations give $C<.03958878$, $E<.00937937$.
+
+\paragraph{Lower sum for the saving.}
+The program \texttt{thlev\_check.cpp} takes $M=1000$ and sorted indices $i_j\ge140$ with $\sum i_j=M-k$, $1\le k\le4$. Write $Mv_j=i_j+y_j$ with $0\le y_j\le1$. The slice $\sum y_j=k$ has volume $V_k/24$ in the first four coordinates, where $(V_1,\ldots,V_4)=(1,11,11,1)$ by inclusion-exclusion. With $e$ the product of factorials of index multiplicities, the mass after all labelings is at least
+\[
+ \frac{M V_k 5^5}{24 e\prod_{j=1}^5(5i_j+k)}
+\]
+by Jensen's inequality for the log-convex product of reciprocals, since the means of the $y_j$ are $k/5$ by symmetry.
+
+For each pair with index sum $s$, use $s+\max(0,k-3)\le Mv\le s+\min(2,k)$. The upper endpoints bound the two edge counts from above. Use the resulting lower bound on $X$ and the best guaranteed $d$ over pairs, retaining $.6$ as a fallback. Multiply the mass bound by this lower weight and $10/3-2/d$, then round down at scale $10^{15}$. The sum exceeds $.00385965$. This completes the checks for the theorem. Replacing the whole switched estimate by the classical multiplier $4$ from \cite{V} gives $2.499704$ at $\theta=.876$ in the all-triples version.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{V}Project Gemini, \emph{Two marked primes and a lower distribution threshold}, volume 12.
+\bibitem{G}Project Gemini, \emph{Choosing the modulus groups at each marked prime}, volume 12.
+\bibitem{A}Project Gemini, \emph{An absolutely summable expansion for twin primes}, volume 3.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\end{thebibliography}
+\end{document}

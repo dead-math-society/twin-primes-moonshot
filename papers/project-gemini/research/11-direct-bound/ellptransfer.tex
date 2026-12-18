@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A divisor obstruction beyond the square root\\[3pt]
+\large Combining additive marks with the transfer of triples}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We transfer every triple in a small triangle of prime exponents. The companion \cite{C} uses partial transfers on larger triangles. Our examples preserve every nontrivial divisor count up to $x^{0.5897}$ with small errors and satisfy upper caps on the individual factor densities. They illustrate a limitation of these data. They give no lower bound on the sum for actual shifted primes.
+
+\section{The comparison measures}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$ with $C_2$ the twin prime constant. For weights on $I+2$ set
+\[
+ S_{100}(a)=\frac1N\sum_{\substack{n\in I+2,\ n\ \mathrm{squarefree}\\
+                      \Omega(n)\in\{2,4,\ldots,100\}}}a(n)W(n),
+\qquad W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+ .
+\]
+The original weights are $\ind_{\PP}(n-2)$. For $r\ge2$ use the labeled simplex of normalized prime logarithms $u_i=\log q_i/\log n$ with $\sum u_i=1$ and measure $\dd\nu_r=\dd u_1\cdots\dd u_{r-1}/(r!\prod_i u_i)$. Distribute each squarefree integer's mass equally across all labelings.
+
+\begin{theorem}
+For either row there exist weights $0\le a(n)\le1$ supported on odd composites, depending on $x$, such that for each $A>0$ uniformly over subintervals $J\subset I+2$ and odd $1<d\le x^D$,
+\[
+ \sum_{n\in J,\ d\mid n}a(n)
+ =\frac{1}{\ph(d)}\int_J\frac{\dd y}{\log(y-2)}
+      +O_A\left(\frac{P}{dL^A}\right).
+\]
+On every fixed simplex the limiting density of $a/N$ relative to $\nu_r$, tested against continuous functions of compact support in the interior, is at most $3.2$ for $r=2$ and at most $2$ for $r\ge3$. Yet
+\[
+ \begin{array}{ccc}
+ \toprule
+ C&D&\displaystyle\lim_{x\to\infty}S_{100}(a)\ \text{exceeds}\\\midrule
+ 0.4102&0.5897&2.5003\\
+ 0.4230&0.5769&2.6933\\\bottomrule
+ \end{array}
+\]
+\end{theorem}
+
+\newpage
+\section{A parity weight with additive marks}
+For odd $n\in I+2$ define
+\[
+ b(n)=\frac{2C_2}{\log(n-2)}g(n)
+    \left(1+\lambda(n)(1-2H(n))\right),\qquad
+ g(n)=\prod_{q\mid n}\frac{q-1}{q-2},\qquad
+ H(n)=\sum_{\substack{q\mid n\\q\le x^C}}\frac{\log q}{\log(x+2)},
+\]
+where $q$ runs over distinct primes and $\lambda(n)=(-1)^{\Omega(n)}$. Set $b=0$ at even integers. We have $0\le H\le1$ and $b=0$ on primes. Mertens' theorem up to $L$ and the bound $O(L)$ on the number of prime factors give $g(n)\ll\log L$, so $0\le b=o(1)$ uniformly.
+
+\paragraph{Distribution.}
+For every odd $k\le x^{C+D}$ put $Y=x/k$. As $C+D<1$, we have $Y\ge x^{0.0001}$. Uniformly on subintervals $J$ as above,
+\begin{align*}
+ \sum_{\substack{n\in J,\ k\mid n\\n\ {\rm odd}}}g(n)
+   &=\frac{|J|}{2C_2\ph(k)}+O_A(Y L^{-A}),\\
+ \sum_{\substack{n\in J,\ k\mid n\\n\ {\rm odd}}}\lambda(n)g(n)
+   &=O_A(Y L^{-A}).
+\end{align*}
+Indeed write $n=km$ and $g(km)=g(k)\sum_{e\mid m,(e,k)=1}f(e)$ with
+$f(e)=\mu^2(e)\ind_{2\nmid e}\prod_{q\mid e,\ q>2}(q-2)^{-1}$.
+Since $\sum f(e)/\sqrt e$ converges, $e>\sqrt Y$ costs $O(Y^{3/4})$ inside the factor $g(k)$ by counting multiples. For smaller $e$ count odd multiples with error $O(1)$ or apply the prime number theorem for the Liouville function with error $O_A(Y/(eL^A))$ at endpoints of size comparable to $Y/e\ge\sqrt Y$. The odd restriction follows by subtracting the even terms. The unsigned main term uses
+\[
+ \frac{g(k)}k\prod_{q>2,\ q\nmid k}\left(1+\frac1{q(q-2)}\right)
+  =\frac1{C_2\ph(k)} .
+\]
+A larger initial $A$ absorbs $g(k)$. Partial summation inserts $1/\log(n-2)$. Apply the estimates at $k=d$ and the signed estimate at $k=[d,q]$ for each mark, using
+\[
+ \sum_{q\le x^C}\frac{\log q}{[d,q]\log(x+2)}\ll 1/d
+\]
+by separating $q\mid d$ and applying Mertens' theorem. This proves the asserted distribution for $b$, even including $d=1$.
+
+\newpage
+\section{The marked contribution}
+The limiting density for $b/N$ on each open simplex is
+\[
+ 1+(-1)^r\left(1-2\sum_i h(u_i)\right),\qquad h(v)=v\ind_{v\le C}.
+\]
+Indeed on compact sets off the boundary of the mark, $g(n)=1+o(1)$ and the prime number theorem for the last prime gives the factor $x/(2mLu_r)$, where $m$ is the product of the others. Reciprocal prime summation by Mertens' theorem gives the other logarithmic elements. Thin strips around the mark boundary may be discarded by the same calculation. Repeated primes above any fixed positive exponent are negligible by counting multiples of squares.
+
+For the integral of the ramp at fixed $r$ one can pass to the full simplex. Indeed $g(n)\le 2^r$ on these integers, and pairing subsets at the least factor gives $|W(n)|\ll_r\min_i u_i$. Leave the largest prime to the end, bounding its count by $O_r(x/(mL))$. For least exponent in $(\delta/2,\delta]$ the remaining $r-1$ reciprocal prime sums cost $O_r((1+|\log\delta|)^{r-2})$ by Mertens. The resulting bound with a further factor $\delta$ is summable over dyadic bands down to zero.
+
+Write $W_r$ for the ramp on the simplex. The signed integrals $J_r=\int W_r\dd\nu_r$ satisfy $\sum_{r\ge2,\ r\ {\rm even}}J_r=1$ and $|J_r|\le2\pi^{r-2}/r!$ for even $r\ge4$ by \cite[Sections 6--7]{W}. For odd $k\ge1$, \cite[Section 4]{M} gives
+\[
+ \int W_{k+1}\sum_i h(u_i)\dd\nu_{k+1}
+ =\int_0^C [z^k]F_v(z)\dd v,\qquad
+ F_v(z)=\frac{2\sin\pi z}{\pi}
+   \int_{(1-s)/2}^{(1+s)/2}\left(\frac{y}{1-y}\right)^z\dd y,
+ \quad s=\frac{v}{1-v}.
+\]
+The identity follows by marking a coordinate $v$, scaling the others by $1-v$ and integrating the subset differences by the beta integral. Apply it first away from zero and then pass to the limit by the preceding bound. The entire function $F_v$ is odd by reflection and vanishes at one. The logarithm in the exponential has magnitude at most $-\log(1-2C)<2$. Hence $|[z^k]F_v|\le6^k/k!$ by expanding the sine and exponential together. The marked terms therefore sum to zero over all odd $k$. Truncating both series gives
+\[
+ \left|\lim S_{100}(b)-2\right|\le8\cdot6^{101}/101!<10^{-70}.
+\]
+
+\newpage
+\section{The transfer}
+Partition $I+2$ into $\lceil\exp(L^{1/3})\rceil$ equal intervals. Remove the full weight of each squarefree triple with all primes at most $x^C$. For each of its three primes $q$, add the removed mass evenly to the semiprimes $qr$ in the same interval. Here $q\gg x^{1-2C}$, $q\le x^C$ and $r\gg x^{1-C}>x^D$. The products of any two primes of the triple also exceed $x^D$. This preserves every nontrivial divisor count in the theorem on each whole interval. On a boundary interval of length $Y$ the affected mass for a given $d$ before or after transfer is $O(Y/d+1)$ by the original weight bound and preservation, which suffices even for arbitrary $A$.
+
+For each $q$ the original triple count in a cell is $O(Y/(qL))$ by summing over the next prime using Mertens and the prime number theorem for the last one. The count of receiving semiprimes is $\gg Y/(qL)$. Both estimates hold uniformly by the classical prime number theorem error $O(z\exp(-c\sqrt{\log z}))$, since all prime variables exceed a fixed power of $x$ and the relative cell length is $\gg\exp(-L^{1/3})$. Each removed weight is $O(1/L)$ and distinct $q$ have disjoint recipients. Hence the new weights $a$ still lie in $[0,1]$ for large $x$.
+
+The removed measure is $2\dd\nu_3$ on the triangle $u_i\le C$. Its three coordinate projections add to
+\[
+ 2\log\frac{C}{1-v-C}\frac{\dd v}{v(1-v)}
+ \qquad(1-2C\le v\le C)
+\]
+by integrating the other coordinate from $1-v-C$ to $C$. The projections give exactly the added semiprime measure in the limit. The original semiprime density relative to $\dd v/(v(1-v))$ on the smaller coordinate is $2(1-h(v))$. On the transfer interval the new density increases with $v$ and is at most $2(1-C)+2\log(C/(1-2C))<3.2$. All other densities stay below or equal to two.
+
+The additional semiprime weight in the statistic is twice the sum of the three exponents per removed triple, up to $o(1)$ per unit mass. Thus the gain is
+\[
+ \frac43\int_{1-2C}^C\log\frac{C}{1-v-C}\frac{\dd v}{v(1-v)}.
+\]
+The checker uses $10^4$ equal cells with the logarithm at the left and the denominator at the right. It bounds $\log t$ by the series for $2\operatorname{arctanh} y$ through degree $19$ with remainder between zero and $2y^{21}/(21(1-y^2))$, $y=(t-1)/(t+1)$. This gives the claimed bounds.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{C}A limit of divisor tests with zero weight on primes, \texttt{elchen.pdf}.
+\bibitem{M}The same rough counts with opposite answers, \texttt{tenthmodel.pdf}.
+\bibitem{W}An absolutely summable expansion for twin primes, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}

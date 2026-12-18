@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A rough Liouville test at shift two\\[2pt]
+\large A lower sieve at level $22/37$ with a cutoff on the second factor}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+Our main step is a factorization for certain lower linear sieve remainders.
+We use it to force a positive bias in a Liouville sum if twins are rare.
+The required upper estimate for the bias is open.
+
+\section{Bounds and a subsequence criterion}
+Let $I=(x/2,x]$, $P=\#(I\cap\PP)$, $L=\log x$, $N=2 C_2P/L$ with
+$C_2=\prod_{\ell>2,\ \ell\in\PP}(1-1/(\ell-1)^2)$.
+For $p\in I\cap\PP$ put $n=p+2$, and let $T$ count prime $n$.
+Write $P^-(n)$ for the least prime factor and $\lambda(n)=(-1)^{\Omega(n)}$,
+where $\Omega$ counts factors with multiplicity. Set
+\[
+ R_a=\sum_{p\in I\cap\PP}\ind_{P^-(n)\ge x^a},\qquad
+ Q_a=\sum_{p\in I\cap\PP}\lambda(n)\ind_{P^-(n)\ge x^a}.
+\]
+Write $B_a,C_a$ for the parts of $R_a$ with two and three prime factors.
+For $1/4\le a\le 1/3$ we have $R_a=T+B_a+C_a+O(1)$ and
+$2T=R_a-Q_a-2C_a+O(1)$, dropping $n\ge x$ at negligible cost.
+
+\begin{theorem}\label{result}
+The following are asymptotic lower bounds for $R_a/N$ and upper bounds for
+$C_a/N$ respectively, with an $o(1)$ allowance on each entry.
+\[
+\begin{array}{c|rrrr}
+ a&1/4&0.26&0.267&2/7\\ \hline
+ R_a/N\ \text{lower}&1.1214&0.9049&0.7492&0.3104\\
+ C_a/N\ \text{upper}&0.4935&0.3762&0.3045&0.1529
+\end{array}
+\]
+Moreover $T+B_{0.294}\ge(0.015-o(1))N$.
+\end{theorem}
+
+In particular $2T+Q_{0.26}\ge(0.1525-o(1))N$.
+A second consequence is $2T+Q_{2/7}\ge(0.0046-o(1))N$.
+For the target on $S_{100}$,
+if $\liminf Q_{0.267}/R_{0.267}\le0.15$, then
+\[
+ \tau^*:=\limsup T/N\ \ge\
+ \tfrac12(0.85\cdot0.7492-2\cdot0.3045)=0.01391.
+\]
+Thus even a one-sided test allowing some positive bias suffices.
+By the earlier truncation estimate \cite{E}, this would imply
+$\liminf S_{100}<1.98869$. Here
+\[
+ S_{100}=\frac{1}{N}\sum_{\substack{p\in I\cap\PP,\ n=p+2\ {\rm squarefree}\\
+              \Omega(n)\in\{2,4,\ldots,100\}}}
+       \sum_{d\mid n}\mu(d)\big(\log(n/d^2)/L\big)_+ .
+\]
+
+\newpage
+\section{A factorization for the lower sieve}
+Set
+\[
+ b=5/37,\qquad c=7/37,\qquad \theta=22/37.
+\]
+For a decreasing list of prime factors $p_1\ge\cdots\ge p_r$ of a modulus,
+put $t_i=\log p_i/L$. The following argument refines
+\cite[Lemmas 5.6--5.8]{P} on a restricted support. We place up to five factors
+before the last greedy step.
+
+\begin{lemma}\label{packing}
+Let $0<\eps<10^{-4}$, $0<\delta<\eps/100$,
+$\Theta=\theta-\eps$, $D=\Theta-\eps/10$,
+$v=2\Theta-1$, $u=(2-2\Theta)/3$ and $h=u-v$.
+Assume
+\begin{align}
+ &t_1\le v,\quad t_2\le b,\qquad
+ \sum_{i<j}t_i+2t_j\le D\quad (1\le j\le r),\label{well}\\
+ &\sum_{i<j}t_i+3t_j\le D\quad (j\le r\text{ even}).\label{cubic}
+\end{align}
+Conditions on missing factors are omitted.
+For $2\delta\le\nu\le1/3+\delta$ we can split these factors into
+three groups with exponent sums $d_1,d_2,d_3$ such that
+\[
+ d_1\le\nu-\delta,\qquad 2\nu+d_2+2d_3\le1-\delta,\qquad
+ 2\nu+5d_2+2d_3\le2-\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $m=\nu-\delta$. If $m\ge D-u$, use capacities $(m,D-m,0)$.
+Two bins always suffice when their total capacity is $D$ by \eqref{well},
+since after any prefix the larger free space is at least half the remaining
+capacity. The inequalities follow from $D-m\le u$,
+$2D+3u=2-\eps/5$ and $m+D<0.93$.
+
+Henceforth $m<D-u$. Any capacities
+\[
+ (m,z,D-m-z),\qquad v\le z\le u
+\]
+satisfy the required inequalities, by $2D-v=1-\eps/5$ and $2D+3u=2-\eps/5$.
+With $z=v$, once all remaining factors are at most $h$ we can finish
+greedily. Indeed if $t_j\le h$ first fails to fit, all three free spaces
+are less than $t_j$ and their sum is at least $2t_j$. Put $t_j$ in the
+second bin, increasing its capacity to $z=d_2+t_j\le v+h=u$
+where $d_2$ denotes its previous load. Decrease the third capacity by the same
+amount. There is room since the second and third free spaces summed to
+more than $t_j$. The first and third bins can now take all further
+factors by the same two-bin argument, using their total free space.
+
+If $r\le2$ or $t_3\le h$, put the first factor in the second bin
+and the next, if present, in the larger of the other two. Their capacities
+sum to $D-v>15/37$ and $t_2\le5/37$. Finish as above.
+
+\newpage
+Suppose now $t_3>h>3/37$. Whenever a prefix of exponents
+has sum in $[v,u]$, let $z$ equal that sum, put the prefix in
+the second bin and finish by the two-bin argument.
+This takes care of $v\le t_1+t_2\le u$.
+
+If $t_1+t_2<v$, the sum of the first three exceeds $3h>v$,
+so we need only consider $t_1+t_2+t_3>u$. The sixth factor, if
+present, has $5t_6\le D-t_1-t_2-t_3<D-u<12/37$
+by \eqref{cubic}, hence $t_6<h$. With $z=v$, put the first two
+in the second bin. At most three more exceed $h$, each at most
+$t_2<v/2$. These fit successively into the larger free space in
+bins one and three, since before the last placement their total
+free space exceeds $D-v-v>8/37>v$. Finish greedily.
+
+Finally suppose $t_1+t_2>u$. Then $t_1+t_2+t_3>u+h$
+and \eqref{cubic} gives $3t_4<D-u-h<9/37$ if present.
+Thus only the first three need special treatment.
+If $t_2+t_3\le v$, use $z=v$ and put $t_1$ in the second bin.
+The larger of the other bins can take both $t_2,t_3$ since
+$(D-v)/2>v$. Finish greedily.
+
+Otherwise $v<t_2+t_3\le 2b\le u$. If $m<t_2$ or $m\ge t_1$, use
+$z=t_2+t_3$ and put those two in the second bin. The first factor
+fits in the third bin in the former case because
+$t_1+2t_2+t_3\le D$ by \eqref{cubic}, and in the first bin in
+the latter case. Finish in the first and third bins.
+If $t_2\le m<t_1$, keep $z=v$ and place $t_2$ in the first bin,
+$t_1$ in the second and $t_3$ in the third. This works because
+$m+t_3<t_1+t_3\le c+b=12/37<D-v$. Finish greedily.
+\end{proof}
+
+\section{Passing from the packing to progression errors}
+We detail how we use the distribution machinery because well-factorability
+by itself would give a smaller level. Use Iwaniec's factorable linear sieve
+\cite[Theorem 2.10 and Section 5, in particular (5.15)--(5.17)]{L}.
+The progression discrepancy for odd $d$ is
+\[
+ E(d)=\#\{p\in I\cap\PP:p\equiv-2\bmod d\}-P/\ph(d).
+\]
+We need the following uses of this sieve, at limiting levels. All
+endpoints can have fixed arbitrarily small losses before $x$ tends
+to infinity.
+\begin{enumerate}
+\item A lower sieve for $p+2$ up to $x^b$ of level $x^\theta$.
+\item On each short exponent cell $x^l\le q<x^k$ of primes in
+$[x^b,x^c)$ an upper sieve to $x^b$ on the multiset of $(p+2)/q$
+for $q\mid p+2$, of level $x^{\theta-k}$.
+\item On cells in $[x^c,x^{2/7})$ the corresponding upper sieve
+to $x^l$ of level $x^{\rho-k}$, with
+$\rho=\min_{l\le t\le k}\min((1+t)/2,1-3t/2)$.
+\end{enumerate}
+
+\newpage
+In each case the remainder, a weighted sum of $E(d)$ or $E(qd)$,
+has arbitrary logarithmic savings. Here are the details of the adaptation
+of \cite[proof of Theorem 5.4]{P}, which follows
+\cite[proof of Proposition 5.4]{L}. In cases 1 and 2 reduce the total
+level exponent by $3\eps$ and in case 2 stop at $k\le c-3\eps$.
+For case 3 stay away from $2/7$ by a fixed margin and take losses
+sufficiently small depending on that margin and the mesh.
+\begin{itemize}
+\item The factorable sieve remainder is a bounded number, for fixed
+sieve parameters, of convolutions of prime intervals with one sequence
+supported up to $x^\eta$, with $\eta$ arbitrarily small. The latter
+is the small-prime part in \cite[(5.15)]{L}. The primes in the other
+slots lie above the small-prime cutoff and can be grouped in boxes.
+Their decreasing exponents satisfy the linear sieve conditions at the
+chosen level up to arbitrarily small losses, by
+\cite[(5.13)--(5.17)]{L} for the ordinary support, or
+\cite[Definition 5.1]{P}. These are the cubic inequalities at even
+positions for the lower sieve and odd positions for the upper.
+The estimates apply at the top of each box by allowing the stated
+losses, since replacing each exponent by at most $1+\eta'$ times itself
+has the same relative cost on every prefix. Here $\eta'$ may be
+taken arbitrarily small. Split the boxes at sifting cutoffs.
+\item In the two upper sieves prepend the cell prime $q$ to each
+convolution, so the combined prime list satisfies the even cubic
+conditions. The bound for $2t_1$ is automatic with the stated margins.
+The even cubic conditions imply the square bounds of \eqref{well} at all later indices
+by decreasing order. Thus in cases 1 and 2 the combined list obeys
+Lemma~\ref{packing}. In case 3 it is in the well-factorable support
+with largest exponent $\log q/L$, so \cite[Proposition 5.5, first part]{P}
+applies, taking the box width and $\delta$ small compared with the level
+loss. If the combined support has no primes other than $q$,
+Bombieri--Vinogradov would also suffice. The empty list in case 1 only leaves a small modulus.
+\item In the proof of \cite[Theorem 5.4]{P} the arithmetic input for
+each box is exactly a grouping satisfying (5.3) there at every
+$N'=x^\nu$, $2\delta\le\nu\le1/3+\delta$.
+For clarity, choose a representative list in the box and apply the
+grouping just obtained. The box widths (including subdivisions of
+the cell prime) and $\eta$ can be made small enough compared with
+$\delta$ to absorb all variation and the small-prime part in the third
+group, retaining a margin $\delta/2$. This gives (4.15) there after
+dyadic subdivision, with a sufficiently small parameter.
+\end{itemize}
+\newpage
+The group coefficients are bounded for fixed parameters since
+there are only boundedly many slots and the small-prime part is
+uniquely determined. Repeated intervals can be treated as ordered
+convolutions with their fixed symmetry factors. Repeated primes in
+the large slots may be discarded at negligible cost, by
+$|E(d)|\ll x/\ph(d)$ and
+$\sum_{d\le x,\,\ell^2\mid d}1/\ph(d)\ll L/\ph(\ell^2)$ summed over
+primes above the fixed positive power defining the cutoff.
+Only odd modulus factors are used. Taking $x/2$ in place of $x$ when applying a cumulative
+estimate requires only an arbitrarily small reduction of the margins.
+Thus the convolution estimate
+\cite[Proposition 4.4]{P} and the prime decomposition in the proof of
+\cite[Theorem 1.3(i) and Theorem 5.4]{P} apply unchanged box by box.
+In that decomposition the critical Type II ranges use the grouping
+above, and the remaining one or two large smooth variables are handled
+by the same estimates there of Maynard \cite[Lemma 4.4 and Proposition 4.2]{M}
+with total modulus below $x^{5/8}$ by a fixed power. With two such smooth variables the remaining factors have product $M\ll x^{8\delta}$, so the modulus level is below $(x/M)^{2/3-O(\delta)}$ for sufficiently small $\delta$. This argument
+uses the proof of the distribution result to allow a separately
+specified first prime and a smaller sifting limit on the other primes.
+
+The model sizes for the three sieves are $P$ and $P\sum_q1/(q-1)$
+in the two cases with a cell. The cell primes exceed all sieving
+primes. Replacing the actual total size by its model in the remainder
+costs negligible error by Bombieri--Vinogradov for the cell primes,
+even after a loss $O(L)$ from the reciprocal totients.
+At transition strips of width $O(\eps)$ one can use a crude upper
+bound $O(N/q)$ for each marked prime $q$: sieve $m$ and $qm-2$
+on $m\asymp x/q$ by odd primes up to $x^{1/20}$.
+Two residue classes are excluded and $q$ exceeds the sifting limit,
+so the standard dimension-two upper sieve gives the bound.
+Mertens' theorem makes the discarded cost $O(\eps N)+o(N)$.
+
+\section{Counting rough shifts}
+Write $f_0,F_0$ for the linear sieve functions multiplied by
+$e^{-\gamma_{\rm E}}$. For the odd primes with densities
+$1/(\ell-1)$, the complement product to $x^t$ is asymptotic to
+$2 C_2 e^{-\gamma_{\rm E}}/(tL)$. In particular the dimension-one
+condition holds. The starting count $R_b$ has lower constant
+$f_0(\theta/b)/b$. To pass from $R_b$ to $R_a$ subtract the counts
+where $q=P^-(p+2)$ ranges from $x^b$ to $x^a$. For these the cofactor
+has no prime below $q$, so the cell sieves above give upper bounds.
+Taking $x\to\infty$, then removing sieve losses and refining the cells,
+gives for $1/4\le a\le2/7$
+\begin{align*}
+ \liminf R_a/N\ \ge\
+ \frac{f_0(\theta/b)}b
+ -\int_b^c F_0\left(\frac{\theta-t}{b}\right)\frac{\dd t}{bt}
+ -\int_c^a\frac{2\,\dd t}{t(\min((1+t)/2,1-3t/2)-t)} .
+\end{align*}
+Indeed the last limiting sieve argument lies in $[1,3]$, where $F_0(s)=2/s$,
+and the prime sum on a cell tends to $\int_l^k\dd t/t$.
+When the argument falls below two, reducing the sifting limit
+to the square root of the remaining level gives the same upper constant.
+
+\newpage
+For $0\le y\le2/5$ put $K(y)=\int_0^y\log(1+z)/(2+z)\dd z$.
+The linear sieve differential equations \cite[(2.5)]{L} give
+\[
+ F_0(3+y)=\frac{2(1+K(y))}{3+y},\qquad
+ \frac{f_0(\theta/b)}b=\frac{2}{\theta}\left(
+ \log(17/5)+\int_0^{2/5}\frac{K(y)}{3+y}\dd y\right).
+\]
+Here $y^2/6\le K(y)\le y^2/4-y^3/9$.
+For the lower bound use $\log(1+z)\ge4z/5$.
+For the upper one use $\log(1+z)\le z-11z^2/30$ and
+$1/(2+z)\le(1-5z/12)/2$, then $z\le2/5$ in the cubic term of the product.
+Thus a lower constant for $R_a/N$ is
+\[
+ \frac{37}{11}\left(\log(17/5)+\frac16\frac5{17}\frac{(2/5)^3}3\right)
+ -\int_b^c\frac{2(1+y^2/4-y^3/9)}{t(\theta-t)}\dd t
+ -4\log(10/7)-2\log\frac{3a}{2-5a},
+ \qquad y=\frac{c-t}{b}.
+\]
+The last two terms evaluate the integral split at $1/4$.
+
+\section{Choosing the larger of two switching levels}
+For $n=qrs$ write the ordered prime exponents as $v\le u\le w$.
+On the limiting simplex $w=1-v-u$. Define
+$\psi(t)=\min(1-t,(2+3t)/5)$. We obtain
+\[
+ \limsup C_a/N\le
+ \int_a^{1/3}\int_v^{(1-v)/2}
+ \frac{2\,\dd u\,\dd v}{vuw\max(\psi(u),\psi(w))}.
+\]
+Indeed, in each product box one may choose the middle or largest prime
+as the distinguished variable in \cite[Proposition 4.4]{P}.
+This extends the middle-prime calculation of \cite[Section 7]{S}.
+We give the parameter checks. One can first remove strips close to
+equal exponents or $w=1/2$ by taking the middle prime throughout
+and then letting the strip width tend to zero. In fact the middle
+prime always has exponent in $[1/4,3/8+o(1)]$.
+For a chosen exponent $t<1/2$ away from $1/2$, use well-factorable
+upper sieve weights for $qrs-2$ with the two levels
+\[
+ D_1=x^{t-2\eta},\qquad D_2=x^{\min(1-2t,(2-2t)/5)-20\eta},\qquad D_3=1
+\]
+for sufficiently small $\eta>0$. With $V\asymp x^t$, $V\le x^t$ the
+scale of the prime, we have $D_1\le Vx^{-\eta}$,
+$V^2D_2\le x^{1-20\eta}$ and $V^2D_2^5\le x^{2-100\eta}$.
+The limiting total level is $\psi(t)$.
+
+\newpage
+For detail, take boxes of prime intervals of ratio $1+L^{-10}$
+with $t$ at the upper endpoint. The selected prime satisfies
+Siegel--Walfisz by subtraction at endpoints, and the other two
+ordered primes give a bounded coefficient by unique factorization.
+The principal term and squarefree projections are exactly those in
+\cite[Sections 2--3]{F}: removing common prime factors with the modulus
+costs a power saving since all primes in the products exceed $x^{1/4}/2$.
+To enforce squarefreeness of the modulus insert
+$\mu^2(d)=\sum_{h^2\mid d}\mu(h)$. For squarefree $h\le L^B$ use
+Fourier projection of valuations zero and one at primes dividing $h$,
+at cost $3^{\omega(h)}$ in completely multiplicative twists, preserving
+the factorization. Larger $h$ cost $\ll xL^2L^{-B/2}$ per box by the
+trivial progression bound and the reciprocal-totient estimate with
+divisor weights in \cite[Section 2]{F}. Take $B$ large to absorb the
+polynomial number of boxes. Endpoint boxes and coincident prime intervals
+are negligible by the counting argument of \cite[Section 7]{S},
+as are square factors by summing over squares of primes $\ge x^{1/4}$.
+The upper sieve with argument two costs $2/\psi(t)$ in the normalization
+by $N$. Summing the prime number theorem over boxes gives the measure
+$\dd v\,\dd u/(vuw)$: the largest prime contributes the interval
+length divided by $wL$ and the other two reciprocal prime sums give
+$\dd v/v,\dd u/u$. This proves the integral estimate.
+The same argument for two factors with smaller exponent in
+$[2/7,0.294)$ costs at most
+\[
+ \int_{2/7}^{0.294}\frac{2\,\dd v}{v(1-v)\psi(v)}
+ \le 17.15(0.294-2/7).
+\]
+Subtracting this and the triple bound from the lower bound for
+$R_{2/7}/N$ proves the last assertion of Theorem~\ref{result}.
+
+\paragraph{Numerical checks.}
+The accompanying \texttt{ninthparity\_check.py} uses integer and
+rational arithmetic. It takes 20000 left rectangles for the decreasing
+cost on $[b,c]$ and encloses logarithms by the positive atanh series
+through degree 59 and a geometric remainder. For the triple integral
+it includes every grid square of width $1/21000$ whose lower left
+corner satisfies $a\le v\le u$, $2u+v\le1$. Each denominator factor
+is bounded below separately, including both linear terms of each
+$\psi$. The total is rounded upwards.
+
+\section{A test with no moving cutoff}
+Put $a=0.267$, $H(n)=\ind_{P^-(n)\ge n^a}$. A sufficient condition
+for the same bound $\liminf S_{100}<1.98869$ is
+\[
+ \liminf_{X\to\infty}
+ \frac{\sum_{p\le X}(\log p)/p\ H(p+2)\lambda(p+2)}
+      {\sum_{p\le X}(\log p)/p\ H(p+2)}\le0.15 .
+\]
+Here the sums are over primes. To see this, replacing the cutoff $x^a$
+by $n^a$ in each dyadic interval costs $o(N)$ by the two-class sieve
+above and the reciprocal prime sum over a fixed multiplicative interval.
+\newpage
+If $\tau^*<0.01391$, it follows from Theorem~\ref{result} and the
+identity for $2T$ that for some $\xi>0$ and all large $x$,
+\[
+ \sum_{p\in I\cap\PP} H(p+2)\big(\lambda(p+2)-0.15-\xi\big)
+ \ge \xi N .
+\]
+Indeed $(0.85-\xi)0.7492-2\cdot0.3045-2\tau^*>\xi$
+for sufficiently small $\xi$.
+Summing over successive halvings gives an eventually positive
+cumulative sum of size $\gg X/\log^2 X$. Partial summation against
+$(\log p)/p$ makes the weighted cumulative sum eventually positive
+as well, since the integral lower bound grows as $\log\log X$.
+The denominator diverges by the same reasoning. This contradicts
+the displayed test. Establishing any of these one-sided upper
+bounds on rough Liouville bias is the remaining parity problem.
+
+\begin{thebibliography}{8}
+\bibitem{P} A. Pascadi,
+\href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers},
+Sections 4--5.
+\bibitem{L} J. D. Lichtman,
+\href{https://arxiv.org/abs/2109.02851v2}{A modification of the linear sieve, and the count of twin primes}.
+\bibitem{M} J. Maynard, \emph{Primes in arithmetic progressions to large moduli II:
+Well-factorable estimates}, as cited in \cite{P}.
+\bibitem{E} Project Gemini, \emph{Cancellation across the 100-factor cutoff},
+\texttt{eighthmain.pdf}, Theorem 1.
+\bibitem{S} Project Gemini, \texttt{sixthscale.pdf}, Section 7.
+\bibitem{F} Project Gemini, \emph{A sharper sieve for many prime factors},
+\texttt{fifthswitch.pdf}, Sections 2--3.
+\end{thebibliography}
+\end{document}

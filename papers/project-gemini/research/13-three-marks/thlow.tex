@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Successive increases in the level and a third marked prime\\[3pt]
+\large A stronger lower estimate for rough successors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+
+\section{The improved constant}
+Write $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/\log x$, where $C_2$ is the twin prime constant. Sum over primes $p\in I$ and put $n=p+2$, $\ell=\log n/\log x$ and
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/\log x)_+.
+\]
+With $P^-$ denoting least prime factor, write
+\[
+ R_a=\sum_p\ind_{P^-(n)\ge x^a},\qquad
+ E(a)=\frac1N\sum_p\big(W(n)-\ell\ind_{P^-(n)\ge x^a}\big).
+\]
+\begin{theorem}
+With the distribution inputs of \cite{A,B,C}, put
+\[
+ L_{13}(a)=1.18884+
+ \begin{cases}
+  4\log((1-a)/(3a)),&.212\le a\le 1/4,\\
+  -2\log(3a/(2-5a)),&1/4\le a\le2/7.
+ \end{cases}
+\]
+Then uniformly on this range,
+\[
+ \boxed{\displaystyle R_a/N\ge L_{13}(a)-o(1),\qquad
+ E(a)\le 2-L_{13}(a)+o(1).}
+\]
+\end{theorem}
+
+The earlier constant in \cite{C} was $1.17611$. We add $.01019$ by increasing the level of a marked upper sieve in several steps. Each step requires sieving to a smaller limit. We pay for the change by estimating a term with two marked primes at the previous level. A further $.00254$ comes from a direct sieve with three marked primes in the correction of \cite{B}.
+
+All improvements involve a divisor greater than one. The signed bound for $E(a)$ therefore retains the exact cancellation at divisor one of \cite[Sections 1--2]{E} and uses no sign information about the twin prime count. The numerical checks use rational arithmetic and verify coverings of continuous intervals.
+
+\newpage
+\section{Successive increases}
+An exponent is a logarithm divided by $\log x$. In the lower sieve of \cite{A}, after starting at roughness exponent $2/15$, one subtracts according to the least prime $q$ of $n$. For $t$ the exponent of $q$, let $D$ be a total sieve level exponent including $t$, $X=D-t$ and $b\le t$ the sifting exponent on $n/q$. For $3\le X/b\le5$ the upper cost per $\dd t/t$ in units of $N$ is
+\[
+ U(X,b)=\frac2X\big(1+K(X/b-3)\big),\qquad
+ K(y)=\int_0^y\frac{\log(1+z)}{2+z}\dd z .
+\]
+Take the starting choice on $t<.2$ from \cite{C}, including its new levels on the indicated $10^{-5}$ cells. We can adopt the largest admissible level there even if the rounded saving was zero. Indeed $U(X,b)$ decreases in $X$ on $3\le X/b\le3.6$ since $s\log(s-2)/(s-1)<1$ for $3\le s\le3.6$.
+
+For $.2\le t\le.212$ start at $D=(1+t)/2$, $b=X/3$. This has the same cost $2/X$ as the earlier sifting exponent $t$ in \cite{A}, since both arguments are in $[1,3]$. All these starting cutoffs exceed $.130$. The cost from $.2$ through $.25$ in \cite{A} has density $4/(t(1-t))$. Omitting the portion from $a$ through $.25$ when $a<.25$ explains the first case of the theorem.
+
+Suppose we can raise $D$ to $D'$ by reducing $b$ to $h<b$, with $3\le X/b\le X/h\le (D'-t)/h\le5$. From this new upper count restore all cases in which the least prime $r$ of $n/q$ has exponent $h\le u<b$. They cannot have $q$ as least factor. Lower sieve $n/(qr)$ to exponent $u$ with remaining level $X-u$. The lower sieve argument $(X-u)/u$ belongs to $[2,4]$. The resulting credit per $\dd t/t$ is
+\[
+ \int_h^b\frac{2\log((X-u)/u-1)}{u(X-u)}\dd u=U(X,h)-U(X,b).
+\]
+This follows by differentiation. Thus the net saving is $U(X,h)-U(D'-t,h)$. Start the next step with $(D',h)$. All restored intervals are disjoint from each other and from the earlier restorations of \cite{B,C}.
+
+\newpage
+\section{Grouping the factors of the modulus}
+For fixed $t,D,b$ consider decreasing exponents $a_1=t$, $a_j\le b$ for $j>1$, with
+\[
+ \sum_{i<j}a_i+2a_j\le D\quad(\text{all }j),\qquad
+ \sum_{i<j}a_i+3a_j\le D\quad(j\text{ even}).
+\]
+This includes the large slots of the upper sieve after prepending $q$. It also includes those of the lower restoration at this same level after prepending $q,r$. Indeed $t+3u\le D$ and the even cubic conditions starting at the fourth slot are inherited. For the starting choices below $.2$ use the grouping of \cite{A,C}. For $.2\le t\le.212$ put $t$ in the middle group in the argument below, as $2D-1=t\le(2-2D)/3$.
+
+\paragraph{Continuous coverage.}
+Put $B=1-D$, $L=2D-1$, $U=2B/3$, $H=U-L$. For a distinguished variable of exponent $m$ between zero and $1/3$, we need group loads satisfying
+\[
+ X_1\le m,\qquad 2m+X_2+2X_3\le1,\qquad 2m+5X_2+2X_3\le2.
+\]
+As in \cite[Section 2]{A} it suffices to fit the prefix above $H$ into $(m,U,B-m)$. Stop at the first crossing of $X_2\ge L$ or $X_3\ge D-U-m$, possibly at the outset. Set $z=X_2$ or $z=D-m-X_3$ respectively. The loads fit $(m,z,D-m-z)$ with $L\le z\le U$, which suffices. Freeze the group at its threshold crossing and finish in the other two by the square inequalities. Before a crossing any slot at most $H$ fits in the middle group. Without a crossing take $z=L$ at the end.
+
+\paragraph{Certificate.}
+Each row $i,d,j$ of \texttt{thlow.raw} gives $i<1000t\le i+2$, $1000D=d$, $1000b=j$. The C++ checker starts with the marked interval. In units of $1/120000$ it intersects intervals open on the left with the order and support constraints, rounding upper endpoints up. Each placement of upper sizes with middle load $\le U$ gives the interval $[X_1,B-X_3]$ of admissible $m$. Check coverage of $[0,B/2]$ by their union, using symmetry of the outer groups. A covered prefix permits appending just the possible next slots above $H$. If coverage fails, bisect a widest coordinate. All 136 rows pass.
+
+\newpage
+\section{A direct upper estimate with three marks}
+Return to the original correction of \cite[Sections 2--5]{B}. Its second mark $r$ has exponent $u<t$ and the first term of its least-prime decomposition sifts $n/(qr)$ to exponent $h_0\le u$. To enforce the cutoff at $r$ one must subtract the cases where the least prime $s$ of $n/(qr)$ has exponent $h_0\le y<u$. The switched upper estimate there costs $1.8905/y$ per $\dd t\,\dd u\,\dd y/(tuy)$.
+
+Use instead an upper sieve on $n/(qrs)$ to exponent $y$, at total level and remaining level
+\[
+ D=\min(.599,1-3(u+y)/2),\qquad V=D-t-u-y .
+\]
+Use this only when $V\ge u$. We may decrease $D$ slightly in the calculation. On the old cells, $2/15\le t\le .198$, $.130\le u\le .148$, $.123\le y\le u$. Hence $.555\le D\le.599$, $1\le V/y<3$, and the resulting cost is $2/V$.
+
+\paragraph{Placement.}
+The first three large slots are $t,u,y$. The first two square constraints hold since $2t,t+2u\le .494$, and the third since $V\ge u$. The remaining slots inherit the upper support and are at most $V/3\le(.599-2/15-.130-.123)/3<.071$. To use the short suffix argument of Section 3 we record the sharper $u+y>.261$. Indeed on the cells of \cite{B} with $K_0=10000(d+3)$, $d\le4.65$, the lower bound is
+\[
+ u+y\ge\big(j-1+\lfloor(30000-j)/2\rfloor\big)/K_0
+ \ge19999/76500>.261 .
+\]
+Consequently $V/3<.069<H$ since $D\le.599$.
+
+If $m\ge D-U$, the initial crossing in Section 3 gives $(m,D-m,0)$, since $m\le1/3<1-D$. Finish greedily by the squares. Assume now $m<D-U$, so $D-m>U$.
+
+For $m\ge t$ place $t$ in the first group and $u,y$ in the second. For $m<u$ put $t$ in the third and again $u,y$ in the second. Both placements fit the final capacities of Section 3 with $z=u+y\in[L,U]$, using $V\ge u$ in the latter case. For $u\le m<t$ place $u,t,y$ in groups one, two, three respectively. This fits the enlarged capacities since $t+y\le.346<B$. The suffix is short enough to finish as before.
+
+\newpage
+\section{Distribution and numerical verification}
+Apply the factorable linear sieve and progression argument of \cite[Sections 3--4]{B} with the indicated marked primes prepended. The marks are in separate intervals above the other slots, and their product is at most $x^{.494}$, allowing Bombieri--Vinogradov for the initial masses. The third-mark upper sieve inherits its first cubic constraint at the fourth position, giving the suffix bound, and all later square constraints by order. The density for each mark comes from $1/\varphi(q)$ as in \cite{B}.
+
+Use fixed small level losses and fine exponent boxes. Away from strips at the cell boundaries take level $(1-2\eta)D$, decrease the sifting exponents by the same factor and divide slot sizes by $1-\eta$ for placement. For $D$ depending on the marks use finer subcells first, with minima of $D$ and maxima of marked sizes. Work off equality boundaries before taking limits. For $2\delta\le\nu\le1/3+\delta$ take $m=\nu-\delta$, $\delta$ sufficiently small compared with $\eta$. Scaling back leaves margins at least $\delta$ in the first inequality and $\eta/3-2\delta$ in the others. The small-prime component, dyadic subdivisions and losses of \cite[Proposition 4.4]{P} fit these margins as in \cite{A,B}. All levels are below $5/8$. In the lower restorations, any strip of smaller primes introduced by lowering the cutoff at $r$ has vanishing cost by the switched bound of \cite[Section 4]{B}. One may omit new savings on boundary strips. Take limits as in those papers.
+
+\paragraph{Level gains.}
+On each $10^{-5}$ cell of \cite{C}, subdivide into five equal parts. Visit the tabulated choices in increasing level order and keep only steps with strictly higher level and positive certified saving. For each cost formula bound the argument of $K$ and the denominator separately by endpoints. With $z=y/(2+y)\le1/2$ the substitution $s=w/(2+w)$ gives
+\[
+ K(y)=\int_0^z\frac{2\operatorname{arctanh}s}{1-s}\dd s
+ =\sum_{n\ge1}\frac{2z^{n+1}}{n+1}
+     \sum_{\substack{1\le j\le n\\ j\ {\rm odd}}}\frac1j .
+\]
+The coefficients are at most two. Use terms through $n=40$ and a tail bound $4z^{42}$. Round outwards in units of $10^{-17}$ and use the right endpoint for $1/t$. The gain exceeds $.01019$.
+
+\newpage
+\paragraph{Third-mark gain.}
+Use only blocks of at most five consecutive indices in each of $i,j$ from the original restoration of \cite[Section 5]{B}. For $i_0\le i\le i_1$, $j_0\le j\le j_1$ require $i_0>j_1$. To check that every cell of the block was used, evaluate the old lower bound with
+\[
+ v=10000d-i_1-j_1,\qquad A=2\lfloor(30000-j_0)/2\rfloor
+\]
+and the old upper cost with $j=j_1$. Keep the block only if the lower bound strictly exceeds the cost with the same outward rounding at scale $10^{16}$. Indeed the old lower expression is proportional to
+\[
+ v^{-1}P(1-A/v),\qquad P(w)=w+w^3/3+w^5/5+w^7/7.
+\]
+On $0\le w\le1/3$ we have $(1-w)P'(w)-P(w)\ge1-w-w/(1-w^2)>0$. Hence it increases with $v$ and decreases with $A$. The cost increases with $j$. This also guarantees that the earlier loop has not stopped before the retained cells.
+
+For the whole block use the common interval
+\[
+ \frac{\lfloor(30000-j_0)/2\rfloor}{K_0}
+ \le y\le\frac{j_0-1}{K_0}.
+\]
+Divide into 64 equal parts. Use the upper endpoints of $t,u,y$ to compute $D$, rounding down in units $1/(64K_0)$, and then $V$. If $V\ge u$, the improvement integrand in $\dd y$ is bounded below by
+\[
+ \frac1{y^2}\left(1.8905-\frac{2y}{V}\right)_+
+\]
+at those endpoints, by monotonicity. Otherwise omit the gain. Round each integral contribution down at scale $10^{17}$. Multiply by the number of cells divided by $i_1j_1$ for the logarithmic area and again round down. The sum exceeds $.00254$. Thus $1.17611+.01019+.00254=1.18884$, proving the theorem by the monotonicity and uniformity argument of \cite{A}.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{A stronger lower sieve for the rough parity test}, volume 10.
+\bibitem{B}Project Gemini, \emph{A lower sieve with two marked primes}, volume 12.
+\bibitem{C}Project Gemini, \emph{Higher levels for the first marked prime}, volume 12.
+\bibitem{E}Project Gemini, \emph{A direct upper bound for the 100-factor sum}, volume 11.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\end{thebibliography}
+\end{document}

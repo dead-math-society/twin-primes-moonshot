@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\allowdisplaybreaks
+\title{\color{navy}A column of signed moments for twin primes\\[3pt]\large A critical norm of order $(\log\log x)^{-1/4}$}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We group the Liouville sums on shifted primes from two earlier notes into a short column of explicit linear combinations. We prove a bounded Euclidean norm unconditionally for the larger family. Assuming a prime comparison of Hughes, we prove a bound of order $(2\pi t)^{-1/4}$ for both families, where $t\asymp\log\log x$. An upper constant strictly below $2$ on an unbounded sequence would give a positive lower bound for the normalized number of twin primes there. A model without prime successors attains exactly this threshold asymptotically. The necessary improvement for the primes remains open.
+\end{abstract}
+
+\section{The column and what it measures}
+Write $I=(x/2,x]$, $L=\log x$, $\ell=\log L$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$ with $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes. Let $T$ count primes $p\in I$ with $p+2$ prime. Write $P^-,P^+$ for the least and greatest prime factors, with $P^-(1)=\infty$, $P^+(1)=1$, and $\lambda(n)=(-1)^{\Omega(n)}$. The inputs to the column are unrestricted sums
+\[
+ Q_d=\sum_{p\in I,\ d\mid p+2}\lambda(p+2),
+\]
+where $p,q$ denote primes throughout. Choose either
+\[
+ Y=2,\quad\theta=0,\qquad\text{or}\qquad
+ Y=\exp(L^\theta),\quad 0<\theta<1/2\ \text{fixed}.
+\]
+In Theorems 1 and 2 only the second choice requires the prime comparison in \cite[Section 2]{H}, drawn there from Hughes \cite[Theorem 36]{Hu}. The stronger bound of Theorem~\ref{strong} uses this input in both cases. Put $z=\exp(L/\ell^4)$ and
+\[
+ \B=\{q:Y<q\le z\},\quad g_q=(q-1)^{-1},\quad
+ t=\sum_{q\in\B}g_q=(1-\theta)\ell-4\log\ell+O(1),\quad
+ V=\prod_{q\in\B}(1-g_q).
+\]
+For $0\le i\le|\B|$ define
+\[
+ e_i=[v^i]\prod_{q\in\B}\left(1+\frac{v}{q-2}\right),\qquad
+ w_i=\sqrt{Ve_i},\qquad
+ \psi_i(n)=\frac1{\sqrt{e_i}}[v^i]\prod_{q\in\B}
+        \left(1+v\,\frac{g_q-\ind_{q\mid n}}{1-g_q}\right).
+\]
+The remaining two factors depend on primes outside $\B$.
+\begin{itemize}
+\item Choose a fixed smooth $0\le\chi\le1$ equal to one on $[-1/2,1/2]$ and vanishing outside $[-1,1]$. Set $F(s)=s_+(1-\chi(\ell s))$ and
+\[
+ R(n)=\sum_{\substack{m\mid n,\ P^-(m)>z\\
+                   \omega(m)\le16\log\ell}}
+                 \mu(m) F(1-2\log m/L).
+\]
+Here $\omega$ counts distinct prime factors.
+\item For $Y=2$ take $U=1$. Otherwise take exactly the polynomial $U(n)$ of \cite[Section 3]{H}, with the fixed transfer accuracy raised to $100$. It is a sum of $\mu(s)$ over certain squarefree $s\mid n$ supported on odd primes at most $Y$, specified in Section~\ref{replace}.
+\end{itemize}
+Define $k=\lfloor t\rfloor$ and $\I=\{i:|i-t|\le4\sqrt{t\log t}\}$. The column $c=(c_i)_{i\in\I}$ is
+\begin{equation}\label{column}
+ c_i=\frac VN\sum_{p\in I}\lambda(n)\,U(n)R(n)\psi_i(n)\psi_k(n),
+ \qquad n=p+2.
+\end{equation}
+Multiplication using $\ind_{a\mid n}\ind_{b\mid n}=\ind_{[a,b]\mid n}$ specifies the linear combinations of $Q_d$. Every modulus is odd and squarefree, with
+\[
+ d\le x^{1/2-1/(8\ell)},\qquad
+ \omega(d)\le 2t+5\sqrt{t\log t}.
+\]
+Indeed $R$ uses $m\le x^{1/2-1/(4\ell)}$, the two polynomials in band primes use at most $i+k$ such primes, and $U$ uses $O_\theta(\log\ell)$ primes. These assertions hold for all sufficiently large $x$.
+
+\begin{theorem}\label{main}
+With the input specified above one has
+\[
+ \boxed{\displaystyle
+ \Norm{c}_2\ll 1,\qquad
+ \sum_{i\in\I} w_i c_i
+  = w_k\left(2-2T/N+o(1)\right),\qquad
+ w_k\sim(2\pi t)^{-1/4}.}
+\]
+The same identity holds with any $k=t+O(\sqrt t)$ rounded to an integer, using its actual weight $w_k\asymp t^{-1/4}$.
+\end{theorem}
+In particular, for fixed $a\ge0$ an estimate $\Norm{c}_2\le(a+o(1))(2\pi t)^{-1/4}$ on a sequence implies
+\[
+ 1-a/2-o(1)\le T/N\le1+a/2+o(1)
+\]
+there for $k=\lfloor t\rfloor$. This uses $\sum_iw_i^2=1$. For example $a=1.9$ would give $T/N\ge0.05-o(1)$, hence eventually $S_{100}<1.962$ on the sequence by \cite{S}. The proved bound alone does not imply a positive lower bound. The exponent gap concerns the grouped tests \eqref{column}. Each already includes many signed cancellations, so no gain of this size in an individual $Q_d$ is asserted.
+
+\section{An absolute estimate with the band part fixed}
+Let $u$ be an odd integer with $P^+(u)\le z$ and $u\le x^{1/10}$.
+\begin{lemma}\label{fixed}
+Uniformly in $u$ one has
+\[
+ \sum_{\substack{v\ {\rm squarefree},\ P^-(v)>z\\ uv-2\in I\cap\pr}}
+              |R(v)|\ll \frac{N}{\ph(u)}.
+\]
+\end{lemma}
+\begin{proof}
+First drop the count cutoff on $m$. We detail the changes to the translation argument in \cite[Sections 2--4]{W}. Write $r=\omega(v)$ and let $q$ be the largest prime factor. For $r\ge3$ separate divisors containing $q$ and complement those in $v$. In the divisors omitting $q$ one may replace $F(s)$ by $F(s)-s$ because the signed affine part vanishes on $r-1\ge2$ primes. For $d\mid v/q$ the two functions, up to sign, are thus
+\[
+ F(1-2\log d/L)-(1-2\log d/L),
+ \qquad F(1-2\log v/L+2\log d/L).
+\]
+In either case a nonzero term requires $\log d/L>0.35$ for large $x$, since $\log v/L=1-\log u/L+O(1/L)$. Group by the largest prime $b$ of $d$, writing $v=m b B q$ with all primes of $m$ below $b$ and all of $B$ between $b$ and $q$. Now $b\ge x^{0.35/r}$. After summing over all divisors of $m$ the translates have the form
+\[
+ G_m(2\log b/L+c+\xi),\quad
+ G_m(y)=\sum_{a\mid m}\mu(a)g(y+2\log a/L),
+\]
+with $c=-1$ or $-1+2\log u/L$, $|\xi|\le 4/L$, and $g(t)$ a fixed smooth cutoff times $F(-t)+t$ or $F(t)$. The cutoff can equal one on $[-2,2]$ and vanish off $[-3,3]$. Both transforms are $O((1+|\xi|)^{-2})$ uniformly in $x$ by bounded variation of the first derivative, using the scaling in $F$.
+
+For fixed $m,b,B$ put $D=x/(umbB)$. The two-class upper sieve for $q,umbBq-2$ gives
+\[
+ \ll \frac{D}{(\log D)^2}\frac{umbB}{\ph(umbB)}
+ \ll \frac{x r^2}{L^2\ph(u)\ph(m)bB}
+\]
+choices on nonempty ranges. Indeed $D\gg x^{0.35/r}$, $bB/\ph(bB)\ll1$ since $r\le 2\ell^4$ and $b>z$, and the correction at odd primes of the coefficient is bounded in product by a constant times the displayed correction. Summing over $b$ with weight $1/b$ costs $O(rN_m)$ with $N_m^2=\Norm{G_m}_2^2+L^{-2}\Norm{G_m'}_2^2$ by the intervals of length $1/L$ and bounded overlap argument of \cite[Section 3]{W}. The shift $c$ is fixed during this summation.
+
+For clarity, choose $1<R_1<3/(2\sqrt2)$, $\beta=R_1/\sqrt2$, $\alpha=R_1^2/\beta$. Insert $1=R_1^{-r}R_1^{2+\omega(m)+\omega(B)}$. Summing over $B$ costs $O(r^{R_1})$ by Mertens. For $m>1$ group $L/\log P^-(m)$ in dyadic ranges $[D_1,2D_1)$. Cauchy--Schwarz over $m$ costs
+\[
+ \left(\sum_m\frac{\alpha^{\omega(m)}}{\ph(m)}\right)^{1/2}
+ \left(\sum_m\frac{\beta^{\omega(m)}N_m^2}{\ph(m)}\right)^{1/2}
+ \ll_\eps D_1^{(\alpha+2\beta-3)/2+\eps}
+\]
+by Mertens and the starred translation estimate in \cite[Lemma 1]{W}. Here the sums use primes up to $x+2$, in the stated range of the least prime. Since $\alpha+2\beta=2\sqrt2 R_1<3$, this is summable in the dyadic parameter. The case $m=1$ uses $N_1\ll1$. Summing $r^{3+R_1}R_1^{-r}$ proves the estimate for $r\ge3$. For $r=1$ use the same two-class sieve. For $r=2$ pair divisors differing by the smaller prime $b$ to gain $O(\log b/L)$ by the Lipschitz bound and sum with weight $1/b$ after sieving $q$.
+
+Finally for each removed $m$, sieve $uv-2$ for primality and $v/m$ for prime factors at most $z$. Since $um\le x^{0.6}$, the two-class upper sieve gives $O(P/(\ph(u)\ph(m)\log z))$ choices. The omitted reciprocal mass is at most
+\[
+ 4^{-16\log\ell}\prod_{z<q\le x}(1+4/(q-1))
+ \ll\ell^{16-16\log4}\ll\ell^{-6}.
+\]
+Since $L/\log z=\ell^4$, this suffices.
+\end{proof}
+
+\section{Proof with the roughness restriction}
+Temporarily use $\ind_{P^-(n)>Y}$ in place of $U(n)$. Write $u=u(n)$ for the complete part of $n$ supported on $\B$ and $v=n/u$. Retain only $u\le x^{1/10}$ and squarefree $v$. With these restrictions let $A_{ij}$ be \eqref{column} with $k$ replaced by $j$, now defined for all indices $0\le i,j\le|\B|$.
+
+Let $\nu$ be the independent law with divisibility probabilities $g_q$ on $\B$. The $\psi_i$ are orthonormal under $\nu$ by centering each local variable and noting its variance $1/(q-2)$. For every real vector $a$, put $f=\sum_i a_i\psi_i$. Lemma~\ref{fixed} gives
+\[
+ |a^\intercal A a|
+ \ll V\sum_{u:\ q\mid u\Rightarrow q\in\B}\frac{f(u)^2}{\ph(u)}
+ \le\E_\nu f^2=\Norm{a}_2^2,
+\]
+because $\sum_{b\ge1}1/\ph(q^b)=q/(q-1)^2\le1/(q-2)$. Thus the symmetric matrix $A$ has bounded operator norm.
+
+The $w_i^2$ give the law of the number of occupied primes under $\nu$. The exponential moment bound yields
+$\sum_{i\notin\I}w_i^2\le t^{-8+o(1)}$. Also $w_k^2\sim(2\pi t)^{-1/2}$ for $k=\lfloor t\rfloor$. Indeed the characteristic function $\prod_q(1+g_q(e^{is}-1))$ has modulus $\le\exp(-(t-O(1))(1-\cos s))$ since $\sum_qg_q^2\ll1$. On putting $s=y/\sqrt t$ and removing the mean phase it tends to $e^{-y^2/2}$ by Taylor expansion. Fourier inversion and dominated convergence give the local Gaussian estimate uniformly for $k=t+O(\sqrt t)$ and, by exponential tilting, $e_i\ge1$ for all $i\in\I$ eventually. To detail the latter assertion, tilt the Bernoulli odds by $r=i/t$. The new mean is $i+O(1)$, variance $i+O(1)$ and the same argument gives probability $\asymp t^{-1/2}$ at $i$. Undoing the tilt multiplies by
+$r^{-i}\prod_q(1+(r-1)g_q)=\exp(-O(\log t))$, whereas $V=\exp(-t+O(1))$.
+
+Evaluation at $v=1$ in the defining polynomial for $\psi_i$ gives exactly
+\[
+ \sum_i w_i\psi_i(n)=V^{-1/2}\ind_{u=1},\qquad
+ \psi_k(1)=w_k/\sqrt V.
+\]
+Consequently
+\[
+ \sum_{i\in\I}w_i A_{ik}
+ =\frac{w_k}N\sum_{\substack{p\in I,\ P^-(n)>z\\ n\ \rm squarefree}}
+        \lambda(n)R(n)+O(t^{-4+o(1)})
+ =w_k(2-2T/N+o(1)).
+\]
+The last equality is precisely the rough-weight step of \cite[Section 2]{T}, before the band indicator is approximated by a square. The squarefree restriction makes a negligible difference by the count of large prime squares and the divisor bound in mean square.
+
+For $i,j\in\I$ the discarded restrictions on $u,v$ can be removed with error $O_A(L^{-A})$ for every fixed $A$. Indeed $|\psi_i(n)|\le V^{-1}2^{\omega(n)}$ by the product expansion and $e_i\ge1$, and $|R(n)|\le\tau(n)$ for the divisor function $\tau$. At most $O(x/z)$ integers have a square divisor $q^2$ with $q>z$. The number with $u>x^{1/10}$ is
+\[
+ \ll x e^{-\ell^4/10}\prod_{q\in\B}(1-q^{-1+1/\log z})^{-1}
+ \ll xL e^{-\ell^4/10}
+\]
+by Rankin's bound and Mertens. Apply Cauchy--Schwarz with the standard fixed divisor moments. This proves the unconditional case $Y=2$.
+
+\section{Removing the low-prime condition}\label{replace}
+Suppose $0<\theta<1/2$. Use all full bins
+$\{q:2^h\ell^2<\log q\le2^{h+1}\ell^2\}$ with $h\ge0$ and $2^{h+1}\ell^2\le L^\theta$. Call an integer marked if at least $K$ bins in one residue class of $h$ modulo four contain prime divisors of that integer. Choose $K$ from the signed transfer theorem in \cite[Section 2]{H} for $A=100,C=1,\delta=1/3$. Put $J=\lceil100(K+1)\log\ell\rceil$. Use
+\[
+ U(n)=\sum_{\substack{s\mid n,\ s\ \rm odd,\ unmarked\\
+             P^+(s)\le Y,\ \omega(s)\le J}}\mu(s).
+\]
+We verify that the replacement costs $O(\ell^{-10})$ per entry for $i,j\in\I$.
+
+On marked integers, $U$ depends only on the counts in the full bins and the list of remaining prime divisors up to $Y$, and is bounded by two to the power of the number recorded. The expansion of $R\psi_i\psi_j$ into divisibility indicators uses only $d\le x^{2/3}$ with $P^-(d)>Y$. Its coefficients are $O(L^{10})$. Indeed the coefficient at any squarefree product of band primes in one $\psi_i$ is bounded by $1/V$, by expanding the constants on the complementary primes. In the product use the three choices of membership per prime and $i+j\le3\ell$ eventually. The splitting between $R$ and the band is unique. The signed transfer applies since division by $d$ leaves the recorded data unchanged. Thus the total marked contribution before multiplication by $V/N$ is $O(P L^{-90})$.
+
+On unmarked integers the difference from the roughness indicator is bounded by $\binom{b}{J}$ where $b$ is the number of prime divisors up to $Y$. Choose the at most $4(K-1)$ occupied bins. Let $\mathcal S$ consist of their primes and all odd primes up to $Y$ outside the full bins, and $\mathcal D$ of the remaining odd primes up to $Y$. There are $O_K(\ell^{4(K-1)})$ choices and
+\[
+ \sum_{q\in\mathcal S}g_q\le 2\log\ell+O_K(1),\qquad
+ \prod_{q\in\mathcal D}(1-g_q)\ll_K\ell^2 L^{-\theta}.
+\]
+Bound $|R|$ by the sum of divisibility indicators in its definition with nonzero coefficient and $|\psi_i\psi_j|\le(\psi_i^2+\psi_j^2)/2$. Use the binomial on the $\mathcal S$ primes and require no hit on $\mathcal D$. The independent-divisibility upper estimate of \cite[Section 3]{H} applies verbatim to this nonnegative product with the square changed as indicated. Explicitly, use even Bonferroni truncation of order $2\lceil100\ell\rceil$ on $\mathcal D$. The other factors expand on disjoint sets of primes. All moduli are at most $x^{1/2-1/(8\ell)}$ and each coefficient is $O(L^{10})$. Ordinary Bombieri--Vinogradov transfers to the independent mean with error $O(P L^{-50})$ per choice. In that mean the band square has expectation one, the sum from $R$ costs $O(\ell^4)$ and the Bonferroni excess is $\le(2\ell)^j/j!\ll L^{-50}$ at $j=2\lceil100\ell\rceil+1$. The normalized bound after summing the choices is therefore
+\[
+ \ll_K \ell^{4(K-1)+10}
+           \frac{(2\log\ell+O_K(1))^J}{J!}+O(L^{-20})
+ \ll \ell^{-10},
+\]
+using $VP/N\ll L^\theta\ell^4$. This error per entry is negligible in the norm and the projection in Theorem~\ref{main}.
+
+\section{A part of the column below the critical scale}
+The norm estimate can be improved on a growing range of odd counts, without assuming any additional cancellation in the primes.
+\begin{theorem}\label{odd}
+Take $k=\lfloor t\rfloor$. In \eqref{column} retain only terms for which the number $r$ of distinct prime divisors of $n$ in $\B$ is odd and $r\le t^{1/4}$. The resulting column has norm
+\[
+ \ll w_k\,t^{-1/16}.
+\]
+This holds with the same choices of $Y$ and inputs as Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+We first use the roughness condition instead of $U$ and the restrictions of the matrix proof. For any event $E$ determined by the occupied band primes, Cauchy--Schwarz and Lemma~\ref{fixed} give for the restricted column $c(E)$
+\[
+ \Norm{c(E)}_2\ll\left(\E_\nu \ind_E\psi_k^2\right)^{1/2}.
+\]
+Indeed pair the column against a unit vector giving $f=\sum_i a_i\psi_i$, and bound the result in modulus by $O(\E_\nu|f\psi_k|\ind_E)$. We show that for any set $S$ of exactly $r$ occupied primes in the specified range,
+\begin{equation}\label{oddest}
+ |\psi_k(S)|\ll \sqrt{e_k}\, t^{-r/2} \sqrt{r!}\,\frac{r^{5/4}}{\sqrt t}.
+\end{equation}
+Here $\psi_k(S)$ means the common value on this event. We have
+\[
+ \sqrt{e_k}\psi_k(S)=[v^k](1-v)^r e^{tv}D_S(v),\quad
+ D_S(v)=e^{-v\sum_{q\in S}g_q}
+       \prod_{q\notin S,\ q\in\B}(1+v/(q-2))e^{-g_qv}.
+\]
+The product and its derivative are bounded on $|v|\le1$, since each factor differs from one by $O(g_q^2)$ there and its derivative is $O(g_q^2)$. Thus $D_S$ and its derivative are bounded uniformly for $|v|\le1,\ \Re v\ge1/2$ by $a e^{-a/2}\ll1$ for $a=\sum_{q\in S}g_q$. On the remaining arc of the circle use $|D_S|\ll e^r$.
+
+In the coefficient integral set $v=e^{is}$ and pair $s,-s$. For $0\le s\le1$ put $y=2\sqrt t\sin(s/2)$. Then
+\[
+ (1-e^{is})^r e^{te^{is}-iks}
+ =(-i)^r t^{-r/2}y^r e^{t-y^2/2}e^{i\phi},
+ \qquad \phi=t(\sin s-s)+(t-k+r/2)s .
+\]
+Since $r$ is odd and $D_S(1)$ real, the real part of $(-i)^r e^{i\phi}D_S(e^{is})$ is
+$O((1+r)s+ts^3)=O(((1+r)y+y^3)/\sqrt t)$. Also $\dd s\ll\dd y/\sqrt t$. On $1\le s\le\pi$ the integral costs $O(2^r e^{r+t\cos 1})$, negligible even after division by $e^t t^{-r/2-1}$ in this range. As $e_k\asymp e^t/\sqrt t$, this proves \eqref{oddest} using
+\[
+ \int_0^\infty y^r((1+r)y+y^3)e^{-y^2/2}\dd y
+ =(2r+3)2^{r/2}\Gamma(1+r/2)\ll r^{5/4}\sqrt{r!}
+\]
+by Stirling. Since $\sum_{q\in\B}1/(q-2)=t+O(1)$, the probability of $r$ occupied primes is $Ve_r\ll Vt^r/r!$ for $r\le t^{1/4}$. Hence for the event in the theorem
+\[
+ \E_\nu \ind_E\psi_k^2\ll w_k^2\,t^{-1}
+       \sum_{r\le t^{1/4}} r^{5/2}\ll w_k^2 t^{-1/8}.
+\]
+
+The absolute errors in removing the restrictions on $u,v$ and in treating unmarked integers only decrease with the event imposed. To check the marked transfer when $Y>2$, expand the whole band function $\ind_E\psi_i\psi_k$ by Boolean inversion. The coefficient at a set of $j$ primes is at most $V^{-2}5^j$ since its value on a subset of size $b$ is bounded by $V^{-2}4^b$. Truncate this expansion at $j\le30\ell$. The coefficients are $O(L^{52})$, and the moduli after multiplication by $R$ still lie below $x^{2/3}$. Thus the same signed transfer with accuracy $100$ applies. For the discarded part use absolute values in the expansions of $U,R$ and count all multiples in $[1,x+2]$. The three prime supports are disjoint, so the error per normalized entry is
+\[
+ \ll \frac{x}{NV}
+   \left(\prod_{q\le x}(1+1/q)\right)
+   \sum_{j>30\ell}\frac{(5\ell)^j}{j!}
+ \ll L^{-15}
+\]
+by Mertens and $j!\ge(j/e)^j$. This proves the assertion.
+\end{proof}
+The full projection onto $w$ is concentrated at $u=1$, where $r=0$. The estimate above saves in the norm of a part of the column and does not bound that projection by itself.
+
+\section{Reaching the critical order by a second use of marking}\label{second}
+For a set of nonnegative integers $E$ let $c(E)$ denote the column \eqref{column} restricted to $r=\#\{q\mid n:q\in\B\}\in E$. The set $E$ may vary with $x$.
+
+\begin{theorem}\label{strong}
+Assume the prime comparison of \cite[Section 2]{H} for fixed exponents below $1/2$. For every fixed $0\le\theta<1/2$ and $k=\lfloor t\rfloor$ we have
+\[
+ \boxed{\displaystyle
+ \Norm{c}_2\ll_\theta w_k,\qquad
+ \Norm{c(\{1,3,5,\ldots\})}_2\ll_\theta w_k/\sqrt t.}
+\]
+Moreover there is $b_\theta>0$ such that for any $R_0\ge0$ and any $E\subseteq [R_0,\infty)\cap\mathbb Z$,
+\[
+ \Norm{c(E)}_2\ll_\theta w_k e^{-b_\theta R_0}+\ell^{-8}.
+\]
+In particular the exponent $-1/4$ in the sufficient criterion is reached under this input. No upper bound below $2$ for the implied constant in the first inequality is obtained.
+\end{theorem}
+
+\begin{proof}
+First replace $U$ by the low-prime roughness condition, with error $O(\ell^{-10})$ per entry. This is automatic for $Y=2$. For larger $Y$ the proof in Section~\ref{replace} and the final truncation argument of Theorem~\ref{odd} apply to any $E$, since Boolean inversion used only the absolute bound one for the extra indicator.
+
+\paragraph{Additional cancellation.}
+Fix $\rho=(\theta+1/2)/2$ and $Y'=\exp(L^\rho)$. Use just the full bins of Section~\ref{replace} lying in $(Y,Y']$, requiring both logarithmic endpoints in $[\log Y,\log Y']$. Define a new marking rule on these bins, with a new fixed $K'$ for transfer with $A=100,C=2,\delta=1/3$. The signed estimate of \cite[Section 2]{H} holds when one uses only these bins and records the complete list of prime divisors through $Y'$ outside them. Indeed the extraction chooses from a subset of the former eligible bin sets. Each removed prime increments a selected bin count, leaving the extra lists unchanged. The divisor truncation and number of choices have the same bounds, and the model cancellation there allows arbitrary bounded functions of all divisibility indicators through $Y'$.
+
+Apply this estimate on newly marked integers to the column with the roughness condition. For one $\psi_i$, if $S$ is the set of occupied primes in the new full bins, the contribution of these bins to its generating polynomial is
+\[
+ (1-v)^{|S|}\prod_{q\ {\rm in\ new\ bins},\ q\notin S}
+             (1+v/(q-2)).
+\]
+Include the omitted factors in the product. On $|v|=1$ this multiplies the expression by $1+O(L e^{-\ell^2})$ since $|S|\ll L$ and $q>e^{\ell^2}$. The resulting coefficients only use the bin counts. The absolute error in either polynomial is $O(L e^{-\ell^2} V^{-1}2^{\omega(n)})$ by Cauchy's formula. Thus the modification in the sum is negligible to every logarithmic accuracy by fixed divisor moments.
+
+Expand the modified product of the two polynomials times $\ind_{r\in E}$ in the divisibility indicators on $(Y',z]$, treating the recorded data below $Y'$ as parameters. For a set of $j$ upper primes the coefficient is bounded by
+\[
+ V^{-2}4^{b}5^j,\qquad b=\#\{q\mid n:q\le Y'\}.
+\]
+In fact the modified polynomial on an input subset of size $a$ is bounded by $V^{-1}2^{b+a}$, and then one uses Boolean inversion. Truncate at $j\le30\ell$. For the tail, $4^b$ has divisor expansion with coefficient $3^{\omega(s)}$ at squarefree $s$ composed of primes up to $Y'$. These primes, the upper primes and the divisors from the weight $R(n)$ are disjoint. Counting multiples as in Theorem~\ref{odd}, the normalized error is
+\[
+ \ll \frac{x}{NV}\prod_{q\le x}(1+3/q)
+             \sum_{j>30\ell}\frac{(5\ell)^j}{j!}
+ \ll L^{-14}.
+\]
+The retained moduli after expansion of $R$ are at most $x^{2/3}$ and have all prime factors above $Y'$. Their coefficient functions of the recorded data have modulus $O(L^{52}4^b)$. The low roughness condition is a function of those data. Applying the signed transfer therefore costs $O(P L^{-48})$ before normalization. This proves cancellation on the newly marked part, uniformly for $E$.
+
+\paragraph{Counting the unmarked sets.}
+For an unmarked set $S$ of $r$ band primes, at most $J'=4(K'-1)$ of the new full bins meet $S$. Give each prime $q$ mass $h_q=1/(q-2)$. The total mass is $t+O(1)$. By Mertens the new bins together have mass $(\rho-\theta)\ell+O(\log\ell)$, including the possible loss near the lower endpoint when $\theta=0$. Each bin has mass $O(1)$. After specifying at most $J'$ occupied bins, the remaining allowed primes have total mass at most $\alpha t$ for a constant $0<\alpha<1$ depending on $\theta$, once $x$ is sufficiently large. Choose one distinguished prime in each occupied bin first, so the bin choices are included in their harmonic weights. This gives
+\begin{align*}
+ \sum_{\substack{|S|=r\\ S\ {\rm unmarked}}}\prod_{q\in S}h_q
+ &\le\sum_{j=0}^{\min(J',r)}
+        \frac{(t+O(1))^j}{j!}\frac{(\alpha t)^{r-j}}{(r-j)!}\\
+ &\ll_\theta (1+r)^{J'}\alpha^r\frac{t^r}{r!}.
+\end{align*}
+The factor polynomial in $r$ instead of $\ell$ is important here.
+
+\paragraph{The norm.}
+Remove $u>x^{1/10}$ and nonsquarefree $v$ as before. By the Cauchy--Schwarz step of Theorem~\ref{odd}, the squared norm on these unmarked integers is bounded by a constant times
+\[
+ \sum_{r\in E} V\!\!\sum_{\substack{|S|=r\\ S\ {\rm unmarked}}}
+                  |\psi_k(S)|^2\prod_{q\in S}h_q.
+\]
+We use two further bounds from the coefficient integral in that theorem. Uniformly for $0\le r\le t^{1/4}$, dropping the odd cancellation gives
+\[
+ |\psi_k(S)|\ll \sqrt{e_k}\,t^{-r/2}\sqrt{r!},
+\]
+since $\int_0^\infty y^r e^{-y^2/2}\dd y\ll\sqrt{r!}$ by Stirling. For all $r\ge1$ there is the cruder estimate
+\[
+ |\psi_k(S)|\ll (1+r)\sqrt t\,\sqrt{e_k}\,t^{-r/2}\sqrt{r!}.
+\]
+Indeed $\sum_{q\in S}g_q\le1+\log(1+r)$ by distinctness, so $|D_S|\ll1+r$ on the entire unit circle. Use $y=2\sqrt t\sin(s/2)$ in the integrand and bound $y^r e^{-y^2/2}\le (r/e)^{r/2}\le\sqrt{r!}$ before integrating in $s$.
+
+With $Ve_k=w_k^2$ these bounds give a summable exponential tail in $r$ times $w_k^2$. For $r>t^{1/4}$ the extra factor $t$ after squaring is at most $r^4$. This proves the first and third estimates after the negligible errors are restored. On odd indices up to $t^{1/4}$, \eqref{oddest} gains $r^{5/4}/\sqrt t$, with its power of $r$ absorbed by the exponential tail. Larger indices already cost less than every fixed negative power of $t$. This proves the second estimate.
+\end{proof}
+
+\section{Sharpness of the norm threshold for comparison sets}
+\begin{theorem}\label{model}
+There is a fixed infinite set $\A$ of integers with every $b+2$ composite for $b\in\A$. It satisfies the prime comparison of \cite[Section 2]{H} for all the stated fixed parameters and, for each fixed $\delta>0,A>0$, uniformly for odd $d\le x^{1-\delta}$,
+\[
+ \#\{b\in I\cap\A:d\mid b+2\}=P/\ph(d)+O_{A,\delta}(P/(d L^A)).
+\]
+Using the normalization and column above with $p\in I$ replaced by $b\in I\cap\A$ gives, in both versions,
+\[
+ \Norm{c(\A)-2w_k(w_i)_{i\in\I}}_2=o(w_k),\qquad
+ \Norm{c(\A)}_2\sim2(2\pi t)^{-1/4}
+\]
+for $k=\lfloor t\rfloor$.
+\end{theorem}
+\begin{proof}
+Use the independent dyadic sampling of \cite[Section 4]{H}. On $2^{j-1}<b\le2^j$ put $L_j=\log 2^j$, $\ell_j=\log L_j$, $w'_j=\exp(\ell_j^2)$, $Z_j=\exp(L_j/\ell_j^4+2)$ and sample with probability
+\[
+ \frac{\C(b)}{\log b}
+ \left(1+\lambda(b+2)\ind_{P^-(b+2)>Z_j}\right),\qquad
+ \C(b)=\ind_{P^-(b)>w'_j}\prod_{q\le w'_j}(1-1/q)^{-1}.
+\]
+Omit finitely many initial blocks. The probabilities are valid and forbid prime successors. On either block meeting $I$ one has $z\le Z_j\le e^3 z$ for large $x$ by differentiation. The progression estimates and simultaneous concentration in \cite[Section 4]{H} apply unchanged. Indeed the new perturbation apart from $\lambda$ is bounded by one and depends only on divisibility through $Z_j\le\exp(L_j/\ell_j)$, so the signed estimate of \cite[Lemma 2]{T} applies on each subinterval. The perturbation vanishes whenever a selected comparison prime divides $b+2$, as all such primes are below $Z_j$. The cited sign-vector concentration argument for the prime comparison is independent of the probabilities. In particular, almost surely all signed and unsigned progression sums needed here differ from expectation by $O((x/d)^{2/3})$ simultaneously, giving a negligible error for the column by summing over $d\le\sqrt x$ with coefficients $O(L^{10})$.
+
+The contribution of $\C(b)/\log b$ alone to the expected column is negligible by the same signed estimate applied to the expanded divisibility indicators and summed over $d$. In the perturbation the two Liouville factors cancel. On its support $U=1$ and $V\psi_i\psi_k=w_iw_k$. It remains to check
+\[
+ \sum_j\sum_{b\in I\cap(2^{j-1},2^j]}
+ \frac{\C(b)}{\log b}\ind_{P^-(b+2)>Z_j}R(b+2)
+ =2N+o(N).
+\]
+This weight can be transferred to the actual primes with error $o(N)$. In detail take even and odd Bonferroni truncations of orders $2\lceil100\ell\rceil$ and one higher on the odd primes through $Z_j$ for each squarefree $m$ from $R$. Omit $m$ sharing a prime with the sieve since its full contribution is zero. The coefficients are bounded, with unique splitting in the truncated sum, and the moduli lie below $x^{1/2-1/(8\ell)}$. The independent excess is $\ll L^{-50}$ after the $O(\ell^4)$ reciprocal mass. On the prime side use Bombieri--Vinogradov with endpoints. On the model side the local count of \cite[Lemma 2]{T} with partial summation gives the same main terms, by the prime number theorem. On the actual primes replacing $Z_j$ by $z$ costs $o(N)$. To see this, for $z<q\le e^3z$ sieve the progression $[m,q]\mid p+2$ with $P^-(p+2)>z$. The two-class upper bound is $\ll P/(\ph([m,q])\log z)$ since $[m,q]\le x^{0.6}$. Summing the cases $q\mid m$ and $q\nmid m$ separately costs altogether
+\[
+ \ll \frac{P\ell^4}{\log z}\sum_{z<q\le e^3z}\frac1{q-1}
+ \ll \frac{P\ell^4}{(\log z)^2}=o(N).
+\]
+The unsigned rough-weight step of \cite[Section 2]{T} gives $2N+o(N)$, as required. The resulting main term is a scalar $(2+o(1))w_iw_k$ with the same scalar for every $i$. This proves the assertion by $\sum_{i\in\I}w_i^2=1-o(1)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Hu} S.~D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{H} \emph{Reducing the parity tests for twin primes}, earlier draft, \texttt{fifthtransfer.pdf}.
+\bibitem{T} \emph{How many prime divisors must a parity test see?}, earlier draft, \texttt{threshold.pdf}.
+\bibitem{W} \emph{An absolutely summable expansion for twin primes}, earlier draft, \texttt{absolute.pdf}.
+\bibitem{S} \emph{A tighter bound on the twin prime sum}, earlier results, \texttt{SequenceReport.pdf}.
+\end{thebibliography}
+\end{document}

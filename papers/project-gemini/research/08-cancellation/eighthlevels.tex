@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Several sieve levels for the same sum\\[3pt]
+\large Recovering cancellation on the exceptional lists}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+We refine the exceptional set in \cite{C}. The larger the available divisor, the more accurately the linear sieve counts completions. Using this information even on lists that fail the strongest test materially reduces the coefficient of $\delta$.
+
+\section{Statement}
+Use the notation of \cite{C}, including $\beta=\sqrt{8/9}$, the weight $w_j$ of modulus at most one, and $j$ the number of coordinates below $\delta$. The change of admissible $\delta$ is part of this result.
+\begin{theorem}
+For $0<\delta\le1/34000$ and integer $J\ge76$,
+\[
+ \left|\sum_{r\ge J}\int_{j\ge J} w_j(f_r-8/5)W_r\dd\nu_r\right|
+ \le (20.871\delta+1.5\cdot10^{-7})\frac{\beta^J}{1-\beta}
+       +200\beta^{\lfloor1/(4\delta)\rfloor}.
+\]
+\end{theorem}
+
+As in \cite{C}, first discard $j\ge\lfloor1/(4\delta)\rfloor$ at the cost of the last term. Fix the small coordinates $b$, and in the signed expansion fix the negative large list $c$. Write
+\[
+ \sigma=\sum b_i=\delta S,\quad u=\sum c_i,\quad v=1-\sigma-u,\quad
+ t=(1-\sigma-2u)/\delta.
+\]
+On the support of $G_b(\delta t)$, $|t|\le S$ and $u,v\in[1/2-\sigma,1/2]$. The task is to integrate the completion density $\FF(b,c)$ minus $(8/5)R_\delta(v)$ over $c$, with sign $(-1)^{\# c}$ and measure $\prod_i(\dd c_i/c_i)/(\#c)!$ for each length. For $S>16$ use the large-mass bound of \cite[Sections 4--5]{C} at $s=8$ unchanged. It costs at most $1.1\cdot10^{-9}e^4\beta^j$ after integrating over $b$ since $u,v\ge1/4$. In this range $2/(5/8-\delta)<3.201$ still holds. For the rest take $S\le16$, so $u,v>0.49$.
+
+\newpage
+\section{A family of nested exceptional sets}
+For $a=i/64$, $88\le i\le512$, put $B_a=2a+0.02-t$. Define
+\[
+ E_a=\left\{c:\sum_{c_i<0.099}c_i\le B_a\delta\right\}.
+\]
+Off $E_a$ there is a divisor of the prescribed product with exponent in $((B_a+S)\delta,0.099)$. Indeed the sum of the small coordinates and the $c_i<0.099$ exceeds the lower endpoint. Take a single coordinate in the interval if possible. Otherwise stop just as the partial sum passes the lower endpoint, using $2(B_a+S)\delta\le96.04\delta<0.099$.
+
+Apply the proof of \cite[Section 3]{C} at level $x^{a\delta}$ with
+\[
+ l=\lceil100(S-t)\rceil,\qquad
+ \theta=(a+l/200+0.001)\delta,\qquad \eta=0.001\delta.
+\]
+Indeed $\theta\le24.001\delta$, the product exponent including the sieve variable is at most $1/2+\theta-0.001\delta$, and
+\[
+ 2\theta+\eta<(B_a+S)\delta,\qquad
+ 0.099<\min(1/10-7\theta/5-\eta,1/2-19\theta-\eta).
+\]
+Thus Maynard's divisor range applies simultaneously to the finitely many cells and levels. With $\nu=e^{-\gamma_{\rm E}}/\delta$ we have $f(a)\nu\le\FF\le F(a)\nu$ almost everywhere off $E_a$.
+
+\paragraph{Changing the center.}
+Off $E_{88/64}$ use $\nu_*=(F(8)+f(8))\nu/2$. Adding the linear sieve equations gives $(F(y)+f(y))e^{-\gamma_{\rm E}}/2=\omega(y)$ for $y\ge1$ by the initial values and delay equation. Thus $|\omega(y)-e^{-\gamma_{\rm E}}|\le\rho(y-1)/y$. In particular $\omega(y)\in[0.5614,0.5615]$ for $y\ge8$, and $\omega(y)\le0.5626$ for $y\ge5$. The tangent argument of \cite{C} also gives $\omega(y)\le0.5672$ for $y\ge2$.
+
+For $0\le w\le B_a\delta$, $u-w>0.498$. The signed density of $E_a$ is bounded in modulus by $\rho(4)/0.498$. Indeed in \cite[Section 4]{C} the empty small list gives $M_{0.099}(u)\le0$ and the convolution is nonnegative, with $\int_\delta^{B_a\delta}|M_\delta(w)|\dd w\le1$ when $B_a\ge1$. Both contributions are individually bounded by that number. Subtracting from the full signed density, the center change therefore costs at most
+\[
+ \frac{0.36}{\delta}\left(\frac{\rho(4)}{0.498}+\frac{\rho(8)}{0.49}\right)
+ <\frac{0.0045}{\delta}
+\]
+per unit $u$. Here $0.36/\delta$ bounds $|\nu_*-(8/5)R_\delta(v)|$.
+
+\paragraph{Unsigned density.}
+For $B_a\ge1$ the density of $E_a$ is at most $C_0(B_a+1)$, $C_0=0.5626\cdot0.5672/0.099$, by the Buchstab calculation of \cite{C}. For $0\le B_a<1$ only an empty list below $0.099$ is possible, costing at most $0.5626/0.099$. For $B_a<0$ the set is empty. In all cases use $C_0\max(2,2a+1.02-t)$. Since $|G_b|$ is even, average the maximum over $t,-t$ inside the integral to obtain at most $2a+1.02+\tfrac12(S-(2a-0.98))_+$.
+
+\newpage
+\section{Summing the layers}
+Write $z_{87}=1.601\cdot0.5615$, an upper bound for $\delta|\FF-(8/5)R_\delta(v)|$. For $88\le i<512$, $a=i/64$, let $z_i$ be the smaller of $z_{i-1}$ and the following upper bound for $\delta|\FF-\nu_*|$ off $E_a$, given by
+\[
+ \begin{cases}
+ \max(2(1+P(a))/a-0.5614,\ 0.5615-2\log(\max(1,a-1))/a), &a\le4,\\
+ 2\rho(a-1)/a+0.000004, &a>4,
+ \end{cases}
+\]
+where $P(a)=0$ for $a\le3$ and $P(a)=\int_3^a\log(y-2)\dd y/(y-1)$ otherwise. For $a\le4$ these are the explicit linear sieve functions obtained by integrating their equations. For $a>4$ use $f(a)\le1\le F(a)$ and the bound on the width from \cite{C}. The first new bound at $i=88$ is below $z_{87}$. Subsequent minima are valid by nesting. Set $z_{512}=0$. After the change of center the absolute error multiplied by $\delta$ is at most
+\[
+ \sum_{i=88}^{512}(z_{i-1}-z_i)\ind_{E_{i/64}}+0.562\cdot(4.6\cdot10^{-7})/2.
+\]
+The final term covers lists off $E_8$ by the width at 8. The sum telescopes to the applicable bound on each other list.
+
+Put $A=2.437$. After multiplying by $\|G_b\|_1$ and integrating over small $b$, the bound on the averaged maximum on page 2 costs at most $\delta^2\beta^j L(a)$, where
+\[
+ L(a)=A(2a+1.02)+1.92\cdot0.658\exp(0.75\cdot3.685-(2a-0.98)).
+\]
+Indeed the constant term uses \cite{X}. For the positive part use $(S-h)_+\le e^{S-h-1}$, $h=2a-0.98$. In \cite[Section 5]{C} take $\lambda=2$ in the exponential moment of $S$ before Cauchy--Schwarz. Keep $\int_0^1 e^{2v}\dd v$ in place of $e^2$ for the marked coordinate, gaining $\sqrt{(1-e^{-2})/2}<0.658$. The integral $\int_0^1(e^{2v}-1)\dd v/v$ is below $3.685$.
+
+The change of variable from $u$ contributes $1/2$. Thus the coefficient of $\delta\beta^j$ is bounded by
+\[
+ \tfrac12\left(0.0045A+C_0\sum_{i=88}^{512}(z_{i-1}-z_i)L(i/64)\right)<20.871.
+\]
+The remaining coefficient of $\beta^j$ is at most $A\cdot0.57\cdot0.562\cdot(4.6\cdot10^{-7})/4+1.1\cdot10^{-9}e^4<1.5\cdot10^{-7}$. Sum in $j$. The file \texttt{eighthlevels\_check.py} uses the Dickman upper sums of \cite{C}, and bounds $P$ by right endpoint numerators and left endpoint denominators on the same grid. Rounding the $z_i$ upwards is valid by summation by parts since $L$ increases, or by choosing the rounded bounds from the outset.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{C}Cancellation after fixing the small prime factors, \texttt{eighthalt.pdf}.
+\bibitem{X}A smaller norm after fixing the small primes, \texttt{eighthcube.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A Selberg square on the composite correction\\[3pt]
+\large A direct estimate for the two-factor contribution}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, and $N=2C_2P/L$ with $C_2$ the twin prime constant. In the two-factor part of the signed sum each semiprime contributes twice its smaller prime logarithm divided by $L$.
+\begin{theorem}
+With the analytic inputs of \cite{E},
+\[
+ \limsup_{x\to\infty} S_2
+ =\limsup_{x\to\infty}\frac1N
+   \sum_{\substack{p\in I\cap\PP,\ p+2=qr\\q,r\in\PP,\ q<r}}
+       \frac{2\log q}{L}<4.4668 .
+\]
+\end{theorem}
+The argument never uses the sign of the twin count. The square of \cite{S} would have nonzero weight on twins if applied on the original side. Here it is applied only in a correction whose first entry is necessarily composite. This permits a joint treatment of \emph{all} smaller prime sizes. We also raise the levels of the two linear sieves when the smaller factor has exponent below $0.276$.
+
+\section{The first change of direction}
+Let $n=qr\in I+2$, $v=\log q/L$ and $m=n-2$. We can omit $v<\eps$ at cost $O(\eps)$ by the two-class estimate in \cite[Section 2]{S}. Discard $n>x$ at bounded cost in the original sum. With $z=0.155$, $u=0.260$, let $k=k(m)$ count distinct prime factors of $m$ in $[x^z,x^u)$. If $R_z(m)$ denotes the indicator that all prime factors are at least $x^z$, use
+\[
+ \ind_{m\in\PP}\le R_z(m)\big(1-k/2+(k/2-1)_+\big).
+\]
+For $v\ge\eps$ the first two terms are estimated as in \cite[Sections 3--4]{E}. Below $1/5$ the smaller prime itself supplies the distinguished variable in the convolution estimate. The level losses may depend on $\eps$. The initial pair of terms before improvements costs at most
+\[
+ (3.72739-0.59439)\int_0^{1/2}\frac{2\dd v}{1-v}=3.133\cdot2\log 2
+\]
+in the limit $\eps\downarrow0$.
+
+\newpage
+\section{Reversing the sieve for the positive correction}
+The positive correction is supported on $m$ with $k\ge3$ and all factors at least $x^z$. Such $m$ have between four and six factors since $3u<1<7z$. Squares cost $o(N)$ by counting their multiples. Write $b(m)=R_z(m)(k/2-1)_+$ restricted to these squarefree $m$ and define
+\[
+ V=\lim_{x\to\infty}\frac1P\sum_{m\in I} b(m).
+\]
+The same simplex integral as in \cite[Section 3]{E} gives $(10/3)V<0.11288$. For each fixed $\eps$ we show that the limit superior of the correction divided by $N$ is at most $4.168V$.
+
+\paragraph{A square and two residuals.}
+Apply the Selberg construction of \cite[Section 1]{S} to $m+2$. For $0<\alpha<1/4$, $Y=x^\alpha$ and $Z=\log Y/(2C_2)$, take a continuous piecewise linear $f$ on $[0,1]$. Define on odd squarefree indices
+\[
+ h(r)=\prod_{q\mid r}\frac1{q-2},\quad
+ c=1-\int_0^1(1-v)f(v)\dd v,\quad
+ F(r)=c+\sum_{q\mid r} v_q f(v_q),\qquad v_q=\log q/\log Y ,
+\]
+\[
+ \lambda_d=\frac{\mu(d)\ph(d)}{Z}\sum_{d\mid r,\ r\le Y}h(r)F(r),
+ \qquad \Lambda(n)=\sum_{d\mid n}\lambda_d ,
+\]
+taking all other coefficients zero. Set
+\begin{align*}
+ D(w)&=1-(1-w)(c+w f(w))-\int_0^{1-w}(1-w-s)f(s)\dd s,\quad 0\le w\le1,\\
+ \mathcal E&=1+\int_0^1 f(w)(w-D(w))\dd w .
+\end{align*}
+Extend $D(w)=1$ for $w>1$. On the semiprimes retained in Section 1 we have $\Lambda(n)=D(v/\alpha)+o(1)$ uniformly by \cite{S}, since $r>Y$. We also have
+\begin{equation}\label{second}
+ \frac1N\sum_{m\in I} b(m)\Lambda(m+2)^2
+     =V\mathcal E/\alpha+o(1).
+\end{equation}
+The main term depends on the initial sequence only through its mass. We justify the remainders on the next page.
+
+\newpage
+\paragraph{Transfer of the second moment.}
+In place of Bombieri--Vinogradov for primes in \cite{S}, apply the product estimate of \cite[Section 3]{F} to each ordered pattern in $b$. In detail, take disjoint prime intervals of ratio $1+L^{-B}$, splitting at $x^z,x^u$. Multiplicities are bounded. Endpoint strips and coincident intervals cost $O(xL^{1-B}+x^{1-z}L)$ integers for fixed factor count, by counting products and the reciprocal masses of pairs in the same interval. These remain negligible against divisor powers of $m+2$ by Cauchy--Schwarz and ordinary divisor moments for sufficiently large $B$. The product estimate gives arbitrary log savings in the sum of absolute progression errors at odd moduli below $x^{1/2-\eta}$ for fixed $\eta>0$ at residue $-2$. The principal density is $1/\ph(d)$, since omitting noncoprime terms costs a power saving on products with all primes above $x^z$. This also follows by summing $\sum_{d\le x,\ q\mid d}1/\ph(d)\ll L/q$ for each prime $q\mid m$. The bounded power of $\tau(d)$ from expanding the square is absorbed by Cauchy--Schwarz as in \cite{S}, using the pointwise bound $O(x/\ph(d))$ on discrepancies. This proves \eqref{second} by the identical diagonalization.
+
+\paragraph{Residual estimates.}
+Put $A=0.79$. For the $f$ specified below,
+\[
+ A D(4v)^2+1-A\ \ge\ 2v\qquad (1/5\le v\le1/2).
+\]
+Thus for this part the extra cost over $A\Lambda^2$ is bounded using $(1-A)R_{1/5}(m+2)$. This incurs at most $(1-A)(10/3)V$ in the limit by the same level $3/5$ upper sieve as in \cite[Section 3]{E}. For $\eps\le v<1/5$ the cost over the square is at most
+\[
+ V\int_0^{1/5}\frac{2(2v-A D(4v)^2)_+}{v(1/2-v)}\dd v .
+\]
+Indeed mark the prime $q$ of exponent $v$, then upper sieve $(m+2)/q$ for primality at limiting level exponent $1/2-v$ with sifting exponent half that level, excluding $q$ from the sieve primes. The remaining sieve moduli multiplied by $q$ have bounded multiplicity for fixed $\eps$, so the same absolute progression estimate applies. Mertens supplies $\dd v/v$ from $1/(q-1)$ for the mark, and the excluded local factor is $1+o(1)$. Use narrow exponent cells with the maximum exponent in the level cost, then refine, as in \cite{E}. This argument with weight one also bounds the normalized number of retained terms for fixed $\eps$. Therefore all uniform profile errors disappear on taking the limits first in $x$, then $\alpha\uparrow1/4$. The displayed integral converges by domination by $4/(1/2-v)$.
+
+\newpage
+\paragraph{The numerical profile.}
+Give $10^4 f(i/40)$ in order by the following values.
+\begin{verbatim}
+-110000 -43067 -28678 -22393 -18691 -16189 -14359 -12947
+ -11816 -10884 -10099  -9424  -8832  -8303  -7825  -7384
+  -6973  -6584  -6211  -5848  -5490  -5132  -4768  -4392
+  -3999  -3580  -3127  -2627  -2066  -1423   -670      0
+      0      0      0      0      0      0      0      0      0
+\end{verbatim}
+The script \texttt{twselgain\_check.py} verifies the profile inequality for $v\ge1/5$, the strict upper bound $3.45958$ for $4A\mathcal E$ and $0.00765$ for the small residual integral. Thus the full multiplier on $V$ is less than $3.45958+0.7+0.00765<4.168$. The calculation is rational. For $w=4v$ the function $D(w)$ is piecewise cubic on the same grid by reflection, so the energy integral is elementary. Subdivide every cell into 32 equal parts. For $4/5\le w\le1$ the polynomial $1-A+A D(w)^2-w/2$ has nonnegative Bernstein coefficients on every subcell. For the small residual, integrate the positive part of $w/2-A D(w)^2$ from above by replacing negative Bernstein coefficients by zero and averaging the coefficients times the length. Use lower endpoint bounds for both positive denominator factors separately, cancelling $w$ first in the initial cell. This is the procedure of \cite[Section 3]{S}.
+
+\section{Improving the levels in the first direction}
+For $0<v\le0.276$ vary the first two sieve levels of Section 1 with the smaller prime in the semiprime. The correction of Section 2 stays unchanged. Use the level table \texttt{twsel.raw} on intervals
+\[
+ i<1000v\le i+1,\quad 0\le i<276 .
+\]
+Each row starts with $i$, followed by the total upper level in thousandths and 105 total levels for the marked lower sieve in order of the mark exponent $t$, with $j<1000t\le j+1$, $155\le j<260$. An entry of 600 leaves the original level unchanged, including its variation with $t$. Endpoints may be changed at negligible cost by the product bounds.
+
+\newpage
+\paragraph{Verification of the levels.}
+For fixed level $D_0>0.600$ specified by the table, split the modulus factors of the linear sieve remainder into groups of exponent sums $X,Y,Z$ satisfying
+\[
+ X\le v,\quad 2v+Y+2Z\le1,\quad 2v+5Y+2Z\le2 .
+\]
+Here the letters for the three loads are local to this paragraph. The script \texttt{twsel\_check.cpp} is the interval test from \cite[Section 2]{T} with one available distinguished prime and modified input conditions. In the unmarked case use the upper sieve slots of decreasing exponents $s_k\le z$ with
+\[
+ \sum_{\ell<k}s_\ell+p_k s_k\le D_0,\qquad
+ p_k=\begin{cases}3&k\text{ odd},\\2&k\text{ even}.\end{cases}
+\]
+In the marked case prepend $s_1=t$ to the lower sieve slots and change $p_1$ to two. This is valid since $2t<D_0$, $2z<D_0-t$, and the even cubic conditions of the lower sieve become odd cubic conditions starting at slot three. All slots after the first are bounded by $z$.
+
+For clarity, set $l=2D_0-1$, $U=(2-2D_0)/3$, $H=U-l$. For a prefix of slots larger than $H$ the program tries assignments into the enlarged capacities $(v,U,1-D_0-v)$, using the worst endpoints in each test. Stop when $Y\ge l$ or $Z\ge D_0-U-v$. In the former case freeze $Y$ at its current load, reduce the third capacity to $D_0-v-Y$ and keep the first. In the latter freeze $Z$ and reduce the second capacity to $D_0-v-Z$. The other loads fit by the thresholds just before crossing. The revised capacities sum to $D_0$ with middle capacity in $[l,U]$, sufficient for the three inequalities. The two free groups can take every further slot by the square bounds. Before any crossing a slot at most $H$ always fits the enlarged capacities, by the available space $2s_k+H$. If there is no crossing use middle capacity $l$ at the end.
+
+The program tightens intervals from the prefix inequalities rounded outwards, appends a larger-than-$H$ slot when needed or bisects existing intervals as in \cite{T}. All accepted nodes therefore cover their full continuous ranges. At a fixed positive distance from $v=0$, the limiting inequalities give the convolution estimates with fixed losses by \cite[Section 1]{T}. In particular, contract the allowed slot sizes by a factor $1-\eta$, including the sieve cutoff and mark cells, before passing to the limit. This gives fixed slack in all three tests, including the first one since $v\ge\eps$. Refine the cells and send the losses to zero. The same cutoff contraction is used in both terms and in the correction, whose limiting simplex measure is continuous in the cutoffs.
+
+\newpage
+\paragraph{Computing the savings.}
+Let $d=3/5$, $K(y)=\int_0^y\log(1+w)/(2+w)\dd w$ and
+\[
+ U(D_0)=\frac2{D_0}\bigl(1+K(D_0/z-3)\bigr),\qquad
+ g(s)=\frac{\log(s/z-1)}s .
+\]
+The linear upper coefficient is $U(D_0)$ since $3<D_0/z<5$. For the marked lower coefficient the integrand, including the one-half in Section 1, is $g(D_0-t)/t$ since $2<(D_0-t)/z<4$. The original marked total level is
+\[
+ \rho(t)=\max(3/5,\min((1+t)/2,1-3t/2)).
+\]
+For each upper improvement use $U(d)-U(D_0)$. Bound $K(d/z-3)$ below by 4000 equal rectangles, and its increment up to $D_0/z-3$ above by eight equal rectangles, using separate endpoint bounds on numerator and denominator. For each marked improvement on $(a,b]$ the gain is at least
+\[
+ \frac{b-a}{b}\,g'(D_0-a)\big(D_0-\max(\rho(a),\rho(b))\big)
+\]
+when the last factor is positive, and we can always keep the old level. Indeed $\rho$ is linear in each cell and $g'(s)=(s/(s-z)-\log(s/z-1))/s^2$ is positive and decreasing on the range used. For each row use $2/(1000-i)$ as a lower bound on the integral of $2\dd v/(1-v)$.
+
+The program \texttt{twsel\_check.py} verifies total upper and marked improvements above $0.0060899$ and $0.0115209$. It rounds outwards at scale $10^{12}$ and uses the expansion of $\log x$ as $2\operatorname{arctanh}((x-1)/(x+1))$ through degree 31 with geometric remainder. Altogether
+\[
+ \limsup S_2\le 2\log 2\cdot3.133
+     +4.168\cdot\frac3{10}\cdot0.11288-0.01761<4.4668 .
+\]
+Any further savings in the first two terms on $v>0.276$ can be deducted from this result without changing the cost of the correction.
+
+\begin{thebibliography}{9}\small
+\bibitem{S} Project Gemini, \emph{A Selberg square adapted to the semiprime term}, \texttt{sixthsieve.pdf}.
+\bibitem{F} Project Gemini, \emph{A one-sided parity bound at gap two}, \texttt{tenthfixed.pdf}.
+\bibitem{T} Project Gemini, \emph{Choosing the switched prime for each sieve remainder}, \texttt{tenthswitch.pdf}.
+\bibitem{E} Project Gemini, \emph{A direct upper bound for the 100-factor sum}, \texttt{elevenmain.pdf}.
+\end{thebibliography}
+\end{document}

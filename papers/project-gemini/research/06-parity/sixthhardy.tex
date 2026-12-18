@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A Gaussian bound and a discrete parity test\\[2pt]
+\large How sparsely can the signed moments be sampled?}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We use the prime comparison in \cite[Section 2]{H} from Hughes \cite[Theorem 36]{Hu} as an input throughout. We assume its stated range of fixed parameters and make no claim here about its independent verification. The signed sums of \cite{S} decay at least at a Gaussian rate. A faster rate on a discrete set would give the predicted twin count. The new step is to turn a bound for a polynomial into a bound on an entire function of the \emph{squared} distance from its center.
+
+\section{Statement}
+Use the notation of the sparse reconstruction paper \cite{S}, Section 1. In particular $T$ counts primes $p\in(x/2,x]$ with $p+2$ prime and $N=2C_2(\pi(x)-\pi(x/2))/\log x$.
+For $0\le\theta<1/2$ fixed, $k=\lfloor t\rfloor$ and $\xi_i=(i-t)/\sqrt t$, consider
+\[
+ b_i=\frac{\sqrt t\, w_i}{w_k}c_i
+  =\frac1N\sum_p\lambda(p+2)U(p+2)R(p+2)
+    [\sqrt t\, V a_i(S(p+2))]\frac{a_k(S(p+2))}{e_k}.
+\]
+Here $S(n)$ records the distinct band primes of $n$, $U=1$ for $\theta=0$, and $R$ is the truncated divisor weight in \cite[Section 1]{C}. Put
+\[
+ d_0=\frac1{2(1-\theta)},\quad
+ A_-=\frac1{2(1+d_0^2)},\quad A_+=\frac1{2(1-d_0^2)},\quad
+ \sigma_0=\frac{A_+-A_-}2 .
+\]
+\begin{theorem}\label{sample}
+For each $\varepsilon>0$,
+\[
+ |b_i|\ll_{\theta,\varepsilon} e^{-(A_--\varepsilon)\xi_i^2}\qquad
+ (|\xi_i|\le4\sqrt{\log t}).
+\]
+Fix $0<h<\pi/\sigma_0$. Along any unbounded sequence $\mathcal X$ put
+\[
+ d_m=\limsup_{\substack{x\to\infty\\x\in\mathcal X}}
+    |b_{\lfloor t-\sqrt{hmt}\rfloor}|,\qquad m=1,2,\ldots .
+\]
+If $\limsup_{m\to\infty}d_m^{1/m}<e^{-A_+ h}$, then $T/N\to1$ on $\mathcal X$.
+\end{theorem}
+For $\theta=0$ the proved exponent approaches $2/5$. The sufficient exponent is any number strictly above $2/3$ with, for example, $h=20$ since $\pi/\sigma_0=15\pi/2$. That extra decay is open. It would give $\limsup_{x\in\mathcal X}S_{100}(x)\le1.008882$ by \cite{M}.
+
+\newpage
+\section{Polynomial estimate}
+Write $\ell=\log\log x$, $g_q=1/(q-1)$, $h_q=1/(q-2)$ for primes in the band $\B$, $t=\sum g_q\sim(1-\theta)\ell$, $V=\prod(1-g_q)$. For $S\subseteq\B$ of size $r$ put
+\[
+ P_S(v)=(1-v)^r\prod_{q\in\B\setminus S}(1+h_qv),\quad
+ a_i(S)=[v^i]P_S(v),\quad e_i=a_i(\varnothing).
+\]
+Fix $d_0<\beta<1$. We construct a real polynomial $G_x$ with
+\begin{align}
+ b_i&=\sqrt t\,[v^i]G_x(v)+O(t^{-7})\qquad (i\in\I),\label{coeff}\\
+ |G_x(v)|&\ll_{\theta,\beta}
+ \exp\{t(\Re v-1)+\tfrac12\beta^2t|1-v|^2\}
+      \qquad (|v|\le2).\label{master}
+\end{align}
+Here $\I$ is the window of the theorem. Choose $d_0<\delta<\beta$ and then $\theta<\rho<1/2$ so close to $1/2$ that $(1-\rho)/(1-\theta)<\delta$.
+
+Use precisely the retained sums $\mu_S$ in \cite[Section 3]{S} with this $\rho$ in place of the midpoint. This change is allowed in the second marking of \cite[Section 6]{C}. The transfer is invoked at a fixed exponent below $1/2$ and the modulus and coefficient bounds are unchanged. The full bins cover harmonic mass $(\rho-\theta)\ell+O(\log\ell)$. Outside these bins and any bounded number of occupied bins, the available mass is at most $(1-\rho)\ell+O(\log\ell)<\delta t$. The same counting argument, choosing a distinguished prime from each occupied bin, gives for some fixed $J$
+\[
+ \sum_{|S|=r}|\mu_S|\ll(1+r)^J\delta^r t^r/r!.
+\]
+The discarded contribution to $c_i$ is $O(\ell^{-10})$, hence \eqref{coeff} holds for
+\[
+ G_x(v)=V\sum_S\mu_S P_S(v)\frac{a_k(S)}{e_k}.
+\]
+By the coefficient integral in \cite[Section 3]{S}, with $0<\eta<1$ so small that $\gamma=\delta/\sqrt{1-\eta}<\beta$,
+\[
+ |a_k(S)/e_k|\ll_\eta(1+r)(1-\eta)^{-r/2} t^{-r/2}\sqrt{r!}.
+\]
+On $|v|\le2$ the product of $(1+h_qv)e^{-g_qv}$ over $q\notin S$ is bounded by $\prod(1+O(g_q^2))\ll1$. Since $\sum_{q\in S}g_q\le1+\log(1+r)$ and $V\le e^{-t}$, after removing $e^{t(\Re v-1)}$ it suffices to bound
+\[
+ \sum_{r\ge0}(1+r)^{J+3}(\gamma\sqrt t|1-v|)^r/\sqrt{r!}
+ \ll \exp\{\tfrac12\beta^2t|1-v|^2\}.
+\]
+This follows by Cauchy--Schwarz, since $(1+r)^{J+3}(\gamma/\beta)^r$ is square summable. This proves \eqref{master}.
+
+\newpage
+\section{Gaussian bounds on two axes}
+For $i\in\I$ use Cauchy's coefficient formula with radius $D=1+\xi_i/((1+\beta^2)\sqrt t)$. At angle $s$, \eqref{master} gains the factor
+$\exp(-(1-\beta^2)tD(1-\cos s))$ over its value at $s=0$. This integrates to $O(t^{-1/2})$. The exponent including $D^{-i}$ at $s=0$ is
+\[
+ t(D-1)+\tfrac12\beta^2t(D-1)^2-i\log D
+ =-\frac{\xi_i^2}{2(1+\beta^2)}+O((\log t)^{3/2}/\sqrt t).
+\]
+The error in \eqref{coeff} is smaller than this Gaussian since $16 A_-\le6.4$. Taking $\beta$ sufficiently close to $d_0$ proves the first assertion.
+
+Let $\mathrm i$ denote the imaginary unit and set
+\[
+ g_x(y)=G_x(e^{\mathrm i y/\sqrt t})e^{-\mathrm i y\sqrt t}.
+\]
+For real $|y|\le\pi\sqrt t$ we have $|g_x(y)|\ll\exp(-2(1-\beta^2)y^2/\pi^2)$. On compact subsets of the complex plane, \eqref{master} and Taylor expansion give
+\[
+ |g_x(y+\mathrm i v)|\ll
+ \exp\big(-\tfrac12(1-\beta^2)y^2+\tfrac12(1+\beta^2)v^2+o(1)\big)
+ \qquad(y,v\in\mathbb R).
+\]
+The implied constant is independent of the compact set. From any sequence tending to infinity take a subsequence with $T/N\to\tau$ (bounded by the upper sieve) and $g_x\to g$ locally uniformly by Montel's theorem. The last bound holds for $g$ without the $o(1)$.
+
+Moreover $g$ is even. Indeed the contribution of each fixed odd $r$ tends to zero by the extra $O_r(t^{-1/2})$ saving on $a_k(S)/e_k$ in \cite[Section 5]{C}. For fixed even $r$, uniformly in $S$ and locally in $y$,
+\[
+ V P_S(e^{\mathrm i y/\sqrt t})e^{-\mathrm i y\sqrt t}
+ =t^{-r/2}\prod_{q\in S}(1-g_q)
+   \left[(-\mathrm i y)^r e^{-y^2/2}+O_r(t^{-1/2})\right].
+\]
+This follows by expanding $\prod_{q\notin S}(1+g_q(e^{\mathrm i y/\sqrt t}-1))$, since $\sum g_q^2\ll1$. Summation over $S$ of fixed size costs $O_r(t^{r/2})$ after the $a_k/e_k$ factor. The tails in $r$ are uniformly small on compacts by the series proving \eqref{master}, since $\sqrt t|1-e^{\mathrm i y/\sqrt t}|$ stays bounded. Thus the odd part vanishes in the limit.
+
+\newpage
+\section{A sampling lemma and the conclusion}
+Define $A=1/(2(1+\beta^2))$, $D'=1/(2(1-\beta^2))$ and
+\[
+ B(u)=\frac1{2\pi}\int_\mathbb R g(y)e^{-\mathrm i u y}\dd y .
+\]
+This even entire function satisfies, for real $r,s$,
+\[
+ |B(r+\mathrm i s)|\ll e^{-Ar^2+D's^2}.
+\]
+Indeed shift the contour to imaginary part $-r/(1+\beta^2)$, using Gaussian decay on the vertical sides, and integrate the remaining Gaussian with linear term $sy$.
+Fourier inversion for the coefficients in \eqref{coeff} gives
+\[
+ b_i=\frac1{2\pi}\int_{-\pi\sqrt t}^{\pi\sqrt t}g_x(y)e^{-\mathrm i \xi_i y}\dd y+O(t^{-7}).
+\]
+Dominated convergence yields $b_i=B(\xi_i)+o(1)$ uniformly in $\I$ on the subsequence. By the first assertion of the theorem, the Riemann sums have uniformly negligible tails. Thus the projection in \cite[Section 4]{S} gives
+\[
+ \int_\mathbb R B(u)\dd u=\lim\frac1{\sqrt t}\sum_{i\in\I} b_i=2-2\tau .
+\]
+
+\begin{lemma}
+Suppose an entire function $F$ satisfies $|F(z)|\le C e^{\sigma|z|}$ with $\sigma>0$. If $h\sigma<\pi$, $h>0$, and $\limsup_{m\to\infty}|F(hm)|^{1/m}<e^{-h\sigma}$, then $F=0$.
+\end{lemma}
+\begin{proof}
+Choose $R>\sigma$ with $hR<\pi$ and $r$ strictly between the limsup and $e^{-hR}$. The Borel transform $J(w)=\sum_{n\ge0}F^{(n)}(0) w^{-n-1}$ converges on $|w|>\sigma$ by Cauchy's estimate at radius $n/\sigma$ and Stirling.
+ Termwise integration gives $F(z)=(2\pi\mathrm i)^{-1}\oint_{|w|=R}J(w)e^{wz}\dd w$. The map $w\mapsto e^{hw}$ is injective near the closed disk of radius $R$. Its image of that disk and the closed disk of radius $r$ are disjoint closed Jordan regions with connected joint complement. By Runge's theorem choose polynomials $P_j$ tending uniformly to zero on the smaller disk and to $e^{wz}$ at $e^{hw}$ throughout the first region, for fixed $z$. Replacing $e^{wz}$ by $P_j(e^{hw})$ in the integral gives $\sum_m [v^m]P_j(v) F(hm)$. This tends to zero by Cauchy's estimate on $|v|=r$ and $\sum_m r^{-m}|F(hm)|<\infty$. Hence $F(z)=0$.
+\end{proof}
+
+\newpage
+\paragraph{Application.}
+For the second assertion choose $\beta$ sufficiently close to $d_0$ so that, with $M=(A+D')/2$ and $\sigma=(D'-A)/2$, one has $h\sigma<\pi$ and $\limsup d_m^{1/m}<e^{-hD'}$. On any extracted subsequence as above, form
+\[
+ F(z)=e^{Mz}B(\sqrt z).
+\]
+Evenness makes this entire and single valued. For $z=(r+\mathrm i s)^2$ the two-axis bound gives
+\[
+ |F(z)|\ll \exp((M-A)r^2+(D'-M)s^2)=\exp(\sigma |z|).
+\]
+At $z=hm$ we have $|F(hm)|\le e^{Mhm}d_m$ by the definition of $d_m$ and convergence at each fixed node. Thus the lemma applies, $B=0$ and $\tau=1$. This holds for every convergent subsequence of the ratios, proving Theorem~\ref{sample}.
+
+\section{Consequences and limitations}
+In the case $\theta=0$ the result describes the exponential rate of the sampled column in any scenario with finitely many twin primes. More generally, whenever $T/N$ fails to converge to one on $\mathcal X$, for \emph{every} fixed $0<h<15\pi/2$ we have
+\[
+ \boxed{\displaystyle
+ e^{-2h/3}\le\limsup_{m\to\infty}d_m^{1/m}\le e^{-2h/5}.}
+\]
+The upper bound follows by sending $\varepsilon\downarrow0$ after taking the roots. These are iterated limits. No uniform lower bound at every growing row index is asserted. One may discard any fixed finite set of the sampled distances. The sign of the square root in the row index can be chosen separately at each $m$, by evenness. The spacing condition in the lemma has a real purpose. At $h\sigma=\pi$ the function $\sin(\sigma z)$ satisfies its sample bound but is nonzero.
+
+There is also a direct criterion from the mass identity. At $\theta=0$, suppose for each fixed $u\ge0$ that
+\[
+ \limsup_{\substack{x\to\infty\\x\in\mathcal X}} b_{\lfloor t-u\sqrt t\rfloor}
+ \le K e^{-a u^2},\qquad a>0,\quad K\ge0 .
+\]
+Then every limiting profile satisfies this one-sided upper bound on the full real axis by evenness, giving
+\[
+ \liminf_{\substack{x\to\infty\\x\in\mathcal X}}T/N\ \ge\ 1-\tfrac12 K\sqrt{\pi/a}.
+\]
+At $a=2/3$ the choice $K=0.90$ would force $\liminf_{\mathcal X}S_{100}<1.989$ by \cite{M}. The bound in Theorem~\ref{sample} supplies neither this exponent nor this prefactor. The examples in the accompanying comparison-set calculation illustrate why additional information about primes is needed.
+
+\begin{thebibliography}{9}\small
+\bibitem{S}\emph{Recovering the parity bias from a sparse set of moments}, companion draft, \texttt{sixthsparse.pdf}.
+\bibitem{C}\emph{A column of signed moments for twin primes}, companion research draft, \texttt{sixthtransfer.pdf}.
+\bibitem{H}\emph{Reducing the parity tests for twin primes}, earlier draft, \texttt{fifthtransfer.pdf}.
+\bibitem{Hu} S.~D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, Theorem 36.
+\bibitem{M}\emph{Following the Fourier energy in space}, companion draft, \texttt{sixthmain.pdf}.
+\end{thebibliography}
+\end{document}
+

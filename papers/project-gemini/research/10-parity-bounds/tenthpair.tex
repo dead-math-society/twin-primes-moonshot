@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The same weight on both sides of a pair\\[3pt]
+\large Two one-sided tests for an autocorrelation at shift two}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Let $I=(x/2,x]$, $N=2C_2(\pi(x)-\pi(x/2))/\log x$, with $C_2$ the twin prime constant. Let $T$ count primes $p\in I$ with $p+2$ prime. Put
+\[
+ Z(h)=\frac1N\sum_{m\in I\cap\mathbb Z}h(m)h(m+2).
+\]
+For $0<t\le1$ take $s=t^{1/3}$. Define a completely multiplicative function $g_t$ by specifying its values on primes,
+\[
+ g_t(q)=
+ \begin{cases}
+ 0 & q<x^{1/4},\\
+ -s & x^{1/4}\le q\le x^{1/2},\\
+ s^2 & x^{1/2}<q\le x^{4/5},\\
+ 1 & q>x^{4/5}.
+ \end{cases}
+\]
+Also let $f_t(n)=\mathbf1_{P^-(n)\ge x^{1/4}}(-t)^{\Omega(n)-1}$ for $n>1$, where $P^-$ denotes least prime factor and $\Omega$ counts factors with multiplicity. Both functions depend on $x$.
+
+\begin{theorem}
+Uniformly for $0<t\le1$,
+\begin{align*}
+ Z(g_t)&\le(1+t)^2T/N-2.28148t+3.10936t^2+o(1),\\
+ Z(f_t)&\le(1+t)^2T/N-1.31876t+4.07208t^2+o(1).
+\end{align*}
+Any one of these open conditions would imply $\limsup T/N\ge0.01318$ and hence $\liminf S_{100}<1.98872886$ by \cite{M}.
+\[
+ \limsup Z(g_{0.361})\ge-0.3939,\qquad
+ \limsup Z(f_{0.16})\ge-0.089,\qquad
+ \limsup Z(f_{0.30})\ge-0.0068 .
+\]
+Also $\limsup Z(g_{0.2684})\ge0$ would imply $\limsup T/N>0.24138$.
+\end{theorem}
+
+\paragraph{What the weights detect.}
+Restrict to pairs with both entries having least factor at least $x^{1/4}$. Discard the $O(1)$ endpoints with an entry at least $x$. Each entry has at most three prime factors. A prime has weight one in both tests. In a triple all factors are at most $\sqrt x$, so $g_t=-t$ and $f_t=t^2$. In a semiprime the larger factor is at most $x^{3/4}$ and generally exceeds $\sqrt x$, giving $g_t=f_t=-t$. The exceptional semiprimes have both factors in $[\sqrt x/2,\sqrt x]$. Their count with a surviving neighbor is $o(N)$ by the upper sieve in \cite[Section 3]{F} on the strip of smaller exponents $[1/2-\eta,1/2]$, letting $\eta\downarrow0$.
+
+\newpage
+\section*{Counting each pair from both ends}
+Let $M_{ij}$ be the number of surviving pairs with $i,j$ factors respectively, divided by $N$. Put
+\[
+ B=M_{12}+M_{21},\quad C=M_{13}+M_{31},\quad
+ D=M_{22},\quad E=M_{23}+M_{32},\quad G=M_{33}.
+\]
+We need only three estimates, each up to an additive $o(1)$.
+\begin{align}
+ B+C&\ge2(L-T/N), & L&=1.14074,\label{prime}\\
+ D+(B+E)/2&\le U,& U&=3.76874,\label{semi}\\
+ G+(C+E)/2&\le V,& V&=0.48136.\label{triple}
+\end{align}
+They are averages of the corresponding row and column estimates. Counting from both ends lets us deduct the pairs already counted with a negative coefficient.
+
+\paragraph{A common sign for composites.}
+For the first test,
+\[
+ Z(g_t)=T/N-t(B+C)+t^2(D+E+G)+o(1).
+\]
+By \eqref{semi} and \eqref{triple}, $D+E+G\le U+V-(B+C)/2+o(1)$. Thus
+\[
+ Z(g_t)\le T/N-(t+t^2/2)(B+C)+t^2(U+V)+o(1).
+\]
+Using \eqref{prime} gives the first inequality of the theorem since $U+V-L=3.10936$.
+
+\paragraph{Alternating signs.}
+For the second test,
+\[
+ Z(f_t)=T/N-tB+t^2(C+D)-t^3E+t^4G+o(1).
+\]
+By \eqref{triple}, $C\le2V+o(1)$ and $C+t^2G\le2V+o(1)$. Therefore
+\[
+ B\ge2(L-V-T/N)-o(1),\qquad
+ D+C+t^2G\le U-B/2+2V+o(1).
+\]
+Discarding $-t^3E$ and inserting these inequalities gives the second bound since $U+3V-L=4.07208$. The constants in the implications follow by rational substitution.
+
+\paragraph{What remains unknown.}
+A lower estimate on either autocorrelation at the single shift two is still required. In particular the first test assigns exactly the same negative value to almost every surviving composite in the relevant pair count. A general estimate for a fixed multiplicative function averaged over shifts would need to address both the changing weight and a possible exceptional shift.
+\newpage
+\section*{Sieve bounds in both directions}
+For a prime in either position, the lower sieve in \cite{K} gives at least $(L-o(1))N$ pairs with a surviving neighbor, proving \eqref{prime}. In the reverse direction the residue changes from $-2$ to $2$, and in the switched sieve it changes from $2$ to $-2$. The distribution estimates of \cite[Theorem 1.3 and Proposition 4.4]{P} allow either fixed nonzero residue. Shifting the interval costs $O(1)$ at the endpoints. The exponents and local densities at odd moduli are unchanged.
+
+For a triple in either position the upper estimate $V$ in \cite{S} still applies when its neighbor is required only to have least factor at least $x^{1/4}$. In the upper sieve on the triple product shifted by two take sifting exponent $1/4$ instead of half the level exponent $d$. The levels in \cite{S} are between $3/5$ and $5/8$ in the limit. The sifting argument $4d$ is between $2$ and $3$, where the normalized upper linear sieve function is $2/(4d)$. The resulting multiplier remains $2/d$. The support restrictions on the prime slots can only become stronger, so the same groupings and convolution estimates apply. Omitted strips are bounded by the level-$1/2$ estimate of \cite{F} on those strips. Each normalized triple row or column sum is at most $V+o(1)$, giving \eqref{triple}.
+
+For a semiprime let $v$ be the smaller normalized prime logarithm. The same upper sieve on the shifted product gives the limiting level exponent
+\[
+ d(v)=
+ \begin{cases}
+ 3/5 & 1/4\le v\le1/3,\\
+ \min((2+3v)/5,1-v)&1/3<v<1/2.
+ \end{cases}
+\]
+Up to $1/3$ distinguish the smaller prime as in \cite[Section 5]{K}. Above $1/3$ use the two groups of \cite[Section 5]{A} with this prime. Their capacities $v,d(v)-v$ suffice by the square support inequalities, and $v+d(v)\le1$, $5d(v)-3v\le2$ give the two distribution constraints. Take fixed small losses as in \cite{S} and remove a strip near $1/2$ first by \cite{F}. Again $2\le4d(v)\le 5/2$ in the limit. The prime number theorem on the larger factor and reciprocal prime summation on the smaller give the following bound on each normalized semiprime row or column sum, up to $o(1)$.
+\begin{align*}
+ \int_{1/4}^{1/2}\frac{2\dd v}{v(1-v)d(v)}
+ &=\frac{10}3\log\frac32+5\log\frac98+2\log\frac{16}{15}
+ -3\log\frac{25}{24}+2\log\frac53+\frac45 < U .
+\end{align*}
+Split at $1/3,3/8$. The script \texttt{tenthpair\_check.py} bounds the logarithms by the positive inverse hyperbolic tangent series. Averaging the two directions gives \eqref{semi}.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{K}A stronger lower sieve for the rough parity test, \texttt{tenthpacking.pdf}.
+\bibitem{S}Choosing the switched prime for each sieve remainder, \texttt{tenthswitch.pdf}.
+\bibitem{F}A one-sided parity bound at gap two, \texttt{tenthfixed.pdf}, Section 3.
+\bibitem{A}A rough Liouville test at shift two, \texttt{ninthparity.pdf}.
+\bibitem{M}The 100-factor error with a moving cutoff, \texttt{ninthmain.pdf}.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{\emph{On the exponents of distribution of primes and smooth numbers}}, arXiv:2505.00653v2.
+\end{thebibliography}
+\end{document}

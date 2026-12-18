@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A lower sieve with two marked primes\\[3pt]
+\large Recovering a loss in the least-prime subtraction}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+An upper sieve on the cofactor of a marked prime can count that prime even when it is \emph{not} the least prime factor. We recover some of those terms, first by sieving the cofactor of two primes from below and then by switching to the preceding integer for the cost of a third prime.
+
+\section{Results}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$ with $C_2$ the twin prime constant. For primes $p\in I$ put $n=p+2$, $\ell=\log n/L$ and
+\[
+ R_a=\sum_p\ind_{P^-(n)\ge x^a},\qquad
+ Q_a=\sum_p(-1)^{\Omega(n)}\ind_{P^-(n)\ge x^a},
+\]
+where $P^-$ is least prime factor and $\Omega$ counts factors with multiplicity. Use $T,B_a,C_a$ for the prime, semiprime and three-factor parts of $R_a$.
+\begin{theorem}
+With the arithmetic inputs of \cite{K}, uniformly for $1/4\le a\le 2/7$,
+\[
+ \boxed{\displaystyle R_a/N\ge 1.17213-2\log\frac{3a}{2-5a}-o(1).}
+\]
+The gain of $0.03139$ in the constant of \cite{K} uses only composite $n$. With $W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+$ and $E(a)$ as in \cite{E}, we have
+\[
+ E(a)=\frac1N\sum_p(W(n)-\ell\ind_{P^-(n)\ge x^a})
+ \le 2-1.17213+2\log\frac{3a}{2-5a}+o(1).
+\]
+\end{theorem}
+In particular the improvement in the upper estimate for $E$ does not use $T\ge0$. For the parity test, using \cite{S}, the sufficient upper threshold on $Q_a/R_a$ rises from $0.1855$ to $0.2157$ on $[0.265,0.268]$ and reaches $0.22$ on $[0.2675,0.2685]$. The upper estimate itself is open.
+
+\newpage
+\section{The terms to restore}
+We describe the exponents in the limit, taking the same vanishing losses as in \cite[Sections 3--4]{K}. Write $t=\log q/L$ for a marked prime. Start at the roughness cutoff $2/15$ and subtract according to the least prime $q$ below $x^a$. For $2/15\le t<1/5$, \cite{K} uses the following choices of $d$ and $b=1/(d+3)$, with limiting total level exponent $db$.
+\[
+\begin{array}{c|l}
+d &\text{intervals for } t\\\hline
+4.56 &[.15,.155),\ [.19075,.1944)\\
+4.60 &[.155,.16),\ [.1855,.19075)\\
+4.65 &[.16,.1855)\\
+4.50 &\text{remainder of }[2/15,1/5)
+\end{array}
+\]
+That argument upper bounds the subtraction by summing over $q\mid n$ with $P^-(n/q)\ge x^b$. Since $b\le t$, all the genuine least-prime terms are included. For each $q$ we can restore the cases where the least prime $r$ of $n/q$ is \emph{smaller} than $q$. We will use only $t<.198$ and restrict $r$ to a short interval just above $x^b$.
+
+More precisely put $u=\log r/L$. If $b\le u<t$ and $h\le b$, the quantity we restore per $q,r$ with $qr\mid n$ is
+\begin{equation}\label{restore}
+ \ind_{P^-(n/(qr))\ge x^h}
+ -
+ \sum_{\substack{s\mid n/(qr),\,s\ \rm prime\\ x^h\le s<r}}
+      \ind_{P^-(n/(qrs))\ge s}.
+\end{equation}
+By least-prime decomposition this equals $\ind_{P^-(n/(qr))\ge r}$. For each $q$ at most one $r$ gives a nonzero term, including in the case of repeated factors. Thus we may restore these terms on any chosen subset of pairs. Distinct choices of $q$ correspond to distinct terms of the original upper subtraction. The remaining mass after the identity is nonnegative, so omitting corrections on some boxes is allowed.
+
+We recover a positive lower bound for the total of \eqref{restore}. The first term uses two marked primes with a lower linear sieve. The last sum will be bounded above by considering products containing the three distinguished primes $q,r,s$.
+
+\newpage
+\section{Distribution with both marks}
+Let $B=10000$. On each band truncate $t$ at $.198$, and use coordinates $t/b,u/b$. Round the ends of the interval for $t/b$ inwards to $l/B,r_0/B$. Take cells
+\[
+ (i-1)/B<t/b\le i/B,\quad
+ (j-1)/B<u/b\le j/B,\quad
+ l<i\le r_0,\qquad B<j\le1.11B,\qquad j<i .
+\]
+For the first term of \eqref{restore} take
+\[
+ H_j=\lfloor(3B-j)/2\rfloor/B,\qquad h=bH_j,\qquad V=db-t-u .
+\]
+We claim limiting sieve level exponent $V$ on $n/(qr)$ to cutoff $h$. In particular $2<V/h\le3$ by the checked inequalities below.
+
+\paragraph{Support.}
+Prepend the two marked primes to the large prime slots of the factorable lower sieve, in the manner of \cite[Section 3]{P}. In units of $b$ the decreasing list $s_1,s_2,\ldots$ has first two entries $t/b,u/b$, third entry $\le H_j$ if present, and
+\[
+ \sum_{i<k}s_i+3s_k\le d\quad(k\ge4\ {\rm even}).
+\]
+We need no cubic condition at $k=2$. The square inequalities $\sum_{i<k}s_i+2s_k\le d$ hold at every position. At the first three use $s_1\le r_0/B<1.5$, $r_0+2j<dB$, $r_0/B+3<d$. Later use the cubic inequalities and decreasing order.
+
+\paragraph{Grouping.}
+For any $0\le m\le d-2$, the slots can be partitioned into groups of capacities
+\[
+ (m,z,d-m-z),\qquad d-3\le z\le2.
+\]
+As in \cite[Section 2]{K}, it suffices to pack the prefix above $5-d$ into $(m,2,3-m)$, interchanging outer groups for this preliminary step to take $m\le1.5$. Indeed, in the original order of groups stop as soon as the second load reaches $d-3$ or the third reaches $d-2-m$. Fix that load as its final capacity. The other two groups have respected their adjusted capacities and can take the suffix greedily since the free space before each placement is at least twice the incoming size. If no threshold was reached during the prefix, any next slot $\le5-d$ fits in the second group until a crossing occurs. Without any crossing choose $z=d-3$.
+
+\newpage
+\paragraph{Finite certificate.}
+A prefix of length two fits in the second and third groups. An eighth slot above $5-d$ is impossible since $l+j-1+8B(5-d)\ge dB$. For lengths three through seven, \texttt{twlow\_check.py} verifies every box and every $m$ as follows.
+
+The checker takes a block $j_0\le j\le j_1$, using the bounds $[j_0-1,j_1]/B$ for $s_2$ and $H_{j_0}$ for $s_3$ from above. Start $s_1$ in the whole band $[l,r_0]/B$. Other slots start between $5-d$ and one. Cap the upper endpoints by decreasing order and by each even cubic inequality using the other lower endpoints and rounding upwards in units of $1/B$. Discard empty boxes. For the vector of upper endpoints enumerate all placements whose loads $X,Y,Z$ satisfy $X\le1.5$, $Y\le2$, $Z\le3$. The intervals $[X,3-Z]$ must together cover $[0,1.5]$. If they fail to cover, bisect a widest coordinate with both children closed, raising the lower bounds of earlier slots in the upper child by decreasing order. At unit resolution a failure forces subdivision of the block of $j$ values. The computation terminates with every branch certified. This tests continuous intervals of sizes.
+
+\paragraph{Arithmetic application.}
+These capacities, together with the square inequalities for the two-group case, are exactly what is used in \cite[Section 3]{K}. For clarity, first shrink the exponent unit to $b'=(1-\eps)b$, implementing the sieve at total exponent $(1-2\eps)db$ and sifting exponent $(1-2\eps)bH_j$. Take the two marked exponents in interiors of the stated cells, trimmed sufficiently for the rescaled exponents to remain in those cells. The sifting exponent in the original upper subtraction may be taken strictly below the second mark. These trims have vanishing limiting cost in the integrals as $\eps\downarrow0$. Use the upper endpoints of finer fixed subcells in the level cost of the marks. As in \cite{K}, take $m=\min(d-2,(\nu-\delta)/b')$ for the scale $x^\nu$, $2\delta\le\nu\le1/3+\delta$, $\delta\ll\eps$. The group exponents $e_i$ then satisfy
+\[
+ e_1\le\nu-\delta,\qquad
+ 2\nu+e_2+2e_3\le1-\delta,\qquad
+ 2\nu+5e_2+2e_3\le2-\delta.
+\]
+Indeed when the minimum is $d-2$ use $(d-2,2,0)$ by the square inequalities. Otherwise insert the capacities directly.
+
+\newpage
+The small-prime component goes in the third group with arbitrarily small exponent loss. Factorable sieve boxes and dyadic subdivisions use less than the remaining slack. The two marks are separate prime intervals, both above the sifting primes, so their coefficients are bounded and the marks are recoverable as the two largest primes. This permits the same application of \cite[Proposition 4.4 and proof of Theorem 5.4]{D} as detailed in \cite[Section 3]{P}, including the removal of repeated large primes and the other ranges of the prime decomposition at total level below $5/8$. The initial mass with $qr\mid n$ uses Bombieri--Vinogradov since $qr\le x^{.346}$. Thus the linear lower sieve in units of $N$ gives, in the limit, the integral of
+\[
+ \frac{2}{V}\log(V/h-1)\,\frac{\dd t\,\dd u}{tu}.
+\]
+Here the factor $2\log(V/h-1)/V$ is the ordinary lower sieve multiplier, and Mertens' theorem supplies $\dd t/t$ and $\dd u/u$ for the two marked primes.
+
+\section{Switching the third mark}
+For the subtraction in \eqref{restore} write $y=\log s/L$, $z=1-t-u-y$. The remaining factors all have exponents at least $y$. Against the prime product measure their total density is
+\[
+ \frac1y\,\omega(z/y)
+\]
+where $\omega(v)=1/v$ on $[1,2]$, and $v\omega(v)=1+\int_1^{v-1}\omega(w)\dd w$ thereafter. Indeed, the single remaining prime gives $1/z$. For multiple remaining primes, integrating at the smallest remaining exponent $b_1$ gives
+$\int_y^{z/2}\omega((z-b_1)/b_1)\dd b_1/b_1^2$. Substitution gives the recurrence. This is an induction on $\lfloor z/y\rfloor$. The ordered prime product measure is obtained by the prime number theorem on the last prime and reciprocal prime summation on all others.
+
+Here $z/y>2$ since $t\le.198$ and $y\le u\le.148$. For $v\ge2$ we have $\omega(v)\le c=.56715$. For $2\le v\le3$ use
+$1+\log(v-1)\le c(v-1)-\log c\le cv$, since $ce^c>1$. For $v>3$ integrate the bound on each successive interval of length one, starting from $3\omega(3)\le3c$.
+
+\newpage
+Sieve the prime product minus two from above at level $3/5$ in the limit, as in \cite[Section 5]{U}. The distinguished variable may be the prime $s$, whose exponent is between $.12$ and $.148$. There are only boundedly many prime slots. The same proof as there works for every such fixed number. In disjoint ordered prime boxes the remaining product has bounded coefficients, \cite[Proposition 5.2]{D} groups the upper sieve support at scale $x^{y+o(1)}$, and \cite[Proposition 4.4]{D} applies using Siegel--Walfisz on $s$. Repeated factors are negligible by counting multiples of squares above $x^{.12}$. Box boundaries can be discarded by shrinking fixed strips after the upper estimate. In case the labels $q,r$ are not successive factors of $n$, sum over all possible positions, keeping the other factors ordered. This counts exactly the required multiplicities. The multiplier $10/3$ gives a cost at most
+\[
+ \int \frac{\dd t\,\dd u}{tu}\,\frac{10c}{3}\int_h^u\frac{\dd y}{y^2}
+ =\int \frac{\dd t\,\dd u}{tu}\,1.8905(1/h-1/u)
+\]
+up to $o(1)$. In particular every successor here is composite.
+
+\section{Numerical gain}
+On each cell use the lower multiplier from Section 3 minus this cost, or omit the cell altogether. The lower multiplier increases with $V$ for $2<V/h\le3$, by differentiation. The checker verifies $2H_j<d-(i+j)/B$ and $d-(l+j-1)/B\le3H_j$. Put $v=Bd-i-j$ and $A=2BH_j$. The lower bound at the right endpoints for the net multiplier is
+\[
+ \frac{2B(d+3)}{v}\log(2v/A-1)
+ -1.8905 B(d+3)\frac{2j-A}{Aj}.
+\]
+Use $2\operatorname{arctanh}((v-A)/v)$ through degree seven for the logarithm, rounding the first term down and the cost up in units of $10^{-16}$. Use only positive bounds, dividing by $ij$ for the logarithmic cell area and rounding down again. For each $j$ the checker can omit the remaining $i$ as soon as it sees a nonpositive bound. The total gain exceeds $0.03139$, raising the old constant $1.14074$ to $1.17213$. The correction was to the least-prime subtraction alone. The original coefficient at one stays exactly one, so the argument for $E(a)$ in \cite[Sections 1--2]{E} applies unchanged, inserting $\ell=1+O(1/L)$ on the recovered terms of bounded normalized mass.
+
+\newpage
+\section{Consequences for the parity test}
+Uniformly on each interval in the table,
+\[
+ \boxed{\displaystyle 2T+Q_a-eR_a\ge(0.02636-o(1))N .}
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Cutoff interval & Previous coefficient $c_0$ & New coefficient $e$\\\midrule
+$[.260,.274]$ & $.1740$ & $.2011$\\
+$[.265,.268]$ & $.1855$ & $.2157$\\
+$[.267,.269]$ & $.1870$ & $.2189$\\
+$[.2675,.2685]$ & $.1877$ & $.2200$\\
+$\{2/7\}$ & $.0158$ & $.1000$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed take $G=.03139$ and let $R^-(a)=1.14074-2\log(3a/(2-5a))$. On the first four intervals, \cite[Section 4]{S} bounds $(1-c_0)R^-(a)-2C_a/N$ from below by $.02636-o(1)$. For left endpoint $a_0$ the checker verifies
+\[
+ (1-e)G>(e-c_0)R^-(a_0).
+\]
+Use monotonicity of $R^-$ and $2T+Q_a=R_a-2C_a+O(1)$. At $2/7$ the lower estimates for $(T+B_a)/N$ in \cite[Section 5]{S} increase by $G$ since they start at $R_{.281}$. Use $.9(.18356+G)-1.1\cdot.15188>.02636$. Similarly the bound $.00010$ at $.29715$ for the normalized prime and semiprime count persists at $.29912$. The additional semiprime cost by switching with multiplier $10/3$ is at most
+\[
+ \frac{10}3\log\frac{.29912(1-.29715)}{.29715(1-.29912)}<G
+\]
+in the limit. Logarithms here use the same positive series through degree 19 with a geometric tail bound. A limit inferior of the minimum of $Q_a/R_a$ at most $e$ on any indicated interval would give $\limsup T/N\ge.01318$ as in \cite{S}. This sufficient condition remains open.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{K} Project Gemini, A stronger lower sieve for the rough parity test, \texttt{tenthpacking.pdf}.
+\bibitem{S} Project Gemini, Choosing the switched prime for each sieve remainder, \texttt{tenthswitch.pdf}.
+\bibitem{E} Project Gemini, A direct upper bound for the 100-factor sum, \texttt{elevenmain.pdf}.
+\bibitem{U} Project Gemini, An upper sieve and a phase estimate for rough shifts, \texttt{tenthanalytic.pdf}.
+\bibitem{P} Project Gemini, A rough Liouville test at shift two, \texttt{ninthparity.pdf}.
+\bibitem{D} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, Sections 4--5.
+\end{thebibliography}
+\end{document}

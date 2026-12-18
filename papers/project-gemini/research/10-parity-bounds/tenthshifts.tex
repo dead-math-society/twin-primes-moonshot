@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\W}{\mathfrak S}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The parity test over short ranges of shifts\\[3pt]
+\large Uniform cutoffs, exceptional shifts and the missing estimate at two}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+We apply estimates of Guth and Maynard \cite{GM} and of Matom\"aki, Radziwi{\l}{\l} and Tao \cite{MRT} to the actual parity ratio of \cite{A}. We can force the desired sign on many shifts, even throughout a continuum of cutoffs. In the longer range we can also impose the local congruences of shift two. The estimate at the individual shift two remains open.
+
+\section{Two ranges}
+Put $I=(x/2,x]$, $L=\log x$, $X=x/2$, $P=\#(I\cap\PP)$ with $\PP$ the primes. For positive even $h$ let
+\[
+ \W(h)=2C_2\prod_{p\mid h,\ p>2}\frac{p-1}{p-2},\quad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad N_h=\W(h)P/L.
+\]
+Put $\W(h)=N_h=0$ for odd $h$. For primes $p\in I$ let $T_h$ count those with $p+h$ prime. For $a\in J=[.260,.272]$, let $R_a(h)$ count those with $P^-(p+h)\ge x^a$, and $Q_a(h)$ the same count weighted by $(-1)^{\Omega(p+h)}$. Here $P^-$ is the least prime factor and $\Omega$ counts prime factors with multiplicity.
+
+\begin{theorem}
+Fix $0<\eps<.01$. Let $\mathcal H$ be any interval of $H$ consecutive positive integers contained in $[1,x^{.98}]$.
+\begin{enumerate}
+\item If $H\ge x^{2/15+\eps}$, then $\gg H$ even shifts in $\mathcal H$ have $Q_a(h)/R_a(h)<-.015$ simultaneously for all $a\in J$. Also, for each row below, $\gg H$ even shifts satisfy both inequalities in that row, simultaneously in $a\in J$.
+\[
+\begin{array}{cc}
+ Q_a(h)/R_a(h)<.150&T_h/N_h>.226\\
+ Q_a(h)/R_a(h)<.030&T_h/N_h>.014
+\end{array}
+\]
+The three sets need not coincide.
+\item If $H\ge x^{8/33+\eps}$, outside $O_{\eps,A}(HL^{-A})$ even shifts in $\mathcal H$ for any fixed $A>0$, we have
+\[
+ T_h/N_h=1+o(1),\qquad
+ Q_a(h)/R_a(h)<-.0309\qquad(a\in J).
+\]
+\end{enumerate}
+All ratios asserted in the theorem have positive denominators.
+\end{theorem}
+
+\newpage
+\section{The three prime-factor counts}
+Write $B_a(h),C_a(h)$ for the two- and three-factor parts of $R_a(h)$. For all sufficiently large $x$, $x^{4a}>2x$, so
+\[
+ R_a=T_h+B_a+C_a,\qquad Q_a=-T_h+B_a-C_a.
+\]
+Let $\mathcal D$ be any of the three corresponding subsets of $I$, consisting of primes, rough semiprimes or rough triples, before shifting. Their sizes are $(X/L)(d+o(1))$ with $d$ respectively
+\[
+ 1,\qquad b(a)=\log\frac{1-a}{a},\qquad
+ c(a)=\int_a^{1/3}\int_v^{(1-v)/2}\frac{\dd u\,\dd v}{vu(1-v-u)}.
+\]
+These estimates are uniform in $a\in J$. To see them, sort the factors, fixing all but the largest. If their product is $m$ the final prime lies in $I/m$ above the preceding factor. With exponents $v_i=\log p_i/L$, set $w=1-\sum v_i$. On the interior $w>\max v_i$ away from equality the prime number theorem gives $(1+o(1))X/(mLw)$. The boundary strip is bounded by $O(X/(mL))$ wherever the interval is feasible since $w\ge a$. The reciprocal prime sums converge to products of $\dd v_i/v_i$ by Mertens' theorem. Repeated fixed factors have reciprocal mass $o(1)$, and the boundary strips have vanishing mass as their width decreases. For two factors the resulting integral is $\int_a^{1/2}\dd v/(v(1-v))$. Monotonicity and continuity give uniformity.
+
+We record the numerical inequalities used below. Write $\alpha=.260$, $\gamma=.272$. Then
+\begin{align*}
+ 1.015 b(\alpha)&<.985(1+c(\gamma)),\\
+ (1-z)b(\alpha)&<(1+z)(1-\tau)
+             \quad((z,\tau)=(.15,.226),(.03,.014)),\\
+ \frac{b(a)-1-c(a)}{1+b(a)+c(a)}&<-.0309\quad(a\in J).
+\end{align*}
+For the last inequality the fraction decreases. Indeed
+$c'=b'\log((1-2a)/a)$, $b'=-1/(a(1-a))$, $b<1.046$ and $0<\log((1-2a)/a)<.62$.
+
+The rational checks in \texttt{tenthshifts\_check.py} use the power series of $2\operatorname{arctanh}((x-1)/(x+1))$ for $\log x$. For a lower bound on $c$ write $w=1-v-u$ and integrate $27\sum_{i=0}^8(1-27vuw)^i$ using $27vuw\le1$. By symmetry integrate over the full triangle $v,u,w\ge a$ and divide by six. Substitute $v_i=a+(1-3a)t_i$ in the three coordinates. The integral of $\prod t_i^{r_i}$ on the unit simplex in two free coordinates is $\prod r_i!/(2+\sum r_i)!$.
+
+\newpage
+\section{A first moment down to the shorter range}
+Denote by $D(h)$ any of $T_h,B_a(h),C_a(h)$ and set $M=X/L^2$. For $H\ge x^{2/15+\eps}$ we have uniformly
+\[
+ \sum_{h\in\mathcal H}D(h)=(d+o(1))HM.
+\]
+Indeed we can restrict $n=p+h$ to $I$ at a loss $O(H x^{.98})$. For each $n\in\mathcal D$ count the primes $n-h$ as $h$ varies over $\mathcal H$. Removing the condition $n-h\in I$ costs the same endpoint error. By \cite[Corollary 1.4]{GM} this count is $(1+o(1))H/L$ simultaneously outside $O_A(xL^{-A})$ possible $n$ for any fixed $A$, using a bounded number of dyadic intervals for the starting points and $\eps/2$ in that result. The exceptions cost $O_A(HxL^{-A})$. This proves the formula without a distributional assumption on $\mathcal D$.
+
+On these intervals
+\[
+ \sum_{h\in\mathcal H}\W(h)=(1+o(1))H,\quad
+ \sum_{h\in\mathcal H}\W(h)^2\ll H,\quad
+ R_a(h)\ll M\W(h).
+\]
+For the first two expand the products on odd squarefree divisors $d\mid h$ with coefficients $O(6^{\omega(d)}/d)$, where $\omega$ counts distinct prime divisors. Summing the rounding errors through $x$ costs $(\log x)^{O(1)}$ by the Euler product. The first mean equals $C_2\prod_{p>2}(1+1/(p(p-2)))=1$. The last estimate follows by the upper sieve excluding $0,-h$ modulo primes below $x^{1/10}$, for instance \cite[Sections 3--4]{S} with unit cofactors. Only the divisibility exclusions were used there. Odd shifts give zero by parity.
+
+Consider first the score $.985(T_h+C_\gamma(h))-1.015B_\alpha(h)$, then the scores
+\[
+ (1+z)(T_h-\tau N_h)-(1-z)B_\alpha(h)
+\]
+for the two rows. Each has sum $\gg HM$ by Section 2 and $P/L\sim M$. Each is bounded above by a constant times $M\W(h)$. Cauchy--Schwarz therefore gives $\gg H$ even shifts where the score is positive. The first score implies the negative ratio throughout $J$ by monotonicity of $B_a,C_a$. Each of the other scores implies $T_h>\tau N_h$ and the claimed ratio even upon omitting $C_a$ from the favorable side. This proves part 1.
+
+\newpage
+\section{An exceptional set in every longer interval}
+For $H\ge x^{8/33+\eps}$ we prove, for any fixed $A>0$ and fixed choice of $\mathcal D$, that
+\begin{equation}\label{count}
+ D(h)/N_h=d+o(1)
+\end{equation}
+outside $O_{\eps,A}(HL^{-A})$ even shifts in $\mathcal H$. In fact the errors $o(1)$ can be made uniform across $a\in J$ with a common exceptional set.
+
+Write $e(t)=e^{2\pi it}$ and $S_f(\theta)=\sum_n f(n)e(n\theta)$. With $Q=(\log X)^B$ and $\Delta=X^{-1}(\log X)^{B\prime}$ put
+\[
+ f=\Lambda\ind_I,\qquad g=L\ind_{\mathcal D},\qquad
+ \mathfrak M=\bigcup_{\substack{q\le Q\\0\le r<q,\ (r,q)=1}}
+  \{\,\theta\in\mathbb R/\mathbb Z:\|\theta-r/q\|\le\Delta\,\}.
+\]
+Here $\Lambda$ is the von Mangoldt function. Take $B$ sufficiently large in terms of $A,\eps$, then $B'$ sufficiently large in terms of those and $B$. Let $\mathfrak m$ be the complement. By \cite[Proposition 3.4 and the deduction following it]{MRT}, for any prescribed $E>0$ upon taking the exponents sufficiently large,
+\[
+ \sup_{\theta\in\mathfrak m}
+ \int_{\mathfrak m\cap[\theta-1/(2H),\theta+1/(2H)]}|S_f(t)|^2\dd t
+ \ll X L^{-E}.
+\]
+This uses only the prime case at $\sigma=8/33$ with a sufficiently small positive exponent loss below $\eps$. Both squared sequence norms are $O(XL^2)$. Consequently \cite[Proposition 3.1, (57)]{MRT} gives
+\[
+ \int_{\mathfrak m} S_f(\theta)\overline{S_g(\theta)}e(h\theta)\dd\theta
+  =O(XL^{-2})
+\]
+outside $O(HL^{-A-3})$ shifts in $\mathcal H$. In detail the sum of the squared integrals is $O(HX^2L^{3-E/2})$, and the estimate holds for any center of the shift interval.
+
+\paragraph{Major arcs.}
+For $|\theta|\le\Delta$ and $(r,q)=1$, $q\le Q$,
+\[
+ S_j(r/q+\theta)=\frac{\mu(q)}{\ph(q)}S_j(\theta)+O_C(XL^{-C})
+ \qquad (j=f,g)
+\]
+for every fixed $C$. For $f$ this is Siegel--Walfisz and partial summation. For $g$, all factors exceed $Q$. Fix all but the largest factor as in Section 2. For each product $m$ the last prime lies in an interval with endpoints of size comparable to $x/m\ge x^{.26}$. Each unit residue class of $n$ specifies one for that prime. Siegel--Walfisz applies uniformly, also on truncating $I$ at any point. Sum the errors using $\sum 1/m\ll 1$ over the permitted lists. Partial summation costs $O(1+X\Delta)$, absorbable by increasing the initial saving. The unit-class exponential average is $\mu(q)/\ph(q)$.
+
+\newpage
+Summing the disjoint arcs gives, uniformly in $h\in\mathcal H$,
+\[
+ \int_{\mathfrak M}S_f\overline{S_g}\,e(h\theta)\dd\theta
+ = L\#\mathcal D \sum_{q\le Q}\frac{\mu(q)^2c_q(h)}{\ph(q)^2}
+ +O(XL^{-2}),
+\]
+where $c_q(h)=\sum_{r\bmod q,\ (r,q)=1}e(rh/q)$. Indeed on the central arc replace $S_f(\theta)$ by $S_{\ind_I}(\theta)$ by the prime number theorem with arbitrary logarithmic saving and partial summation. Extend its product integral over the circle. The extension costs $O(\Delta^{-1/2}X^{1/2}L)$ before summing coefficients by Cauchy--Schwarz, since $|S_{\ind_I}|\ll1/\|\theta\|$. This suffices even with the crude coefficient sum $O(Q^2)$ by choosing $B'$ large. Orthogonality gives $L\#\mathcal D+O(x^{.98}L)$.
+
+For even $h$ the full series equals $\W(h)$ by Euler products. The absolute tail is
+\[
+ \ll Q^{-1/2}\prod_{p\mid h}(1+4/\sqrt p)
+\]
+by inserting $(q/Q)^{1/2}$ and using $c_p(h)=-1$ or $p-1$. The product has bounded mean over $\mathcal H$. In the divisor expansion average terms with $d\le H$ by the multiple count $\le 2H/d$, and bound larger divisors pointwise by $H^{-1/2}5^{\omega(h)}=o(1)$. Hence the tail is $O(L^{-2})$ outside $O(HL^{-A-3})$ shifts on choosing $B$ large. At fixed $h=2$ the same tail bound needs no exceptional set.
+
+The full integral equals the weighted count of $p,p+h\in I$ with $p+h\in\mathcal D$, up to $O(\sqrt x L^3)$ for higher prime powers. On primes its weights are $L^2(1+O(1/L))$. The endpoints lost cost $O(x^{.98}L^2)$. Thus \eqref{count} follows since $\W(h)\gg1$ on even shifts. Apply this argument at $O(L)$ equally spaced cutoffs including both endpoints of $J$, and use monotonicity and uniform continuity as in Section 2. This proves the simultaneous version and hence part 2.
+
+\paragraph{Approaching two in every fixed modulus.}
+Take $\mathcal H=[1,H]$ in part 2, with $H=\lceil x^{8/33+\eps}\rceil$. Let $W$ be the least common multiple of integers through $\lfloor\log L\rfloor$, so $W=L^{O(1)}$ by Chebyshev's bound. Almost all $h\equiv2\bmod W$ in $\mathcal H$ still satisfy \eqref{count} simultaneously. On this progression $\W(h)/\W(2)=1+o(1)$ outside a further relative $o(1)$ set. Indeed only odd primes above $\lfloor\log L\rfloor$ can contribute. The mean logarithm of the quotient is
+$\ll\sum_{p>\lfloor\log L\rfloor}p^{-2}+(W/H)\sum_{p\le H}1/p=o(1)$.
+This constructs unbounded shifts agreeing with two in every fixed modulus and with the predicted ratios. It does not give continuity of these counts at shift two.
+
+\newpage
+\section{A remaining one-sided integral}
+Take the arcs above with any sufficiently large fixed exponents for $A=2$. Set $z=.161$, $J'=[.266,.2675]$ and
+\[
+ g_a(n)=L\ind_I(n)\ind_{P^-(n)\ge x^a}\big((-1)^{\Omega(n)}-z\big),\qquad
+ U_a(x)=\frac1{X\W(2)}
+ \int_{\mathfrak m}S_f(\theta)\overline{S_{g_a}(\theta)}e(2\theta)\dd\theta .
+\]
+The integral is real by symmetry. We can use a substantially smaller domain here. Fix $F>0$, choose the saving $E>4F+20$ and then the exponents $B>F+1,B'$ as in Section 4. Remove from $\mathfrak m$ all points within
+\[
+ X^{-1/6-\eps}\text{ of a fraction with denominator at most } L^F,
+ \qquad
+ X^{-2/15-\eps}\text{ of }0\text{ or }1/2.
+\]
+Denote the resulting integral, with the same normalization, by $U_a'(x)$.
+Then $U_a'=U_a+o(1)$ uniformly. For the first removal use \cite[Proposition 3.4(i)]{MRT} with a sufficiently small exponent loss below $\eps$. The integral of $|S_f|^2$ on each removed annulus outside $\mathfrak M$ is $O(XL^{-E})$. Sum over $O(L^{2F})$ fractions and use Cauchy--Schwarz with $\|S_{g_a}\|_2\ll\sqrt X L$.
+
+For the wider neighborhoods take $Y=\lfloor X^{2/15+\eps/2}\rfloor$ and $u=f-\ind_I$. Then \cite[Corollary 1.4]{GM} gives
+\[
+ \sum_{j\in\mathbb Z}\left|\sum_{j<n\le j+Y}u(n)\right|^2\ll_E XY^2L^{-E}.
+\]
+Indeed there are $O(Y)$ boundary intervals and $O(Y\sqrt X L)$ intervals containing higher prime powers in $I$. On the remaining interior intervals replace prime weights by $\log j$ at cost $O(Y^2/X)$ and use the cited estimate with exponent loss $\eps/3$. The exceptional intervals cost at most $O(Y^2L^2)$ each. By Parseval and $|\sum_{1\le n\le Y}e(n\theta)|\gg Y$ for $\|\theta\|\le1/(2Y)$, the integral of $|S_u|^2$ there is $O(XL^{-E})$. Outside $\mathfrak M$ the integral of $|S_{\ind_I}|^2$ near zero is $O(1/\Delta)$. This suffices by Cauchy--Schwarz. Near $1/2$ use $S_f(1/2+\theta)=-S_f(\theta)+O(L)$ since only powers of two intervene.
+
+\paragraph{Conditional transfer.}
+The same major arc calculation, now without any exceptional set, gives uniformly
+\[
+ \frac{Q_a(2)-zR_a(2)}{N_2}=U_a(x)-D(a)+o(1),
+ \qquad D(a)=(1+z)(1+c(a))-(1-z)b(a).
+\]
+The upper sieve in Section 3 justifies replacing the logarithmic weights at this individual shift. The derivative formula of Section 2 gives $D'>0$ since $(1+z)\cdot.62<1-z$. The same rational calculation gives $D(.266)>.4192$, $D(.2675)>.4206$.
+
+By \cite[Theorem 1]{A} we have $2T_2+Q_a(2)-zR_a(2)\ge(.02636-o(1))N_2$ throughout $J'$. Therefore
+\[
+ \boxed{\displaystyle
+ 2\limsup_{x\to\infty}T_2/N_2
+ \ \ge\ .02636+D(.266)-\liminf_{x\to\infty}\inf_{a\in J'}U_a(x).}
+\]
+In particular the open one-sided condition
+\[
+ \liminf_{x\to\infty}\inf_{a\in J'} U_a'(x)\le .4192
+\]
+would give $\limsup T_2/N_2>.01318$ and hence $\liminf S_{100}<1.989$ by \cite{M}. For the fixed endpoint $.2675$ one can use the threshold $.4206$. Even the weaker threshold $.44556$ in the adaptive condition would imply infinitely many twin primes. The minor arc estimate in Section 4 allows exceptional shifts throughout the stated range of $H$. It provides no such individual bound at two.
+
+\begin{thebibliography}{9}\small
+\bibitem{GM} L. Guth and J. Maynard,
+\href{https://arxiv.org/abs/2405.20552}{New large value estimates for Dirichlet polynomials}, Corollary 1.4.
+\bibitem{MRT} K. Matom\"aki, M. Radziwi{\l}{\l} and T. Tao,
+\href{https://arxiv.org/abs/1707.01315v3}{Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges}, Section 3.
+\bibitem{A} A parity test with a variable cutoff, \texttt{ninthadaptive.tex}.
+\bibitem{S} A fixed multiplicative test at every scale and a second copy on the even integers, \texttt{ninthshift.tex}.
+\bibitem{M} The 100-factor error with a moving cutoff, \texttt{ninthmain.tex}.
+\end{thebibliography}
+\end{document}

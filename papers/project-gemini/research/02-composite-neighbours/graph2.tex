@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\rap}{O_{\rm rap}(1)}
+\title{\color{navy}Eight small prime factors and a prime cofactor\\[3pt]\large A proposed short-multiplier estimate for shifted prime pairs}
+\author{Supplement on the equation $p+2=aq$}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Write $L=\log x$, $y=\log L$ and $C_2=\prod_{p>2}(1-(p-1)^{-2})$, where $p$
+runs over primes. Let $P^+(n)$ be the largest prime factor and $\Omega(n)$
+the number of prime factors counted with multiplicity.
+
+\begin{theorem}\label{count}
+For any fixed $0<\beta\le1/25$, the proposed asymptotic is
+\[
+ \#\left\{x<p\le 2x:\ p\ \mathrm{prime},\ \Omega(p+2)=9,\
+          \frac{p+2}{P^+(p+2)}\le \exp(L^\beta)\right\}
+ \sim \frac{2C_2 x}{L^2}\frac{(\beta y)^8}{8!}.
+\]
+In particular this would give the correct order of magnitude
+$x(\log\log x)^8/\log^2 x$ for $\Omega(p+2)=9$ without a size condition.
+\end{theorem}
+
+This is a research argument for review, using the numbering and estimates of
+Hughes \cite{H}. The main change concerns the passage from the determinant
+model to integer points. Counting paths in narrow strips permits much
+longer padding lists. Summing their energy before estimating the bilinear
+form and using the sparseness of the prime cofactor then makes eight
+prime labels sufficient. We use the primitive-vector argument in \cite{H}
+directly. The proposed nonprimitive extension for arbitrary coefficients
+is not needed here.
+
+\section{The estimate with eight labels}
+Set
+\[
+ \vartheta=1/25,\quad \kappa=1/400,\quad K=8,\quad
+ f=\exp(y^2),\quad Z=\exp(L^{1-\kappa}).
+\]
+Take eight bands $\calP_i=\{p:e^{w_i}<p\le e^{2w_i}\}$ with
+$w_1\ge y^2$, $w_{i+1}\ge16w_i$, and $2w_8\le L^\vartheta$.
+Put $V_i=\sum_{p\in\calP_i}1/p\asymp1$ and $V=\prod_i V_i$.
+Let $\calA$ be the products of one prime from each band, and let
+\[
+ F(N)=\sum_{\substack{ah=N\\a\in\calA}}\gamma(h),
+ \qquad |\gamma(h)|\le\ind_{h\ {\rm prime}}.
+\]
+We allow $\gamma$ to be complex. Use the presieved prime model
+$\Lambda_w(n)=\prod_{p\le w}\left((1-1/p)^{-1}\ind_{p\nmid n}\right)$.
+
+\begin{lemma}\label{eight}
+For a sufficiently large fixed $B$ and $w=L^B$, uniformly in the bands
+and $\gamma$,
+\[
+ \left|\sum_{x<n\le2x}(\Lambda(n)-\Lambda_w(n))F(n+2)\right|
+     \ll xL^{-1.02}.
+\]
+\end{lemma}
+
+\subsection{The Type I reduction}
+Here are the inputs from \cite[\S3, pp.~20--23]{H} and the precise
+Type II estimate left to prove. Write
+\[
+ U=x^{1/5},\quad R_Z(n)=\ind_{P^-(n)>Z},\qquad
+ c_U(k)=\sum_{\substack{d\mid k\\d>U}}\Lambda(d)
+\]
+with $P^-(1)=\infty$. The reduction in the proof of the second part
+of (2.2) there, with linear coefficient 1 and shift 2, gives
+\begin{equation}\label{vaughan}
+ \sum_{x<n\le2x}(\Lambda(n)-\Lambda_w(n))F(n+2)
+ =\sum_{\substack{m,k>U\\x<mk\le2x}}
+   \mu(m) R_Z(m)c_U(k)R_Z(k)F(mk+2)+O(xL^{-5}).
+\end{equation}
+This step does not require Theorem 28 of that preprint.
+In its Vaughan identity the main sum on the right is $T_3$.
+The other terms are
+\[
+ \sum_{\substack{d\le U\\x<dk\le 2x}}
+ \mu(d)R_Z(dk)\log k\, F(dk+2),\qquad
+ -\sum_{\substack{d,j\le U\\x<djk\le 2x}}
+ \mu(d)\Lambda(j)R_Z(djk) F(djk+2).
+\]
+In these terms and the model one may restrict to odd $n$.
+The prime powers discarded on inserting $R_Z$ cost $x^{o(1)}$.
+Expand the roughness of $k$ by inclusion-exclusion truncated at $x^{1/100}$
+on odd divisors, and likewise in the model. The tail bound in
+\cite[\S3]{H} uses Rankin's trick and $\sum_{N\le 4x}|F(N)|^2\ll xL^3$.
+In the first sum write $\log k=\log n-\log d$ and
+$\log n=\log a+\log h+O(1/x)$ when $ah=n+2$.
+Oddness and the bounded normalized log factors can be imposed separately
+on $a,h$. The moduli are at most $x^{0.41}$.
+
+For clarity, the small-conductor calculation is as follows. Use
+\cite[Lemma 22]{H} with cutoff $R_0=L^{B_1}$ for sufficiently large
+fixed $B_1$ and $B>2B_1+10$. Its error is $O(xL^{-6})$, including
+the log factors, by taking $B_1$ large. For a primitive character of
+conductor $r\le R_0$ the rough divisors $d,j$ are prime to $r$. The
+coefficient of the $\log n$ part has a factor
+$\sum_{d\le U,\,(d,N)=1}\mu(d)R_Z(d)/\varphi(d)$, negligible to every
+power of $L$ by Lemma 23 there. In the second sum this calculation
+applies after replacing $\varphi(dj)$ by $\varphi(d)\varphi(j)$, with
+error $O(L^{O(1)}/Z)$ from common factors. For the $-\log d$ part
+the corresponding sum with the extra factor $-\log d$ equals
+$\prod_{p\le Z}(1-1/p)^{-1}$ up to a negligible absolute error by
+the same lemma. Multiplying by the residual sieve sum, the resulting
+coefficient is
+\[
+ \prod_{p\le Z}(1-1/p)^{-1}
+ \frac{\mu(r)\ind_{r\mid\prod_{2<p\le Z}p,\ (r,N)=1}}{\varphi(r)}
+ \prod_{\substack{2<p\le Z\\p\nmid rN}}\left(1-\frac1{p-1}\right),
+\]
+up to negligible errors. This is the model coefficient (3.2) of
+\cite{H} with $Z$ in place of $w$. Its difference from the coefficient
+at $w$ is $\ll L^{o(1)}(1+L)/(w\varphi(r))$ since $N\le 4x$
+has $O(L)$ prime factors and $w>R_0$. Sum over characters, $r$ and
+$N$ using $\sum_{N\le4x}|F(N)|\ll x$. This gives \eqref{vaughan}.
+
+These Type I inputs hold for the eight bands above. Indeed (3.1)
+and Lemmas 21--22 of \cite{H} use only $a\ge f$, $a=x^{o(1)}$,
+$\#\calA=x^{o(1)}$, $\sum_{a\in\calA}1/a\ll1$ and bounded
+coefficients. They impose no lower bound on the number of bands.
+Lemma 23 does not involve the bands. Throughout, $\rap$ denotes a
+quantity $\ll_D L^{-D}$ for every fixed $D$.
+
+\subsection{A stronger transfer count}
+Use dyadic ranges $m\sim M,k\sim N$ with $X=MN\asymp x$ and
+$M,N\ge x^{1/6}$. On these ranges put
+\[
+ \alpha_m=m^{it}\mu(m)R_Z(m)\ind_{m>U},\qquad
+ \beta_k=k^{it}c_U(k)R_Z(k)\ind_{k>U},\qquad |t|\le L^{300}.
+\]
+Take a smooth dyadic partition function $\psi_0$ supported on $[1,4]$
+and write $Y$ for the dyadic scale of $a$. The quadratic form in
+\cite[\S8, pp.~30--31]{H}, with $\xi=1$, is
+\[
+ Q_Y=V^{-2}\sum_h\left|\sum_{a\in\calA}\psi_0(a/Y)
+                       \sum_{mk+2=ah}\alpha_m\beta_k\right|^2 .
+\]
+Let $Q_Y^{\rm maj}$ be the comparison form defined there. We claim
+\begin{equation}\label{qbound}
+ Q_Y-Q_Y^{\rm maj}\ll XY L^{-3.16}.
+\end{equation}
+We retain the notation of \cite[\S\S4--8]{H}, in particular the
+kernel $\Psi_\nu$ with $\nu=2$, and use its major arc exponent
+$A_0=100$. Change the padding and moment lengths to
+\[
+ J=\lfloor L^{0.917}\rfloor,\qquad R=\lceil L^{0.958}\rceil.
+\]
+The flexible model estimate \cite[Theorem 24]{H} applies with $C=1$.
+Its $2R$-th root bound is
+\[
+ \ll L^{\vartheta-A_0}+
+        (R(J+1)^{-8})^{1/2}+L^{8+3A_0+1} f^{-1/20}
+ \ll L^{-3.189}.
+\]
+In particular $f\le\exp(L^\kappa)$ for large $x$ and $f$ exceeds
+every fixed power of $L$. The same bound holds for the sum of the
+individual root moments, by the argument after Lemma 32 in \cite{H}.
+Indeed the compression used in (5.4) works for each starting vector in
+the constant sector, and their squared norms sum to at most one.
+
+We justify the use of the integer transfer (8.6)--(8.7) there.
+In a block where the product $D$ of shared primes is in
+$[d_0,2d_0)$, one has $\log Y\ll L^{0.04}$ and
+$\log(d_0Y)\ll (J+1)L^{0.04}\ll L^{0.957}=o(R)$.
+The product $S$ of distinct primes used along a path of length at most
+$2R$ satisfies $\log S\ll(J+R)L^{0.04}=o(L)$. The crude path count
+in condition (U3) of \cite{H} is too large with our parameters.
+The following count replaces it.
+
+In the primitive coordinates of \cite[Lemma 31]{H}, every path with
+nonzero weight for some real root has
+\[
+ |z|\le C_{\rm pos}R d_0Y,\qquad 1/16\le z_1-2rz_2\le16
+\]
+at all positions, for the \emph{same} $r\in[0,1]$. Make a mesh of
+spacing at most $(1000 C_{\rm pos}R d_0Y)^{-1}$ and size $O(Rd_0Y)$
+in that interval. For some mesh point $r_*$ all positions on the
+path obey
+\[
+ 1/32\le z_1-2r_*z_2\le32.
+\]
+For this fixed mesh point, count successive steps. There are at most
+$\exp(O(J L^{0.04}))$ starting lists, and at most
+$(J+1)^8\exp(8L^{0.04})$ choices for the next list by deleting one
+prime per band and inserting one per band. Given the lists, the next
+determinant is a multiple of $D$ with quotient $O(Y)$, so there are
+$O(Y)$ choices. For each choice the next position belongs to an
+arithmetic progression with step the current primitive vector. Its
+linear form at $r_*$ changes by at least $1/32$ per step. Thus there
+are only $O(1)$ choices of position. This count also covers transposed
+edges and the one-edge estimates without goodness.
+
+Consequently the logarithm of the number of paths we ever need,
+even including the mesh size and the factor $C_*^2$ from \cite{H}, is
+\[
+ O\big((J+R)(L^{0.04}+\log L)\big)=o(L).
+\]
+Every entry is bounded by a constant. The argument counts the union of
+possible paths, so no multiplicity from the mesh is needed in the actual
+transfer. Paths with empty parameter region contribute nothing.
+For each remaining path the boundary argument of Lemma 32 is unchanged.
+All coordinates and the count and sizes of the integers in its two
+goodness tests are $x^{o(1)}$. The ratios defining the tests are monotone
+with bounded derivative on the allowed strip. The position boundaries
+are graphs with derivatives $x^{o(1)}$ in the real root box. Thus
+the grid of side $x^{-1/3600}$ meets boundary boxes of total volume
+$x^{-1/3600+o(1)}$, and the $S^4 x^{-1/600}$ relative error scale
+in the completion count is summable over $O(x^{1/1200})$ boxes and
+$x^{o(1)}$ paths. Here the error is relative to $d_0YX$ before
+multiplying by local densities. Both (8.6) and (8.7) therefore hold
+with an error $O(d_0YX x^{-1/4000})$ in the transfer. The bad-state
+term in (8.7) is $d_0YX\rap$, as the polynomial factors in $J$ and
+$L$ are absorbed by the exponential lower cutoff $f$.
+
+\subsection{Summing the energy of the padding lists}
+An integer state in the cited construction has a primitive
+position $P\in[d_0YM,16d_0YM]\times[N,2N]$ and lists $G$ of $J+1$ primes
+from each band with product $G$ dividing $P_1$. Put
+\[
+ C_*^2=\prod_i (J+1)!V_i^{-J-1},\qquad
+ F_0(P,G)=\alpha_{P_1/G}\overline{\beta_{P_2}},\qquad
+ b_{d_0}=C_*^2\sum_{d_0Y/2\le G\le16d_0Y}1/G .
+\]
+The last sum is over unordered lists. We have $\sum_{d_0}b_{d_0}\ll1$,
+by the bounded number of possible dyadic scales for any $G$ and
+$C_*^2\sum_G 1/G\le1$. With the inner product weighted by $C_*^2$,
+\[
+ \|F_0\|_*^2\ll d_0YX L^{2\kappa} b_{d_0},\qquad
+ \|F_0\|_\infty\ll L.
+\]
+Indeed the sieve upper bound gives $O(M/\log Z)$ and $O(N/\log Z)$
+integers free of primes up to $Z$ in the two ranges, and
+$|c_U(k)|\le\log k$. For each relevant list, sum the two coefficients
+independently and bound the list count using $G\le16d_0Y$.
+
+Let $A$ be the matrix on good states from \cite[\S8]{H}. Since
+$R\log L=o(L)$, the model and transfer give
+$C_*^2\operatorname{tr}((AA^*)^R)\ll d_0YX L^{-6.36R}$.
+In the interval partition preceding (8.11) there are at most
+$H_*\ll d_0Y L^{O(J+1)}$ states per interval, with
+$H_*^{1/(2R)}\ll1$. Applying that interpolation before discarding
+the energy factor gives
+\begin{align*}
+ |\langle F_0,A F_0\rangle_*|
+ &\ll \|F_0\|_*^{2-1/R}
+   \left(H_*\|F_0\|_\infty^2 C_*^2
+        \operatorname{tr}((AA^*)^R)\right)^{1/(2R)}\\
+ &\ll d_0YX L^{-3.18+2\kappa} b_{d_0}^{1-1/(2R)} .
+\end{align*}
+The same holds for the unrestricted kernel up to $d_0YX\rap$.
+After dividing by $d_0$ and summing we lose only a bounded factor,
+since there are $O(L)$ scales and
+$\sum b_{d_0}^{1-1/(2R)}\ll L^{1/(2R)}$ by H\"older.
+
+We recall why the sum recovers the difference in \eqref{qbound}.
+For coprime $a,b$ the raw equality after squaring becomes
+$bmk-ars=2(a-b)$, with $(r,s)$ the second pair of variables.
+The two positions are $(Dbm,s)$ and $(Dar,k)$. For a nonzero
+determinant their primitivity follows since $k,s$ have all prime
+factors above $Z$ and $0<|bmk-ars|\ll Y=o(Z)$. The comparison
+terms with determinant zero, and terms with $(a,b)>1$ before this
+rewriting, contribute $XY\rap$ by the counts at (8.1) in \cite{H}.
+In the padded pairing the weight $d_0/D$ becomes $1/D$. The list
+normalization $C_*^2/(V(J+1)^8)$ contributes $V^{-2}\prod_i J!V_i^{-J}$.
+Thus the sum over padding gives the probability that $J$ independent
+draws in each band with laws $1/(pV_i)$ are distinct and avoid $ab$.
+The probability loss $O((J+1)^2/f)$ multiplying the absolute bound
+$XY L^{O(1)}$ is negligible. This proves \eqref{qbound}.
+
+\subsection{Major arcs and assembly}
+The major-arc calculation in \cite[\S8, (8.13)--(8.15)]{H} gives
+$Q_Y^{\rm maj}\ll XY L^{-10}$. This part is independent of the
+padding parameters. To specify its applicability, the coefficient
+$\alpha$ is admissible there with smooth part restricted to 1,
+$|t|\le L^{300}$ and rough part exceeding $x^{1/5}$. The coefficient
+$\beta$ is $Z$-sifted and bounded by $2L$. The argument for (8.15)
+uses just one of the bands, with reciprocal mass $\asymp1$ and
+primes $p\ge f$ with $\log p\le L^{1/25}$. The small values of its
+prime polynomial are treated by (8.14) and the large values by
+Lemmas 30 and 34. The required lower bound on $f$ is a fixed power
+of $L$, depending on the desired accuracy, which is automatic here.
+This part imposes no lower bound on $K$ beyond $K\ge1$.
+
+For each $Y$, Cauchy--Schwarz in $h$ and the prime number theorem
+bound
+\[
+ \left|\sum_h\gamma(h)\sum_{a\in\calA}\psi_0(a/Y)
+            \sum_{mk+2=ah}\alpha_m\beta_k\right|
+ \ll \left(\frac{X}{Y L} Q_Y\right)^{1/2}
+ \ll X L^{-2.08}.
+\]
+There are $O(L^{0.04})$ scales $Y$. In \eqref{vaughan} insert a
+smooth cutoff for $mk/x\in(1,2]$ with transition width $L^{-100}$.
+The two endpoint errors are $O(xL^{-10})$ by Cauchy--Schwarz,
+since the absolute weight at $n$ is at most
+$2L\tau(n)\tau(n+2)$ and $\sum_{n\le3x}\tau(n)^4\ll xL^{15}$.
+Mellin inversion has total coefficient mass $O(\log L)$ and can be
+truncated at $|t|\le L^{300}$ with negligible error by integrating
+twice by parts. The $m,k$ decomposition costs $O(L)$ dyadic pairs
+since $MN\asymp x$. This gives a total bound
+$O(x L^{-2.08+1+0.04}\log L)$ for the main term on the right of
+\eqref{vaughan}, proving Lemma~\ref{eight}.
+
+\section{Counting prime pairs}
+Let $Y_0=\exp(L^\beta)$. Use bins of primes with logarithms
+in $(2^i y^2,2^{i+1} y^2]$, $i\ge0$, keeping those whose upper
+endpoint is at most $L^\beta/8$. Take products of eight primes in
+distinct bins whose indices differ pairwise by at least four.
+Write $\mathcal D$ for these products. Every $a\in\mathcal D$ is
+at most $Y_0$. Mertens' theorem gives
+\begin{equation}\label{mass}
+ \sum_{a\in\mathcal D}1/a=
+ \frac{(\beta y)^8}{8!}+O_\beta(y^7\log y).
+\end{equation}
+Indeed the prime mass in the retained bins is $\beta y+O(\log y)$.
+The mass for ordered tuples with two indices within three of each
+other is $O(y^7)$ since each bin has bounded mass. Divide by $8!$
+on the remaining tuples. For the same reason
+\[
+ \sum_{\substack{a\le Y_0,\ \Omega(a)=8\\a\notin\mathcal D}}1/a
+ \ll_\beta y^7\log y .
+\]
+Here one may overcount by ordered tuples, allowing repeated primes.
+The omitted primes up to $Y_0$ have reciprocal mass $O(\log y)$.
+
+For a fixed choice of bins apply Lemma~\ref{eight} with $\gamma$ the
+indicator of primes. This is legitimate because of the separation
+of the bins. Each representation $n+2=aq$ with $q$ prime has $q$
+as its unique largest prime factor. There are $O(y^8)$ choices of
+bins. Thus the total error in replacing $\Lambda(n)$ by $\Lambda_w(n)$
+is $O(x y^8 L^{-1.02})$. For each $a\in\mathcal D$ all its prime factors
+exceed $w$, for large $x$. We have uniformly
+\[
+ \sum_{\substack{q\ {\rm prime}\\x<aq-2\le2x}}\Lambda_w(aq-2)
+ =\big(2C_2+o(1)\big)\frac{x}{aL}.
+\]
+Indeed the interval of $q$ has length $x/a$, on scale $x^{1-o(1)}$.
+For each $2<p\le w$ one reduced residue class modulo $p$ is
+forbidden. The fundamental lemma of the linear sieve at level
+$x^{1/4}$, with remainders bounded by Bombieri--Vinogradov at the
+two endpoints, gives the density $\prod_{2<p\le w}(1-1/(p-1))$
+among these primes with relative error $o(1)$. The parameter
+$\log(x^{1/4})/\log w$ tends to infinity, and Bombieri--Vinogradov
+is uniform in the residue classes. Multiplication by
+$\prod_{p\le w}(1-1/p)^{-1}$ gives the asserted constant.
+
+Prime powers $n$ with exponent at least two contribute
+$O(\sqrt x L^2)$ in total by uniqueness. Divide by $L+O(1)$
+on primes and use \eqref{mass}. Finally for each omitted odd $a$,
+the two-dimensional upper-bound sieve \cite[Chs.~6--7]{IK} gives
+\[
+ \#\{q\le 3x/a:\ q,\ aq-2\text{ prime}\}
+ \ll \frac{x}{a L^2}\prod_{\substack{p\mid a\\p>2}}\frac{p-1}{p-2}
+ \ll \frac{x}{a L^2}.
+\]
+The last constant uses $\Omega(a)=8$. Even $a$ cannot contribute.
+This proves the stated asymptotic after summing over the omitted set.
+For the unrestricted upper bound take $q=P^+(p+2)\ge x^{1/9}$
+so that $\log(3x/a)\gg L$, and use the same sieve bound and
+$\sum_{a\le 3x,\ \Omega(a)=8}1/a\ll y^8$.
+
+\paragraph{Remaining obstacle.}
+The case of one small prime multiplier would already concern
+semiprime neighbours in a specified range. Here the root bound
+contains $\sqrt{R/(J+1)^K}$ and the passage to pairings requires
+a large moment compared with the logarithm of the block size.
+For $K=1$ the stated choice gives no saving. With no labels the
+construction does not apply to prime neighbours.
+
+\begin{thebibliography}{9}
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes},
+\href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}. All references to its numbering use v1.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004.
+See Chapters 6, 7 and 17 for the sieve and prime distribution results used above.
+\end{thebibliography}
+\end{document}

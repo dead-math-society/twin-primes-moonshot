@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Twin primes $\cdot$ A semiprime count and a signed error}}
+\fancyhead[R]{\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\hd}[1]{\par\medskip{\large\color{accent}\bfseries #1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Licht}{\href{https://arxiv.org/abs/2109.02851v2}{Lichtman}}
+\begin{document}
+{\color{accent}\LARGE\bfseries Semiprimes and one signed progression estimate\par}
+\smallskip
+This reduction removes the need for a separate conjecture on triple products
+by retaining one signed error in the distribution of ordinary primes.
+The moduli have a prescribed largest prime, the residue is fixed, and the
+required error may be a fixed positive proportion of the twin-prime scale.
+We also give a second test with no progression hypothesis, where the only
+triples requiring new information have two factors above the cube root.
+Both tests leave open estimates.
+
+\hd{1. A link between the two problems}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$,
+$C_2=\prod_{\ell>2,\ \ell\in\pr}(1-(\ell-1)^{-2})$
+and $N=2C_2 P/L$. For primes $p\in I$ put $n=p+2$, and let
+$T$ count prime $n$. Write $q<r<s$ for prime factors in strictly
+increasing order. Put
+\[
+ B_{a,b}=\sum_{n=qr,\ q\ge x^a}\big(1-\tfrac12\one_{q<x^b}\big),\qquad
+ M_{a,b}=\tfrac12\log\left(\frac{1-a}a\frac{1-b}b\right).
+\]
+Here and below the sum over $n$ imposes $n-2\in I\cap\pr$.
+The local-density prediction for $B_{a,b}$ is $M_{a,b}N$.
+
+For odd $d$ let $E_d=\#\{p\in I\cap\pr:d\mid p+2\}-P/\ph(d)$.
+Take any fixed sufficiently large $C$.
+Let $\mathcal D$ consist of the odd squarefree integers satisfying
+\[
+ \frac{\sqrt x}{L^C}<d=qm\le x^{5/8},\qquad
+ x^{1/8}\le q<x^{3/8},\qquad m=p_1\cdots p_j,\quad x^{3/25}>p_1>\cdots>p_j
+\]
+with $q,p_i$ prime and $qp_1\cdots p_{i-1}p_i^3\le x^{5/8}$ for every odd
+$i\le j$. The factorization is unique. Put $\Delta=\sum_{d\in\mathcal D}\mu(d) E_d$.
+
+\textbf{Proposition.} With $a=3/25$, $b=3/8$ we have
+\[
+ \boxed{\displaystyle T+B_{a,b}-\tfrac12\Delta\ \ge\ (1.2577-o(1))N.}
+\]
+In particular, since $M_{a,b}<1.25163$, the two estimates
+\[
+ B_{a,b}\le(M_{a,b}+o(1))N,\qquad \Delta\ge-(0.010+o(1))N
+\]
+along the same unbounded sequence would give $T\ge(0.001-o(1))N$ there.
+Elliott--Halberstam for this one residue and these moduli would give
+$\Delta=o(N)$, leaving a semiprime-only test. Even the weaker signed lower
+bound above remains open here. In particular, if $T=o(N)$ and the
+semiprime bound holds, the signed discrepancy must be below $-0.012N$ for
+all sufficiently large $x$ along the sequence. Section 7 proves
+$\Delta=O(N)$ unconditionally, even taking absolute values after grouping
+by the largest prime $q$, and quantifies the exceptional set this would force.
+
+\newpage
+\hd{2. An alternative without a progression estimate}
+Now put $a=1/10$ and $b=1/3$. Define
+\[
+ V=\tfrac12\#\{n=qrs:\ x^a\le q<x^b\le r\},\qquad
+ V_*=\tfrac12\#\{n=qrs:\ x^a\le q<x^{2/7},\ r\ge x^b\}.
+\]
+Then
+\[
+ \boxed{\begin{aligned}
+ T+B_{a,b}+V &\ge(1.7163-o(1))N,\\
+ T+B_{a,b}+V_* &\ge(1.6854-o(1))N .
+ \end{aligned}}
+\]
+The benchmark constants for $V,V_*$ are $H_b(a,b)$ and $H_b(a,2/7)$,
+respectively, where
+\[
+ H_b(l,h)=\frac12\int_l^h\log\frac{1-u-b}{b}\frac{du}{u(1-u)}
+ \qquad (l\le h\le1-2b).
+\]
+In particular $M_{a,b}<1.44519$, $H_b(a,b)<0.24553$ and
+$H_b(a,2/7)<0.23780$. Given $B_{a,b}\le(M_{a,b}+o(1))N$, either
+$V\le1.10 H_b(a,b)N$ or $V_*\le1.009 H_b(a,2/7)N$ would suffice on a common
+unbounded sequence. Relative to the earlier test with $a=1/9$, $b=2/7$,
+the model mass of the triples in $V_*$ falls from about $0.3525$ to about
+$0.2378$. This trades a smaller family for a tighter required estimate.
+
+\hd{3. The common counting argument}
+Write $S_d$ for the number of primes $p\in I$ with $d\mid n$ and
+$P^-(n)\ge x^a$, with $P^-$ the least prime factor. Consider
+\[
+ R=S_1-\tfrac12\sum_{x^a\le q<x^b} S_q .
+\]
+On the sifted set this gives the weight $1-j/2$ if $j$ distinct
+prime factors are below $x^b$. The terms with $j\ge2$ contribute
+nonpositively. The $O(1)$ endpoints $n>x$ and the $O(x^{1-a})$ sifted
+products divisible by a square are negligible. There cannot be three
+distinct prime factors $\ge x^b$ since $b\ge1/3$. Hence in both cases
+\[
+ T+B_{a,b}+\tfrac12\#\{n=qrs:\ x^a\le q<x^{1-2b},\ r\ge x^b\}
+ \ge R-o(N).
+\]
+The crucial choice $b=3/8$ in Section 1 restricts $q$ in the last count
+to $q<x^{1/4}$. This makes the cost of bounding all these triples by an
+upper sieve small enough to absorb.
+
+\newpage
+\hd{4. The sieve and the sign of the error}
+Let $\theta=4/7$ and use the lower and upper linear sieve functions $f,F$
+multiplied by $e^{-\gamma_{\rm E}}$, denoting the resulting functions by
+$f_0,F_0$. Set $u_q=\log q/L$ and
+\[
+ A=\frac{f_0(\theta/a)}a-
+ \frac1{2a}\int_a^b F_0\!\left(\frac{\rho(u)-u}{a}\right)\frac{du}{u}.
+\]
+Use the following two choices for the varying level,
+\[
+ \begin{array}{c|ccc}
+ &\text{break }c&\rho(u)\ (u<c)&\rho(u)\ (u\ge c)\\ \hline
+ \text{Section 1}&1/8&4/7&5/8\\
+ \text{Section 2}&2/7&4/7&1/2 .
+ \end{array}
+\]
+We claim $R\ge AN+\tfrac12\Delta-o(N)$ in Section 1 and $R\ge AN-o(N)$
+in Section 2.
+
+For the ordinary upper linear sieve we use \Licht, equations (1.1), (3.1),
+and Friedlander--Iwaniec, \emph{Opera de Cribro}, Chapter 12.
+For Iwaniec's well-factorable linear sieve and the distribution theorem
+of Bombieri--Friedlander--Iwaniec we use \Licht, Theorems 2.10 and 2.2.
+The sieving primes are odd and below $x^a$, with densities $1/(r-1)$.
+Their complement product is $\sim2C_2e^{-\gamma_{\rm E}}/(aL)$,
+and the dimension-one product condition follows from Mertens' theorem.
+
+For $S_1$ use well-factorable lower sieve weights at level
+$x^{\theta-\epsilon}$. For $u_q<c$ use well-factorable upper weights on
+the combined multiset of $(p+2)/q$ with $q\mid p+2$ over each small cell
+of primes $q$ having $u_q\le v<c$. Take level $x^{\tau-v}$ where
+$2v<\tau<\theta$. The model masses are $P$ and $\sum_q P/(q-1)$,
+respectively. By Bombieri--Vinogradov replacing actual mass by model
+mass for each cell costs arbitrary logarithmic savings, even with a loss
+$O(L)$ in the remainders from summing $1/\ph(m)$.
+
+Here is the relevant factorization argument. Restricting a well-factorable
+sequence to numbers with primes in $(2,x^a)$ preserves every factorization.
+Its convolution with the prime indicator of a cell is well-factorable at
+level $x^\tau$. For $XY=x^\tau$, $X\ge Y$, split the original sequence
+at levels $X/x^v,Y$ and adjoin $q$ to the first factor. The resulting
+factor is 1-bounded by uniqueness of the large prime. Thus all such
+remainders have arbitrary logarithmic savings by
+Bombieri--Friedlander--Iwaniec with residue $-2$ at $x$ and $x/2$.
+\newpage
+\hd{Squarefree support and the second level}
+To impose squarefreeness of the sieve index $m$ in the well-factorable
+terms, insert $\mu^2(m)=\sum_{h^2\mid m}\mu(h)$. For squarefree $h\le L^5$
+the restriction $h^2\mid m$ is a mixture of completely multiplicative
+phases of total variation at most $3^{\omega(h)}$, by excluding valuations
+0 and 1 at each prime divisor by Fourier inversion. Such twists preserve
+the factorizations and summing over $h$ loses only powers of $L$.
+Larger $h$ cost $\ll PL\log L/L^5=o(N)$ by Brun--Titchmarsh and
+$\sum_{h^2\mid m,\,m\le x}1/\ph(m)\ll L/\ph(h^2)$, using also that the
+reciprocal sum of the cell primes is bounded.
+
+The strip just below $c=2/7$ of width $\epsilon$ in Section 2 contributes
+$O(\epsilon N)+o(N)$ using the ordinary upper sieve at level
+$x^{1/2-\epsilon}/q$ and Bombieri--Vinogradov. We can thus pass to the
+limiting $4/7$ estimates below each break by sending the sieve losses,
+cell diameters, level losses and finally the strip width to zero, using
+Mertens' theorem. These limits are taken after $x\to\infty$.
+
+For $c\le u_q<b$ in Section 1 use the ordinary upper linear sieve at
+level $D_q=x^{5/8}/q$. Its coefficients on squarefree $m=p_1\cdots p_j$
+with $p_1>\cdots>p_j$ are
+\[
+ \lambda_q^+(m)=\mu(m)\one_{\{p_1\cdots p_{i-1}p_i^3\le D_q\
+                           \text{for every odd }i\le j\}}.
+\]
+The empty product is allowed. The support lies in $m\le D_q$. The sieve
+parameter $(5/8-u_q)/a$ lies in a compact subinterval of $(1,\infty)$,
+where the upper sieve main-term bound is uniform. The model mass for
+each $q$ is $P/(q-1)$. As before the cost of replacing actual mass by
+this is negligible after summing over $q$ by Bombieri--Vinogradov.
+With $m$ composed only of odd primes below $x^a$, the remainder is
+\[
+ \sum_{x^c\le q<x^b}\sum_m\lambda_q^+(m)E_{qm}
+ =-\Delta+o(N).
+\]
+Indeed $qm$ determines $q$ uniquely, $\mu(m)=-\mu(qm)$ and the range
+$qm\le\sqrt x/L^C$ is negligible by Bombieri--Vinogradov for sufficiently
+large fixed $C$. Subtraction of half the upper sieve bound therefore gives
+$+\Delta/2$ in the lower bound for $R$.
+
+For $c\le u_q<b$ in Section 2 use instead level $x^{1/2-\epsilon}/q$.
+All remainders are now negligible by the same uniqueness and
+Bombieri--Vinogradov. Let $\epsilon\downarrow0$. In both cases the main
+terms are as claimed since the sums of $1/(q-1)$ give measure $du/u$.
+
+\newpage
+\hd{5. The upper bound after switching}
+For $a\le l<h\le1-2b$ we use
+\[
+ \tfrac12\#\{n=qrs:\ x^l\le q<x^h,\ r\ge x^b\}
+ \le (4H_b(l,h)+o(1))N .
+\]
+To see this first count the products without imposing primality of $n-2$.
+Sum on the largest prime by the prime number theorem and on the others
+by Mertens' theorem. The model mass, including the weight $1/2$, is
+asymptotic to $xH_b(l,h)/(2L)$ because
+\[
+ H_b(l,h)=\tfrac12\int_l^h\frac{du}u\int_b^{(1-u)/2}
+                  \frac{dv}{v(1-u-v)} .
+\]
+The ordering boundaries have zero limiting mass. Similarly the
+semiprime model integral is
+\[
+ \frac12\int_a^b\frac{du}{u(1-u)}+
+ \int_b^{1/2}\frac{du}{u(1-u)}=M_{a,b}.
+\]
+
+For completeness we justify the level $x^{1/2-\epsilon}$ used to sieve
+the products minus two. Count the two larger factors in both orders,
+dividing by two, and allow repetitions, negligible in the model mass.
+Subdivide the ranges into intervals of ratio $1+L^{-10}$ including the
+thresholds as endpoints. Enlarge to full boxes meeting $I+2$ in product.
+The excess costs $O(xL^{-10}+1)$ by bounded multiplicity, and only
+polynomially many boxes in $L$ occur.
+
+Separate one prime from the other factors. On each box the two sequences
+are bounded and supported on scales $X,Y\gg x^a$, $XY\asymp x$.
+Use character orthogonality for residue 2 at odd moduli
+$d\le x^{1/2-\epsilon}$. The principal character gives the mass divided by
+$\ph(d)$ up to $O_a(x^{1-a}/\ph(d))$ by removing products sharing a
+prime with $d$. Write $d=kf$ with $k>1$ the conductor of a nonprincipal
+character. In both sequences restrict the argument to be coprime to $f$.
+For $k\le L^J$ use Siegel--Walfisz on the prime variable, with only
+$O_a(1)$ removed primes. This gives arbitrary logarithmic savings after
+summing over $f$ at cost $O(L)$ and conductors at cost $O(L^J)$.
+
+For $k\asymp D>L^J/2$, Cauchy--Schwarz and the multiplicative large
+sieve for primitive characters give a total at fixed $f$ bounded by
+\[
+ \ll\frac{\sqrt x}{D\ph(f)}\sqrt{(X+D^2)(Y+D^2)}
+ \ll\frac{x/D+x^{1-a/2}+\sqrt xD}{\ph(f)}
+\]
+since $\ph(kf)\ge\ph(k)\ph(f)$. Sum over $f$, dyadic $D$ and boxes,
+choosing $J$ large. The ordinary upper linear sieve on $n-2$ at cutoff
+$x^{1/5}$ with densities $1/(p-1)$ for odd primes now gives factor
+$2/(1/2-\epsilon)$ relative to the benchmark density $2C_2/L$, plus
+negligible errors. Let $\epsilon$ tend to zero.
+
+\newpage
+\hd{6. Numerical certificate}
+The linear sieve equations give $sF_0(s)=2$ for $s\le3$,
+$sf_0(s)=0$ for $s\le2$ and
+$(sF_0(s))'=f_0(s-1)$, $(sf_0(s))'=F_0(s-1)$ beyond the respective
+initial ranges. For $s\le5$ write $sF_0(s)=2(1+J(s))$, where
+\[
+ J(s)=\int_2^{\max(2,s-1)}\frac{\log(v-1)}v\,dv.
+\]
+Here $s_0=\theta/a$ lies between 4 and 6 and $(\rho(u)-u)/a$ between
+1 and 5. Hence
+\[
+ A=\frac72\left(\log(s_0-1)+\int_3^{s_0-1}\frac{J(v)}v\,dv\right)
+ -\int_a^b\frac{1+J((\rho(u)-u)/a)}{u(\rho(u)-u)}\,du .
+\]
+The integer certificate \texttt{fourthsieve.py} gives the following
+outward bounds. Denote $H_b(a,1-2b)$ by $H$.
+\[
+ \begin{array}{c|ccc}
+ &A\text{ lower}& M_{a,b}\text{ upper}& H\text{ upper}\\ \hline
+ \text{Section 1}&1.561929&1.251628&0.076052\\
+ \text{Section 2}&1.716310&1.445186&0.245522
+ \end{array}
+\]
+In Section 1 subtracting $4H$ leaves at least $1.2577$.
+In Section 2 the script also gives $H_b(2/7,1/3)\le0.007724$.
+Subtracting four times this tail from $A$ leaves at least $1.6854$.
+These bounds and Sections 3--5 prove the stated inequalities.
+
+All integral enclosures use spacing $1/63000$, with every breakpoint on
+the grid. Bound each factor of the integrands for $J$ and the integral
+involving $J(v)/v$ separately at cell endpoints. For the subtracted term
+of $A$, round the argument of $J$ at the left endpoint upwards to a grid
+point. The denominator is concave within each cell so its minimum is
+at an endpoint. For $H_b$ the integrand is decreasing and left sums give
+upper bounds.
+
+To enclose $\log t$ for $1\le t\le5$, use the first forty terms of
+$2\sum_{j\ {\rm odd},\,j\ge1}((t-1)/(t+1))^j/j$.
+At scale $10^{12}$ the tail costs less than one unit by geometric
+summation with ratio at most $4/9$, and rounding costs at most forty.
+For $5<t\le10$ use $\log2+\log(t/2)$. Subsequent rounding is outward.
+These checks certify the integral bounds only. In particular they give
+no estimate on $\Delta$ or on the actual semiprime count.
+\newpage
+\hd{7. An unconditional estimate for the signed remainder}
+The signed progression term admits an upper bound on the twin-prime scale.
+More precisely, group $\Delta$ by its marked prime $q$, writing
+$\Delta=\sum_{x^{1/8}\le q<x^{3/8}}\Delta_q$. Then
+\[
+ \boxed{\displaystyle
+  \sum_{x^{1/8}\le q<x^{3/8}}|\Delta_q|\ll N.}
+\]
+Here an absolute value may be taken for each prime separately.
+The remaining task for Section 1 is the constant and sign at this scale.
+In particular, if $B_{a,b}\le(M_{a,b}+o(1))N$ and $T=o(N)$ along a sequence,
+then along that sequence
+\[
+ \liminf\sum_{\substack{x^{1/8}\le q<x^{3/8}\\
+                       \Delta_q<-0.010 N/q}}\frac1q>0 .
+\]
+Thus a large negative error would have to occur for a substantial
+set of multipliers, even though the discrepancy is signed within each group.
+
+\textit{Proof.} Use the parameters of Section 1 and write $z=x^a$.
+For $\mathcal P(y)=\prod_{2<\ell<y}\ell$ over odd primes, set
+\[
+ U_q(k)=\sum_{m\mid(k,\mathcal P(z))}\lambda_q^+(m),\qquad
+ \mathcal V(y)=\prod_{2<\ell<y}\left(1-\frac1{\ell-1}\right).
+\]
+We prove uniformly in the marked prime $q$ that
+\[
+ 0\le\sum_{p\in I\cap\pr,\ q\mid p+2}U_q((p+2)/q)\ll N/q .
+\]
+The identity behind this estimate is the first failure of the odd-index
+inequalities in Section 4. Write $\mathcal F_q$ for all decreasing tuples
+of odd primes $p_1>\cdots>p_j$ below $z$ for which the first failed
+inequality is at the final index $j$, which is odd. Put $d=p_1\cdots p_j$
+for such a tuple. Inclusion--exclusion gives
+\[
+ U_q(k)=\one_{(k,\mathcal P(z))=1}+
+ \sum_{\mathcal F_q}\one_{d\mid k}\one_{(k,\mathcal P(p_j))=1}.
+\]
+Indeed the omitted terms sharing the same first failed prefix sum to
+minus its displayed indicator after including all smaller primes.
+We have $d\le D_q$. For $j\ge3$ this follows from
+$p_1\cdots p_{j-3}p_{j-2}^3\le D_q$ and for $j=1$ from $z<D_q$.
+
+Take the expectation of this identity under independent divisibility
+with probabilities $1/(\ell-1)$ at odd primes. The ordinary linear sieve
+main-term estimate at level $D_q$ yields
+\[
+ \mathcal V(z)+\sum_{\mathcal F_q}\frac{\mathcal V(p_j)}{\ph(d)}
+ =\sum_{m\mid\mathcal P(z)}\frac{\lambda_q^+(m)}{\ph(m)}
+ \ll \mathcal V(z)\ll L^{-1}.
+\]
+The first equality uses disjointness of the primes of $d$ and those below
+$p_j$. The implicit constant is uniform since the sieve parameter ranges
+in a fixed compact subinterval of $(1,\infty)$.
+
+\newpage
+\hd{Sieving the cofactor}
+For a prefix set $y=p_j$, and for the first term take $d=1,y=z$.
+In either case write $p+2=qdh$ and $Y=x/(qd)\ge x^{3/8}$.
+We count $h\in[Y/2,2Y]$ with $(h,\mathcal P(y))=1$ and $qdh-2$ prime.
+The upper-bound sieve gives
+\[
+ \#\{h\}\ll \frac{Y}{L}\frac{qd}{\ph(qd)}\,\mathcal V(y)
+ \ll\frac{x}{qL}\frac{\mathcal V(y)}{\ph(d)} .
+\]
+Here are details of the uniformity. Sieve $qdh-2$ up to $Z=Y^{1/100}$
+and $h$ up to $\min(y,Z)$. At odd primes $\ell<\min(y,Z)$ the two
+excluded classes are distinct because $\ell\nmid qd$. The other odd
+primes below $Z$ exclude one class unless they divide $qd$, in which
+case none is excluded. At 2 use only the primality condition.
+Thus the product of surviving proportions is
+\[
+ \ll \frac{1}{\log Z}\frac{qd}{\ph(qd)}\mathcal V(\min(y,Z))
+ \ll \frac1L\frac{qd}{\ph(qd)}\mathcal V(y)
+\]
+by Mertens' theorem and $\log Z\gg L$. To justify the upper-bound sieve,
+use Selberg's upper sieve with support $Y^{1/4}$, as in
+Iwaniec--Kowalski, \emph{Analytic Number Theory}, Chapter 6.
+If $\nu_\ell$ classes are excluded, the sum of
+$\prod_{\ell\mid r}\nu_\ell/(\ell-\nu_\ell)$ over squarefree $r<Y^{1/4}$
+composed of sieving primes is at least half its full Euler product for large
+$Y$. Indeed the mean of $\log r$ under the normalized full product
+is at most $2\log Z+O(1)$, so Markov's inequality applies.
+The sieve remainder is $\ll\sum_{r\le Y^{1/2}}6^{\omega(r)}
+\ll Y^{1/2}(\log Y)^5$, negligible uniformly.
+
+Summing over prefixes proves the asserted bound for the actual $U_q$.
+The model mass is $P/(q-1)$ times the preceding independent expectation,
+also $O(N/q)$. Since $\mu(qm)=-\mu(m)$, their difference, with the
+appropriate sign, is exactly the full signed discrepancy before the lower
+cutoff on $qm$. The terms removed by that cutoff have total absolute
+value $o(N)$ by Bombieri--Vinogradov and uniqueness of $q$.
+Thus $|\Delta_q|\le C' N/q+e_q$ with $\sum_q e_q=o(N)$, $e_q\ge0$.
+This gives the claimed absolute bound by Mertens' theorem.
+
+Finally $\sum_{x^{1/8}\le q<x^{3/8}}1/q\to\log3$ and
+$0.010\log3<0.012$. If the exceptional reciprocal mass tended to zero
+on any subsequence, the bound just proved would imply
+$\Delta\ge-(0.010\log3+o(1))N$ there, contradicting Section 1.
+\end{document}

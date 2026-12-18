@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ph}{\varphi}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A cube-root transition for signed tests of twin primes\\[2pt]
+\large A cutoff by total degree and a Bessel function obstruction}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+For parity tests indexed by squarefree moduli, the number of prime factors of a modulus is an important restriction. We narrow the transition window in the earlier draft \cite{T} from order $\sqrt{t\log t}$ to order $t^{1/3}$, where $t\sim\log\log x$ in the unconditional application. We give a reduction on actual primes and a matching scale of obstruction on comparison sets. The arithmetic cancellation for primes remains open.
+
+\section{Results}
+Write $I=(x/2,x]$, $L=\log x$, $\ell=\log L$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Let $T$ count primes $p\in I$ for which $n=p+2$ is prime. Put $z=\exp(L/\ell^4)$. Take $Y=2$ or $Y=\exp(L^\theta)$ with $0<\theta<1$ fixed. Use
+\[
+ \B=\{q\text{ prime}:Y<q\le z\},\quad
+ t=\sum_{q\in\B}\frac1{q-1},\quad
+ Q_d(Y)=\sum_{\substack{p\in I,\ p\text{ prime}\\d\mid p+2,\ P^-(p+2)>Y}}\lambda(p+2).
+\]
+Here $P^-$ is the least prime factor, $\lambda=(-1)^\Omega$ uses multiplicities, and $\omega$ counts distinct prime factors. For $Y=2$ this gives the unrestricted signed sums on shifted primes.
+
+\begin{theorem}\label{upper}
+Let $H\to\infty$ be integral with $H=o(t)$. There are explicit real $b_d$ supported on squarefree $d$ with $P^-(d)>Y$,
+\[
+ d\le x^{1/2-1/(8\ell)},\qquad
+ \omega(d)\le 2t+2H+16\log\ell ,
+\]
+such that
+\[
+ \boxed{\displaystyle
+ 2-2T/N=\frac1N\sum_d b_dQ_d(Y)+O(H^{-1}+t/H^3)+o(1).}
+\]
+The constant in $O$ is independent of $H$. For $H/t^{1/3}\to\infty$,
+\[
+ \sum_d |b_d|/\ph(d)\sim\frac L4\prod_{q\le Y}(1-1/q).
+\]
+\end{theorem}
+
+\newpage
+For example, at $Y=2$ one can take $H=\lfloor t^{1/3}\log\log t\rfloor$. A bound $\sum b_d Q_d(2)\le1.95N$ on any unbounded sequence would then give $T/N\ge0.025-o(1)$ there and hence $S_{100}<1.989$ eventually by \cite{M}. Even $H=\lceil Ct^{1/3}\rceil$ for a sufficiently large fixed $C$ would suffice for this implication, by the strict margins. A value of that last constant is not specified.
+
+If $0<\theta<1/2$, assuming the prime comparison in \cite[Section 2]{H}, one can replace $Q_d(Y)$ by unrestricted sums $Q_d(2)$ with new coefficients. This costs $O_\theta(\log\ell)$ additional prime factors per modulus and a factor $O_\theta(\ell^{C_\theta})$ in the coefficient norm upper bound. We explain this variant below.
+
+\paragraph{An obstruction for each fixed overshoot.}
+Let $a>0$ be the smallest positive number with $\Ai'(-a)=0$, so $a\approx1.019$. For a real number $C$ define
+\[
+ \alpha(C)=
+ \begin{cases}
+ 1&C\le-a,\\
+ \Ai(C)/\Ai(-a)&C>-a.
+ \end{cases}
+\]
+This lies in $(0,1]$. For a set $\A$ replace the condition $p\in I$ prime by $p\in I\cap\A$ in $T,Q_d,S_{100}$, keeping $N$ unchanged.
+
+\begin{theorem}\label{lower}
+For each fixed real $C$ and either choice of $Y$ there is one fixed set $\A$ of positive integers such that for all fixed $\delta>0$, $A>0$, uniformly for odd $d\le x^{1-\delta}$,
+\begin{align*}
+ \#\{b\in I\cap\A:d\mid b+2\}
+ &=P/\ph(d)+O_{\delta,A}(P/(dL^A)),\\
+ Q_d(\A;Y),\ Q_d(\A;2)&\ll_{\delta,A}P/(dL^A)
+   &&\text{if }\omega(d)\le 2t+C t^{1/3}.
+\end{align*}
+Nevertheless, as $x\to\infty$ through all real scales,
+\[
+ \frac{T(\A)}N\longrightarrow 1-\alpha(C),\qquad
+ S_{100}(\A)\longrightarrow(1+\alpha(C))\sum_{j=1}^{50}J_{2j},
+\]
+where $1-10^{-20}<\sum_{j=1}^{50}J_{2j}<1$ by the formula for $J_r$ in \cite{T} and the sum and tail in \cite[Sections 6--7]{A}. Indeed the tail after 100 starts positive and alternates with successive absolute ratio at most $\pi^2/((r+1)(r+2))$. If $C<-a$, every $b\in\A$ has $b+2$ composite.
+\end{theorem}
+Thus even arbitrarily strong logarithmic savings in these progression tests with \emph{any fixed} overshoot $Ct^{1/3}$ can coexist with a deficit in the predicted twin count. For $C<-a$ they can coexist with $S_{100}>1.999$ eventually. These are obstructions for the indicated comparison data. The elements of $\A$ need not be primes. The bound on $\omega(d)$ here counts all prime factors, avoiding a dependence on the precise band endpoints at adjacent scales.
+
+\newpage
+\section{A polynomial with a narrow transition}
+For nonnegative integers $r,j$, define
+\[
+ F_r(v)=e^{2t(v-1)}(1-v)^{2r},\qquad
+ G_j(v)=e^{2t(v-1)}(2v-v^2)^j .
+\]
+Take $m_0=\lfloor2t\rfloor$ and $M=m_0+D_1-D_2+D_3-D_4$ with $D_i$ independent and uniform on $\{0,\ldots,H-1\}$. Thus $0\le M\le 2t+2H$ for large $t$. Define the linear functional
+\[
+ \mathcal L F=2\E\sum_{b=0}^{M}[v^b]F(v).
+\]
+We use $D(r)=\mathcal L F_r$ as a polynomial approximation to the indicator of $r=0$. Indeed if $r=\omega_\B(n)$ counts distinct band factors, the binomial formula gives
+\[
+ D(r)=\sum_{\substack{u\mid n,\ u\ {\rm squarefree}\\q\mid u\Rightarrow q\in\B}} d_{\omega(u)},
+ \qquad d_j=(-1)^j\mathcal L G_j,\qquad d_j=0\text{ for }j>2t+2H.
+\]
+The elementary bounds $|d_j|\le 2\cdot3^j$ and $|D(r)|\le2\cdot4^r$ follow by summing absolute coefficients.
+
+\begin{lemma}\label{sm}
+For $T_0=t+O(1)$ we have
+\begin{align}
+ \sum_{r\ge0}\frac{T_0^r}{r!}|D(r)-\ind_{r=0}|&\ll H^{-1}+t/H^3,\label{prim}\\
+ e^{-t}\sum_{j\ge0}\frac{T_0^j}{j!}|d_j-(-1)^j|&\ll H^{-1}+t/H^3.\label{coeff}
+\end{align}
+\end{lemma}
+\begin{proof}
+For either entire function $F=F_r,G_j$ with real coefficients,
+\[
+ \mathcal L F-F(1)=
+ -\frac1{2\pi}\int_{-\pi}^\pi
+ \left|\frac{\sin(Hs/2)}{H\sin(s/2)}\right|^4
+ \frac{\Im\left(e^{-\ii (m_0+1/2)s}F(e^{\ii s})\right)}{\sin(s/2)}\dd s .
+\]
+Indeed for fixed $M=m$ use the sign of $b-m-1/2$ given by the integral of $\sin((b-m-1/2)s)/\sin(s/2)$ against $\dd s/(2\pi)$, by the finite geometric sum. The characteristic function of $M-m_0$ supplies the fourth power. Termwise integration is valid since $\sum_b (1+b)|[v^b]F|<\infty$. The key point is to take a cutoff on the \emph{total} degree after forming $F_r$, so that this integral contains just one frequency.
+\newpage
+Put $u=2(1-\cos s)\le s^2$. Then $(1-e^{\ii s})^2=-u e^{\ii s}$. The imaginary part in the first case has modulus at most
+\[
+ e^{-tu}u^r\left(|s|+t|s|^3/3+r|s|\right),
+\]
+since $|2t\sin s-(m_0+1/2)s|\le |s|+t|s|^3/3$ and $(-1)^r$ is real. Summing with weights $T_0^r/r!$ gives $O(|s|+t|s|^3)$, as $e^{(T_0-t)u}\ll1$. For $G_j$ use $2e^{\ii s}-e^{2\ii s}=1+u e^{\ii s}$, with modulus at most $1+u$ and imaginary part at most $u|s|$ in absolute value. The corresponding majorant is
+\[
+ e^{-tu}(1+u)^j\left(|s|+t|s|^3/3+ju|s|\right).
+\]
+After summation with $e^{-t}T_0^j/j!$ the result is again $O(|s|+t|s|^3)$. Since $F_r(1)=\ind_{r=0}$ and $G_j(1)=1$, both errors are
+\[
+ \ll\int_0^\pi\min(1,(\pi/(Hs))^4)(1+ts^2)\dd s
+ \ll H^{-1}+t/H^3 .
+\]
+This proves the lemma.
+\end{proof}
+
+\section{Transfer to primes}
+As in \cite[Section 1]{C}, take smooth $0\le\chi\le1$ equal to one on $[-1/2,1/2]$ and vanishing outside $[-1,1]$. Let $F(s)=s_+(1-\chi(\ell s))$ and
+\[
+ R(n)=\sum_{m\mid n}r_m,\qquad
+ r_m=\mu(m) F(1-2\log m/L)
+       \ind_{P^-(m)>z,\ \omega(m)\le16\log\ell}.
+\]
+Then $m\le x^{1/2-1/(4\ell)}$ on the support. We use two earlier inputs. By the rough-weight reduction in \cite[Section 2]{T},
+\[
+ 2-2T/N=\frac1N\sum_{p\in I,\ P^-(n)>z}\lambda(n)R(n)+o(1).
+\]
+Also, by \cite[Lemma 1]{C}, for any odd $u\le x^{1/10}$ composed of primes through $z$,
+\[
+ \sum_{\substack{v\ {\rm squarefree},\ P^-(v)>z\\uv-2\in I\ {\rm prime}}}
+ |R(v)|\ll N/\ph(u).
+\]
+Here and below $p$ denotes a prime and $n=p+2$. Both inputs are independent of the Hughes comparison.
+
+\newpage
+On $P^-(n)>Y$, write $n=uv$ with $u$ the full part supported on $\B$. Replace the indicator of $P^-(n)>z$ by $D(\omega_\B(n))$ on these integers. The discarded cases $u>x^{1/10}$ or $v$ nonsquarefree cost $o(N)$ before normalization. Indeed their count is
+$\ll xL e^{-\ell^4/10}+x/z$ by Rankin's bound with exponent $1/\log z$ and counting large squares, as in \cite[Section 3]{C}. The extra factors are bounded by a fixed power of the divisor function, so Cauchy--Schwarz and the standard divisor moments apply.
+
+For the remaining terms, $R(n)=R(v)$ and the second input bounds the normalized error by a constant times
+\[
+ \sum_{r\ge0}|D(r)-\ind_{r=0}|
+     \sum_{\substack{\omega(u)=r\\q\mid u\Rightarrow q\in\B}}\frac1{\ph(u)}
+ \ \le\sum_{r\ge0}|D(r)-\ind_{r=0}|\frac{(t+O(1))^r}{r!}.
+\]
+Indeed $\sum_{a\ge1}1/\ph(q^a)=q/(q-1)^2$. Apply \eqref{prim} and expand $R(n)D(\omega_\B(n))$. The coefficients are $b_{mu}=r_m d_{\omega(u)}$ for squarefree $u$ supported on the band, with unique splitting. The displayed support in Theorem~\ref{upper} follows since $z^{2t+2H}\le x^{1/(8\ell)}$ eventually.
+
+For $H/t^{1/3}\to\infty$, equation \eqref{coeff} gives
+\[
+ \sum_{\substack{u\ {\rm squarefree}\\q\mid u\Rightarrow q\in\B}}
+  \frac{|d_{\omega(u)}-(-1)^{\omega(u)}|}{\ph(u)}=o(e^t).
+\]
+The corresponding norm for $(-1)^{\omega(u)}$ is $\prod_{q\in\B}(1+1/(q-1))=V_Y/V_z\asymp e^t$, where $V_w=\prod_{q\le w}(1-1/q)$. The other norm is $\sum_m |r_m|/\ph(m)\sim L V_z/4$ by \cite[Section 2]{T}. Multiplication proves the norm formula.
+
+\paragraph{The variant with a prime comparison.}
+For $0<\theta<1/2$, use $U(n)$ exactly as in \cite[Section 4]{C} instead of $\ind_{P^-(n)>Y}$ in the signed sum with $R(n)D(\omega_\B(n))$. On the marked integers the old indicator vanishes and $|U|\le2^{|\mathbf v|}$ in the recorded bin data. The signed transfer of \cite[Section 2]{H} applies directly to the expansion over $mu$. Its coefficients are at most $2\cdot3^{2t+2H}\le L^4$ and the moduli have $P^->Y$ and size below $x^{2/3}$, so the error is $o(N)$.
+\newpage
+On unmarked integers select the at most $4(K-1)$ occupied full bins, with $K$ as in \cite[Section 4]{C}. There are $O_K(\ell^{4(K-1)})$ choices. All the odd prime divisors up to $Y$ belong to a set $\mathcal S$ of harmonic mass $\le2\log\ell+O_K(1)$, comprising those bins and the remaining primes outside the full bins. Write $n=suv$ with $s$ the part through $Y$, $u$ the band part and $v$ the part above $z$. The replacement error in $U$ is at most $\binom{\omega(s)}{J}$ where $J=\lceil100(K+1)\log\ell\rceil$. Discard $su>x^{1/10}$ and nonsquarefree $v$ as before. Apply the second input to $su$. The band sum with $|D|$ costs $O(1)$ by \eqref{prim} for $H\ge t^{1/3}$, and the low-prime cost is bounded by
+\[
+ \sum_{s:\ q\mid s\Rightarrow q\in\mathcal S}
+ \binom{\omega(s)}{J}\frac1{\ph(s)}
+ \ll_K\ell^2\,\frac{(2\log\ell+O_K(1))^J}{J!}.
+\]
+Indeed choose the $J$ distinguished primes first and use the full Euler product for the rest. This saves more than the cost of all bin choices by Stirling. For smaller $H$ the additional $O(1+t/H^3)$ factor is also absorbed. Expanding $U$ costs at most $J$ factors and at most $O_K(\ell^{4(K-1)+2})$ in the coefficient norm by the same Euler product. The modulus bound remains valid since $Y^J z^{2t+2H}\le x^{1/(8\ell)}$ eventually.
+
+\section{An exact cancellation for Poisson translates}
+Write $\mathsf J_n$ for the Bessel function of the first kind at integral order $n$, to distinguish it from the earlier simplex integrals $J_r$. For $\tau>0$ put
+\[
+ B_\tau=\max_{n\in\mathbb Z}|\mathsf J_n(2\tau)| .
+\]
+For every positive integer $m$ there is a real sequence $g$ with $|g(r)|\le1$, $g(0)=|\mathsf J_m(2\tau)|/B_\tau$ such that, for $X\sim{\rm Pois}(\tau)$,
+\[
+ \boxed{\displaystyle \E g(X+i)=0\qquad(0\le i<m).}
+\]
+Indeed take $g(r)=\pm\mathsf J_{r-m}(2\tau)/B_\tau$, choosing the sign at zero. The Laurent generating identity gives
+\[
+ \sum_{r\in\mathbb Z}\mathsf J_{r-m}(2\tau)v^r
+   =v^m e^{\tau(v-v^{-1})}.
+\]
+Multiplying by $e^{\tau/v}$ and extracting $[v^i]$ gives exactly the claimed vanishing. All series involved converge absolutely on $|v|=1$.
+
+\newpage
+\paragraph{Location of the largest order in absolute value.}
+We record the transition estimate, with details to justify taking a maximum over all orders. If $m_\tau\ge0$ maximizes $|\mathsf J_m(2\tau)|$, then
+\[
+ m_\tau=2\tau-a\tau^{1/3}+o(\tau^{1/3}),\qquad
+ B_\tau\sim\tau^{-1/3}\Ai(-a).
+\]
+By the generating formula,
+\[
+ \mathsf J_m(2\tau)=\frac1\pi\int_0^\pi\cos(ms-2\tau\sin s)\dd s.
+\]
+For $c=(m-2\tau)/\tau^{1/3}$ in any bounded interval, scale $s=u/\tau^{1/3}$. The phase is $cu+u^3/3+o(1)$ uniformly on compact sets. For $u\ge R$ sufficiently large, its derivative in $u$ is increasing and at least a positive constant times $R^2$. Integration by parts bounds the scaled tail by $O(R^{-2})$, as also for the limiting integral. Thus uniformly in this range of $c$,
+\[
+ \tau^{1/3}\mathsf J_m(2\tau)=\Ai(c)+o(1).
+\]
+For $c\ge A\ge1$, the first derivative bound directly gives $O(1/A)$ for the scaled integral. For $c\le-A$ and $m\ge0$ put $s_0=\arccos(m/(2\tau))\in(0,\pi/2]$. On $[s_0/2,\pi-s_0/2]$ the second derivative of the original phase is $\gg\tau s_0$, so the integral there is $O((\tau s_0)^{-1/2})$ by the second derivative estimate. On the flanks the monotone first derivative has magnitude $\gg\tau s_0^2$. Since $s_0\gg\sqrt A\,\tau^{-1/3}$, the whole scaled integral is $O(A^{-1/4})$.
+
+For completeness $|\Ai(c)|$ has its unique maximum at $c=-a$. The Airy function is positive decreasing on $[0,\infty)$ and its derivative has the standard negative real zeros \cite[Sections 9.5, 9.7, 9.9]{D}. Thus $y(u)=\Ai(-u)$ is positive increasing up to $a$. On $(0,\infty)$ the derivative of $y^2+(y')^2/u$ is $-(y')^2/u^2$ by the Airy equation, proving strict domination of every later extremum. The maximum assertions follow by uniform convergence on compacts and the two tail estimates. Negative orders give the same absolute values.
+
+\paragraph{Comparison at a prescribed cutoff.}
+In particular the translate identities can hold through $2\tau+C\tau^{1/3}+o(\tau^{1/3})$ with $g(0)\to \alpha(C)$. For $C<-a$ take $m=m_\tau$. Otherwise take the first integer above the prescribed cutoff. This is the obstruction behind the cube-root window.
+
+\newpage
+\section{Transfer to a fixed comparison set}
+Use the fixed-block model of \cite[Section 4]{H} with the new choice of $g$. On $2^{j-1}<b\le2^j$, write $L_j=\log(2^j)$, $\ell_j=\log L_j$, $w_j=\exp(\ell_j^2)$, $z_j=\exp(L_j/\ell_j^4)$. Define $Y_j$ and $t_j$ as $Y,t$ at the right endpoint of this block and put
+\[
+ y_j=\max(w_j,Y_{j+1}),\quad
+ \B_j'=\{q\text{ prime}:y_j<q\le z_j\},\quad
+ \tau_j=\sum_{q\in\B'_j}1/q=t_j+O(1+\log\ell_j).
+\]
+Select $g_j$ by the preceding construction with $\tau=\tau_j$ and cutoff $2t_j+C t_j^{1/3}+\log\ell_j$. For any block meeting $I$ we have $L_j=L+O(1)$, $t_j=t+O(1)$ by Mertens, so the cutoff exceeds $2t+C t^{1/3}$ eventually. It is $2\tau_j+C\tau_j^{1/3}+o(\tau_j^{1/3})$.
+
+Independently select each $b$ with probability
+\[
+ \frac{C_{w_j}(b)}{\log b}
+ \left(1+\lambda(b+2)\ind_{P^-(b+2)>y_j}g_j(\omega_{\B_j'}(b+2))\right),
+ \quad
+ C_w(b)=\ind_{P^-(b)>w}\prod_{q\le w}(1-1/q)^{-1}.
+\]
+Omit finitely many initial blocks. These are valid probabilities by Mertens and exclude every prime successor if $C<-a$.
+
+The local estimates in \cite[Lemma 2]{T} and their subinterval version in \cite[Section 4]{H} give the unsigned progression assertion in expectation. Indeed the perturbation apart from $\lambda$ is bounded by one and uses only divisibility through $z_j$. The same signed estimate removes the unperturbed term in both signed sums. In the perturbation the two Liouville factors cancel. If $d$ has a prime factor through $y_j$ the term vanishes. Otherwise the local model for the band count is
+\[
+ i+\sum_{q\in\B'_j,\ q\nmid d}X_q,\qquad
+ i=\omega_{\B'_j}(d),\qquad X_q\sim{\rm Bernoulli}(1/q)
+\]
+independently. Here the perturbation already forces roughness through $Y$ since $Y_{j+1}\ge Y$ on both blocks. By independent Poisson coupling the count differs in total variation from $i+{\rm Pois}(\tau_j)$ by $O((1+\omega(d))/y_j)$, negligible to every fixed logarithmic accuracy. The translate identity applies since $i\le\omega(d)$. This proves the stated signed estimates in expectation.
+
+\newpage
+\paragraph{Prime successors and the original sum.}
+On prime $n=b+2$ the probability has bracket $1-g_j(0)$. On either block subinterval $I_j=I\cap(2^{j-1},2^j]$ the classical prime number theorem and Bombieri--Vinogradov give
+\[
+ \sum_{\substack{b\in I_j\\ b+2\text{ prime}}} C_{w_j}(b)
+    = 2C_2 |I_j|/L+o(x/L).
+\]
+Indeed sieve $n-2$ through $w_j$ by adjacent Bonferroni orders $2\lceil100\ell\rceil$ and one higher. The moduli are $x^{o(1)}$, with one reduced class for each odd modulus. The sieve excess in the main term is smaller than any fixed negative power of $L$, by the factorial bound with harmonic mass $O(\log\ell)$. The factor at two is just the normalizing factor $2$ and at the odd primes the product is
+$\prod_{2<q\le w_j}(1-1/(q-1))/(1-1/q)\to C_2$. Since $\log b=L+O(1)$, summing the two blocks proves the expected limit of $T(\A)/N$.
+
+For any fixed even $2\le r\le100$ restrict first to $n$ with all $r$ prime factors above $x^\epsilon$, for fixed $\epsilon>0$. The probability bracket is now $1+g_j(0)$. The calculation of \cite[Section 6]{T} on each subinterval as in \cite[Section 4]{H} gives for the expected normalized term $(1+\alpha(C))J_r(\epsilon)+o_\epsilon(1)$, with $J_r(\epsilon)$ the corresponding truncated integral. The omitted factors cost $O_r(\epsilon(1+|\log\epsilon|)^{r-2})$ there by the same absolute bound, since our bracket is at most two. Send $\epsilon$ to zero and sum the fixed counts to obtain the claimed $S_{100}$ limit.
+
+\paragraph{Simultaneous realization.}
+As in \cite[Section 4]{H}, Hoeffding's inequality gives errors $O((2^j/d)^{2/3})$ simultaneously on all block subintervals for the signed and unsigned progression tests with $d\le 2^j e^{-\sqrt{L_j}}$. Include all choices of the roughness cutoff through $2^{j+1}$, which add at most $2^{j+1}$ distinct possibilities. Include the prime-successor count and the numerator of $S_{100}$ with denominator $L_j$ in the weight, both with error $O(2^{2j/3})$. The latter summands have bounded absolute value. The total failure probabilities are summable since the union has size at most exponential in $j$ and the individual probabilities are at most $2\exp(-c e^{\sqrt{L_j}/3})$. Borel--Cantelli, rescaling the weight by $L_j/L$ and adding the two blocks yield Theorem~\ref{lower}.
+
+\begin{thebibliography}{9}\small
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, earlier draft, \texttt{absolute.pdf}.
+\bibitem{C}\emph{A column of signed moments for twin primes}, earlier draft, \texttt{sixthtransfer.pdf}.
+\bibitem{T}\emph{How many prime divisors must a parity test see?}, earlier draft, \texttt{threshold.pdf}.
+\bibitem{H}\emph{Reducing the parity tests for twin primes}, earlier draft, \texttt{fifthtransfer.pdf}.
+\bibitem{M}\emph{Following the Fourier energy in space}, earlier draft, \texttt{sixthmain.pdf}.
+\bibitem{D}NIST, \href{https://dlmf.nist.gov/9}{Digital Library of Mathematical Functions, Chapter 9, Airy and Related Functions}.
+\end{thebibliography}
+\end{document}
+

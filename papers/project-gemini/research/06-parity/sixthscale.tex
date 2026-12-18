@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Twin primes $\cdot$ A correlation over scales}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\color{navy}\LARGE\bfseries A sign test for one multiplicative correlation\par}
+\smallskip
+The test uses a bounded multiplicative function with an explicit local factor.
+We prove a positive lower bound when the even shift is averaged over a long
+interval. At shift two we prove an upper bound in terms of the twin-prime
+count. Establishing the required lower bound at shift two remains open.
+
+\hd{1. Two estimates}
+Write $I_x=(x/2,x]$, $L=\log x$, $P=\#(I_x\cap\mathbb P)$,
+$C_2=\prod_{p>2}(1-(p-1)^{-2})$ over primes, $N=2C_2 P/L$.
+Let $T$ count $p\in I_x\cap\mathbb P$ with $p+2$ prime,
+$t(x)=T/N$, $t^*=\limsup_{x\to\infty}t(x)$.
+For $0<s<1$ put $b=1/100$, $g(v)=\min(4/5,bv)$ and define
+the multiplicative function $f_s$ on prime powers by
+\[
+ f_s(p)=e^{is}g(s\log p)\quad(p>2),\qquad
+ f_s(2)=f_s(p^a)=0\quad(a\ge 2).
+\]
+Set $c_s=(1+90i/s)e^{-2is}$. Define real statistics
+\begin{align*}
+ D_2(s)&=\frac1{2C_2 b^2s}\Rea\left(c_s
+   \sum_{n\ge2}\frac{f_s(n)f_s(n+2)}{n^{1+s}}\right),\\
+ D_{\av}(s)&=\frac1{2 b^2s}\Rea\left(c_s
+   \sum_{n\ge2}\frac{f_s(n)}{n^{1+s}}
+      \frac2n\sum_{n<m\le 2n} f_s(m)\right).
+\end{align*}
+For odd $n$ the second sum averages over even shifts up to $n$, with
+normalization $2/n$. The two statistics use different singular factors.
+We prove
+\[
+ \boxed{\displaystyle
+ \limsup_{s\downarrow0}D_2(s)\le 1.3204\,t^*-0.290153,\qquad
+ \liminf_{s\downarrow0}D_{\av}(s)>0.0949 .}
+\]
+Consequently either of the following would give a positive twin proportion.
+\[
+\begin{array}{lcc}
+\text{Open condition} & \text{Consequence} & \text{For the original sum}\\ \hline
+\limsup_{s\downarrow0}D_2(s)\ge0 & t^*>0.21974 &\liminf S_{100}<1.791\\
+\limsup_{s\downarrow0}(D_2(s)-D_{\av}(s))\ge-0.30
+ & t^*>0.0644 &\liminf S_{100}<1.9464
+\end{array}
+\]
+The last column uses $\liminf S_{100}\le2-t^*+0.01073$ from
+\emph{Following the support through successive prime factors}, Theorem 1.
+The sign test is sensitive to primes. Its vanishing prime weights at fixed
+$p$ and the normalization by $s$ make a conventional $o(1)$ estimate
+for an unnormalized correlation insufficient.
+
+\newpage
+\hd{2. The contribution of prime--semiprime pairs}
+Both arguments $n,m$ of any nonzero pair are odd squarefree integers
+greater than one. For $j=\omega(n)+\omega(m)-2$, where $\omega$ counts
+distinct prime factors, the multiplier after taking the real part is
+\[
+ w_j(s)=\cos(js)-(90/s)\sin(js).
+\]
+Thus $w_0=1$, $w_1\to-89$ and $w_j<0$ for $1\le j\le1/s$ by
+$\sin u\ge u/2$ on $[0,1]$. For $j>1/s$ the product of magnitudes is at
+most $(4/5)^{1/s}$, so the entire contribution is
+$O(s^{-3}(4/5)^{1/s})=o(1)$ in either statistic.
+
+Here is the sieve input. For $\delta=\pm2$ define
+\[
+ B_{\delta}(x)=
+ \sum_{\substack{p\in I_x\cap\mathbb P,\ p+\delta=qr\\
+                   q,r\in\mathbb P,\ x^{1/10}\le q<r}}
+      (1-\tfrac12\mathbf1_{q<x^{1/3}}).
+\]
+The dyadic Chen bound we use is
+\[
+ T+B_{\delta}(x)\ge (0.905598-o(1))N .
+\]
+Indeed, Sections 2 and 5 of \emph{Semiprimes and one signed progression
+estimate} give the lower bound $1.7163$ before subtracting a triple
+term of model mass below $0.24553$. Section 7 integrates the
+improved sieve multiplier over the middle prime size.
+The same proof applies to $-2$.
+The fixed reduced residue reverses sign in the distribution theorems,
+the local densities are unchanged, and translating the interval for the
+prime pair changes its count by $O(1)$.
+
+Let $Q(x)$ sum the weights
+$\prod_{\ell\mid n(n+2),\ \ell\in\mathbb P}\log\ell/L^3$ (three prime logarithms divided by
+$L^3$) over odd squarefree pairs $n,n+2$, $n\in I_x$, with three prime
+factors in total. The two orientations are disjoint. For $u=\log q/L$
+the weight in either sifted subsum is $u(1-u)+O(1/L)$, since $p\asymp x$.
+It is at least $0.09-O(1/L)$ below $u=1/3$ and $2/9-O(1/L)$ above.
+Hence $Q\ge(0.18-o(1))(B_2+B_{-2})-O(1)$, allowing for interval endpoints.
+In particular
+\[
+ Q(x)\ge [0.36(0.905598-t(x))-o(1)]N.
+\]
+We use $t(x)=O(1)$ from the classical upper-bound sieve for twin primes.
+
+\hd{3. Passing to the average over scales}
+Let $A_j$ be the contribution of index $j$ to $D_2$ with $w_j$ replaced
+by $1$. By the signs above, $D_2\le A_0+w_1 A_1+o(1)$. Put
+$k_s=(1-2^{-1-s})/(1+s)$. For a term indexed by $n$ the dyadic integral
+$\int_n^{2n}x^{-2-s}\dd x$ is exactly $k_s n^{-1-s}$.
+
+\newpage
+For the prime pair, $g(v)\le bv$ gives
+\[
+ A_0\le \frac{s}{2C_2 k_s}\int_2^\infty
+       L^2 T(x) x^{-2-s}\dd x+o(1)
+  =\int_0^\infty e^{-v} t(e^{v/s})\dd v+o(1).
+\]
+Indeed $\log n\log(n+2)=L^2(1+O(1/L))$ on the dyadic support.
+We used $N\sim C_2 x/L^2$, $k_s\to1/2$ and $v=s\log x$.
+Extend $t$ by zero below any fixed sufficiently large threshold in
+these integrals. Bounded initial ranges contribute $o(1)$.
+
+For $x\le e^{80/s}-2$ all prime arguments of $g$ on the dyadic support
+are in its linear region. Truncating the integral therefore gives
+\begin{align*}
+ A_1 &\ge \frac{b s^2}{2C_2 k_s}\int_2^{e^{80/s}-2}
+       L^3 Q(x)x^{-2-s}\dd x\\
+ &\ge 0.36 b\int_0^{80} v e^{-v}(0.905598-t(e^{v/s}))\dd v-o(1).
+\end{align*}
+The boundedness of $t$ justifies passing all pointwise asymptotic errors
+through these integrals, by first discarding any fixed initial range.
+Consequently
+\[
+ D_2(s)\le\int_0^\infty e^{-v}
+ [1+0.3204 v\mathbf1_{v\le80}]t(e^{v/s})\dd v
+ -0.3204\cdot0.905598(1-81e^{-80})+o(1).
+\]
+Taking a limsup proves the first assertion. This weighted form also shows
+that any gain must involve a set of scales of positive weight along the
+witnessing sequence of $s$.
+
+\hd{4. A long average over even shifts}
+For odd squarefree $n$ with $k$ prime factors put $a_k(n)=\prod_{p\mid n}\log p$,
+zero otherwise, and $U_k(X)=\sum_{n\le X}a_k(n)$. For every fixed $k\ge1$
+the prime number theorem gives
+\[
+ U_k(X)\sim d_k X(\log X)^{k-1},\qquad
+ d_k=\frac1{k!(k-1)!}.
+\]
+For detail, first count ordered prime products allowing repeats.
+Induct on $k$ by summing the previous count at $X/p$ against $\log p$,
+using for $k\ge2$
+\[
+ \sum_{2<p\le X}\frac{\log p}{p}(\log(X/p))^{k-2}
+  \sim \frac{(\log X)^{k-1}}{k-1}.
+\]
+This follows by partial summation from the prime number theorem. For fixed
+$M$ the terms $p>X/M$ in the induction contribute $O_{k,M}(X)$, so
+one may let $M\to\infty$ after taking the limit in $X$.
+
+\newpage
+Repeated primes cost $O_k(X(\log X)^{k-3})$ for $k\ge3$ by summing
+$(\log p)^2/p^2$ and using the ordered bound for $k-2$.
+For $k=2$ they cost $O(\sqrt X(\log X)^2)$. Dividing by $k!$ gives
+the asserted asymptotic. We also have for all $k$ and $X\ge2$
+\[
+ U_k(X)\le \frac{3^k}{k!} X(\log X)^{k-1}.
+\]
+Indeed $\sum_{p\le X}\log p\le3X$ by Chebyshev's estimate (or the
+central binomial coefficient on successive dyadic intervals), and
+$\sum_{p\le X}\log p/p\le 2\log X$ by summing
+$\lfloor X/p\rfloor\log p$ and using $\lfloor X/p\rfloor\ge X/(2p)$.
+
+For the ordered pair of counts $k,l\ge1$ and $j=k+l-2$, ignoring the
+cap in $g$ and the phase gives the following majorant of the unsigned
+contribution to $D_{\av}$,
+\[
+ M_{kl}(s)= b^j s^{j+1}
+  \sum_{n\ge2}\frac{a_k(n)}{n^{2+s}}[U_l(2n)-U_l(n)]
+  \longrightarrow b^j j!d_k d_l .
+\]
+In fact the bracket is asymptotic to $d_l n(\log n)^{l-1}$.
+Partial summation against $U_k$ then gives the limit from
+$\int_1^\infty t^{-1-s}(\log t)^j\dd t=j!/s^{j+1}$.
+The derivative hitting the logarithm is lower order. Moreover the
+uniform bounds on $U_k,U_l$ and $\log(2n)\le2\log n$ yield
+\[
+ M_{kl}(s)\le \frac{2\cdot6^{k+l}}{k!l!} b^j j!.
+\]
+Here one drops the negative derivative term in partial summation.
+Since $|w_j|\le 1+90j$, summing these bounds over $k+l=j+2$ gives
+a summable majorant, as $12b<1$.
+
+For $k=l=1$ restricting to $n\le e^{80/s}/2$ keeps both factors linear
+and gives a lower limit of at least $1-e^{-80}$ by the same integral.
+For the remaining terms $w_j\to1-90j$. Write
+$H_j=j!\sum_{k+l=j+2}d_k d_l$. Then $(H_1,H_2,H_3,H_4)=(1,5/6,7/12,7/20)$ and
+$H_j\le j!2^{j+2}/(j+2)!\le2^j$ for $j\ge1$. It follows that
+\[
+ \liminf D_{\av}\ge
+ 1-e^{-80}-\sum_{j=1}^4 (90j-1)b^j H_j-
+ \sum_{j\ge5}90j(2b)^j>0.0949 .
+\]
+This establishes a positive average for shifts varying with $n$.
+It supplies no lower bound for any particular fixed shift.
+
+\newpage
+\hd{5. A shorter average}
+A second choice of parameters allows the shifts to be much smaller than
+$n$. Fix $7/12<\beta<1$, for instance $\beta=3/5$. In Sections 5 and 6,
+replace $b,g$ and the coefficient $90$ in $c_s,w_j$ by
+\[
+ b=10^{-12},\qquad g(v)=b\min(10,v),\qquad C=0.9/b,
+\]
+respectively. Use $D'_2$ for the corresponding fixed-shift statistic and
+$D_\beta$ for the new averaged statistic, in which the average is now
+\[
+ \frac{2}{n^\beta}\sum_{n<m\le n+n^\beta} f_s(m).
+\]
+We claim
+\[
+ \boxed{\displaystyle
+ \limsup_{s\downarrow0}D'_2(s)\le1.324\,t^*-0.293267,\qquad
+ \liminf_{s\downarrow0}D_\beta(s)>0.0995 .}
+\]
+Thus $\limsup(D'_2-D_\beta)\ge-0.30$ would give $t^*>0.070$
+and $\liminf S_{100}<1.941$. The sign condition $\limsup D'_2\ge0$
+would give $t^*>0.2215$ and $\liminf S_{100}<1.7893$.
+For the first bound, repeat Sections 2--3
+with $80$ replaced by $10$. The coefficient of $v$ becomes
+$0.36(0.9-b)$ and the subtracted constant becomes
+$0.36(0.9-b)\cdot0.905598(1-11e^{-10})>0.293267$.
+
+\textbf{Pairs containing a prime.}
+We use the classical short-interval prime number theorem of Huxley
+(\emph{On the difference between consecutive primes}, 1972), in the form
+\[
+ \sum_{x<p\le x+x^\beta}\log p\sim x^\beta .
+\]
+The backwards version follows by sandwiching between lengths
+$(1\pm\epsilon)y^\beta$ at $y=x-x^\beta$, using the same theorem
+for constant multiples of $y^\beta$. For two primes, restrict
+$n\le e^{10/s}/2$. As in Section 4, the inner prime sum cancels
+the interval length, yielding lower limit $1-e^{-10}$.
+
+For one prime and one number with $k\ge2$ factors, the unsigned
+contribution for either orientation has upper limit at most
+\[
+ \lim_{s\downarrow0} b^{k-1}s^k
+   \sum_{r\ge2}\frac{a_k(r)}{r^{1+s}}=\frac{b^{k-1}}{k!}.
+\]
+Indeed, use $g(v)\le bv$. If $r=n$ is the composite number, apply the
+short-interval theorem to $m$. If $r=m$ is composite, the prime $n$
+lies in $[r-r^\beta,r)$, and $n^{-1-s-\beta}=(1+o(1))r^{-1-s-\beta}$
+uniformly as $r\to\infty$. Apply the backwards theorem as an upper
+bound. The displayed limit follows by partial summation from $U_k$.
+For domination, both short prime sums are $O_\beta(r^\beta)$, so the
+uniform $U_k$ estimate gives $O_\beta(3^k b^{k-1}/k)$ before multiplying
+by $w_{k-1}$. Thus the possible loss from both orientations is at most
+$2C\sum_{k\ge2}(k-1)b^{k-1}/k!<0.90001$.
+
+\newpage
+\hd{6. The short-interval error for two composite numbers}
+Put $z=(10b)^{-1}$ and
+$F(m)=z^{\omega(m)}|f_s(m)|$. For any interval $J\subset[X,3X]$
+of length $H\ge X^{1/2}$ we claim, uniformly for $0<s<1$ and all
+sufficiently large $X$, with $V=s\log X$,
+\[
+ \sum_{m\in J} F(m)\le
+ \frac{100H}{\log X}\min(1,V)e^{0.01V}.
+\]
+Let $y=X^{1/20}$ and $r_p=\min(1,\max(1,V/10)\log p/\log X)$.
+Then $F(m)\le\min(1,V)\prod_{p\mid m,\ p\le y}r_p$.
+For $V\le1$ one can extract $V$ from any prime factor, including
+one above $y$, since $m\le3X$. Independently mark each $p\le y$
+with probability $1-r_p$. The product is precisely the probability
+that $m$ has no marked prime factor.
+
+For a fixed product $M$ of marked primes use the elementary Selberg
+upper sieve at $R=X^{1/5}$,
+\[
+ \#\{m\in J:(m,M)=1\}\le H/G+O(R^2),\qquad
+ G=\sum_{d\mid M,\ d\le R}1/\varphi(d).
+\]
+Indeed, with weights supported on $d\mid M$, $d\le R$,
+\[
+ \lambda_d=\frac{\mu(d)d}{G\varphi(d)}
+   \sum_{e\mid M/d,\ e\le R/d}1/\varphi(e),
+\]
+one has $\lambda_1=1$ and $|\lambda_d|\le1$ by expanding
+$d/\varphi(d)=\sum_{h\mid d}1/\varphi(h)$. Expanding the square of
+$\sum_{d\mid m}\lambda_d$ gives main coefficient
+$\sum_{d,e}\lambda_d\lambda_e/[d,e]=1/G$ by
+$(d,e)=\sum_{h\mid d,e}\varphi(h)$ and M\"obius inversion.
+
+Under the probability on $d\mid M$ proportional to $1/\varphi(d)$,
+$\mathbb E\log d=\sum_{p\mid M}(\log p)/p\le(1+o(1))\log y$.
+Thus $G$ retains at least half the full sum by Markov's inequality.
+Averaging the resulting upper bound yields a main term at most
+\[
+ 2H\prod_{p\le y}(1-(1-r_p)/p)
+ \le\frac{2H}{\log y}
+       \exp\left(0.06\max(1,V/10)\right).
+\]
+Here $\prod_{p\le y}(1-1/p)^{-1}\ge\sum_{n\le y}1/n$ and
+$\sum_{p\le y}\log p/(p-1)\sim\log y$. This proves the claim.
+
+For $k,l\ge2$, $|w_{k+l-2}|z^{-k-l}\le3Cz^{-4}$. On $X<n\le2X$
+the sum of $n^{-1-s}F(n)n^{-\beta}\sum_{n<m\le n+n^\beta}F(m)$
+is at most $10^4s^2e^{-0.98V}$ by two applications of the claim.
+The sum over dyadic $X$ is at most $15000s+o(s)$, counting finitely
+many initial blocks trivially. After normalization, the limiting cost
+of these pairs is at most $15000\cdot3Cz^{-4}/b^2=0.000405$.
+Together with Section 5 this gives the stated lower bound.
+
+\newpage
+\hd{7. Improving the sieve input with the middle prime}
+We detail the refinement in Section 2. It uses Pascadi's distribution
+estimate, \href{https://arxiv.org/abs/2505.00653v2}{Proposition 4.4},
+through the argument of \emph{A sharper sieve for many prime factors}
+(\texttt{fifthswitch.pdf}), Sections 2, 3 and 5.
+
+For either sign of $\delta=\pm 2$, the remaining triple term is
+\[
+ V_\delta=\tfrac12\#\{p\in I_x\cap\mathbb P:\ p+\delta=qrs,\
+ x^{1/10}\le q<x^{1/3}\le r<s,\ q,r,s\in\mathbb P\}.
+\]
+The middle prime exponent $u=\log r/L$ satisfies
+$1/3\le u\le0.45+o(1)$ because $qr^2\le x+2$. Apply the box
+decomposition from the cited draft, with prime intervals of relative
+width $L^{-10}$ and variable $r$ singled out. The second variable $qs$
+has a $1$-bounded coefficient because its two prime intervals are disjoint.
+The two intervals for $r,s$ may first be taken disjoint, since the
+near-diagonal $s/r=1+O(L^{-10})$ has negligible mass. Indeed fixing
+$q,r$ leaves $O(rL^{-10}+1)$ possibilities for $s$, and summing over
+$r\le\sqrt{(x+2)/q}$ and $q\le x^{1/3}$ gives $o(N)$ even for integers.
+Endpoint boxes at $x/2,x$ also cost $O(xL^{-10}+1)$ by uniqueness
+of the ordered factorization. Split the prime intervals at the fixed
+cutoffs.
+
+Write $u$ now for the upper exponent of the middle box. As in Section 5
+of the cited draft take modulus levels
+\[
+ D_1=x^{u-2\epsilon},\qquad
+ D_2=x^{\min(1-2u,(2-2u)/5)-20\epsilon},\qquad D_3=1 .
+\]
+With $R\asymp x^u$, $R\le x^u$ the dyadic scale of $r$, we have
+$D_1\le Rx^{-\epsilon}$, $R^2D_2\le x^{1-20\epsilon}$ and
+$R^2D_2^5\le x^{2-100\epsilon}$. The middle prime indicator satisfies
+the rough support and Siegel--Walfisz hypotheses exactly as there.
+The other coefficient requires only the stated size bound. The same
+squarefree projection and removal of non-coprime principal terms
+apply since all three primes exceed $x^{1/10}/2$.
+Thus the well-factorable upper sieve for $qrs-\delta$ reaches limiting level
+$\theta(u)=\min(1-u,(2+3u)/5)\ge0.55-o(1)$,
+with multiplier $2/\theta(u)\le40/11+o(1)$.
+
+Keep the dependence on $u$ before summing over the boxes. Writing
+$v=\log q/L$ for the smallest exponent, the prime number theorem and
+Mertens' theorem give the same model measure as in
+\texttt{fourthsieve.pdf}, Section 5. The multiplier $2/\theta(u)$
+cancels the half weight, giving
+\[
+ \limsup\frac{V_\delta}{N}
+ \le\int_{1/3}^{9/20}\int_{1/10}^{1-2u}
+ \frac{\dd v\dd u}{uv(1-u-v)\theta(u)}
+ =\int_{1/3}^{9/20}\frac{\log(10(1-2u)(0.9-u)/u)}{u(1-u)\theta(u)}\dd u.
+\]
+Section 8 verifies that this integral is below $0.810702$. Hence
+$\liminf (T+B_\delta)/N\ge1.7163-0.810702=0.905598$.
+
+\newpage
+\hd{8. Rational certificate for the middle-prime integral}
+Write the integrand as $F(u)=h(u)g_0(u)$ with
+\[
+ r(u)=10(1-2u)(0.9-u)/u,\qquad h(u)=\log r(u),\qquad
+ g_0(u)=1/(u(1-u)\theta(u)).
+\]
+The decreasing argument satisfies $1\le r\le17/3$.
+For $H=12000$ partition $[1/3,9/20]$ into 1400 intervals of length
+$1/H$. The break of $\theta$ at $3/8$ is an endpoint of the mesh.
+On each interval, with one-sided limits at endpoints,
+\[
+ 0\le h\le2,\quad |h'|\le26,\quad |h''|\le415,\qquad
+ g_0\le9,\quad |(\log g_0)'|\le7,\quad
+ |(\log g_0)''|\le17.
+\]
+Indeed the derivative bounds for $h$ follow by summing $2/(1-2u)$,
+$1/(0.9-u)$, $1/u$ or their squares. For $\log g_0$ the corresponding
+quantities are $1/u$, $1/(1-u)$ and $|\theta'|/\theta$.
+Thus $|F''|\le 9(415+2\cdot26\cdot7+2(49+17))<8200$.
+The composite midpoint error is at most
+\[
+ (9/20-1/3)\frac{8200}{24H^2}.
+\]
+At each midpoint $u=(2j+1)/(2H)$ put $z=(r(u)-1)/(r(u)+1)$,
+so $0\le z\le 0.7$. The positive series gives
+\[
+ h(u)\le h^+(u)=2\sum_{a=1,3,\ldots,43}\frac{z^a}{a}
+       +\frac{2z^{45}}{45(1-z^2)}.
+\]
+The included \texttt{sixthscale\_check.py} verifies using rational arithmetic
+\[
+ \sum_{j=4000}^{5399}
+ \left\lceil 10^{12}\frac{h^+(u)g_0(u)}{H}\right\rceil
+ =810701150903 .
+\]
+Dividing by $10^{12}$ and adding the midpoint error gives a bound below
+$0.810702$. Without this refinement and the distribution improvement,
+the earlier multiplier $4$ gives $0.734$ in place of $0.905598$ in the
+Chen bound.
+\end{document}

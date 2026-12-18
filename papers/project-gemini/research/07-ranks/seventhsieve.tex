@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\allowdisplaybreaks
+\title{\color{navy}A larger support for the semiprime square\\[2pt]
+\large Selecting moduli with a divisor in Maynard's range}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The earlier Selberg square \cite{S} used divisor indices below $x^{1/4}$. We allow larger indices on selected parts of its diagonalized form. Whenever a term in the expanded square has modulus above the Bombieri--Vinogradov range, it retains a prime divisor of the right size for Maynard's theorem. The resulting improvement is unconditional.
+
+\section{Estimate}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$ where $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes. Let $n=p+2$ with $p$ prime in $I$ and write $T$ for the count of prime $n$. With $u_q=\log q/L$ and distinct prime factors in increasing order, define
+\[
+ B=\sum_{n=qr}2u_q,\quad
+ R=\sum_{\substack{n=qrs\ \text{or}\ qrst\\r\ge x^{1/4}}}m(u_q),
+ \qquad m(u)=\min(60u^2,1.95u).
+\]
+Thus $B/N$ is exactly the two-factor term in $S_{100}$. We prove
+\[
+ \boxed{\displaystyle B+\tfrac23 T+R\le (3.47339+o(1))N .}
+\]
+The earlier coefficient was $3.4809$. This still allows $T=0$.
+
+\paragraph{The five additions to the square.}
+Fix $\alpha<1/4$ sufficiently close to $1/4$ and put $Y=x^\alpha$, $Z=\log Y/(2C_2)$, $v_q=\log q/\log Y$. Use odd squarefree indices, with
+\[
+ g(r)=1/\ph(r),\qquad h(r)=\prod_{q\mid r}1/(q-2).
+\]
+For $r\le Y$ take $F(r)=c+\sum_{q\mid r}v_q f(v_q)$ with $c$ and the bounded piecewise linear function $f$ specified below. For each row $(a,b,\ell,d,l)$ of Table~\ref{tab} and $Y^{1+\ell}<r\le Y^{1+d}$ take
+\[
+ F(r)=l\!\!\sum_{q\mid r,\ a\le v_q<b}v_q.
+\]
+Set $F=0$ elsewhere. All these functions are uniformly bounded.
+
+\newpage
+\begin{table}[ht]
+\centering
+\caption{Parameters for the five disjoint ranges of indices.}\label{tab}
+\begin{tabular}{rrrrr}\hline
+ $40a$&$40b$&$1000\ell$&$1000d$&$10^4 l$\\\hline
+2&14&0&10&7663\\
+4&13&10&20&8239\\
+5&12&20&30&9053\\
+7&11&30&40&10321\\
+8&10&40&46&11976\\\hline
+\end{tabular}
+\end{table}
+Put
+\[
+ y_r=\mu(r)h(r)F(r)/Z,\qquad
+ g(k)\lambda_k=\sum_{k\mid r}\mu(r/k)y_r,\qquad
+ \Lambda(n)=\sum_{k\mid n}\lambda_k,
+\]
+with $\lambda_k=0$ outside the odd squarefree support. A prime $q>Y$ cannot divide any contributing index. Indeed a row with $F(r)\ne0$ requires a marked prime of exponent $v\in[a,b)$, and $a>d$ for every row.
+
+\section{The distribution argument}
+We claim
+\[
+ \sum_n\Lambda(n)^2=P\sum_r y_r^2/h(r)+o(N).
+\]
+By \cite[Lemma 1]{S}, $\sum_{r\le t}h(r)=\log t/(2C_2)+O(1)$, hence $|\lambda_k|\ll\tau(k)$.
+Upon expansion the modulus $D=[k,k']$ has coefficient $O(\tau(D)^4)$. Up to $D\le Y^2$ use Bombieri--Vinogradov. Above $Y^2$ choose contributing $r,r'$ divisible by $k,k'$ respectively, with $r$ in the later of their two rows, interchanging the two pairs if necessary. Thus $r,r'\le Y^{1+d}$ and $r$ has a marked prime $q$. If $q\nmid k$, then
+\[
+ D\le kk'\le Y^{2+2d-a}< Y^2,
+\]
+a contradiction. Hence $q\mid D$, and $D\le x^{1/2+d/2}$. The row inequalities
+\[
+ 4d<a<b<\min(2/5-14d/5,\,2-38d)
+\]
+imply, for some fixed $\eta>0$ and $\alpha$ sufficiently close to $1/4$, that
+\[
+ d+\eta<\log q/L<\min(1/10-7d/10,\,1/2-19d/2)-\eta .
+\]
+This is precisely the divisor range of \cite[Corollary 1.2]{M} with parameter $d/2<1/42$. By the strict margins we may increase that parameter slightly for application at $x/2$.
+
+\newpage
+Thus Maynard's theorem with residue $-2$ supplies arbitrary fixed logarithmic savings in the sum of absolute errors over these odd moduli. The divisor powers cost only logarithms by Cauchy--Schwarz, the crude discrepancy bound $O(x/\ph(D))$, and $\sum_{D\le x}\tau(D)^8/\ph(D)\ll(1+L)^{256}$. This gives the principal quadratic form with kernel $g([k,k'])$ and total error $o(N)$. The diagonalization follows from
+\[
+ g([k,k'])=g(k)g(k')\sum_{r\mid(k,k')}1/h(r),\qquad
+ \sum_{k:\ r\mid k}g(k)\lambda_k=y_r .
+\]
+
+\section{Evaluating the larger support}
+All sums with subscript $*$ run over Table~\ref{tab}. Set
+\begin{align*}
+ M&=1-\sum_* l(d-\ell)(b-a),\qquad c=M-\int_0^1(1-v)f(v)\dd v,\\
+ D_0(v)&=M-(1-v)(c+vf(v))-\int_0^{1-v}(1-v-w)f(w)\dd w,\\
+ G_{ab}(s)&=\tfrac12\big((s-a)_+^2-(s-b)_+^2\big),\\
+ D(v)&=D_0(v)+1-M-\sum_* l\big[
+  v(d-\ell)\mathbf1_{a\le v<b}\\[-2pt]
+ &\hspace{42mm} +G_{ab}(1+d-v)-G_{ab}(1+\ell-v)\big],\\
+ \mathcal E&=M^2+\int_0^1 f(v)(Mv-D_0(v))\dd v\\
+ &\hspace{18mm} +\sum_* l^2(d-\ell)\big((b^2-a^2)/2+(b-a)^2\big).
+\end{align*}
+The formulas for $D_0,D$ use $0\le v\le1$. Extend $D$ by one for $v>1$. Then
+\[
+ \lambda_1=1+o(1),\qquad
+ \frac1N\sum_n\Lambda(n)^2=\frac{\mathcal E}{\alpha}+o(1),\qquad
+ \lambda_1+\lambda_q=D(v_q)+o(1)
+\]
+uniformly for primes $q\ge x^\delta$ at each fixed $\delta>0$.
+
+To see this, use the measure $\mathcal M$ giving mass $h(r)/Z$ to each index $r\le Y^{1.046}$. For slots of one or two distinct primes above $x^\delta$, summing over their complementary factor up to the limit $r\le Y^t$ gives the product of their $h$ weights times
+\[
+ (t-\textstyle\sum v_q)_++o(1)
+\]
+uniformly by the summatory estimate for $h$, with coprimality errors $O(\sum h(q))$ inside this expression.
+
+\newpage
+Sum over primes using Mertens' measure $\dd v/v$. For an unmarked small prime below $x^\delta$ the omitted absolute contribution in the mean of the base function tends to zero with $\delta$, by $\sum_{q<x^\delta}v_q h(q)\ll\delta/\alpha+o(1)$. The same bound applies in the second moment by boundedness, and after fixing a separate large prime by factoring out its $h$ weight. These calculations remain uniform in a fixed prime's exponent, since all the kernels $(t-v_q-w)_+$ are uniformly Lipschitz in $v_q$, even when multiplied by a piecewise continuous bounded function of $w$.
+
+Thus on $r\le Y$ the mean contribution is $M$ and the second moment contribution is
+\[
+ c^2+2c(M-c)+\int_0^1 v(1-v)f(v)^2\dd v+
+ \int_{[0,1]^2}(1-v-w)_+ f(v)f(w)\dd v\dd w,
+\]
+up to $o(1)$. This equals the first two terms of $\mathcal E$ by substitution. On each added row $2b<1$, so one or two marked slots always leave the full width $d-\ell$ for the remaining exponent. This gives $l(d-\ell)(b-a)$ for the mean and the corresponding summand of $\mathcal E$ for the second moment by separating identical and distinct slots. As $\lambda_1=\mathcal M(F)$ and $P/(NZ)=1/\alpha$, the first two assertions follow.
+
+Finally $\lambda_q=-\mathcal M(F\mathbf1_{q\mid r})/g(q)$, where $h(q)/g(q)=1+o(1)$ for $q\ge x^\delta$. A prescribed prime in the base part contributes $M-D_0(v_q)$ after dividing by $g(q)$, up to $o(1)$. On an added row it is either itself the marked slot, or the remaining slot has integral
+\[
+ \int_a^b \big((1+d-v_q-w)_+-(1+\ell-v_q-w)_+\big)\dd w.
+\]
+This proves the displayed formula for $D$.
+
+\paragraph{Using the square.}
+Set $A=2/3$. For twins $A\Lambda(n)^2=A+o(1)$. On the support of $B$ or $R$ only the smallest prime $q$ can appear in the nontrivial divisor terms. For $B$ the other prime exceeds $Y$ by size, and for $R$ this follows from the cutoff. Hence for $q\ge x^\delta$ the contribution is $A D(u_q/\alpha)^2+o(1)$. The certificate below proves $A D(v)^2\ge m(v/4)$ for $0\le v\le1$. Since $m$ increases this covers $R$ for $u_q/\alpha\le1$, and otherwise use $u_q\le1/3+o(1)$ and $A>1.95/3$.
+
+\newpage
+The excess required for $B$ is bounded by the switched sieve of \cite[Section 3]{S}, applied to $(2u-A D(u/\alpha)^2)_+$. This weight is bounded by $2u$ and has just finitely many possible jumps. One may majorize it by continuous weights outside arbitrarily short neighborhoods of those jumps and interpolate to a continuous majorant within them, changing the integral by arbitrarily little. For fixed $\delta$ the number of terms with no prime factor below $x^\delta$ is $O_\delta(N)$, and the omitted weighted contribution of $B$ and $R$ for $q<x^\delta$ is $O(\delta N)$ by the two-class sieve as in \cite[Section 3]{S}. Let $x$ tend to infinity, then $\alpha\uparrow1/4$ and $\delta\downarrow0$. Dominated convergence gives the same objective as in \cite{S} with the new $\mathcal E,D$,
+\begin{align*}
+ \limsup\frac{B+AT+R}{N}
+ &\le 4A\mathcal E
+ +\int_0^1\frac{2(v/2-A D(v)^2)_+}
+     {v(1-v/4)\max(1/2,5/8-v/4)}\dd v\\
+ &\quad+\int_{1/3}^{1/2}\frac{2(2u-A)}{u(1-u)\min(1-u,(2+3u)/5)}\dd u .
+\end{align*}
+
+\section{Certificate}
+Interpolate linearly on the mesh of width $1/40$ from zero to one. Duplicate the knots $i/40$ at indices 2, 4, 5, 7, 8, 10, 11, 12, 13 and 14. At a duplicate take the first value as left limit, the second as right limit and actual value. The ordered values of $10^4 f$ are
+\begin{verbatim}
+-26509 -25974 -25484 -24999 -25060 -23164 -23071 -20550 -20629 -18757
+-17319 -17445 -16304 -16394 -15465 -14687 -14591 -13924 -13783 -13200
+-13071 -12554 -12433 -11966 -11849 -11422 -11032 -10670 -10331 -10010
+ -9701  -9402  -9108  -8814  -8516  -8208  -7886  -7535  -7145  -6700
+ -6180  -5557  -4788  -3810  -2533   -790    236    -72     24    -10
+    10
+\end{verbatim}
+The rational script \texttt{seventhsieve\_check.py} checks the level inequalities and verifies upper bounds $2.996104$, $0.067290$ and $0.409991$ for the three costs, respectively. The energy uses polynomial integration. For $D$, all new breakpoints lie on the grid of width $1/8000$. On each cell use the polynomial there, of degree at most three. For $A D^2-m(v/4)$ the Bernstein coefficients are nonnegative. Both one-sided limits are thus included. For the first integral use the positive parts of the Bernstein coefficients in the numerator and lower bounds on each positive denominator factor, cancelling $v$ first on $[0,1/40]$.
+ These estimates use the positivity of every Bernstein basis function and the equal integrals of the basis functions of a common degree. The final integral uses the logarithm bounds in \cite[Section 4]{S}.
+
+\begin{thebibliography}{9}\small
+\bibitem{M} J. Maynard, \emph{Primes in arithmetic progressions to large moduli I. Fixed residue classes}, \href{https://arxiv.org/abs/2006.06572v2}{arXiv:2006.06572v2}, Corollary 1.2.
+\bibitem{S} Earlier draft, \emph{A Selberg square adapted to the semiprime term}, \texttt{sixthsieve.pdf}.
+\end{thebibliography}
+\end{document}

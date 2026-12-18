@@ -1,0 +1,231 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164F63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{\color{ink}\bfseries A limitation of bilinear and two-point tests\\for local Fourier uniformity}
+\author{A construction at a single scale}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+Let $L=\log X$, $e(t)=\exp(2\pi i t)$, and
+\[
+ F(X,H;u)=\frac1{HX}\int_X^{2X}\sup_{\alpha\in\T}
+       \abs{\sum_{x<n\le x+H}u(n)e(\alpha n)}\dd x.
+\]
+The next example explains a limitation of a possible route from the
+other estimates in this collection to Conjecture 4. It is a sequence
+of models, one per scale. The models lack complete multiplicativity
+at the large primes and give no counterexample for the Liouville function.
+
+\begin{theorem}
+Fix $b>0$. For each sufficiently large integer $X$, prescribe at most
+$L$ deterministic $0,1$ masks supported on integers with a prime factor
+between $\exp(L^{0.96})$ and $\exp(L^{0.99})$.
+There is a sign sequence $u_X$ with the following properties, all simultaneous.
+\begin{enumerate}
+\item For every prime $p\le(\log L)^{1/4}$ and every $n\ge1$,
+$u_X(pn)=-u_X(n)$.
+\item Put $\epsilon=\exp(-L^{0.1})$. For all real $A,B\ge\exp(L^{0.4})$
+with $AB\le 3X$ and $|\alpha_m|,|\beta_k|\le1$,
+\[
+ \abs{\sum_{m\le A,k\le B}\alpha_m\beta_k u_X(mk+2)}
+     \ll X\epsilon,
+ \qquad \abs{\sum_{p\le X,\ p\text{ prime}}u_X(p+2)}
+     \ll X\epsilon .
+\]
+For every fixed $\delta>0$ this covers the full range $AB=X$,
+$A,B\ge X^\delta$ eventually.
+\item Uniformly for $1\le h\le\exp(L^{0.2})$, $|t|,|w|\le\exp(L^2)$,
+\[
+ \abs{\sum_{X<n\le2X}u_X(n)u_X(n+h)n^{it}(n+h)^{iw}}\ll X\epsilon .
+\]
+For each prescribed mask $M_X$, the same bound holds with $u_X M_X$ in place
+of $u_X$ and with $n^{it},(n+h)^{iw}$ replaced by \emph{any} two
+completely multiplicative functions bounded in modulus by one.
+In particular the result covers the masks used for the
+two-twist estimate in the companion note.
+\item Nevertheless
+\[
+ F(X,L^b;u_X)\ge 2/\pi-o(1),\qquad
+ \sup_{L^{b+5}\le H\le X}F(X,H;u_X)=o(1).
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Local waves with consistent small-prime dilations}
+Take $P=E=\lfloor(\log L)^{1/4}\rfloor$, $B_0=L^{b+1}$,
+and put
+\[
+ D=\prod_{p\le P}p^E,\qquad
+ \mathcal D=\{\prod_{p\le P}p^{j_p}:-E\le j_p\le E,\ j_p\in\Z\},
+ \qquad R=\#\mathcal D.
+\]
+Here and below $p$ denotes a prime. We have $D,R=L^{o(1)}$,
+since $\log D\le EP\log P$ and $\log R\le P\log(2E+1)$.
+Each $d\in\mathcal D$ lies in $[1/D,D]$ and $Dd$ is an integer.
+Write $\lambda_{\mathbb Q}(d)=(-1)^{\sum_p j_p}$ for the extension of
+Liouville to positive rational numbers by prime exponents.
+
+Independently at each integer index $i\ge0$ choose three independent
+uniform random variables $U_i,V_i,W_i$ in $[0,1)$. At $n$, form
+the list of indices $\lfloor dn/B_0\rfloor$ for $d\in\mathcal D$.
+Use the index $i(n)$ of smallest priority $U_i$, with multiplier
+$d(n)$, resolving ties by any fixed rule. Set
+\[
+ w(n)=\lambda_{\mathbb Q}(d(n))
+      \operatorname{sgn}\cos(2\pi(Dd(n)n V_{i(n)}+W_{i(n)})).
+\]
+Take sign $+1$ at zeros. Factor $n=s(n)r(n)$ where $s(n)$ consists
+of all prime powers in $n$ with base $\le P$. Define
+\[
+ u_X(n)=\lambda(s(n))w(r(n)).
+\]
+Now property 1 holds identically.
+
+We claim that the expected number of disagreements of $u_X,w$
+on $[X,3X]$ is $o(X)$. Indeed
+\[
+ \sum_{n\le3X}\Omega(s(n))\le3X\sum_{p\le P}\frac1{p-1}
+     \ll X\log(2P).
+\]
+Discard the $o(X)$ sites with $\Omega(s(n))>E$, so $s(n)\le D$.
+At the other sites both lists have distinct indices within each list,
+since distinct multipliers are separated by at least $1/D$.
+At least a fraction $1-\Omega(s(n))/(2E+1)$ of the multipliers $d$
+also satisfy $s(n)d\in\mathcal D$, by counting lost exponents in each
+coordinate. These give matching indices at $n,r(n)$. Any two equal
+indices must arise in this way, by the same separation applied to
+$r(n)$ and the multipliers $s(n)d,d'$.
+The minimum priority over the union is uniform over its indices.
+The probability it fails to lie in the intersection is thus at most
+$2\Omega(s(n))/(2E+1)$. A match gives identical cosine arguments
+and the two signs agree since
+$\lambda(s)\lambda_{\mathbb Q}(sd)=\lambda_{\mathbb Q}(d)$.
+Summing proves the claim.
+
+\section{Concentration and the short and long intervals}
+We use the bounded differences inequality \cite{McD}. If changing
+the random triple at index $i$ can change a real statistic by at most
+$c_i$, its probability of deviating from its mean by more than $t$
+is at most $2\exp(-2t^2/\sum c_i^2)$. This follows by exposing the
+triples successively and applying Hoeffding's exponential bound to
+each conditional mean increment, whose conditional range has length
+at most $c_i$. For complex sums apply the real result to each component.
+
+For $w(n)$ each site depends on at most $R$ indices and each index affects
+at most
+$M_0=R(1+DB_0)=L^{b+1+o(1)}$ sites, by counting the integers in
+$[iB_0/d,(i+1)B_0/d)$. For $u_X(n)$ the number of indices per site
+is still at most $R$. Through $4X$ any index affects at most
+\[
+ M_1=M_0(1+\log(4X)/\log 2)^P=\exp(o(L^{0.1}))
+\]
+sites by counting possible smooth multipliers $s(n)$.
+In particular, for a sum with coefficients $a_n$ on single values
+of $u_X$ or products $u_X(n)u_X(n+h)$, we may take
+\begin{equation}\label{budget}
+ \sum_i c_i^2\le 16 M_1 R\sum_n|a_n|^2
+\end{equation}
+when all arguments are at most $4X$. Indeed each index touches at
+most $2M_1$ summands and each summand uses at most $2R$ indices,
+so apply Cauchy--Schwarz at each index. The same holds for $w$
+with $M_0$ in place of $M_1$.
+
+For the short intervals of length $H=L^b$, the indices for all
+$d$ stay unchanged throughout $(x,x+H]$ except for a set of $x$
+of measure at most $O(RH(2+XD/B_0))=o(X)$. On every remaining
+interval the multiplier and selected index are constant. Testing at
+frequency $Dd(n)V_{i(n)}$ and rotating by the constant phase gives
+a lower bound equal to the sum of absolute cosines on that interval.
+These absolute cosines have mean $2/\pi$ by independence from
+the priorities. Their sum on $X<n\le 2X$ is
+$(2/\pi+o(1))X$ with probability tending to one by
+\eqref{budget} for $w$, which applies equally to the absolute cosines.
+Integrating over $x$ changes this normalized mean by $o(1)$ because
+of the exceptional intervals and boundary losses $O(H/X)$.
+This proves the desired lower bound for $w$.
+
+For longer intervals, every $w(n)$ has mean zero. On an integer
+interval of length $H'\ge L^{b+5}/2$ through $3X$, at any fixed
+frequency, the probability of exceeding $H'/\sqrt L$ in modulus
+is $O(\exp(-cH'/(LM_0R)))=O(\exp(-L^{2}))$ for large $X$.
+Take the union over all such intervals and a frequency grid of mesh
+$X^{-3}$. The derivative in frequency has size $O(X H')$, so with
+probability tending to one the normalized supremum is $o(1)$ on
+all these intervals. Both short and long interval conclusions
+transfer to $u_X$ on an event of probability tending to one by
+Markov's inequality on the number of disagreements. Indeed the
+change in $F$ for any $H\le X$ is at most twice that number divided
+by $X$.
+
+\section{Uniformity against the arithmetic tests}
+For the bilinear sum, collect the coefficients at $n=mk+2$.
+Their absolute values are at most the divisor count of $n-2$,
+so $\sum_n|a_n|^2\ll XL^3$ by the bound of its square by the
+fourfold divisor function. The expectation vanishes. The same
+estimates hold for the prime sum. For the shifted products, condition
+on the priorities. Two selected cosine arguments with different
+indices are independent uniform modulo one. Even with the same index
+they are independent uniform if their integer slopes
+$Dd(r(n))r(n)$ and $Dd(r(n+h))r(n+h)$ differ. This follows by
+applying a nonsingular integer matrix to Haar measure on $\T^2$.
+Equality of slopes implies $r(n)=r(n+h)$ by removing all primes
+$\le P$. This common value divides $h$, so the number of possible
+$n$ is at most
+$h(1+\log(4X)/\log 2)^P=\exp(O(L^{0.2}))$.
+Thus the expected product sum with any fixed bounded weights is
+$o(X\epsilon)$ uniformly in the stated shifts.
+
+For each fixed test, \eqref{budget} at deviation $X\epsilon$ gives
+failure probability at most
+\[
+ 4\exp\left(-X\exp(-3 L^{0.1})\right)
+\]
+for large $X$. To see that this suffices for the simultaneous
+conclusions, approximate the coefficients as follows.
+\begin{itemize}
+\item For each of $O(X^2)$ integer cutoff pairs, take a net of mesh
+$\epsilon$ in the closed unit disk for each bilinear coefficient.
+The log of the total number of choices is
+$O(L+X\exp(-L^{0.4})\log(2/\epsilon))$.
+The error is $O(X\epsilon)$.
+\item In the ordinary twisted product sum use mesh $\epsilon/(10L)$
+for each of $t,w$. This gives log cardinality $O(L^2)$ including
+the shifts, with error $O(X\epsilon)$ by differentiation.
+\item On the prescribed masks each prime factor of any argument is
+at most $4X\exp(-L^{0.96})$. This holds for the chosen prime itself
+because $\exp(L^{0.99}+L^{0.96})<4X$ eventually, and for all others
+by division. Use mesh $\epsilon/(10L)$ for both coefficients at
+each such prime. There are $O(L)$ prime factors per argument counted
+with multiplicity, so telescoping gives error $O(X\epsilon)$.
+Including all shifts and masks, the log cardinality is
+$O(L+X\exp(-L^{0.96})\log(L/\epsilon))$.
+\end{itemize}
+Each log cardinality is $o(X\exp(-3L^{0.1}))$. The union bound
+therefore gives all the required estimates with probability tending
+to one. Choosing one realization for each $X$ proves the theorem.
+\hfill$\square$
+
+\medskip\noindent
+The construction leaves open how to exploit the full arithmetic of
+$\lambda$, including the consistency of its values across all scales.
+\begin{thebibliography}{1}
+\bibitem{McD} C. McDiarmid, \emph{On the method of bounded differences},
+Surveys in Combinatorics, London Math. Soc. Lecture Note Ser.
+\textbf{141} (1989), 148--188.
+\end{thebibliography}
+\end{document}

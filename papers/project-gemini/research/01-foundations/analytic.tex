@@ -1,0 +1,309 @@
+
+\section{The major arcs and the bilinear sum}
+
+Here $X=MN$, $L=\log X$, $M,N\ge X^\delta$ and the variables $m,k$
+range in $(M,2M],(N,2N]$, respectively. We may restrict either variable
+to a smaller interval by zero extension. We take
+\[
+ A_0=100,\qquad D_1=10000,\qquad C=D_1+3.
+\]
+We use the common bands with $w_1=L^\kappa/2$, $w_{i+1}=8cw_i$
+and $cw_i\le 0.9L^\vartheta$, where $c\ge 2$,
+$0<\vartheta<1/2$ and $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$.
+These are an initial segment of the bands allowed in \cite[\S2]{H}
+for each of the three scales $X,2X,4X$, by the flexible starting point
+there. For brevity, write $\mathcal A_T$ for the products of one prime
+from each band indexed by $T$, and take $K=|T|$ as in
+Proposition~\ref{comparison}. All constants below may depend on the
+fixed parameters.
+
+\subsection{Major arcs for a coefficient with small twisted sums}
+
+Suppose that $\sum_m|\alpha_m|^2\le 2M$, $|\alpha_m|\le L^C$,
+$|\beta_k|\le 1$, and that
+\begin{equation}\label{minorcoef}
+  \left|\sum_{m\equiv j\bmod q}\alpha_m m^{it}\right|\le M L^{-D_1}
+  \qquad (q\le L^{A_0},\ j\bmod q,\ |t|\le X^2).
+\end{equation}
+Then
+\begin{equation}\label{majorresult}
+  |Q_Y^{\rm maj}|\ll XY L^{-20}.
+\end{equation}
+We adapt the major arc argument of \cite[\S8]{H}, keeping all residue
+classes, including nonunits. We give the details since neither long
+coefficient needs to be supported on sifted integers.
+
+On a nonempty block, $L^\kappa/3\le\log Y\ll_K L^\vartheta$, so the
+arcs are disjoint. Write $\theta=h/q+\lambda/Y$, $|\lambda|\le
+2L^{A_0}$. For the phase at $h/q$ partition each of
+$b,m,k,a,r,s$ by residues modulo $q$, at a cost of at most $q^6$
+terms. Each such phase is constant of modulus one on its term.
+Put
+\[
+ w=\frac{bmk}{YX},\quad w'=\frac{ars}{YX},\qquad
+ \Phi(u)=\psi_1(u)e(\lambda u).
+\]
+The remaining determinant factor is $\Phi(X(w-w'))$,
+with the two separate phases $e(2\lambda b/Y)$ and
+$e(-2\lambda a/Y)$. Use a smooth compactly supported function
+$\phi$ on $(0,\infty)$ equal to one on $[1,16]$. The function
+\[
+ (z,\zeta)\longmapsto
+ \phi(e^z)\phi(e^{z+\zeta/X})
+ \Phi\big(Xe^z(e^{\zeta/X}-1)\big)
+\]
+has support in a fixed compact set. Its derivatives of order $j$ are
+$O_j(L^{j A_0})$. Fourier inversion at
+$z=\log w'$, $\zeta=X\log(w/w')$ gives
+\[
+ \Phi(X(w-w'))=\frac{1}{X}\int_{\mathbb R^2}
+ F(t/X,u) w^{it}(w')^{i(u-t)}\,dt\,du,\quad
+ |F(v,u)|\ll_j (1+|v|L^{-A_0})^{-j}(1+|u|L^{-A_0})^{-j}.
+\]
+Here we use angular frequency in the Fourier integral and absorb the
+normalization in $F$. These bounds follow by integration by parts in
+each variable.
+
+Within the specified residue classes define
+\[
+ B(t)=\frac1Y\sum_{b\in\mathcal A_T}\psi_0(b/Y)e(2\lambda b/Y)b^{it},
+ \quad P(t)=\frac1M\sum_m\alpha_m m^{it},
+ \quad W(t)=\frac1N\sum_k\beta_k k^{it}.
+\]
+Write $U_1=BPW$ and define $U_2$ using $a,r,s$, $-\lambda$ and the
+conjugate coefficients. The original term, up to factors bounded in
+terms of the fixed parameters, is bounded in modulus by $XY$ times
+the integral over $\lambda$ of
+\[
+ \int_{\mathbb R^2}|F(t/X,u)U_1(t)U_2(u-t)|\,dt\,du.
+\]
+In fact the scale factor is $(YMN)^2/(YX)=XY$, including $d\theta=d\lambda/Y$.
+The factors $V_i^{-1}$ in the normalization are bounded.
+
+For every interval $I$ of length $T_0\ge1$, the mean value theorem for
+Dirichlet polynomials gives
+\begin{equation}\label{meanPW}
+ \int_I |P(t)W(t)|^2\,dt \ll L^{2C+3}(1+T_0/X).
+\end{equation}
+Indeed the coefficient at $n$ is bounded by $L^C\tau(n)/X$, and
+$\sum_{n\le4X}\tau(n)^2\ll XL^3$ by $\tau^2\le d_4$.
+Since $|B|\ll1$, Cauchy's inequality bounds the $t$ integral of
+$|U_1(t)U_2(u-t)|$ over $I$ by the same expression uniformly in $u$.
+Thus the contribution of $|u|>L^{101}$ or $|t|>XL^{101}$ to the
+last double integral is $O(L^{-50000})$, by dyadic summation and
+the bounds for $F$ with sufficiently large $j$.
+
+We claim that
+\begin{equation}\label{largevalueproduct}
+ \int_{|t|\le 2XL^{101}} |U_1(t)|^2\,dt\ll L^{1-2D_1}
+\end{equation}
+and likewise for $U_2$. Where $|B(t)|\le L^{-3D_1}$ this follows
+from \eqref{meanPW}. For the complementary set we use all $K$ bands
+in one moment estimate. Put $j=\lfloor\log X/\log(4Y)\rfloor$ and
+$B(t)^j=\sum_{n\le X} c_n n^{it}$. By unique factorization, each
+$n$ has at most $(j!)^K$ ordered representations, since in each band
+one can permute the $j$ prime factors. Thus by Cauchy's inequality
+\[
+ \sum_n |c_n|^2\le (j!)^K (C_1/Y)^j
+\]
+for a fixed $C_1$. Let $\mathcal I$ be the unit intervals with integer
+endpoints meeting the complementary set in $|t|\le 2XL^{101}$.
+Apply $\sup_I |G|^2\le\int_I(|G|^2+2|GG'|)$ on each such interval
+to $G=B^j$. The mean value theorem, applied also to $G'$, gives
+\[
+ |\mathcal I|\ll L^{6D_1 j} XL^{102}(j!)^K(C_1/Y)^j
+      = X^{o(1)}.
+\]
+Indeed $L-j\log Y\ll\log Y+j$ and $j\log L=o(L)$.
+
+Choose in each closed interval a point $t_I$ maximizing $|W|$, and
+split the intervals according to the parity of their left endpoints.
+Within each class the points are separated by at least one. By
+\cite[Lemma 33]{H}, for $1\le |v|\le X^2$,
+$\sum_{N<k\le 2N} k^{iv}\ll_\delta N/|v|+N^{1-c_\delta}$
+for a $c_\delta>0$. Consequently the Gram matrix of the vectors
+$(k^{it_I})_{N<k\le2N}$ has absolute row sums
+$\ll_\delta N\log(2+|\mathcal I|)+|\mathcal I|N^{1-c_\delta}\ll_\delta NL$.
+The residue restriction on $k$ is absorbed into the coefficient vector.
+Duality gives $\sum_{I\in\mathcal I}\sup_I|W|^2\ll_\delta L$.
+Now $|P|\le L^{-D_1}$ by \eqref{minorcoef} throughout the range
+in question. This proves \eqref{largevalueproduct}.
+
+Cauchy's inequality in $t$ now costs $O(L^{1-2D_1})$ on the retained
+range for each $u$. The $u$ interval, $\lambda$ interval, number of
+arcs and residue choices cost together at most $O(L^{101+9A_0})$.
+This proves \eqref{majorresult}.
+
+
+\subsection{Counting integers with few marked bands}
+
+Call a band marked for $n$ if one of its primes divides $n$, and
+write $\varpi(n)$ for the number of marked bands. Put
+\[
+ \gamma_0=(\vartheta-\kappa)\frac{\log c}{\log(8c)}.
+\]
+For any fixed $J_0\ge1$ and $\epsilon>0$ we have
+\begin{align}
+ \#\{m:\varpi(m)<J_0\}&\ll M L^{-\gamma_0+\epsilon},\label{sievem}\\
+ \#\{k:\varpi(mk+2)<J_0\}&\ll N L^{-\gamma_0+\epsilon}
+     \qquad\text{uniformly in }m.\label{sievek}
+\end{align}
+To see this, allow at most $J_0-1$ exceptional bands and sieve out all
+primes in the others. In \eqref{sievek} omit also the primes dividing
+$m$, of total reciprocal sum $O(Le^{-L^\kappa/2})$. Every remaining
+prime excludes one residue in the relevant variable. By Mertens'
+theorem the reciprocal sum of those primes is
+$\gamma_0\log L+O(1)$, since there are
+$(\vartheta-\kappa)\log L/\log(8c)+O(1)$ bands and each contributes
+$\log c+O(1/w_i)$. For completeness, truncate inclusion-exclusion
+at an even integer $j_0=2\lceil C_2\log L\rceil$ with $C_2$ large.
+The Chinese remainder theorem gives the expected main terms with
+total counting error at most $\exp(O(j_0 L^\vartheta))=X^{o(1)}$.
+By the Bonferroni inequalities the truncated main density is at most
+the full product $\prod_p(1-1/p)$ plus
+$(\sum_p1/p)^{j_0+1}/(j_0+1)!$. The latter error is $O(L^{-10})$ for
+$C_2$ large enough. Summing over $O_{J_0}((\log L)^{J_0})$ choices
+proves both bounds. The count where any band prime divides the
+corresponding integer twice is
+$O(M e^{-L^\kappa/2}+X^{o(1)})$ or
+$O(N e^{-L^\kappa/2}+X^{o(1)})$, respectively, by the union bound
+modulo $p^2$.
+
+For an index set $T$, let $T^-$ consist of the indices below $\max T$
+which do not belong to $T$. Use the weight
+\[
+ \rho_T(h)=\prod_{i\in T}(1+\omega_i(h))^{-1}
+            \prod_{j\in T^-}1_{\omega_j(h)=0},
+\]
+where $\omega_i(h)$ counts distinct prime divisors in band $i$.
+If no band prime divides $n$ twice, then for any $J_0$
+\begin{equation}\label{markedid}
+ 1_{\varpi(n)\ge J_0}=
+ \sum_{|T|=J_0}\ \sum_{\substack{d\mid n\\d\in\mathcal A_T}}
+          \rho_T(n/d).
+\end{equation}
+Indeed only the first $J_0$ marked bands contribute, and the weight
+divides by the number of ways to choose one prime in each. With
+repeated factors the right side is still at most one, since each
+factor in the first product is then at most $1/\omega_i(n)$
+for contributing divisors. This is \cite[Lemma 14]{H}.
+
+\subsection{The remainder coefficient}
+
+Under the assumptions of \eqref{minorcoef} and the norm bounds in
+that subsection, we obtain
+\begin{equation}\label{rembound}
+ \left|\sum_{m,k}\alpha_m\beta_k\lambda(mk+2)\right|
+       \ll X L^{-\gamma_0+\epsilon}.
+\end{equation}
+Indeed $\sum_m|\alpha_m|\le 2M$. Apply \eqref{sievek} with $J_0=K$
+and use the square-divisor bound uniformly in $m$. The contribution
+of the exceptions is admissible even when $|\alpha_m|$ exceeds
+one. Apply \eqref{markedid} to $n=mk+2$ and use complete
+multiplicativity, with $\lambda(d)=(-1)^K$. For each $T$, insert the
+dyadic partition of unity $\psi_0(d/Y)$ and apply Cauchy's inequality
+in $h=(mk+2)/d$ after taking out $\lambda(h)\rho_T(h)$. The squared
+modulus of this block is bounded by
+\[
+ \frac{O(X)}{Y}
+ \sum_h\left|\sum_{d\in\mathcal A_T}\psi_0(d/Y)
+                  \sum_{mk+2=dh}\alpha_m\beta_k\right|^2
+ \ll \frac XY Q_Y \ll X^2 L^{-20}.
+\]
+The normalization by the fixed number of $V_i$'s is harmless. The
+last inequality uses Proposition~\ref{comparison} and \eqref{majorresult}.
+There are $O(L)$ scales $Y$ and $O_K((\log L)^K)$ sets $T$,
+proving \eqref{rembound}.
+
+\subsection{Structured coefficients on a marked set}
+
+We will also use the following consequence of \cite[(2.2), Lemma 15]{H}.
+Given any fixed $E>0$, there is a fixed $K'$ such that, uniformly for
+$q\le L^{A_0}$, $j\bmod q$, $t\in\mathbb R$ and $|\beta_k|\le 1$,
+\begin{equation}\label{structbound}
+ \left|\sum_{\substack{m,k\\\varpi(m)\ge K'\\m\equiv j\bmod q}}
+            m^{-it}\beta_k\lambda(mk+2)\right|\ll X L^{-E}.
+\end{equation}
+Take $K'$ in the cited lemma with divisor bound $d_2$ and accuracy
+$E+A_0+5$. Use \eqref{markedid} on $m=dr$, $|T|=K'$, discarding the
+negligible repeated-prime error. The condition $M<dr\le2M$ can be
+separated exactly at integral arguments by
+\[
+ 1_{M<dr\le2M}=\int_{\mathbb R} H_M(u)(dr)^{iu}\,du,\qquad
+ \|H_M\|_1\ll L .
+\]
+Indeed convolve the indicator of the log interval with endpoints
+$\log(\lfloor M\rfloor+1/2)$ and $\log(\lfloor 2M\rfloor+1/2)$
+with a smooth probability kernel supported in $[-1/(100X),1/(100X)]$
+obtained by rescaling a fixed bump. This is exact on logarithms of
+positive integers and the transform is
+$O(\min(1,1/|u|)(1+|u|/X)^{-2})$.
+
+Since $d$ is a unit modulo $q$, split its residue as $z$ and impose
+$r\equiv jz^{-1}\pmod q$. Expand the indicator of $d\equiv z$
+by characters modulo $q$, at total coefficient cost at most $q$ over
+all $z$. With $h=rk$, the two resulting functions are
+\[
+ \xi(d)=\chi(d)d^{i(u-t)},\qquad
+ \Gamma(h)=\sum_{\substack{rk=h,\ N<k\le2N\\ r\equiv jz^{-1}\bmod q}}
+                \rho_T(r)\beta_k r^{i(u-t)}.
+\]
+Here $|\Gamma(h)|\le d_2(h)$ and $\xi$ is multiplicative on the
+chosen bands. Insert $X<n\le 8X$ for $n=mk+2$ before separating
+the cutoff. This range is automatic before separation and makes all
+the separated sums finite. On each of the three dyadic blocks the
+sum now has the form
+\[
+ \sum_n \lambda(n)
+       \sum_{\substack{dh=n-2\\d\in\mathcal A_T}}\xi(d)\Gamma(h).
+\]
+This is exactly the first estimate in \cite[(2.2)]{H}, with linear
+coefficient $1$, shift $-2$, and the extension to $d_2$ from
+Lemma 15 there. The common bands lie within the allowed range at
+all three scales. The cited estimate is uniform in the displayed
+weights. Summing over $T$ and the residue expansion and integrating
+the absolute transform proves \eqref{structbound}.
+
+\subsection{Decomposition of an arbitrary coefficient}
+
+Start with arbitrary $|\alpha_m|,|\beta_k|\le 1$. Take $E=D_1+5$
+and use the corresponding $K'$ from \eqref{structbound}. By
+\eqref{sievem} we can restrict $\alpha_m$ to
+$\mathcal D=\{m:\varpi(m)\ge K'\}$ at a cost
+$O(XL^{-\gamma_0+\epsilon})$. The restriction is made before the
+coefficient decomposition, so the discarded set is paid for only
+once. On the dyadic interval use the inner product
+$\langle f,g\rangle=M^{-1}\sum_m f(m)\overline{g(m)}$ and the atoms
+\[
+ a_{q,j,t}(m)=1_{\mathcal D}(m)1_{m\equiv j\bmod q}m^{-it},
+ \qquad q\le L^{A_0},\quad |t|\le X^2.
+\]
+Each atom has squared norm at most two. Start with $f=\alpha 1_{\mathcal D}$
+and, whenever $|\langle f,a\rangle|>L^{-D_1}$ for an atom $a$,
+replace $f$ by $f-\tfrac12\langle f,a\rangle a$.
+This decreases the squared norm by at least
+$\tfrac12|\langle f,a\rangle|^2$. The process stops after at most
+$4L^{2D_1}$ steps, with
+\[
+ \alpha 1_{\mathcal D}=f+\sum_\ell c_\ell a_\ell,\qquad
+ \sum_\ell |c_\ell|\le 2L^{D_1},
+\]
+the last assertion following by Cauchy's inequality and telescoping.
+The final $f$ is supported on $\mathcal D$, satisfies \eqref{minorcoef},
+and has $\sum_m |f(m)|^2\le2M$ and $|f(m)|\le 1+2L^{D_1}\le L^C$.
+Apply \eqref{rembound} to $f$ and \eqref{structbound} to each atom.
+This gives the desired dyadic bound $O(XL^{-\gamma_0+\epsilon})$.
+
+Finally, for any small $\eta>0$ take $\vartheta$ sufficiently close
+to $1/2$ from below, $\kappa$ sufficiently small and $c$ sufficiently
+large that $\gamma_0>1/2-\eta/2$, and take $\epsilon=\eta/2$.
+To pass to $m\le A,k\le B$ with $AB=x$ and $A,B\ge x^\delta$, discard
+$m\le A x^{-\delta/2}$ or $k\le Bx^{-\delta/2}$ at cost
+$O(x^{1-\delta/2})$. The remaining dyadic blocks have both lengths
+at least $X^{\delta/3}$ for large $x$, and $\log X\asymp_\delta\log x$.
+Sum the estimates geometrically in the two lengths. This gives
+\[
+ \left|\sum_{m\le A}\sum_{k\le B}\alpha_m\beta_k\lambda(mk+2)\right|
+ \ll_{\delta,\eta} x(\log x)^{-1/2+\eta}.
+\]
+

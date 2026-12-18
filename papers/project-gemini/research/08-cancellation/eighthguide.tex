@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Cancellation across the 100-factor cutoff}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The finite calculations have been checked by computer. The proofs await peer review.}
+\titleline{1}{Cancellation across the 100-factor cutoff}
+The truncation error in the twin-prime test falls from $0.0083167$ to \textbf{less than $0.00259588$}, a reduction of about $68.8\%$. The main saving comes from combining positive and negative terms across different numbers of prime factors.
+
+\head{What the estimate measures}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, and let $T$ count primes $p\in I$ for which $n=p+2$ is prime. Set $N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. This is the leading term predicted for $T$. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,100\}}} W(n).
+\]
+Here $\mu$ is the M\"obius function, $\omega$ counts distinct prime factors and $a_+=\max(a,0)$. For $n=qr$ with primes $q<r$, the weight is $2\log q/L$. Other weights can be negative.
+\boxline{\centering The main estimate is
+$\displaystyle\qquad\limsup_{x\to\infty}|T/N+S_{100}-2|<0.00259588.$\par\smallskip
+It gives $S_{100}<2.00259588$ for all sufficiently large $x$.}
+\head{Where the error comes from}
+Call a prime factor $q$ of $n$ small if $\log q/\log n<1/40000$. We first sum over all factorizations with at least 86 small primes. This includes some terms below the cutoff, so we must subtract them again. The table gives upper bounds on absolute contributions after centering the factor densities as explained on page 2.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Part of the estimate & Cost at most\\\midrule
+At least 86 small primes, summed with signs & $0.000057640$\\
+Correction for counts through 100 & $0.000584547$\\
+102 prime factors, fewer than 86 small & $0.000952325$\\
+104 or more, fewer than 86 small & $0.001001364$\\
+Other terms & $10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{What remains open}
+An unbounded sequence with \textbf{$S_{100}\le1.99740412$} would now imply infinitely many twin primes. We have not proved this. Even a zero truncation error would allow $S_{100}\to2$ if $T/N\to0$. The target $1.989$ requires $\limsup T/N>0.00840412$, and $\limsup T/N\ge0.01359588$ would suffice to reach it on an unbounded sequence.
+
+\newpage
+\where{The signed estimate uses Maynard's large-modulus theorem and the linear sieve.}
+\titleline{2}{How the cancellation works}
+\head{1 \enspace Keep the small prime factors fixed}
+For $n$ with $r$ distinct prime factors $q_i$, put $a_i=\log q_i/\log n$. The factor $\log n/L$ tends uniformly to one. Dividing $W(n)$ by this factor gives a function on the simplex $\sum a_i=1$,
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+                 \left(\sum_i\epsilon_i a_i\right)_+,\qquad
+ d\sigma_r=\frac{da_1\cdots da_{r-1}}{r!\prod_i a_i}.
+\]
+It vanishes for odd $r\ge3$. Along subsequences the omitted sum has the form $\sum_{r>100}\int W_r f_r\,d\sigma_r$ for limiting factor densities $f_r$. The upper sieve gives $0\le f_r\le3.2+6\min_i a_i$ in the range needed. Subtract $1.6$ from each density. The contribution of this constant is tiny by the signed integral on page 3.
+
+Write $j$ for the number of small factors. Use the identity
+\[
+ \one_{r>100}=\one_{j\ge86}+\one_{r>100,\ j<86}-\one_{r\le100,\ j\ge86}.
+\]
+Only the first group allows us to sum freely over every possible number of remaining factors. The last two groups are the price of recovering the original cutoff exactly.
+
+\head{2 \enspace Sum all completions before taking absolute values}
+\sk Fix the small primes, with product $m$, and the large primes assigned a minus sign, with product $d$. Summing the small signs gives a finite difference supported where the two lists of large primes have nearly equal logarithmic size. The unspecified part of $n/(md)$ may have any number of factors, all large. This lets a linear sieve count the completions of $md\mid p+2$.
+
+The required moduli can exceed $\sqrt x$. For most lists a suitable divisor places them in the range of \Maynard's Corollary 1.2. We test 425 sieve levels so that lists missing the strongest estimate can still benefit from weaker ones. To change the center on the other lists, we sum the alternating signs using the Dickman function. A bound for the integral of the small finite difference, using sorted ratios and a random walk, completes the estimate.
+
+\head{3 \enspace Count the remaining large coordinates}
+\sk Mark a coordinate with probability equal to its size. Delete 40 others successively with probability proportional to their remaining sizes. Counting which deleted pieces exceed a threshold gives necessary conditions for the last two groups. Cauchy--Schwarz separates the length of the support from the squared difference. Both reduce to a calculation with independent remaining-mass ratios of density $\tfrac32\sqrt v$ on $(0,1)$, with explicit errors. The count condition has at most three jumps in one ratio, so integration by parts still controls the Fourier error. A recursion with outward integer rounding finishes the calculation. At 102 factors a separate bound using ranks of the difference values is stronger.
+
+\newpage
+\where{The page ranges refer to the combined report. Select a range there to open the corresponding article.}
+\titleline{3}{How much faster can the tail decay?}
+\head{Absolute values have a sharp limit}
+For even $r\to\infty$, the two simplex integrals have very different sizes,
+\[
+ I_r=\int|W_r|\,d\sigma_r\asymp(8/9)^{(r-2)/2},\qquad
+ \left|\int W_r\,d\sigma_r\right|\sim\frac{\pi^r}{2(r+1)!}.
+\]
+The lower bound for $I_r$ rules out even a power saving in $r$ by estimating these absolute integrals alone. It gives no lower bound for the actual error for primes.
+
+\sk Keep a narrow band of Fourier frequencies at the reciprocal scale of the smallest coordinate. On a set of logarithmic configurations of positive probability, the second moment is large. In the fourth moment there are two ways for opposite frequencies to nearly cancel. Grouping each by its logarithmic distance from equality bounds the fourth moment. Interpolation gives the matching lower bound. For the signed integral, the Fourier transform instead gives an explicit integral of $(2\arctan u)^r/u^2$.
+
+\head{Faster decay under additional regularity}
+Suppose the densities $f_r$ have uniformly bounded H\"older norms of order $\alpha\in(0,1)$ along sections $a_i=t$, $a_{\ne i}=(1-t)y$ with $y$ fixed. Smoothing at the smallest coordinate and integrating by parts give
+\[
+ \left|\int W_r f_r\,d\sigma_r\right|\ll_\alpha
+          \left(\frac{\sqrt2}{3/2+\alpha}\right)^{r-2}
+\]
+for unit norm. For $\alpha=1/2$ the base becomes $1/\sqrt2$. A smoothed sign test shows the exponential rate is sharp for $0<\alpha<1/\log(3/2)-3/2$. For densities bounded and holomorphic on a fixed complex $\ell^1$ neighborhood, a recursion on simplex faces gives $O(C^r/r!)$. \textbf{These regularity assumptions are open for the prime densities.} The numerical result on page 1 uses neither assumption.
+
+\head{Reading the combined report}
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Pages & Article and role\\\midrule
+4--13 & Main proof, count recursion and error budget\\
+14--21 & Cancellation after fixing the small prime factors\\
+22--24 & Sorted ratios and the small-factor integral\\
+25--27 & Several sieve levels for the same sum\\
+28--34 & Rank comparisons across layers of a support\\
+35--41 & Weighted unions of signed intervals\\
+42--47 & Sharper Fourier energy comparison\\
+48--56 & Separate bound for all even cutoffs via grouped switching\\
+57--64 & Sharp absolute decay and bounds for smooth densities\\
+65--68 & Matching exponential rates for H\"older tests\\
+69--75 & Superexponential and factorial decay for smoother tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

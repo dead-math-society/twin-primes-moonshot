@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={A finite test for twin primes and progress on four conjectures}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}FOUR CONJECTURES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{The expansion uses classical inputs. The new arguments are research drafts awaiting independent review.}
+\titleline{1}{How many factors matter for twin primes?}
+A signed count of composites with at most 100 prime factors determines the twin count to within $11\%$ of the Hardy--Littlewood prediction in the limit. The approximation error comes from a bound on the \emph{absolute} tail. The composite count itself still needs an upper bound. \textbf{The twin-prime conjecture remains open.}
+
+\head{The finite test}
+Take primes $x/2<p\le x$ and put $n=p+2$, $L=\log x$. Write $P$ for the number of these $p$ and $T$ for the number with $n$ prime. Put
+\[
+ N=2C_2P/L,\qquad C_2=\prod_{\ell>2,\ \ell\ {\rm prime}}\big(1-(\ell-1)^{-2}\big).
+\]
+For $t_+=\max(t,0)$ and the M\"obius function $\mu$, form the two weights
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\qquad
+ S_K=\frac1N\sum_{\substack{x/2<p\le x,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\
+ \omega(n)\in\{2,4,\ldots,K\}}} W(n)
+\]
+where $\omega(n)$ counts distinct prime factors. If $n=qr$ for primes $q<r$, then $W(n)=2\log q/L$. For more factors the sign can change.
+\boxline{\centering For every fixed even $K\ge60$ the draft gives\par\smallskip
+$\displaystyle \limsup_{x\to\infty}|T/N+S_K-2|\le39.6(8/9)^{K/2}+10^{-20}.$\par\smallskip
+At $K=100$, an upper bound $S_{100}\le1.88$ along an unbounded sequence would give $T\ge(0.010-o(1))N$ there.}
+\head{Why the error decreases}
+Pairing complementary divisors removes all odd squarefree factor counts except primes. Bombieri--Vinogradov evaluates the full signed sum after cutting off a narrow region around $\sqrt n$. The key estimate controls the cost of that cut. Collect all divisors with a given largest prime, vary that prime to average translations of a function, and use a second large prime to sieve for primality of the shift. Plancherel then turns the translation average into a product of squared sines.
+
+Cauchy--Schwarz with weights depending on $\omega(n)$ gives a bounded absolute sum even after multiplication by $R^{\omega(n)}$ for $1<R<3/(2\sqrt2)$. This permits passage to the limit one factor count at a time. A second, continuous calculation and an upper sieve give the explicit constant above. The local density model predicts $S_K$ close to $1$ for large $K$. It supplies no estimate for the actual $S_K$.
+
+\head{How the truncation order affects the test}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Largest factor count $K$ & 80 & 100 & 120 & 144 & 160 \\
+\midrule
+Upper bound on limiting error & 0.357 & 0.110 & 0.034 & 0.009 & 0.004\\
+\bottomrule
+\end{tabular*}
+\normalsize
+The error is measured in units of $N$. It does not include any error in a conjectural evaluation of $S_K$.
+
+\newpage
+\where{The first two notes below use classical tools. The third uses OpenAI 007 and nilsequence theory.}
+\titleline{2}{Two reductions and a correlation estimate}
+\head{A sieve test with only two or three factors}
+With $p,n,N,T$ as on page 1, let $q<r<s$ denote prime factors. Define
+\[
+ B=\sum_{n=qr,\ q\ge x^{1/9}}\big(1-\tfrac12\one_{q<x^{2/7}}\big),\qquad
+ V=\tfrac12\#\{n=qrs:\ x^{1/9}\le q<x^{2/7}\le r\}.
+\]
+The draft gives $T+B+V\ge(2.2279-o(1))N$. Only triples with exactly one small prime occur. The proposed sufficient bounds are $B/N\le\tfrac12\log20+o(1)$ and $V/N\le2.07V_0+o(1)$ together along an unbounded sequence, where the model value $V_0<0.35252$ is given in the proof. Both upper estimates remain open.
+
+\sk Sieve to $x^{1/9}$ and subtract half the number of prime factors below $x^{2/7}$. The well-factorable linear sieve reaches level $4/7$ for this average. Switch to sieving the product minus two to bound the unwanted triples and quadruples.
+
+\head{Conjecture 4 reduced to sparse four-point correlations}
+Take $m=\lceil(\log H)^2\rceil$. There are disjoint lists $U,V$ of $m$ positive integers each, all at most $2H$, for which local Fourier uniformity is equivalent to
+\[
+ \lim_{H\to\infty}\limsup_{X\to\infty}
+ \frac1{m^2X}\sum_{h\in U,\ k\in V}\sum_{X<n\le2X}
+ \lambda(n)\lambda(n+h)\lambda(n+k)\lambda(n+h+k)=0 .
+\]
+Here $\lambda(n)=(-1)^{\Omega(n)}$ with multiplicity. Even the Liouville signs of the lags can be prescribed in advance. The proof first bounds the local supremum through a weighted average over dense sets of differences, then approximates each weight uniformly on the Fourier side by random sampling. A separate construction shows that $O(\log H)$ lags on one axis cannot give this test universally for all sign sequences.
+
+\head{Conjecture 2 and higher uniformity}
+\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI 007} already implies the requested shift-two cancellation. We propose that $z_h(n)=\lambda(n)\lambda(n+h)$ has vanishing Gowers norms of all fixed orders for fixed $h\ne0$. A polynomial or nilsequence twist on the dilation graph forces a rational identity on surviving paths. Reduction modulo any prime occurring only once gives a contradiction. This allows the graph estimates to be used without first centering the indicators.
+
+One consequence is cancellation for four-point correlations with $h$ fixed and the other lag averaged over squares up to $X$. This is a different order of limits from the sparse test, where both lists are fixed before $X$ grows.
+\newpage
+\where{Each note uses its own notation and local page numbers. Page ranges here refer to the combined PDF.}
+\titleline{3}{Progressions and shifted products}
+The following three proposals depend on estimates from \Hughes's preprint. The last two also use determinant arguments from our earlier drafts. The numerical certificates cover the stated arithmetic bounds only. None of the new proofs has external verification.
+
+\head{Conjecture 1 with a fixed residue}
+Fix $b\ne0$. Let $\sqrt x\le Q$ and $x/Q\ge(\log x)^{F(x)}$ for any $F(x)\to\infty$. The proposed estimate is
+\[
+ \sum_{\substack{Q<q\le2Q\\(q,b)=1}}
+ \left|\pi(x;q,b)-\frac{\pi(x)}{\varphi(q)}\right|=o(x/\log x).
+\]
+The proof separately counts the two signs of $\lambda(p-b)$ for $p>b$. For $p=qk+b$ it uses Hughes's comparison on $k$ with enough separated prime factors. For the remaining $k$, sieve in $q$ to keep the saving even in short progressions. The maximum over residues and arbitrary logarithmic savings required by Elliott--Halberstam remain open.
+
+\head{Conjecture 3 with information about small primes}
+Let $X=MN$, $M,N\ge X^\delta$, $1\le |h|\le(\log X)^B$. For $y\le\exp((\log X)^\rho)$, $0\le\rho<1/2$, put $s_y(n)=\prod_{p\le y}p^{v_p(n)}$. Write $m\sim M$ for $M<m\le2M$. For coefficients bounded by one the proposed estimate is
+\[
+ \sum_a\left|\sum_{\substack{m\sim M,\ k\sim N\\s_y(mk+h)=a}}\alpha_m\beta_k\lambda(mk+h)\right|
+ \ll_{\delta,B,\rho,\eta}X(\log X)^{-1/2+\rho+\eta}.
+\]
+Taking $h=2$, $\rho=0$, small $\eta>0$ and summing rectangles would prove Conjecture 3. The calculation marks prime factors above $y$, leaving the small prime information in the cofactor. The treatment of vectors with common divisors remains a key point for review.
+
+\head{Nine factors of a shifted prime}
+The proposed asymptotic for $\Omega(p+2)=9$ and $(p+2)/P^+(p+2)\le \exp((\log x)^\beta)$, where $P^+$ is the largest prime factor, now extends to $\beta<1/17$ from $\beta<1/19$. Choosing different auxiliary list lengths for different prime ranges improves the determinant estimate. It still requires at least eight small factors.
+
+\head{Where to find the proofs}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+Absolute tail & 4--11 & Short progressions & 29--34\\
+Two and three factors & 12--16 & Shifted bilinear products & 35--44\\
+Sparse four-point test & 17--21 & Fixed factor counts & 45--50\\
+Gowers uniformity & 22--28 & & \\
+\end{tabular*}
+\end{document}

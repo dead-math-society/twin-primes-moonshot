@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\W}{\mathcal W}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Exponential accuracy in the cube-root window\\[2pt]
+\large A Laurent projection with a smooth frequency cutoff}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The comparison sets in \cite{G} give an obstruction of Airy size to recovering the twin count from signed tests on moduli with few prime factors. We match the leading exponential rate in the upper estimate. The key is to smooth a projection between two Bessel generating functions. Their phases cancel after differentiation away from a short transition interval.
+
+\section{A sharp exponential rate for Poisson approximation}
+Let $\tau>0$. For an integer $M\ge1$ let
+\[
+ E(\tau,M)=\inf_{\deg P<M}\sum_{n\ge0}\frac{\tau^n}{n!}
+                |P(n)-\ind_{n=0}|,
+\]
+where the infimum runs over real polynomials. The measure has no factor $e^{-\tau}$.
+\begin{theorem}\label{rate}
+Fix $C$ sufficiently large. If $M=2\tau+C\tau^{1/3}+o(\tau^{1/3})$ as $\tau\to\infty$, then with $\varepsilon_C=\exp(-2C^{3/2}/3)$,
+\[
+ \boxed{\displaystyle
+ \varepsilon_C
+ \ll\liminf E(\tau,M)\le\limsup E(\tau,M)\ll\varepsilon_C,}
+\]
+with absolute implied constants. In the upper bound one can take
+\[
+ P(n)=\sum_{j<M}d_j\binom{n}{j},\qquad
+ \sum_{j\ge0}\frac{\tau^j}{j!}|d_j-(-1)^j|\ll e^\tau\varepsilon_C
+\]
+with $d_j=0$ for $j\ge M$.
+\end{theorem}
+The same exponential dependence on $C$ thus holds on both sides, up to absolute constants. The limits in $\tau$ are taken first. No extra distribution hypothesis is used.
+
+\paragraph{Lower bound.}
+Take the sequence $g$ from \cite[Section 4]{G} with $m=M$. Its Poisson translate equations imply $\sum_n g(n)P(n)\tau^n/n!=0$ for every polynomial of degree below $M$ by testing the binomial basis. Since $|g|\le1$, the error is at least $g(0)$. Section 5 takes a difference of two such Bessel sequences before normalization, giving $g(0)\gg\varepsilon_C$ in the limit.
+
+\newpage
+\section{Rewriting the minimization}
+Let $\W$ be the Banach algebra of absolutely convergent Laurent series on the unit circle, with norm $\|f\|_\W=\sum_k|[z^k]f|$. For any polynomial $p(z)=\sum_{j<M}p_j z^j$ put $d_j=j!\tau^{-j}p_j$. Then
+\[
+ [z^n]e^{\tau z}p(z)=\frac{\tau^n}{n!}\sum_{j<M} d_j\binom{n}{j}.
+\]
+Thus $E(\tau,M)$ is the infimum of $\|1-e^{\tau z}p\|_\W$ for $\deg p<M$. The coefficient estimate follows immediately from any such approximation of error $O(\varepsilon_C)$, since $\|p-e^{-\tau z}\|_\W\le e^\tau\|1-e^{\tau z}p\|_\W$.
+
+Set
+\[
+ T=\tau^{1/3},\qquad r=\sqrt C,\qquad H=T/r,\qquad
+ \phi(z)=e^{\tau(z-z^{-1})}.
+\]
+Write $\phi^{-1}=1/\phi$, the complex conjugate of $\phi$ on the circle. Choose a fixed smooth real $\chi$ taking values in $[0,1]$, zero on $(-\infty,0]$ and one on $[1,\infty)$. Define the coefficient multiplier $D$ by
+\[
+ D_k=\chi\left(1+\frac{k-M}{H}\right),\qquad
+ [z^k]Df=D_k[z^k]f,\qquad K f=\phi D(\phi^{-1} f).
+\]
+The following estimate is the reason for choosing the transition width $H$.
+\begin{lemma}\label{small}
+Uniformly for all integers $i\ge0$, once $\tau$ is sufficiently large depending on $C$ and the little-oh term in $M$,
+\[
+ \|K z^{-i}\|_\W\ll\varepsilon_C.
+\]
+The implied constant is independent of $C\ge1$ and $i$.
+\end{lemma}
+
+\paragraph{Constructing the polynomial from the lemma.}
+Write $P_-$ for projection onto strictly negative frequencies. On the closed subspace with frequencies $\le0$, the lemma gives $\|P_- K\|\ll\varepsilon_C$. For large fixed $C$ this is below $1/2$. Put
+\[
+ h=\sum_{n=0}^{\infty}(P_- K)^n1,\qquad f=h-Kh .
+\]
+Then $\|h\|_\W\le2$, $h=1+P_-Kh$, so $f$ has only nonnegative frequencies and $\|f-1\|_\W\le\|Kh\|_\W\ll\varepsilon_C$. Finally
+\[
+ p=e^{-\tau z}f=e^{-\tau/z}(1-D)(\phi^{-1}h)
+\]
+has no negative frequencies by the first expression and none at or above $M$ by the second. Its coefficients are real by construction. This suffices for Theorem~\ref{rate}.
+
+\newpage
+\section{Proof of the operator estimate}
+Write $\mathsf J_n=[z^n]\phi(z)$ and
+\[
+ A=\frac{\varepsilon_C}{T\sqrt r}.
+\]
+For $n\ge M-H-2$ the coefficient integral gives
+\begin{equation}\label{bess}
+ |\mathsf J_n|+H|\mathsf J_{n+1}-\mathsf J_n|
+ \ll A e^{-(n-M)/H}.
+\end{equation}
+Indeed put $b=1/H=r/T$ and integrate at $z=e^{b+\ii s}$, $|s|\le\pi$. Including $z^{-n}$ the integrand has modulus
+\[
+ \exp\left(2\tau\sinh b-nb-2\tau\sinh b(1-\cos s)\right).
+\]
+We have $2\tau\sinh b-Mb=-2r^3/3+o(1)$ for fixed $C$, and $\tau\sinh b\ge T^2r$. The difference inserts $z^{-1}-1$, of modulus at most $b+|s|$. The Gaussian integral is $O(1/(T\sqrt r))$ and the $|s|$ factor costs another $O(1/(T\sqrt r))\le O(b)$. This proves \eqref{bess} with absolute constants once the $o(1)$ is bounded by one.
+
+Let $q=D(\phi^{-1}z^{-i})$ and $c_k=[z^k]\phi^{-1}z^{-i}=(-1)^{k+i}\mathsf J_{k+i}$. We use the $\ell^2$ norm of the coefficients, equal to normalized $L^2$ norm on the circle. From \eqref{bess}, summing a geometric series gives
+\[
+ \|q\|_2\ll A\sqrt H e^{-i/H}.
+\]
+Write $\partial=z\,\dd/\dd z$. Since $\partial\phi=\tau(z+z^{-1})\phi$, the coefficients of $\phi^{-1}\partial(\phi q)$ are
+\begin{align*}
+ kD_k c_k+\tau D_{k+1}c_{k+1}+\tau D_{k-1}c_{k-1}
+ &=-iD_k c_k\\
+ &\quad+\tau\sum_{\pm}(D_{k\pm1}-D_k)c_{k\pm1}.
+\end{align*}
+Here $i$ is the nonnegative integer, and the identity follows by differentiating $\phi^{-1}z^{-i}$. The sum over the two signs is zero off $M-H-1\le k\le M+1$. Inside this interval write it as
+\[
+ (D_{k+1}-D_k)(c_{k+1}-c_{k-1})
+       +(D_{k+1}-2D_k+D_{k-1})c_{k-1}.
+\]
+The first and second differences of $D$ cost $O(H^{-1})$ and $O(H^{-2})$. The signs of the factors $(-1)^{k\pm1+i}$ agree, so \eqref{bess} bounds the first difference of step two in $c$ by $O(Ae^{-i/H}/H)$. Hence the sum is $O(Ae^{-i/H}/H^2)$.
+
+\newpage
+Since $|\phi|=1$ on the circle we have proved
+\[
+ \|\phi q\|_2\ll A\sqrt H e^{-i/H},\qquad
+ \|\partial(\phi q)\|_2\ll(i+\tau/H^2) A\sqrt H e^{-i/H}.
+\]
+Use $B=\tau/H^2=T r^2\ge H\ge1$. By Cauchy--Schwarz with weights $1+k^2/B^2$,
+\[
+ \|\phi q\|_\W
+ \ll\sqrt B\left(\|\phi q\|_2+B^{-1}\|\partial(\phi q)\|_2\right)
+ \ll A\sqrt{BH}(1+i/B)e^{-i/H}\ll\varepsilon_C.
+\]
+This is Lemma~\ref{small}. All bounds beyond the contour expansion used absolute constants for the single fixed cutoff $\chi$.
+
+\section{Implication for the arithmetic reduction}
+Resume the notation of \cite{G}, writing $T_{\rm twin}$ for the twin count to avoid confusion with $\tau^{1/3}$. Take $Y=2$ so the signed sums $Q_d(2)$ are unrestricted. Fix sufficiently large $C$. For squarefree odd $d$ supported in
+\[
+ d\le x^{1/2-1/(8\ell)},\qquad
+ \omega(d)\le2t+C t^{1/3},
+\]
+there are explicit real $b_d$ with
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}\left|
+  2-2T_{\rm twin}/N-\frac1N\sum_d b_d Q_d(2)
+ \right|\ll e^{-2 C^{3/2}/3}.}
+\]
+The implied constant is independent of $C$. Also $\sum |b_d|/\ph(d)=(1+O(\varepsilon_C)+o(1))L/8$. These statements require the unconditional arithmetic inputs of \cite{G}, Section 3. The needed cancellation on the right for twins remains open.
+
+Indeed take $\tau=\sum_{q\in\B} q/(q-1)^2=t+O(1)$ and $M=\lfloor2t+C t^{1/3}-16\log\ell\rfloor$. Use the constructed $P(\omega_\B(n))$ in place of $D(\omega_\B(n))$ there. Its divisor coefficients are $d_j$ for squarefree band products of $j$ primes. The two norm estimates are exactly those needed in that proof, since the full prime-power harmonic mass is $\tau$ and the squarefree one is $t\le\tau$. Multiplication by the earlier rough divisor weight gives $b_d$ with the claimed factor budget and size support. For the discarded large band parts and large squares the pointwise bound is sufficient as well. Indeed $\|p\|_\W\ll e^\tau$, so for $j<M\le3\tau$ we have $|d_j|\ll e^\tau 3^j$, giving $|P(n)|\ll e^\tau 4^n$ for integral $n\ge0$. This costs only an extra fixed power of $L$ in those negligible errors.
+
+\newpage
+\section{Matching the lower rate by two Bessel orders}
+Let $C\ge1$ be fixed, and let $D$ now denote the even integer nearest to $\tau^{1/3}/\sqrt C$ (either choice at a tie). For $\tau$ sufficiently large $D>0$. Put
+\[
+ b_n=\mathsf J_{n-M}(2\tau)-\mathsf J_{n-M-D}(2\tau),\qquad
+ g(n)=\pm b_n/\sup_{k\in\mathbb Z}|b_k|
+\]
+choosing the sign so $g(0)\ge0$. Here $\mathsf J_j(2\tau)$ is again the coefficient of $z^j$ in $\phi$. As in \cite[Section 4]{G}, multiplication of the Laurent series by $e^{\tau/z}$ gives $(z^M-z^{M+D})e^{\tau z}$ before normalization. Thus
+\[
+ \E g(X+i)=0\qquad(0\le i<M,\ X\sim{\rm Pois}(\tau)).
+\]
+By the same transition and tail estimates as in \cite[Section 4]{G}, writing $s=C^{-1/2}$, we have
+\[
+ \begin{aligned}
+ \tau^{1/3}|b_0|&\to\Ai(C)-\Ai(C+s),\\
+ \tau^{1/3}\sup_{n\in\mathbb Z}|b_n|
+ &\to B(s)=\sup_{v\in\mathbb R}|\Ai(v)-\Ai(v+s)|.
+ \end{aligned}
+\]
+Indeed $\mathsf J_{-k}=(-1)^k\mathsf J_k$ and $D$ is even. The absolute difference is unchanged when the two orders are reversed and negated. On the half with $k=n-M\ge D/2$, all orders with $|k-2\tau|\le A\tau^{1/3}$ are eventually positive in both terms, and converge after scaling to the differences at $v=(k-D-2\tau)/\tau^{1/3}$ and $v+s$, uniformly for fixed $A$. Elsewhere the scaled differences are $O((A-2)^{-1/4})$ for $A\ge3$, since $D/\tau^{1/3}\le2$ eventually and $\big||k-D|-|k|\big|\le D$. Use the vanishing mesh and send $A$ to infinity.
+
+The Airy bounds \cite[Section 9.7]{D} give $|\Ai(v)|\ll (1+|v|)^{-1/4}$ and $|\Ai'(v)|\ll(1+|v|)^{1/4}$ for all real $v$. For $|v|\le2C$ the derivative estimate gives $|\Ai(v)-\Ai(v+s)|\ll C^{-1/4}$. For $|v|>2C$ use the first estimate directly. Thus $B(s)\ll C^{-1/4}$. On the other hand the positive-axis asymptotic gives
+\[
+ \Ai(C)-\Ai(C+s)\sim
+ \frac{1-e^{-1}}{2\sqrt\pi} C^{-1/4}\varepsilon_C
+ \qquad(C\to\infty).
+\]
+This proves $\lim_{\tau\to\infty} g(0)\gg\varepsilon_C$, as required.
+
+The fixed-set construction of \cite[Section 5]{G} carries over verbatim using these $g$ with $M$ just above its prescribed cutoff in each block. It uses only the translate identities, $|g|\le1$ and the limit of $g(0)$. Hence the same progression estimates can coexist with a limiting deficit in the twin ratio of at least an absolute constant times $\varepsilon_C$.
+
+\begin{thebibliography}{9}\small
+\bibitem{G}\emph{A cube-root transition for signed tests of twin primes}, companion research draft, \texttt{seventhgauss.pdf}.
+\bibitem{D}NIST, \href{https://dlmf.nist.gov/9}{Digital Library of Mathematical Functions, Chapter 9, Airy and Related Functions}.
+\end{thebibliography}
+\end{document}
+

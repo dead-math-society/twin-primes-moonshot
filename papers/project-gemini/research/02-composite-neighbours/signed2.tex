@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Twin primes $\cdot$ Rough factors}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\rough}{\mathcal R}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\LP}{\log^+}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\newcommand{\hh}[1]{\par\smallskip{\bfseries #1}\quad}
+\begin{document}
+{\color{navy}\LARGE\bfseries A reduction to products of two rough factors\par}
+\medskip
+
+This note removes the unsigned contribution even after imposing a
+\emph{fixed power} roughness threshold on both factors. The remaining
+signed sum involves only composites. Its moduli lie between two fixed positive powers of $x$, both
+strictly below the square root. The argument
+uses the classical prime number theorem, upper-bound sieves,
+Bombieri--Vinogradov and Maynard's theorem for moduli with a suitable
+divisor. It does not assume a recent parity estimate.
+
+\hd{1. A single sufficient estimate}
+Use $I=(x/2,x]$, $L=\log x$, $P=\#\{p\in I:p\text{ prime}\}$ and
+$T=\#\{p\in I:p,p+2\text{ prime}\}$. Set
+\[
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\quad
+ z=x^\delta,\qquad D=x^{1/2-\delta^{3/2}},\qquad
+ \rough=\{m\ge1:P^-(m)>z\}
+\]
+for sufficiently small fixed $\delta>0$. Here $p$ denotes a prime,
+$P^-$ is the least prime factor, $P^-(1)=\infty$, and
+$\lambda=(-1)^\Omega$. For $n=dk$ put
+\[
+ F(d,k)=\log(k/d)-\ind_{d=P^-(n)}\log n .
+\]
+Define a discrepancy over \emph{two nontrivial factors}
+\[
+ \mathcal E_\delta(x)=
+ \sum_{\substack{d,k\in\rough,\ z<d\le D\\dk-2\in I\\dk\ \mathrm{squarefree}}}
+ \left(\ind_{dk-2\ \mathrm{prime}}-\frac{2C_2}{L}\right)
+ \lambda(k)F(d,k).
+\]
+
+\textbf{Proposition.} There is an absolute implied constant in
+\begin{equation}\label{result}
+ \boxed{\displaystyle
+ LT=2C_2 P-\mathcal E_\delta(x)
+       +O\big(\delta\log^3(1/\delta)\,P\big)+o_\delta(P).}
+\end{equation}
+The little-oh term refers to $x\to\infty$ for each fixed $\delta$.
+In particular, the dyadic twin prime prediction is equivalent to
+\[
+ \lim_{\delta\downarrow0}\limsup_{x\to\infty}
+       \frac{|\mathcal E_\delta(x)|}{P}=0.
+\]
+Infinitely many twin primes would follow already if the lower limit in
+$x$ of $\mathcal E_\delta(x)/P$ were bounded above by $2C_2-c$ for
+some $c>0$ and arbitrarily small fixed $\delta$.
+We do not establish that bound. The unsigned majorant for the displayed
+discrepancy has size $O(P/\delta^2)$, proved below. Hence at fixed
+$\delta$ the outstanding cancellation concerns a bounded number of
+prime factors and requires no extra logarithmic saving to overcome
+the length of the divisor sum. Section 6 reduces the absolute majorant to
+$O(P\log(1/\delta))$ by grouping equal products.
+
+\newpage
+\hd{2. The identity and the unsigned estimates}
+
+Write $\LP v=\max(\log v,0)$. For squarefree $n>1$ put
+\[
+ W(n)=\sum_{d\mid n}\lambda(d)\LP(n/d^2).
+\]
+On such $n$, $\lambda(d)=\mu(d)$ for every divisor. If $\lambda(n)=-1$,
+pairing complementary divisors in
+$\Lambda(n)=\sum_{d\mid n}\mu(d)\log(n/d)$ gives $W(n)=\Lambda(n)$.
+If $\lambda(n)=1$, $\Lambda(n)=0$. In particular $\lambda(n)W(n)=W(n)$
+for squarefree composite $n$. Multiplying out $\lambda(n)W(n)$ on
+these composites gives $\lambda(k)\log(k/d)$ for $dk=n$, $d<k$.
+Move its $d=1$ term to $d=P^-(n)$, a prime strictly smaller than
+$\sqrt n$. Since $\lambda(n)=-\lambda(n/P^-(n))$, this gives the
+exact identity
+\begin{equation}\label{identity}
+ W(n)=\ind_{n\ \mathrm{prime}}\log n+
+           \sum_{\substack{dk=n\\1<d<k}}\lambda(k)F(d,k).
+\end{equation}
+This also holds for prime $n$, when the sum is empty. The coefficient
+at the least prime factor is $-2\log d$.
+
+Let $\mathcal N=\{n\in\rough:n-2\in I,\ n\text{ squarefree}\}$,
+$u=4\lceil 8\log(1/\delta)\rceil+5$ and $e_\delta=\delta u^3$.
+We will prove
+\begin{align}
+ \sum_{\substack{n\in\mathcal N\\n-2\ \mathrm{prime}}} W(n)
+ &=4C_2P+O(e_\delta P)+o_\delta(P),\label{prime}\\
+ \sum_{n\in\mathcal N}W(n)
+ &=2|I|+O(e_\delta|I|)+o_\delta(|I|).\label{integer}
+\end{align}
+In proving these two equations we may allow repeated prime factors
+using the same divisor formula. There are $O(x/z)$ nonsquarefree rough
+integers under consideration, each with at most $2^{2/\delta}$ divisors.
+
+\hh{Useful upper bounds.}
+For $z<d\le\sqrt{x+2}$ in $\rough$, in the interval $dk-2\in I$,
+\begin{equation}\label{upper}
+ \#\{k\in\rough\}\ll\frac{x}{d\,\delta L},\qquad
+ \#\{k\in\rough:dk-2\text{ prime}\}\ll\frac{P}{d\,\delta L}.
+\end{equation}
+Also $\#\{d\in\rough: d\le t\}\ll t/(\delta L)$ for $t\ge z$.
+The latter follows by sieving to $t^{1/100}$ or $z$, whichever is smaller.
+For \eqref{upper}, sieve $k$ by primes up to $z$, and in the second
+bound also sieve $dk-2$ by primes up to $x^{1/100}$, omitting $p\mid d$.
+At $2$ the two removed classes coincide. At odd primes present in both
+sieves they are distinct. The density product is at most a constant
+times the product of the separate densities by Mertens, using
+$d/\ph(d)=1+o_\delta(1)$ on the rough support.
+
+\newpage
+For clarity, all upper sieves used here follow from Selberg's upper
+bound \cite[Chapter 6]{IK}. On an interval of length $Y$ with
+$\nu_p\le2$ excluded classes, $\nu_2\le1$, and all sieving primes
+$p\le Y^{1/15}$, take support $R=Y^{1/4}$. The main upper bound is
+$\ll Y\prod(1-\nu_p/p)$, since
+\[
+ \sum_{\substack{r<R\\r\ \mathrm{squarefree}}}
+             \prod_{p\mid r}\frac{\nu_p}{p-\nu_p}
+ \gg\prod_p(1-\nu_p/p)^{-1}.
+\]
+Indeed in the normalized full expansion the expectation of $\log r$ is
+$\sum_p\nu_p\log p/p\le(2/15)\log Y+O(1)$, so Markov's inequality
+suffices. The remainder is $\ll\sum_{r<R^2}6^{\omega(r)}
+\ll R^2\log^5(2R)$ by the Chinese remainder theorem.
+This is negligible compared with the upper bound.
+
+The contribution of $D<d<\sqrt n$ in the sum in \eqref{identity}
+is $O(\delta P)$ in the prime sum or $O(\delta |I|)$ in the integer
+sum. In fact the sum of $1/d$ over these rough $d$ is $O(\sqrt\delta)$
+by the counting estimate and partial summation. For the first part of
+$F$ use $\log(k/d)\ll\delta^{3/2}L$ in \eqref{upper}.
+For the correction $d=P^-(n)$ in this region, both $d,k$ are prime,
+since $k\ge d$ and $d^3>x+2$. Thus the same sieve gives
+\eqref{upper} with $\delta$ replaced by a small absolute constant
+by requiring $P^-(k)>x^{1/100}$. Mertens gives
+$\sum_{D<p\le\sqrt{x+2}}1/p\ll\delta^{3/2}$ for large $x$.
+This proves the stated error. In the whole range
+$\sum_{d\le\sqrt{x+2},\ d\in\rough}1/d\ll1/\delta$
+by the Euler product. Using $|F|\ll L$ in \eqref{upper} proves the
+claimed $O(P/\delta^2)$ bound for the absolute majorant.
+
+Subtract $2C_2/L$ times \eqref{integer} from \eqref{prime}, and use
+\eqref{identity} and the preceding truncation. The ordinary prime
+number theorem gives $\sum_{n-2\in I,\ n\ \mathrm{prime}}\log n\sim|I|$.
+Also $T\ll x/L^2$ by the same two-class sieve, so replacing $\log n$
+by $L$ on twin primes costs $o(P)$. This proves \eqref{result} once
+the two unsigned estimates are established.
+
+\hd{3. Distributing the unsigned terms}
+
+We prove \eqref{prime} and \eqref{integer} together. In each case
+write $n=dk$, $d\in\rough$, $d\le\sqrt{x+2}$, and sieve $k$ by the
+primes $p\le z$. In the prime case omit $p=2$, since $n$ is then odd.
+The density assigned to $p\mid k$ is respectively $g(p)=1/(p-1)$
+or $g(p)=1/p$. Put $V=\prod(1-g(p))$ over the relevant primes.
+Write $\alpha(d)=1/\ph(d)$ or $1/d$ respectively.
+
+\newpage
+\hh{Sieve weights.}
+There are upper and lower divisor sums for the indicator of a sifted
+$k$ with coefficients of modulus at most one on squarefree
+$r\le z^u$, all of whose prime factors belong to the sieve. Their
+model means are $V(1+O(e^{-h}))$ for $h=(u-5)/4$.
+Here the model uses independent divisibility events of probabilities
+$g(p)$. To see this partition the primes into the bands
+$z^{2^{-j-1}}<p\le z^{2^{-j}}$, $j\ge0$.
+For each band write $U_j$ for inclusion--exclusion truncated at degree
+$2(h+j)$ and $B_j$ for the unsigned term of the next degree.
+The Bonferroni bounds are $U_j-B_j$ and $U_j$.
+For the full sieve the upper sum is $\prod U_j$ and the lower sum is
+$\prod U_j-\sum_j B_j\prod_{i\ne j}U_i$, by telescoping against the
+true indicators. Their coefficients have modulus at most one by the
+distinct band degrees. The level follows from
+$\sum_{j\ge0}2(h+j)2^{-j}+1=4h+5$.
+In each band the sum of $g(p)$ is uniformly bounded and the product
+of $1-g(p)$ is bounded below, by Mertens and $g(p)\le1/2$.
+The model mean of $B_j$ is at most $C^{2(h+j)+1}/(2(h+j)+1)!$.
+Independence and summation of these bounds prove the claim.
+
+\hh{Which moduli are used.}
+Each divisor term tests $dr\mid n$ with $(d,r)=1$, since the primes of
+$d$ exceed $z$. Each modulus $dr$ determines $d$ and $r$ uniquely by
+splitting its prime factors at $z$. This permits an absolute-value
+estimate for the sum of distribution errors with no divisor multiplicity.
+For the integer sequence each counting error is $O(1)$, and the number
+of moduli is $O(x^{1/2+u\delta})$. This suffices even after multiplication
+by $O(L)$ from the weight $\LP(n/d^2)$.
+
+For primes, take $\delta$ so small that $\rho=u\delta<1/1000$.
+Retain every $d\le x^{1/2-2\rho}$. Their moduli $dr$ are at most
+$x^{1/2-\rho}$, so Bombieri--Vinogradov applies. Among the larger
+$d$ retain those divisible by a prime $p$ with
+\[
+                x^{4\rho}<p\le x^{1/40}.
+\]
+For such $d$ use Maynard \cite[Corollary 1.2]{Maynard} on $dr$ with
+residue $-2$. More precisely, for $x/2\le t\le x$ these moduli are
+at most $t^{1/2+\Delta}$ with $\Delta=5\rho/4$, and have a divisor
+between
+\[
+ t^{2\Delta+\eta}\quad\text{and}\quad
+ \min\{t^{1/10-7\Delta/5-\eta},\,t^{1/2-19\Delta-\eta}\},
+ \qquad \eta=\rho/2 .
+\]
+These inequalities have fixed slack for large $x$. Thus, for either
+set of retained moduli, the sum of absolute errors against
+$\pi(t)/\ph(dr)$ is $O_{\delta,A}(xL^{-A})$ for every fixed $A$,
+uniformly at each $t$. Partial summation against $\LP((t+2)/d^2)$
+costs $O(L)$ at the endpoints and a derivative bounded by $1/(t+2)$
+in the integral. No maximum over $t$ inside the sum is required.
+
+\newpage
+\hh{The discarded moduli.}
+The remaining rough $d>x^{1/2-2\rho}$ avoid all the primes in
+$(x^{4\rho},x^{1/40}]$ as well as all primes up to $z$.
+The same upper-bound sieve and Mertens give their count up to
+$t\in[x^{1/2-2\rho},\sqrt{x+2}]$ as
+\[
+ \ll \frac{t}{\delta L}\frac{4\rho}{1/40}
+ \ll \frac{ut}{L}.
+\]
+Thus their reciprocal sum is $O(u\rho)$ by partial summation.
+For these $d$ the weight is $O(\rho L)$, so \eqref{upper} bounds their
+actual contribution by $O(Pu^3\delta)$. The same holds for the model
+by $V\ll1/(\delta L)$ and $1/\ph(d)\ll1/d$.
+
+\hh{Conclusion of the distribution step.}
+For each $d$ bracket its nonnegative weighted count separately and
+then multiply by $\lambda(d)$, reversing inequalities when appropriate.
+The relative sieve errors contribute $O(e^{-h}/\delta^2)$ times
+$P$ or $|I|$, since $V\ll1/(\delta L)$, the reciprocal sum is
+$O(1/\delta)$, and the weight is $O(L)$. This is $O(e_\delta)$
+in relative terms. Consequently, within the errors of
+\eqref{prime}--\eqref{integer}, the two sums equal the integrals
+against $d\pi(t)$ and $dt$, respectively, of
+\[
+                 M(t+2)= V\sum_{d\in\rough}
+                 \lambda(d)\alpha(d)\LP((t+2)/d^2).
+\]
+
+\hd{4. The main terms}
+For $\Re s>0$, set $v_p=p^{-1-s}$. By Euler products,
+\[
+ \sum_{d\in\rough}\lambda(d)\alpha(d)d^{-s}
+ =\frac{H_z(s)}{\zeta(1+s)},\qquad
+ H_z(s)=\prod_{p\le z}(1-v_p)^{-1}
+        \prod_{p>z}\frac{1-\epsilon_p v_p}{1-v_p^2}.
+\]
+Here $\epsilon_p=1/(p-1)$ for the prime sequence and $\epsilon_p=0$
+for the integer sequence. If $H_z(s)=\sum_a h_z(a)a^{-s}$, then
+\[
+                  \sum_a|h_z(a)|a^{1/\log z}\ll\log z.
+\]
+Indeed the large-prime local corrections are absolutely summable
+uniformly for large $z$. In the small-prime product the additional
+logarithmic cost compared to $s=0$ is
+$O(\sum_{p\le z}(\log p)/(p\log z))=O(1)$ by Mertens.
+
+Let $Y=\sqrt{t+2}$ and $J(v)=\sum_{m\le v}\mu(m)m^{-1}\log(v/m)$.
+The prime number theorem with its classical zero-free region gives
+$J(v)\to1$ by partial summation, using the simple zero and derivative
+$1$ of $1/\zeta(1+s)$ at $s=0$. In particular $J$ is bounded on
+$[1,\infty)$.
+\newpage
+Convolution now gives
+\[
+ M(t+2)=2V\sum_{a\le Y}h_z(a)J(Y/a)
+       =2VH_z(0)+O(e^{-1/(5\delta)})+o_\delta(1).
+\]
+This is uniform on $I$. Indeed for $a\le\sqrt Y$ use $J(Y/a)=1+o(1)$,
+and for $a>\sqrt Y$ use the preceding absolute moment and
+$V\log z\ll1$. The product over $p>z$ at zero is $1+o_\delta(1)$.
+For integers $VH_z(0)=1+o_\delta(1)$, and for primes
+\[
+ VH_z(0)= (2+o_\delta(1))
+ \prod_{2<p\le z}\frac{1-1/(p-1)}{1-1/p}
+ =2C_2+o_\delta(1).
+\]
+This proves \eqref{prime} and \eqref{integer}, completing the reduction.
+
+\hd{5. An equivalent test using only prime moduli}
+
+There is a second way of writing the remaining sum. It trades the
+general rough modulus for a more complicated weight on the cofactor.
+For prime $q$ with $z<q\le D$ and $m$ such that $qm-2\in I$, put
+\[
+ G(q,m)=
+ \sum_{\substack{r\mid m,\ qr\le D\\P^-(r)>q}}
+       \lambda(r)\log\frac{m}{q r^2}
+       -\ind_{P^-(m)>q}\log(qm).
+\]
+Then, exactly,
+\[
+ \mathcal E_\delta(x)=
+ \sum_{\substack{z<q\le D\\q\ {\rm prime}}}
+ \sum_{\substack{m\in\rough,\ qm-2\in I\\qm\ {\rm squarefree}}}
+ \left(\ind_{qm-2\ \mathrm{prime}}-\frac{2C_2}L\right)
+                     \lambda(m)G(q,m).
+\]
+Indeed, write $d=qr$ with $q=P^-(d)$ and $m=rk$. Then
+$\lambda(k)=\lambda(m)\lambda(r)$, and the correction in $F$ occurs
+exactly at $r=1$ with $P^-(m)>q$. For fixed $\delta$ the weight $G/L$
+is bounded by $1+2^{2/\delta}$ because $m$ has at most $2/\delta$
+prime factors. No cancellation estimate for these cofactor-dependent
+weights is claimed. In particular a theorem on the distribution of
+ordinary primes in the classes $-2\bmod q$ does not by itself estimate
+this sum.
+
+\newpage
+\hd{6. A logarithmic bound after collecting equal products}
+
+The order of summation makes a quantitative difference. Write
+\[
+ V_D(n)=\sum_{\substack{dk=n\\1<d\le D}}\lambda(k)F(d,k)
+ \qquad (n\in\mathcal N).
+\]
+For sufficiently small $\delta$ and $x$ sufficiently large in terms of
+$\delta$, one has
+\[
+ \sum_{n\in\mathcal N}
+ \left(\ind_{n-2\ \mathrm{prime}}+\frac1L\right)|V_D(n)|
+ \ll P\log(1/\delta).
+\]
+This improves the dependence on $\delta$ over taking absolute values
+term by term. It does not give the signed asymptotic in \eqref{result}.
+
+By the absolute truncation estimates of Section 2 we can replace
+$V_D(n)$ by the full sum in \eqref{identity}, which equals $W(n)$ on
+composites and vanishes on primes. For a composite $n$ denote its
+smallest two prime factors by $s<t$. The function $v\mapsto v_+$
+is $1$-Lipschitz, so pairing $d$ and $sd$ gives
+$|W(n)|\le 2(\log s)\tau(n/s)$.
+
+If $t>x^{1/10}$, then $\tau(n/s)\le 2^{11}$. For each $s\le\sqrt{x+2}$
+the cofactor $n/s$ has no prime divisor below $x^{1/10}$. Using the
+sieve of \eqref{upper} at the smaller cutoff $x^{1/100}$, this case
+costs $\ll (P/L)\sum_{s\le\sqrt{x+2}}(\log s)/s\ll P$.
+
+If $t\le x^{1/10}$, write $n=st m$ and group the divisors into
+$\{d,sd,td,std\}$ for $d\mid m$. The resulting second difference
+of $v_+$ vanishes unless $\sqrt n/(st)\le d\le\sqrt n$, and is
+bounded by $4\log s$. Write $m=dk$. Then both $d$ and $k$ are at
+least $x^{0.29}$ and have no prime factor at most $t$.
+For fixed $s,t,d$, the upper sieve in $k$ gives a total weight
+$\ll P/(std\log t)$, since we may sieve $k$ to $t^{1/100}$
+and $stdk-2$ to $x^{1/1000}$. The density correction
+$std/\ph(std)$ is bounded since all prime factors exceed $z$.
+The sum of $1/d$ in this range is $O(1)$. Indeed it is at most
+\[
+ \sum_{\substack{\sqrt{x/2}/(st)\le d\le\sqrt{x+2}\\P^-(d)>t}}
+        \frac1d \ll \frac{1+\log(st)}{\log t}
+\]
+by sieving to $t^{1/100}$ and partial summation. The contribution is
+therefore at most
+\[
+ \ll P\sum_{z<t\le x^{1/10}}\frac1{t\log t}
+                  \sum_{s<t}\frac{\log s}{s}
+ \ll P\log(1/\delta)
+\]
+by Mertens, with both sums over primes. This proves the bound.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{navy}References}
+\begin{thebibliography}{2}
+\bibitem{Maynard} J. Maynard,
+\href{https://arxiv.org/abs/2006.06572v2}
+{\emph{Primes in arithmetic progressions to large moduli I.
+Fixed residue classes}}, Corollary 1.2.
+\bibitem{IK} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004,
+Chapters 6 and 17.
+\end{thebibliography}
+\endgroup
+\end{document}

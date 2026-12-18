@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Stopping at the last prescribed small factor\\[3pt]
+\large A signed sieve estimate with a moving cutoff}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Use the limiting densities $f_r$ for $p+2$ on $x/2<p\le x$ defined in \cite[Section 1]{C}. In particular $0\le f_r\le 2/(5/8-\min_i a_i)$ almost everywhere for $r\ge76$. Write $\beta=\sqrt{8/9}$, $a_{(i)}$ for the increasing rearrangement, and, on the simplex $\sum a_i=1$, $a_i>0$,
+\[
+ W_r=\sum_{\epsilon_i=\pm1}(\textstyle\prod_i\epsilon_i)
+           (\textstyle\sum_i\epsilon_i a_i)_+,\qquad
+ \dd\nu_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+\begin{theorem}
+For $76\le J\le120$, $0<\delta\le1/d$ and any measurable $w=w(a_{(1)},\ldots,a_{(J)})$ of modulus at most one,
+\[
+\boxed{\displaystyle
+ \left|\sum_{r\ge J}\int_{a_{(J)}<\delta} w(f_r-8/5)W_r\dd\nu_r\right|
+ \le (C_d\delta+3.1\cdot10^{-7})\frac{\beta^J}{1-\beta}
+ +200\beta^{\lfloor250/\delta\rfloor}.}
+\]
+Use any applicable row of the table. The four middle integer columns represent exponents in units of $10^{-4}$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$ & $10^4Y$ & $10^4 A$ & $10^4 B$ & $10^4 U$ & $D_d$ & $C_d$\\
+\midrule
+ 2000&830&1850&2430&4799&5.06&1.052\\
+ 3000&885&1760&2455&4866&4.29&0.956\\
+ 4000&915&1710&2465&4899&3.99&0.923\\
+ 6000&940&1680&2475&4933&3.78&0.893\\
+ 8000&955&1665&2480&4949&3.68&0.880\\
+12000&970&1650&2485&4966&3.58&0.867\\
+24000&985&1640&2490&4983&3.48&0.852\\
+100000&996&1630&2498&4995&3.39&0.836\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weight restriction matters. The argument sums over every number of larger factors once the first $J$ are known. For example, it does not permit an additional cutoff on $r$.
+
+\section{Moving the cutoff}
+If $a_{(J)}\ge\alpha_0:=\delta/1000$, fix the $j=J$ smallest coordinates $b$ and put $\alpha=\max b_i$. Otherwise take $\alpha=\alpha_0$, fixing all $j\ge J$ coordinates below $\alpha_0$. In this second case discard $j\ge\lfloor 1/(4\alpha_0)\rfloor$ by the absolute estimate of \cite[Section 1]{C}, at the cost of the final term. In either case $\sigma=\sum b_i<1/4$.
+
+\newpage
+Write
+\[
+ G_b(y)=\sum_{\epsilon_i=\pm1}(\textstyle\prod\epsilon_i)
+ (y+\textstyle\sum\epsilon_i b_i)_+,\quad
+ \dd\mu_j(b)=\frac1{j!}\prod_i\frac{\dd b_i}{b_i},\quad
+ S=\sigma/\alpha.
+\]
+Split the remaining coordinates into negative and positive lists $c,e$, of lengths $k,h$, respectively. Set
+\[
+ u=\sum c_i,\quad v=1-\sigma-u,\quad y=1-\sigma-2u=\alpha t.
+\]
+On the support of $G_b$, $|t|\le S$, $u,v\in[1/2-\sigma,1/2]$, so both lists are nonempty. From \cite[Section 2]{C}, the unsigned and signed densities of a nonempty list with entries at least $\alpha$, at total $u\ge\alpha$, under $\sum_k\dd\mu_k$ and $\sum_k(-1)^k\dd\mu_k$, are
+\[
+ R_\alpha(u)=\omega(u/\alpha)/\alpha,\qquad M_\alpha(u)=-\rho(u/\alpha-1)/u,
+\]
+where $\omega,\rho$ denote the Buchstab and Dickman functions. Put
+\[
+ \FF_\alpha(b,c)=\sum_{h\ge1}\frac1{h!}
+ \int_{\substack{\sum e_i=v\\ e_i\ge\alpha}}
+ f_{j+k+h}(b,c,e)\frac{\dd e_1\cdots\dd e_{h-1}}{\prod e_i}.
+\]
+The quantity to integrate against $w\dd\mu_j(b)$ in each case is
+\begin{equation}\label{split}
+ \sum_{k\ge1}(-1)^k\int_{c_i\ge\alpha}
+ G_b(y)\left(\FF_\alpha(b,c)-\tfrac85 R_\alpha(v)\right)\dd\mu_k(c).
+\end{equation}
+This follows by the $r!/(j!k!h!)$ assignments, ignoring ties. In particular, using $\alpha=\max b_i$ imposes no additional multiplicity. All refined integrals are absolutely convergent by the norm bounds below and $\alpha\ge\alpha_0$.
+
+\section{Two ways to count completions}
+Assume $S\le16$, so $u,v>0.49$. Use any row with $\alpha\le1/d$. For $a=i/64$, $72\le i\le512$, put $B_a=a+0.01-t$, $w_c=\sum_{c_i<Y}c_i$. Define increasing exceptional sets
+\[
+ E_i=\{w_c\le\alpha B_a,\ \text{no subset of the }c_i\ge Y
+                  \text{ has sum in }(A,B)\}.
+\]
+We claim, with $f,F$ the linear sieve functions, that almost everywhere off $E_i$
+\begin{equation}\label{sieve}
+  e^{-\gamma} f(a)\ \le\ \alpha\FF_\alpha(b,c)\ \le\ e^{-\gamma} F(a).
+\end{equation}
+
+\paragraph{Fixed $\alpha$.}
+First take $\alpha$ constant. Use ordered, disjoint coordinate intervals on compact rectangles away from zero and all equality boundaries. As in \cite[Section 3]{C}, let $m,d'$ be the distinct odd prime products prescribed by $b,c$ (logarithms divided by $\log x$). Count $md'\mid p+2$ excluding odd primes below $x^\alpha$ outside $m$. Use the upper and lower linear sieve weights at level $x^{a\alpha}$ \cite{FI}. Their coefficients on the squarefree sieve variable $l$ may be taken bounded by one and depend only on $m$ and the sieve parameters. We retain their signs in summing the progression errors.
+
+\newpage
+The main terms are the two sieve functions times
+\[
+ (1+o(1))\frac{\#\{x/2<p\le x\}}{\varphi(md')}
+                \frac{2 C_2 e^{-\gamma}}{\alpha\log x},
+\]
+where $p$ denotes a prime and $C_2$ is the twin prime constant. This uses Mertens' theorem and the uniform dimension condition from \cite{C}. The square divisors of sifted integers cost $O_\zeta(x^{1-\zeta})$ if all prescribed primes exceed $x^\zeta$, $0<\zeta<\alpha$. The limit with normalization $2 C_2\#\{x/2<p\le x\}/\log x$ therefore gives \eqref{sieve} by the reciprocal prime integrals, weak convergence and differentiation on rectangles, once the following two error estimates hold.
+
+\paragraph{Using the sieve variable.}
+If $w_c>\alpha B_a$, put $\lambda=\log l/(\alpha\log x)\le a$. Round $\lambda$ and $S-t$ up to multiples of $0.001$, indicated by bars, and set
+\[
+ \theta=\alpha(\bar\lambda+\overline{S-t}/2+0.0004),\qquad
+ \eta=0.0004\alpha .
+\]
+The actual exponent of $md'l$ is $1/2+\alpha(\lambda+(S-t)/2)<1/2+\theta$. The combined exponent of $m,l$ and the $c_i<Y$ exceeds $2\theta+\eta$, since $a+\lambda\ge2\lambda$. Each of their prime exponents is below $Y$. Also $\theta\le24.002\alpha$, $0<\theta<1/42$, $0<\eta<(1-42\theta)/4$, and
+\[
+ 2(2\theta+\eta)<Y<\min(1/10-7\theta/5-\eta,\ 1/2-19\theta-\eta).
+\]
+A single exponent above $2\theta+\eta$, or the first partial sum crossing this threshold, supplies a divisor for Maynard's Corollary 1.2 \cite{M}. Absolute errors summed in each of the finitely many cells save arbitrary logarithms, as in \cite{C}. The divisor can approach the lower endpoint, but the upper endpoint has uniform slack and replacing $x$ by $x/2$ only lowers the required minimum.
+
+\paragraph{A subset of larger coordinates.}
+If instead a prescribed subset has sum $z\in(A,B)$, put its product in $q_2$ and the rest of $md'l$ in $q_1$. For $q=1/2+24.002/d$, $\theta_1=q-z$ and $\theta_2=z$ satisfy
+\[
+ \theta_1>\theta_2,\quad \theta_1+3\theta_2<1,\quad
+ \theta_1+\theta_2<29/56,\quad
+ 4\theta_1+\theta_2<403/266,\quad
+ 7\theta_1/4+\theta_2<403/532 .
+\]
+There is room to enlarge both exponents, so on sufficiently small rectangles $q_i\le(x/2)^{\theta_i'}$ for exponents still satisfying the inequalities. The weights factor separately on $q_1,q_2$, since the prime intervals are disjoint and $l$ uses only primes below $x^\alpha$. Fouvry's Corollary 5, formula (1.7) \cite{F}, gives arbitrary logarithmic savings with these two bounded weights at both endpoints, for residue $-2$. Use the prime number theorem to replace $\operatorname{Li}$ by $\pi$.
+
+\newpage
+In both arguments multiplicities are bounded by a fixed divisor power $\tau^K$. For Fouvry truncate each coefficient at $(\log x)^H$ by dropping larger ones and rescale. The discarded part saves arbitrarily many logarithms on choosing $H$ large. Indeed the individual error is $O(x/\varphi(q_1q_2))$, and $\sum_{n\le x}\tau(n)^{2K}/\varphi(n)\ll(\log x)^{O_K(1)}$ by the Euler product. For Maynard the same truncation works on total multiplicities. This proves \eqref{sieve} for constant $\alpha$.
+
+\paragraph{Passage to $\alpha=\max b_i$.}
+Intersect the full-measure sets for rational cutoffs and all rows and levels. At almost every $(b,c)$ with this moving $\alpha$ one has $\min c_i>\alpha$ and $\alpha<1/d$. Approximate $\alpha$ from above by rational cutoffs in the same row. The strict good condition persists, $S$ decreases, and the completion integral converges by monotone convergence, since for $h\ge2$ the faces have zero measure and for $h=1$ we have $v>0.49$. This proves the moving version without restricting an almost everywhere bound to a null slice.
+
+\section{Density and width on the exceptional sets}
+At fixed $b,u$ the unsigned density of $E_i$ is at most
+\[
+ D_d Q(B_a),\qquad Q(z)=
+ \begin{cases}
+ 0& z<0,\\
+ 1&0\le z<1,\\
+ 0.5672(z+1)&z\ge1 .
+ \end{cases}
+\]
+Indeed the list below $Y$, including the empty list, costs at most $Q(B_a)$ by $1+\int_\alpha^{\alpha z}R_\alpha(v')\dd v'=(z+1)\omega(z+1)$ for $z\ge1$. Here $\omega\le0.5672$ on $[2,\infty)$ by the tangent bound in \cite{L}. The remaining list has total in $[U,1/2]$ since $u-w_c\ge1/2-40.01/d$. Its length is at most six.
+
+\paragraph{Checking $D_d$.}
+Sort that list and eliminate the largest entry $X$. Bin each of the other $k'$ entries in intervals $[n,n+10]$ in table units, starting at $10^4Y$. With $T$ the sum of their lower endpoints, the bounds on $10^4X$ are
+\[
+ L=\max(10^4Y,\max n,10^4U-T-10k'),\qquad H=5000-T .
+\]
+Discard impossible boxes and boxes with a subset forced inside $(A,B)$ by these interval bounds, including subsets containing $X$. Each remaining box costs at most
+\[
+ \frac{10^4}{L}\prod_n\frac{(10/n)^{m_n}}{m_n!}
+\]
+where $m_n$ is the bin multiplicity. The factorials use ordering within identical bins. The checker sums these numbers rounded up to multiples of $10^{-14}$. Its recursion appends a bin only if twice its lower endpoint fits in the remaining mass, as a yet larger coordinate must still fit.
+
+\paragraph{Alternative without Fouvry.}
+Drop the subset condition from $E_i$ throughout, using only Maynard in \eqref{sieve}. Take $Y=0.1-33.604\alpha$ continuously. The divisor inequalities still hold for $0<\alpha\le1/2000$. The rational approximation argument excludes the additional null faces $c_i=Y$. Now $(u-w_c)/Y\ge(0.5-40.01\alpha)/Y\ge5$, so the remaining density is at most $0.5626/Y$ by \cite{L}. Thus use $D(r)=5.626/(1-336.04r)$ at the moving cutoff and $5.627$ at the floor in the conclusion. For any $d\ge2000$ we can take
+\[
+ C_d=4.27\left(0.0572\cdot5.626\,\frac{-\log(1-z)}{z}+0.0005\cdot5.627\right),
+ \qquad z=336.04/d.
+\]
+This allows $1.517,1.488,1.470$ at $d=2000,2500,3000$ respectively, with the other terms unchanged.
+
+\newpage
+\paragraph{Local centering.}
+Put $c_{71}=(8/5)\omega(v/\alpha)$, $c_i=\omega(i/64)$ for $72\le i\le512$. Use the center $c_i$ of the highest successful level, or $c_{71}$ if none succeeded, for $\alpha\FF_\alpha$. The sieve equations give
+\[
+ e^{-\gamma}(F(a)+f(a))/2=\omega(a),\qquad
+ e^{-\gamma}(F(a)-f(a))/2=\rho(a-1)/a
+\]
+by their initial values and delay equations \cite{L,C}. Thus $|\omega(a)-e^{-\gamma}|\le \rho(a-1)/a$. For the fallback use $\FF_\alpha\le3.203R_\alpha(v)$ and $\omega(v/\alpha)\le0.5615$.
+
+Set $z_{71}=1.603\cdot0.5615$. For $72\le i<512$ take $z_i$ to be the upper bound for $\rho(i/64-1)/(i/64)$ obtained by the recurrence in \cite{C}, starting with $R_n=1$ for $0\le n\le64$, then $R_n=\sum_{k=1}^{64} R_{n-k}/n$. Round $R_n,z_i$ up at scale $10^{14}$. Put $z_{512}=0$. The sequence is decreasing, and the residual width at $8$ is below $1.27\cdot10^{-7}$. By nesting, the error from the chosen center is bounded by
+\[
+ \sum_{i=72}^{512}(z_{i-1}-z_i)\ind_{E_i}+1.27\cdot10^{-7}.
+\]
+Since $|G_b(y)|$ is even, use the bound
+\[
+ \sum_{i=72}^{512}\frac{z_{i-1}-z_i}{2}
+  \big[Q(a+0.01-t)+Q(a+0.01+t)\big]
+ \le 1.645+0.256(|t|-3.1)_+,\qquad a=i/64 .
+\]
+On $[0,3.1]$ the checker takes intervals of length $1/128$, evaluating each $Q$ at its larger argument. Afterwards the increasing terms are linear with total slope below $0.256$ and the rest decrease.
+
+\paragraph{Cost of moving the center.}
+Let $P_b=\sup_y|\int_{-\infty}^yG_b(x')\dd x'|$. The chosen center minus $c_{71}$ equals
+\[
+ (c_{512}-c_{71})+\sum_{i=72}^{512}(c_{i-1}-c_i)\ind_{E_i}.
+\]
+The first term sums with $M_\alpha(u)$ and costs at most $10^{-14}$ per unit $u$, by $u/\alpha>980$ and $\rho(n)\le1/n!$. In each $E_i$ eliminate the largest entry $X$ as above, holding all other entries fixed. As $y$ varies, $X$ is affine. The ordering condition, $|y|\le\sigma$ and the condition on $w_c$ give an interval. Subsets avoiding $X$ are fixed and the others delete at most $2^5$ intervals. Hence at most 33 intervals remain per level.
+
+\newpage
+The sum over levels of the suprema of $|c_{i-1}-c_i|$ is below 5 and the sum of their variations on $[-\sigma,\sigma]$ is below 1, by $|\omega'(s)|\le1/s$ almost everywhere for $s\ge1$ and $v\in[0.49,0.5]$. On each interval $1/X$ is monotone and at most 13. Integration by parts therefore costs at most $33\cdot13(3\cdot5+1)P_b$ before restoring $|\dd u/\dd y|=1/2$. The other sorted entries multiply this by at most $13\cdot25$, by summing reciprocal integrals on $[Y,1]$ and $[\alpha,24.01\alpha]$ with their factorials, including empty lists. Thus for $S\le16$ the modulus of \eqref{split} is at most
+\begin{align}
+ &\frac1{2\alpha}\left[D_d\int |G_b(y)|\{1.645+0.256(|y|/\alpha-3.1)_+\}\dd y
+  +4\cdot10^6 P_b+10^{-14}\|G_b\|_1\right]\notag\\
+ &\hspace{25mm}+\frac{0.562\cdot1.27\cdot10^{-7}}{2\alpha^2}\|G_b\|_1 .\label{near}
+\end{align}
+The residual uses $R_\alpha(u)\le0.562/\alpha$. For $S>16$ use $u,v>1/4$, giving the simpler bound $1.61\cdot0.57^2\|G_b\|_1/(2\alpha^2)$.
+
+\section{Integrating at fixed maximum}
+In this section write $b=r\xi$ with radius $r=\max b_i$ and $\max\xi_i=1$. For symmetric functions,
+\[
+ \int H(b)\dd\mu_j(b)=\int\ang{H(r\xi)}\,\frac{\dd r}r,\qquad
+ \ang{H(\xi)}=\int_{(0,1)^{j-1}}H(\xi_1,\ldots,\xi_{j-1},1)\dd\mu_{j-1}.
+\]
+A homogeneous integrand of degree $s>0$ has angular integral $s$ times its unit cube integral. By \cite{X}, $\ang{\|G_\xi\|_1}\le4.874\beta^j$.
+
+\paragraph{The primitive.}
+Fourier inversion of the primitive gives
+\[
+ \int_{(0,1)^j} P_b\dd\mu_j(b)
+ \le\frac1{\pi j!}\int_0^\infty
+ \left(\int_0^u2|\sin v|\frac{\dd v}v\right)^j\frac{\dd u}{u^3}.
+\]
+Indeed $G_b$ has zero integral for $j\ge3$, and its second derivative is the signed sum of point masses. The inner integral is bounded by $2u$ below one and $6+(4/\pi)\log u$ above one. For the latter, a primitive of $2|\sin v|-4/\pi$ has oscillation at most 4 by periodicity, so integrate by parts from 1. Extending the shifted logarithmic integral to a gamma integral gives the cube bound
+\[
+ \frac{2^j}{\pi j!(j-2)}+\frac{e^{3\pi}}{2\pi}(2/\pi)^j
+ <3\cdot10^{-10}\beta^j\qquad(j\ge76).
+\]
+Consequently $\ang{P_\xi}\le6\cdot10^{-10}\beta^j$.
+
+\newpage
+\paragraph{Two tails.}
+Write $T=\sum\xi_i$, $p$ for the smallest entry times the square root of the next smallest, and $I(\lambda)=\int_0^1(e^{\lambda v}-1)\dd v/v$. By \cite[Section 5]{C} and homogeneity of degree $3/2$,
+\[
+ \ang{\|G_\xi\|_2^2/p}\le\tfrac32\cdot4.31(4/3)^{j-1}.
+\]
+Also $\ang{p e^{\lambda T}}\le (2/3)^{j-2}\exp(\lambda+1.5 I(\lambda))$ for $\lambda\ge0$. Indeed the fixed entry gives $e^\lambda$, and expanding each other exponential as $1+(e^{\lambda v}-1)$ permits deleting each marked entry from $p$, as in \cite{C}. With $K=4.31(3/2)^2(9/8)$ the product of the two displayed bounds is $K\exp(\lambda+1.5I(\lambda))\beta^{2j}$.
+
+Apply Cauchy--Schwarz on the support $[-T,T]$ and in $\xi$. For the weight $(|y|-3.1)_+$ the integral of the squared weight on this interval is $2(T-3.1)_+^3/3$. For $\ind_{T>16}$ use $2T\ind_{T>16}\le32e^{\lambda(T-16)}$ for $\lambda\ge1/16$. Hence
+\begin{align*}
+ \ang{\int |G_\xi(y)|(|y|-3.1)_+\dd y}
+ &\le\beta^j\sqrt{K\tfrac23(3/(e\lambda))^3e^{1.5I(\lambda)-2.1\lambda}}
+ <2\beta^j &&(\lambda=1.75),\\
+ \ang{\ind_{T>16}\|G_\xi\|_1}
+ &\le\beta^j\sqrt{32K e^{1.5I(\lambda)-15\lambda}}
+ <6.3\cdot10^{-7}\beta^j &&(\lambda=3.6).
+\end{align*}
+
+\paragraph{Conclusion.}
+Since $r\le\alpha$, all three norm bounds for $b$ in \eqref{near} and the far bound follow with an extra factor $r^2$ from the angular estimates. The resulting bound before integrating $\dd r/r$ is
+\[
+ (r/\alpha)^2\beta^j(4.27D_d\alpha+H),\qquad
+ H=\tfrac12(4.874\cdot0.562\cdot1.27\cdot10^{-7}
+       +1.61\cdot0.57^2\cdot6.3\cdot10^{-7}).
+\]
+Use $D(r)$ from the last row valid at $r$. On $[\alpha_0,\delta]$ take $j=J$, $\alpha=r$, giving
+$\beta^J(4.27\int_0^\delta D(r)\dd r+H\log1000)$.
+Below $\alpha_0$ integrate $(r/\alpha_0)^2$ at fixed $\alpha_0$, giving
+$\tfrac12(4.27\cdot3.39\alpha_0+H)\beta^J/(1-\beta)$ after summing in $j$. The mean of $D$ up to $\delta$ is at most its mean up to $1/d$ by monotonicity. The checker \texttt{ninthsieve\_check.py} verifies the table and the bound $H(1/2+(1-\beta)\log1000)<3.1\cdot10^{-7}$ by rational arithmetic. This proves the theorem.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{C}Cancellation after fixing the small prime factors, \texttt{eighthalt.pdf}.
+\bibitem{X}A smaller norm after fixing the small primes, \texttt{eighthcube.pdf}.
+\bibitem{L}Several sieve levels for the same sum, \texttt{eighthlevels.pdf}.
+\bibitem{FI}J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010. Linear sieve.
+\bibitem{M}J. Maynard, \emph{Primes in arithmetic progressions to large moduli I}, \href{https://arxiv.org/abs/2006.06572v2}{arXiv:2006.06572v2}, Corollary 1.2.
+\bibitem{F}\'E. Fouvry, \href{https://www.numdam.org/item/ASENS_1987_4_20_4_617_0/}{Autour du th\'eor\`eme de Bombieri--Vinogradov II}, Ann. Sci. ENS 20 (1987), 617--640, pp.~621--622.
+\end{thebibliography}
+\end{document}

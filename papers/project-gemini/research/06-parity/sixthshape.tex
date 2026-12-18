@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks
+\title{\color{navy}Splitting only the small prime factors\\[3pt]\large A conditional error below $2.2\cdot10^{-12}$ for the finite sum}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+The earlier random-cut argument needed estimates ranging from the square root to nearly full size. Here we restrict the required moduli to the top one per cent of the logarithmic range and retain the restriction that all their prime factors lie below the square root. This leaves arbitrary biases depending on the prime factors above $x^{1/100}$. A signed convolution estimate shows that even this freedom has a small effect on the truncation error. The required estimate in the remaining range is open. This argument gives no positive lower bound on the twin prime count.
+
+\section{Statement}
+Write $I=(x/2,x]$, $L=\log x$, $P=\#(I\cap\mathbb P)$,
+$N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes.
+Put $n=p+2$ for $p\in I\cap\mathbb P$, and let $T$ count prime $n$. Define
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ Z_r=\frac1N\sum_{\substack{n\ {\rm squarefree}\\\omega(n)=r}}W(n),\qquad
+ S_{100}=\sum_{r=2,4,\ldots,100}Z_r .
+\]
+Here $v_+=\max(v,0)$, $\mu$ is the M\"obius function and $\omega$ counts distinct prime factors. For odd $d$ put $E_d=\#\{p\in I\cap\mathbb P:d\mid p+2\}-P/\ph(d)$.
+
+\begin{theorem}\label{main}
+On any unbounded sequence of $x$, assume for each fixed $\alpha,\eta>0$
+\begin{equation}\label{hyp}
+ \sum_{\substack{x^{.99}<d\le x^{1-\eta},\ d\ \mathrm{odd,\ squarefree}\\q<\sqrt x\ \mathrm{for\ all\ primes}\ q\mid d\\
+ \prod_{q\mid d,\ q\ge x^\alpha}q>x^{.99},\
+ \#\{q\mid d:q\ge x^\alpha\}\ge101}} |E_d|=o_{\alpha,\eta}(N).
+\end{equation}
+Here $q$ always denotes a prime. Then along the sequence
+\[
+ \boxed{\displaystyle \limsup |T/N+S_{100}-2|<2.2\cdot10^{-12}.}
+\]
+\end{theorem}
+Thus a saving of $2.2\cdot10^{-12}$ below 2 in the limit inferior of $S_{100}$ on this sequence would suffice for infinitely many twins under \eqref{hyp}. We give a signed version of the hypothesis below. No distribution assumption below $x^{.99}$ is needed beyond the unconditional inputs of \cite{A,R}.
+
+\section{Rigidity after the large coordinates have been fixed}
+Set $\delta=1/100$. Use the probability measure $\sigma_r$ on the simplex $\Delta_r=\{a_i\ge0,\sum_{i=1}^r a_i=1\}$ with density $(r-1)!$ in all but one coordinate. For $u_q=\log q/L$ consider the measures
+\[
+ M_r(H)=\frac{(r-1)!}{N}\sum_{n=q_1\cdots q_r}^{*}
+       \bigg(\prod_{i=1}^r u_{q_i}\bigg)
+       H\big((\log q_i/\log n)_{i=1}^r\big)
+\]
+with distinct ordered primes in the sum and $n-2\in I\cap\mathbb P$.
+For each fixed $r\ge102$ these have bounded mass and any weak limit has a bounded density relative to $\sigma_r$. Indeed, designate the largest prime and fix the product $m$ of all the others. The two-class upper sieve bounds the number of choices by $O_r(x/(mL^2))$, as $x/m\gg x^{1/r}$ and the correction factors for primes dividing $m$ are bounded in terms of $r$. Bound the largest logarithmic weight by 2. In the other $r-1$ coordinates the prime measures with weights $u_q/q$ converge to Lebesgue measure by Mertens' theorem. This proves the assertion by testing against nonnegative continuous functions, partitioning by the largest prime and using $\log n/L=1+O(1/L)$.
+
+Take simultaneous weak limits $f_r\dd\sigma_r$ along a subsequence for every fixed $r\ge102$. The $f_r$ are symmetric. Write $a_{\hat i}$ for all coordinates except the $i$th.
+\begin{lemma}\label{rig}
+Assume \eqref{hyp}. On the region $\max a_i<1/2$, almost everywhere $0\le f_r\le2$ and $f_r$ is a function of the list of coordinates above $\delta$ alone.
+\end{lemma}
+
+\begin{proof}
+We first obtain the identity, for each $i$ and almost all $a\in\Delta_r$ with $a_i<\delta$ and $\max a_j<1/2$,
+\begin{equation}\label{split}
+ f_r(a)+\int_0^1 f_{r+1}(a_{\hat i},za_i,(1-z)a_i)\dd z=2 .
+\end{equation}
+Use the marked quadratic identity of \cite[Section 3]{R}, now allowing a distinguished final coordinate. Specifically let $H$ be continuous, symmetric in the first $r-1$ variables, compactly supported in the interior where $a_r<\delta$ and $\max a_j<1/2$. Set $t_d=\log d/L$ and
+\[
+ \xi(\mathbf q)=r!\bigg(\prod_{j<r}u_{q_j}\bigg)
+ H(u_{q_1},\ldots,u_{q_{r-1}},1-t_m),\quad m=\prod_{j<r}q_j,\qquad
+ Z_H(d)=\sum_{\mathbf q:\ m\mid d}^{*}\xi(\mathbf q),
+\]
+with ordered distinct primes and zero extension of $H$ on its hyperplane. With $g(v)=(1-v)^2$ use $g_\eta(v)=g(v)(1-\psi((1-v)/\eta))$ where $\psi$ is smooth, equals one on $[-1,1]$ and vanishes outside $[-2,2]$. The signed assumption sufficient in place of \eqref{hyp} is, for every such $r,H$,
+\[
+ \lim_{\eta\downarrow0}\limsup_{x\to\infty}
+ \frac1N\left|\sum_{\substack{d\le x^{1-\eta}\\ d\ {\rm odd,\ squarefree}}}
+       \mu(d) g_\eta(t_d)Z_H(d)E_d\right|=0.
+\]
+Indeed $\lvert Z_H(d)\rvert\le r!\|H\|_\infty$ there, and nonzero terms have $m>x^{.99}$ with all $r-1$ marked primes at least $x^\alpha$ for some $\alpha>0$. Every marked prime is below $\sqrt x$ and $d/m<x^{.01}$.
+
+For clarity, sum $\xi(\mathbf q)\sum_{e\mid n/m}\mu(e)g(t_{me})$ over $n$ and all marks with $m\mid n$, dividing by $N$. The endpoint estimate in \cite[Section 3]{R} permits replacing $g$ by $g_\eta$ at cost $O_{r,H}(\eta^{2-4/\pi})+o(1)$. It uses only the absolute bound on the marked weight. The main term calculation there before symmetrizing the last variable gives $2\int ra_r H(a)\dd\sigma_r+o(1)$, since $-g_\eta'(t_m)=2(1-t_m)$ on the support for sufficiently small $\eta$. The errors with $(m,e)>1$ are negligible as there, and the remaining discrepancy is the signed sum above times $(-1)^{r-1}/N$.
+
+On the other hand, with $g$ itself one can replace $1$ by $\log n/L$ in the square and discard nonsquarefree $n$ as in \cite[Section 3]{R}. A single residual prime contributes its squared logarithmic weight, two contribute twice the product of theirs, and all other terms vanish. Keeping the last variable distinguished, the limit is therefore
+\[
+ \int ra_r H(a) f_r(a)\dd\sigma_r+
+ \int H(b_1,\ldots,b_{r-1},b_r+b_{r+1}) f_{r+1}(b)\dd\sigma_{r+1}.
+\]
+Substitute $b_r=za_r,\ b_{r+1}=(1-z)a_r$ in the second term. Its measure becomes $ra_r\dd\sigma_r\dd z$. Sending $\eta$ to zero and varying $H$ proves \eqref{split}, by symmetry also for each $i$. Every shape here has a coordinate below $\delta$ away from null boundaries, so positivity gives $0\le f_r\le2$.
+
+Fix the $k$ large coordinates $x_1,\ldots,x_k$ in $(\delta,1/2)$ and put $t=1-\sum x_i>0$. For $m=r-k$ write $F_m(v)=f_r(x_1,\ldots,x_k,tv_1,\ldots,tv_m)$ on
+\[
+ V_m(t)=\{v\in\Delta_m:\ t\max_i v_i<\delta\}.
+\]
+All subsequent identities hold for almost every fixed list of large coordinates by Fubini, simultaneously for every $m$ with $m+k\ge102$. For a bounded symmetric test $h$ vanishing off $V_m(t)$ write $\Pi_m h$ for its average over all mergers of two of $m+1$ coordinates. It vanishes off $V_{m+1}(t)$. Multiply \eqref{split} by $v_i$ for each small coordinate, sum and integrate against $h\dd\sigma_m$. The same change of variables gives
+\[
+ \int h F_m\dd\sigma_m+\int(\Pi_m h) F_{m+1}\dd\sigma_{m+1}
+     =2\int h\dd\sigma_m.
+\]
+Extend $F_m$ by zero outside its region. For a test of zero mean, iteration and the random-cut estimate of \cite[Section 2]{R} bound the first integral in absolute value by
+\[
+ 2\|\Pi_{j-1}\cdots\Pi_m h\|_{L^2(\sigma_j)}
+ \le 2\|h\|_\infty(m-1)/\sqrt{j-1}\qquad(j>m).
+\]
+In that estimate one averages over subsets of $m-1$ of the $j-1$ independent uniform cuts, using that disjoint subsets give independent centered values. The proof works for bounded measurable tests. Letting $j\to\infty$ proves constancy of $F_m$ almost everywhere on $V_m(t)$, as claimed.
+\end{proof}
+
+\section{A signed convolution bound}
+
+For $r$ even let
+\[
+ W_r(a)=\sum_{A\subseteq\{1,\ldots,r\}}(-1)^{|A|}
+           \bigg(1-2\sum_{i\in A}a_i\bigg)_+,\qquad
+ \dd\nu_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i},
+ \quad J_r=\int_{\Delta_r}W_r\dd\nu_r .
+\]
+The next bound is purely analytic. It applies to arbitrary biases depending on the large coordinates. Throughout take
+\[
+ s=1.49,\qquad D=\log(1/(2\delta)),\qquad
+ C_m=\begin{cases}6&m\ge60,\\8000&3\le m<60.\end{cases}
+\]
+\begin{lemma}\label{bias}
+For $r\ge102$ even, let $0\le f\le2$ be symmetric and depend only on the list of coordinates above $\delta$. Then
+\[
+ \left|\int_{\Delta_r} f W_r\dd\nu_r\right|
+ \le 2|J_r|+\frac{2s^{-r}}{\pi}\sum_{k=1}^{99}\frac{C_{r-k}}{k!}
+ \left(19\,(2s)^kD^{k-2}+200\delta\,s^kD^{k-1}\right).
+\]
+\end{lemma}
+
+\paragraph{Transform estimate.}
+For $\rho>0$ put
+\[
+ K_\rho(u)=\ind_{0<u<\delta}\frac{1-e^{-2i\rho u}}u,\qquad
+ F_\rho(\xi)=\int_{\mathbb R}K_\rho(u)e^{-i\xi u}\dd u,\qquad
+ h_a(y)=\max(1,|y|)^{-a}.
+\]
+Write $b_j(z)=z^j$ for $0<z\le1$ and $b_j(z)=z^s$ for $z>1$. For $m\ge3$, $j=m$ or $j=m-1$, we claim
+\begin{equation}\label{env}
+ \frac{|F_\rho(\xi)|^j}{j!}
+ \le C_m s^{-j} b_{\min(j,3)}(\rho\delta)
+ \big(h_s(\delta\xi)+h_s(\delta(\xi+2\rho))\big).
+\end{equation}
+Let $\tau=\min(|\xi|,|\xi+2\rho|)$ and $B=\rho\delta/\max(1,\delta\tau)$. For $B<1$ the bound $|F_\rho|\le4B$ follows from $|K_\rho|\le2\rho$ if $\delta\tau\le1$, and otherwise by writing
+\[
+ F_\rho(\xi)=\int_0^{2\rho}\frac{1-e^{-i(\xi+w)\delta}}{\xi+w}\dd w .
+\]
+In the latter case $\tau>\rho$ so the frequency interval does not cross zero. Since $j\ge2$, $B^j$ is bounded by the product of $b_{\min(j,3)}$ and the sum of the two $h_s$ terms. Also $(4s)^j/j!\le e^{4s}$, and for $j\ge59$ this ratio is below one.
+
+For $B\ge1$ we have $|F_\rho|\le6+\log B$. Indeed the part $u\le1/\rho$ costs at most 2. For the frequency of larger absolute value, at least $\rho$, integration by parts bounds the rest by 2. For the other frequency use absolute values up to $\min(\delta,1/\tau)$, then integration by parts for the remainder. Thus $s^j|F_\rho|^j/j!\le e^{6s}B^s$, adequate for $m<60$.
+
+For $j\ge59$ and $|F_\rho|\le20$, the ratio $(s|F_\rho|)^j e^{-s|F_\rho|}/j!$ is at most $29.8^{59}e^{-29.8}/59!$, which times $e^{6s}$ is below one. For $|F_\rho|>20$ we use the sharper inequality
+\[
+ |F_\rho|\le 3.1+\log B .
+\]
+Indeed the imaginary part has magnitude at most 4 since $\left|\int_0^y\sin v\,\dd v/v\right|\le2$. The first lobe dominates by alternation and is bounded by $\pi-\pi^3/18+\pi^5/600<2$. The absolute real part equals the integral of $(1-\cos v)/v$ from $\delta\tau$ to $\delta\max(|\xi|,|\xi+2\rho|)\le3\rho\delta$. Its part below 1 costs at most $1/4$. Above 1 it costs at most $\log(3B)+4/\pi$, since the integral of $\cos v/v$ on any positive interval is at least $-4/\pi$. For the latter bound remove initial and terminal positive pieces and pair successive positive and negative lobes after the first negative one, whose absolute integral is at most $2/(\pi/2)$. Finally $|F_\rho|-|\Re F_\rho|\le16/(20+\sqrt{384})$. This proves the sharper inequality. The bound
+\[
+ \frac{y^j e^{-y}}{j!}\le\frac1{\sqrt{2\pi j}}\quad(y\ge0)
+\]
+by Stirling, and $e^{3.1s}/\sqrt{2\pi\cdot59}<6$, prove \eqref{env}.
+
+\paragraph{Two opposite signs.}
+For fixed real $c$ define
+\[
+ B_m(x,t;c)=\frac1{m!}\int_0^\infty e^{i\rho(c-2x)}
+                        K_\rho^{*m}(t)\frac{\dd\rho}{\rho^2}
+\]
+where $*$ means additive convolution. Plancherel first in $x$ and then in $t$ gives
+\[
+ \|B_m\|_2^2=\frac12\int_0^\infty\int_{\mathbb R}
+  \frac{|F_\rho(\xi)|^{2m}}{(m!)^2}\dd\xi\,\frac{\dd\rho}{\rho^4}.
+\]
+Set $H=\|h_s\|_2=\sqrt{4s/(2s-1)}$ and $Q=\sqrt{1+1/(3-2s)}$. From \eqref{env} and $\|b_2(z)/z^2\|_{L^2(0,\infty)}=Q$ we get
+\begin{equation}\label{mix}
+ \|B_m\|_2\le \sqrt2 H Q C_m s^{-m}\delta
+              \le19 C_m s^{-m}\delta .
+\end{equation}
+
+\paragraph{All large signs equal.}
+Here use
+\[
+ A_m(t)=\frac1{m!}\int_0^\infty e^{i\rho}K_\rho^{*m}(t)
+                          \frac{\dd\rho}{\rho^2}.
+\]
+We show
+\begin{equation}\label{same}
+ \|A_m\|_2\le100 C_m s^{-m}\delta^{3/2}.
+\end{equation}
+Take the transform in $t$ and integrate by parts against $e^{i\rho}$. The boundary terms vanish in $L^2$ by \eqref{env}. Differentiating $\rho^{-2}$ gives a contribution to $\|\widehat A_m\|_2$ at most
+\[
+ 4 H C_m s^{-m}\delta^{3/2}
+        \int_0^\infty b_3(z)\frac{\dd z}{z^3}
+ = 4 H C_m s^{-m}\delta^{3/2}(1+1/(2-s)).
+\]
+For the other term use $|\partial_\rho F_\rho(\xi)|\le4\delta h_1(\delta(\xi+2\rho))$. Write $y=\delta\xi,\ z=\delta\rho$ and $a(z)=b_2(z)/z^2$ on $z>0$. By \eqref{env} with $j=m-1$, this contribution is at most $4s C_m s^{-m}\delta^{3/2}$ times
+\[
+ \left\|\int_0^\infty a(z)
+  \big[h_s(y)h_1(y+2z)+h_{s+1}(y+2z)\big]\dd z\right\|_{L^2(\dd y)}
+ \le\frac Q{\sqrt2}\big(2H+2(1+1/s)\big).
+\]
+Indeed apply Cauchy--Schwarz in $z$ in the first term and Young's convolution inequality in the second. The norms of $h_1$ in $L^2$ and $h_{s+1}$ in $L^1$ are respectively 2 and $2(1+1/s)$. Adding and dividing by $\sqrt{2\pi}$ proves \eqref{same}. All transforms above can first be taken with $\rho$ in a compact subinterval of $(0,\infty)$. The displayed bounds control passage to the limit, using $\|a\|_2<\infty$ also for the tails in the last estimate.
+
+\begin{proof}[Proof of Lemma~\ref{bias}]
+The sum $W_r$ vanishes if a coordinate is at least $1/2$. Indeed after fixing its sign the argument stays on one side of zero, and the remaining differences annihilate the affine pieces. We may restrict every coordinate to $(0,1/2)$. Subtract the constant value of $f$ when $k=0$. It costs at most $2|J_r|$, leaving a function bounded in absolute value by 2. Fix $k\ge1$ large coordinates $x_i>\delta$, set $m=r-k\ge3$ and $t=1-\sum_{i=1}^k x_i$. There are at most 99 large coordinates. For the signed sum use
+\[
+ W_r(a)=-\frac1\pi\Re\int_0^\infty e^{i\rho}
+           \prod_{j=1}^r(1-e^{-2i\rho a_j})\frac{\dd\rho}{\rho^2},
+\]
+from $|v|=(2/\pi)\int_0^\infty(1-\cos(\rho v))\dd\rho/\rho^2$ and cancellation of affine functions. Expand only the $k$ large factors. Integrating over the small ones with sum $t$ gives $K_\rho^{*m}(t)$. The symmetry factor is $1/(k!m!)$. These integrations are absolutely justified after fixing the large-coordinate region and integrating over it. Indeed one large coordinate can be eliminated with denominator bounded by $1/\delta$, and the $m$ small factors then cost at most $\|K_\rho\|_1^m$, which is $O_m((1+\log\rho)^m)$ for $\rho\ge1$ and $O_m(\rho^m)$ below 1.
+
+For a term with at least one large coordinate selected in the expansion and one omitted, fix all but one selected $x$ and one omitted $y$. Write $t=1-x-y-\sum' x_i$. The resulting function of $x,t$ after including $1/m!$ is $B_m(x,t;c)$ for a real $c$ determined by the other coordinates. The Jacobian from $x,y$ to $x,t$ has absolute value one. By Cauchy--Schwarz the weight $1/(xy)$ costs at most $\int_\delta^1\dd x/x^2\le1/\delta$, and the other coordinates cost $D^{k-2}$. Apply \eqref{mix} and bound the number of terms by $2^k$.
+
+With no large coordinate selected, the function is $A_m(t)$. With all selected it agrees up to complex conjugation and sign, since
+$\overline{K_\rho^{*m}(t)}=(-1)^m e^{2i\rho t}K_\rho^{*m}(t)$.
+In either case fix all but one large coordinate and apply \eqref{same} with Cauchy--Schwarz, at cost $\delta^{-1/2}D^{k-1}$. Including the factors $2/\pi$ and $1/k!$ proves the lemma.
+\end{proof}
+
+\section{Summation}
+The face estimate and homogeneity in \cite[Section 2]{R} show that on the subsequence giving the limiting densities,
+\[
+ Z_r\longrightarrow\int_{\Delta_r} f_r W_r\dd\nu_r
+ \qquad(r\ge102\ \text{even}).
+\]
+Since $W_r$ vanishes if any coordinate is at least $1/2$, we may set $f_r=0$ there. The first lemma now permits applying the second. For transparency, $C_{r-k}=6$ if $k\le42$. Put $B(u)=6e^u+12000u^{43}/43!$. For $0<u\le2sD<11.66$,
+\[
+ \sum_{k=1}^{99} C_{r-k}\frac{u^k}{k!}\le B(u)
+\]
+by the geometric bound on successive ratios from $k=43$ onwards. Thus the sum over $r$ of all error terms in Lemma~\ref{bias} other than $2|J_r|$ is at most
+\[
+ \frac{2s^{-102}}{\pi(1-s^{-2})}
+ \left(\frac{19}{D^2}B(2sD)+\frac{200\delta}{D}B(sD)\right)
+ <2.19\cdot10^{-12}.
+\]
+For instance use $3.91<D<3.9121$, $B(11.66)<700000$, $B(5.83)<2100$ and $\pi>3.14$. The absolute expansion \cite[Section 7]{A} gives
+$2\sum_{r\ge102,\ r\ {\rm even}}|J_r|<10^{-20}$ and
+$\lim_{M\to\infty}\limsup_{x\to\infty}|T/N+S_{2M}-2|=0$.
+Taking the limit for finitely many terms first, then sending $M$ to infinity, proves Theorem~\ref{main} by the subsequence principle.
+
+\begin{thebibliography}{9}
+\bibitem{R} Earlier draft, \emph{Random cuts and the parity of a shifted prime}, \texttt{fifthtwo.pdf}.
+\bibitem{A} Earlier draft, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}

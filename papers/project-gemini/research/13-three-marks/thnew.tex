@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}An unweighted sign test at distance two\\[3pt]
+\large Varying the level after marking the least prime}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The two-sided argument of \cite{A} compares primes with products of two and three primes. We lower the cutoff to admit four prime factors and account separately for the products whose sign changes. A new upper sieve for the mixed count enables the use of a real completely multiplicative function taking only the values $0,1,-1$.
+
+\section{A sign on each rough integer}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $N=2C_2 P/\log x$ with $C_2$ the twin prime constant, and $T$ the number of primes $p\in I$ with $p+2$ prime. Fix $a=11/50$. Define a completely multiplicative function by
+\[
+ f_x(q)=\begin{cases}
+ 0 & q<x^a,\\
+ -1 & x^a\le q\le\sqrt x,\\
+ 1 & q>\sqrt x
+ \end{cases}\qquad(q\text{ prime}),\qquad
+ Z_x=\frac1N\sum_{m\in I\cap\mathbb Z} f_x(m) f_x(m+2).
+\]
+
+\begin{theorem}
+With the distribution inputs of \cite{A,B,L} we have
+\[
+ \boxed{\displaystyle Z_x\le 4T/N-.029572+o(1).}
+\]
+In particular, $\limsup Z_x\ge0$ would imply $\limsup T/N\ge.007393$. Even $\limsup Z_x>-.029572$ would imply infinitely many twin primes.
+\end{theorem}
+The required estimate on the correlation is open. It concerns a function that changes with the scale, at the specific shift two. The normalization matters since the sum is supported on pairs with both entries free of prime factors below $x^{.22}$. For instance, the conclusion in the absence of infinitely many twins is that the number of opposite-sign pairs would exceed the number of equal-sign pairs by at least $(.029572-o(1))N$.
+
+The next page gives a family including a nearly unweighted test for the threshold $1.989$ on the finite composite sum. Section 3 proves the counting inequality. Sections 4--6 supply the new upper estimate.
+
+\newpage
+\section{A family of correlations}
+For $0<s\le1$ let $g_s$ be completely multiplicative with
+\[
+ g_s(q)=
+ \begin{cases}
+ 0&q<x^a,\\
+ -s&x^a\le q\le\sqrt x,\\
+ s^2&\sqrt x<q\le x^{4/5},\\
+ 1&q>x^{4/5}
+ \end{cases}
+ \qquad(q\text{ prime}).
+\]
+Put $Z_x(s)=N^{-1}\sum_{m\in I\cap\mathbb Z} g_s(m)g_s(m+2)$, so $Z_x(1)=Z_x$. Use
+\[
+ L=1.857056,\qquad V=5.10418,\qquad B=.109354 .
+\]
+\begin{theorem}
+Uniformly in $s$, putting $t=s^3$, we have
+\begin{align*}
+ Z_x(s)&\le (1+t)^2 T/N-G(s)+o(1),\\
+ G(s)&=(2t+t^2)L-t^2 V-2(t+s^4)B .
+\end{align*}
+\end{theorem}
+The table gives lower bounds for $\limsup T/N$ that would follow from $\limsup Z_x(s)\ge0$ at the indicated $s$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$s$& $t$ & lower bound & $|g_s|$ on exceptional composites\\\midrule
+$1$ & $1$ & $.007393$ & $1$\\
+$.997$ & $.991026973$ & $.01484$ & $.997^4$\\
+$.79$ & $.493039$ & $.38079$ & $.79^4$\\
+$.67$ & $.300763$ & $.42168$ & $.67^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One can also allow a negative correlation. In particular,
+\[
+ \limsup Z_x(.79)\ge-.8194\quad\Longrightarrow\quad
+ \limsup T/N>.01318 .
+\]
+The latter conclusion, or the second row of the table, would give $\liminf S_{100}<1.98872886$ by the signed truncation estimate of \cite{M}. Here $S_{100}$ is the sum of $\sum_{d\mid n}\mu(d)(\log(n/d^2)/\log x)_+$, divided by $N$, on squarefree $n=p+2$ with $p\in I$ prime and $2,4,\ldots,100$ prime factors. Comparing correlation thresholds for different cutoff functions need not compare the difficulty of the underlying questions. None of these lower bounds for $Z_x(s)$ is established here.
+
+\newpage
+\section{Counting from both ends}
+Call an entry rough if it has no prime divisor below $x^a$. Count ordered pairs $(m,m+2)$ with $m\in I$, both entries rough. Normalize all counts in this section by $N$. Discard entries above $x$ and entries with a repeated prime at a cost $O(1+x^{1-a})/N=o(1)$. There are at most four factors per entry. A prime has weight one. Every factor of a composite is at most $x^{1-a}<x^{4/5}$. The following are the possibilities.
+\begin{itemize}
+\item Semiprimes have weight $-t$, except when both primes are at most $\sqrt x$. These exceptions have both exponents $\tfrac12+o(1)$ and cost $o(1)$ by the product upper sieve in Section 4 on arbitrarily small fixed strips about $\tfrac12$.
+\item Triples have weight $-t$ if all factors are at most $\sqrt x$, and $s^4$ otherwise.
+\item Four factors give weight $s^4$ since $1-3a<1/2$.
+\end{itemize}
+Let the exceptional composites be the positive triples and all four-factor products. Write $A$ for pairs with exactly one prime and $A_+$ for those among them with an exceptional composite. Let $D$ count pairs of composites. We use
+\[
+ A\ge 2(L-T/N)-o(1),\qquad D+A/2\le V+o(1),\qquad
+ A_+\le 2B+o(1).
+\]
+For the first inequality count pairs starting at the prime on either side. The improved lower sieve \cite[Theorem 1]{L} gives in either direction
+\[
+ 1.18884+4\log((1-a)/(3a))> L
+\]
+as a lower bound up to $o(1)$. Changing the shift reverses all fixed residues and moving the interval by two affects only boundedly many terms. The distribution estimates used there allow either residue as in \cite{A}.
+
+For the second inequality, start at the composite on each side and require a rough neighbor, then average. The third uses just the exceptional composite rows in the same bounds, allowing any rough neighbor. We prove the two estimates below. A pair of composites has product weight at most $t^2$, so
+\[
+ Z_x(s)\le T/N-tA+(t+s^4)A_++t^2D+o(1).
+\]
+Substitution proves Theorem 2. At $s=1$ we have $G(1)=3L-V-4B=.029572$, proving Theorem 1.
+
+\newpage
+\section{Sieving the neighbor of a product}
+Start with a product $m'$ of $r=2,3,4$ distinct primes with exponents at least $a$ in the appropriate interval, and consider $l=m'\pm2$. Exponents mean logarithms divided by $\log x$. Work in fixed ordered exponent cells, taking the limit in $x$ first. The limiting mass of the products divided by $P$ is given by
+\[
+ \dd\mu_r=\frac{\dd u_1\cdots\dd u_{r-1}}{r!\prod u_i}
+ \quad\left(\sum u_i=1,\ u_i\ge a\right)
+\]
+when using all labelings. The prime number theorem on the largest prime and Mertens' theorem on the others give this measure as in \cite[p.~3]{A}. For the four-factor products use the upper sieve at limiting level exponent $3/5$ with sifting exponent $a$, costing $10/3$ per unit of mass. As in \cite[Section 4]{B}, the smallest prime supplies the distinguished variable. Its exponent belongs to $[a,1/4+o(1)]$.
+
+For semiprimes and triples let $d$ be an admissible upper level exponent, $.6\le d\le.624$. The ordinary upper sieve at cutoff $x^a$ costs $2/d$ per unit of mass in units of $N$, since $1<d/a<3$. Instead start by sieving $l$ to $x^b$ with $b=.140$, then subtract the terms with least prime $q$ of exponent $b\le v<a$. For the latter sift $l/q$ from below to $q$, at remaining level exponent $w-v$, where $w\ge d$ may depend on $v$. For $w\le 3v$ we may simply use zero. Write
+\[
+ J_w(v)=\frac{2\max(0,\log(w/v-2))}{v(w-v)}.
+\]
+Throughout $.6\le w\le.624$, $b\le v\le a$ we have $w/v-1<4$ and $w/v>2$. Thus $J_w(v)\dd v$ is the lower sieve main term including the factor $\dd v/v$ of the mark. At the initial cutoff $d/b<5$, so the upper main term is
+\[
+ \frac2d\left(1+\int_3^{d/b}\frac{\log(y-2)}{y-1}\dd y\right)
+  =\frac2d+\int_b^{.208}J_d(v)\dd v .
+\]
+This follows by the usual dimension-one linear sieve formulas in \cite{B} and $y=d/v$. Hence the upper cost is
+\[
+ \frac2d-\int_b^{.208}(J_w(v)-J_d(v))\dd v .
+\]
+We keep $w=d$ wherever an improved subtraction is unavailable.
+
+\newpage
+\section{Justifying higher levels}
+For the upper sieve and the marked lower sieve use the factorable weights and product boxes of \cite[Sections 3--4]{B}. In the marked case prepend the prime $q$ to the modulus slots. The decreasing large slot exponents $u_i$ at total level $D=d$ or $w$ satisfy
+\[
+ \sum_{i<j}u_i+2u_j\le D\quad(\text{all }j),\qquad
+ \sum_{i<j}u_i+3u_j\le D\quad(\text{odd }j).
+\]
+Indeed, the unmarked upper sieve has odd cubic support. For a mark we need only $3v<w$ since the lower multiplier otherwise vanishes. This supplies the first cube. For the second slot use $u_2\le v$. All further odd cubic conditions follow by prepending the mark to the even cubic lower sieve support, with the remaining squares following by order.
+
+\paragraph{Three tables.}
+At distinguished exponent $\nu$ we require a grouping of the modulus slots with loads $X,Y,Z$ satisfying
+\[
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2.
+\]
+All indices below are in thousandths. The program \texttt{thnew\_check.cpp} starts each entry at 600 and then tests successive levels through 624, stopping at the first failure.
+\begin{enumerate}
+\item For each $220\le i<400$, use $\nu\in[i,i+1]/1000$ and the full odd cubic support with cap $.210$. Take $d$ as the largest level for any available prime of $m'$, retaining $.6$ by \cite{B} if no improvement is available.
+\item For each $140\le j<208$, require the first slot to be in $(j,j+1]/1000$ but impose only a square there. Test all $\nu\in[0,1/3]$ in steps of $.002$ clipped at the right.
+\item For even $i,j$ in these ranges test $\nu\in[i,i+2]/1000$ and first slot in $(j,j+2]/1000$, again requiring only a square there.
+\end{enumerate}
+In the last two tables later slots are at most the first slot. For a marked term take $w$ as the maximum of $d$ and the corresponding entries of the last two tables over eligible primes. If $w=d$, the support in the first table already suffices whenever needed. A change of distinguished variable is allowed separately for each marked term. Each chosen level must cover its entire remainder.
+
+\newpage
+\paragraph{Continuous verification.}
+The placement proof in \cite[Section 3]{B} applies unchanged. In brief set $L_0=2D-1$, $U=(2-2D)/3$, $h=U-L_0$. Require $\nu\le1-D$. Start with capacities $(\nu,U,1-D-\nu)$. At the first crossing $Y\ge L_0$ or $Z\ge D-U-\nu$ set $y=Y$ or $D-\nu-Z$ respectively, allowing an immediate crossing at zero. The loads now fit $(\nu,y,D-\nu-y)$ with $L_0\le y\le U$, implying all three inequalities. Freeze the crossing group. The two open groups take the remainder greedily by the square bounds. Before a crossing, slots of size at most $h$ always fit the second group. Without a crossing take $y=L_0$ at the end.
+
+For the whole interval of $\nu$ use the least possible starting capacities and test crossings with the lower loads against the greatest possible thresholds. The checker tightens interval boxes by order and prefix inequalities, rounding upper endpoints up at scale $120000$. A placed prefix handles an absent next slot and any suffix starting at or below $h$. Thus after a placement the only remaining case requires an appended slot above $h$. Otherwise bisect a widest interval. All slot intervals are open on the left. A search limit can only reject.
+
+\paragraph{Distribution and margins.}
+Apply \cite[Section 4]{B} and \cite[Section 4]{E} at residue $2$ or $-2$. With fixed $\nu$ use the corresponding prime of $m'$ as the Siegel--Walfisz variable in \cite[Proposition 4.4]{P}. For the uniform table use the smallest prime up to exponent $1/3$ or, on balanced semiprimes, the Heath--Brown decomposition of \cite{E}. All intermediate exponents $2\delta\le\nu\le1/3+\delta$ are covered at $\nu'=\nu-\delta$. The two-long-variable case is covered by \cite{E} since all levels are below $5/8$.
+
+Work off arbitrarily thin strips about mark endpoints and $3v=w$, omitting their subtraction. Use level $(1-2\eta)D$ and a sufficiently fine mesh. Divide the large slots by $1-\eta$ before the test, keeping marks inside their cells by taking $\eta$ small. The rescaled cutoff $.140/(1-\eta)$ is below $.210$. For marks only use $3v<w$ away from the boundary. The margins after scaling back are at least $\eta\min(\nu,1-2\nu)$ for fixed $\nu$, or $\delta,\eta/3-2\delta,\eta/3-2\delta$ in the intermediate case. Choose $\delta$ sufficiently small compared with $\eta$, then the small-prime component, meshes and losses in \cite{P} smaller still. Marks exceed the support of the cofactor sieve and are recoverable. The same coprimality and square-divisor estimates as in \cite{B,E} apply.
+
+\newpage
+For a mark in a fine cell one may sift its cofactor to the lower endpoint in exponent and subtract the cases of another prime $r<q$ above that endpoint. For $d'=qr$, the two-class upper sieve on $l/d'$ and $l\pm2$ in \cite{C} costs $O(x/(d'\log^2 x))$ since $d'\le x^{.416}$ and both numbers have no small prime factors. Summing reciprocal prime products over the common fine cells makes this error vanish with the mesh. The main terms follow from local densities $1/(q-1)$ on odd primes and Mertens' theorem. Take the fixed losses and strip widths to zero.
+
+\section{Arithmetic verification}
+For \texttt{thnew\_check.py}, upper bound each cost $2/d-\int(J_w-J_d)$ using steps $10^{-5}$ in $v$, rounding outwards in units of $10^{-16}$. Each $J$ decreases weakly because its positive numerator decreases and $v(w-v)$ increases. Use only positive certified integral gains in each interval of length $.001$. For $\log z$ with $z\ge1$ use $2\sum_{j=1,3,\ldots,45} y^j/j$ at $y=(z-1)/(z+1)$, with tail at most $2y^{47}/(47(1-y^2))$.
+
+For $r=2,3$ use exponent mesh $1/M$ with $M=1000$, and $M=200$ for $r=4$. On sorted left indices $i_1,\ldots,i_r\ge aM$ let $k=M-\sum i_j$. Only $1\le k<r$ matter. With $e$ the product of factorials of multiplicities and $c=4$ when $(r,k)=(4,2)$ and $1$ otherwise, the upper mass is
+\[
+ \frac{Mc}{(r-1)!\,e}\prod_j\frac{r(i_j+1)-k}{r i_j(i_j+1)} .
+\]
+Indeed the unit cube slice of sum $k$ has projected volume $c/(r-1)!$ by inclusion-exclusion. Apply the secant bound and Maclaurin's inequality of \cite[Section 5]{C}. Multiplying by the cell cost and rounding up gives upper bounds $4.167096$, $.926667$, $.010416$ respectively. The triples with largest index at least 500 cost less than $.098938$. Thus $V,B$ in Section 2 suffice.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{The same weight on both sides of a pair}, volume 10.
+\bibitem{B}Project Gemini, \emph{Sharper direct bounds with two marked primes}, volume 12.
+\bibitem{L}Project Gemini, \emph{Successive increases in the level and a third marked prime}, this volume.
+\bibitem{M}Project Gemini, \emph{The 100-factor error with a moving cutoff}, volume 9.
+\bibitem{E}Project Gemini, \emph{A direct upper bound for the 100-factor sum}, volume 11.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\bibitem{C}Project Gemini, \emph{Five sifting limits and two marked prime factors}, volume 12.
+\end{thebibliography}
+\end{document}

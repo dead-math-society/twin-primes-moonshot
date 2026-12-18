@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Composite neighbours of primes — Results and proof sketches}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}FOUR CONJECTURES \enspace / \enspace PROOF SKETCHES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{\thepage\ / 4}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Full argument in the follow-up report, pp.~4--8.\quad Arithmetic check in \texttt{loworder\_check.py}.}
+\titleline{1}{Composite neighbours of primes}
+An upper bound on a weighted count of composites would imply infinitely many twin primes. We give two reductions using established results, followed by proposed extensions of recent preprints. The numerical checks cover the constants alone. The proofs await independent review. \textbf{Twin primes remain open.}
+
+\head{A bound involving only two or three factors}
+Let $I=(x/2,x]$, $L=\log x$ and $P=\pi(x)-\pi(x/2)$. Let $T$ count primes $p\in I$ for which $p+2$ is prime. Write $N=2C_2 P/L$ for the Hardy--Littlewood prediction, where
+$C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$ over primes. Set $a=1/9$, $u_q=\log q/L$ and $w(u)=(1-3u)_+$, with $t_+=\max(t,0)$.
+
+For each prime $p\in I$, keep $n=p+2$ only when it is squarefree and has exactly two or three prime factors, all at least $x^a$. Let $B$ be the sum over these $n$ of
+\[
+ \Big(1-\sum_{q\mid n,\ q\ {\rm prime}} w(u_q)\Big)_+ .
+\]
+For example, a product of two primes with smaller factor $q$ gets weight $\min(3u_q,1)$.
+
+\boxline{\centering$\displaystyle (2.617-o(1))N\ \le\ T+B\ \le\ (3.972+o(1))N.$\par\smallskip
+If $B\le2.600N$ along an unbounded sequence, then $T\ge(0.017-o(1))N$ there.}
+
+\sk Let $S_d$ count primes $p\in I$ with $d\mid p+2$ and no prime factor of $p+2$ below $x^a$. For $n\le x$ with $k\ge4$ distinct prime factors and $n$ squarefree, $\sum_{q\mid n}w(u_q)\ge k-3\log n/L\ge1$. The omitted squares and endpoints cost $o(N)$. Hence
+\[
+ T+B\ \ge\ S_1-\sum_{a\le u_q\le1/3}w(u_q)S_q-o(N).
+\]
+Apply the lower linear sieve to $S_1$ and the upper sieve to the sum. Bombieri--Vinogradov supplies level $1/2$. For $u_q<2/7$, grouping primes $q$ in narrow size ranges lets the factor $q$ fit into the larger side of every factorization of level $x^{4/7-\epsilon}$, away from the endpoint. Iwaniec's well-factorable weights and Bombieri--Friedlander--Iwaniec then give limiting level $4/7$ there. See \href{https://arxiv.org/abs/2109.02851v2}{Lichtman, Theorems 2.2 and 2.10}.
+
+For the upper bound, retain only $u_q\in[a,0.19]$ in the subtraction and add the pair terms $(0.69-1.5(u_q+u_r))S_{qr}$ for $q<r$ in that range. The resulting divisor polynomial is nonnegative and dominates the weight. The sieve integrals give a lower constant above $2.61738$ and an upper one below $3.97191$.
+
+\head{What would suffice for twins?}
+Model the primality of $n-2$ among these products by density $2C_2/L$. Summing over the largest prime by the prime number theorem and the others by Mertens' theorem gives the following predicted contributions to $B/N$ for $k=2,3$, with $u_k=1-\sum_{i<k}u_i$,
+\[
+ M_k=\int_{a\le u_1\le\cdots\le u_k}
+ \Big(1-\sum_{i=1}^k w(u_i)\Big)_+
+ \frac{du_1\cdots du_{k-1}}{u_1\cdots u_k}.
+\]
+Here $M_2=3\log(4/3)+\log 2<1.557$ and $M_3<0.523$. Even 25\% above their sum would suffice, since $1.25(1.557+0.523)=2.600$. \textbf{The open step is to bound $B$ itself.}
+
+\newpage
+\where{Full arguments in the follow-up report, pp.~9--19. Related signed-divisor reductions appear on pp.~20--32.}
+\titleline{2}{How composite shifts encode the twin count}
+\head{A finite expansion with a vanishing error}
+Keep $I,L,P,T,C_2$ from page 1. Write $\mu$ for the M\"obius function. For $n=p+2$, define $t_d=\log(n/d^2)/L$ and
+\[
+ \D(f)=\frac{L}{P}\sum_{\substack{p\in I\\p\ {\rm prime}}}
+       \mu^2(n)\sum_{d\mid n}\mu(d)f(t_d),\qquad
+ A_j=\D(t^{2j}),\qquad D_m=\D((1-t^2)^m).
+\]
+Although the divisor signs alternate, $A_j$ is nonnegative. For squarefree $n$ the exponential generating function factors exactly,
+\[
+ \sum_{d\mid n}\mu(d)e^{zt_d}
+   =\prod_{\ell\mid n,\ \ell\ {\rm prime}}2\sinh(z\log\ell/L).
+\]
+Every factor has positive coefficients at odd degrees only. Thus the coefficient of $z^{2j}$ sees just $2,4,\ldots,2j$ prime factors. In particular $A_1$ weights a product of distinct primes $q,r$ by $8\log q\log r/L^2$ before normalization. Also $\D(1)=0$, so $D_m=\sum_{j=1}^m(-1)^j\binom mj A_j$.
+
+\boxline{\centering$\displaystyle
+ \limsup_{x\to\infty}\left|\frac{LT}{P}-4C_2-\frac12\sum_{m=1}^M c_mD_m\right|
+ \ll M^{-1/16},\qquad c_m=\frac{\binom{2m}m}{4^m(2m-1)}.$}
+The order of limits matters. First fix $M$ and let $x$ grow. Only then increase $M$.
+
+\sk On $[-1,1]$ set $g_M(t)=1-\sum_{m\le M}c_m(1-t^2)^m$, extending it by $|t|$ outside. Its second derivative divided by two is an even probability density proportional to $(1-t^2)_+^{M-1}$. Averaging $(t+v)_+$ against this density gives $(t+g_M(t))/2$. The linear part picks out twins because $\frac12\sum_{d\mid n}\mu(d)t_d=\Lambda(n)/L$, with $\Lambda$ the von Mangoldt function, and $n$ is squarefree.
+
+For large $M$ let $S=\sqrt M$, $R=S/\log S$ and $U=R^{7/5}$. First retain only $n$ with prime factors above $x^{1/U}$. For $|v|\le1/R$, the sieve and \Maynard's Corollary 1.2 evaluate the shifted positive part as $4C_2+O(R^{-1/5})+o_M(1)$ after applying this restricted $\D$. The smoothing mass outside this range decays faster than any power of $S$.
+
+At $z=iu$ the product above becomes a product of sines. \Pollack's multiplicative upper bound and the mean $4/\pi$ of $2|\sin u|$ bound the cost of removing the cutoff in the $g_M$ term by $O(S^{4/\pi}/U)+o_M(1)$. Both errors are $O(M^{-1/16})$ in the limit, since $7/5-4/\pi>1/8$.
+
+\textbf{A sufficient test.} If $A_j\to8jC_2$ for every fixed $j$, then $D_1\to-8C_2$ and $D_m\to0$ for $m\ge2$ by the binomial identity. Since $c_1=1/2$, the expansion gives $T\sim N$. The moment limits remain unproved.
+
+\head{It suffices to test prime orders}
+More generally, one needs these limits only for $j$ in a set with divergent reciprocal sum. To see why, omit $n>x$ at negligible cost. The global sine-product bound $|\D(\cos(ut))|\ll(1+|u|)^6$ gives uniform boundedness on even $C^8[-1,1]$ by Fourier inversion. For any subsequential weak-* limit $\mathcal L$, the function
+\[
+ \frac{\mathcal L(|t|^{2z})-8C_2 z}{(1+z)^8}
+\]
+is bounded and holomorphic on $\Re z>5$. Its prescribed zeros violate the Blaschke condition unless it vanishes identically. Hence $\mathcal L(f)-4C_2 f'(1)$ annihilates all high even powers. Applied to $\cos(ut)$ this difference is an even polynomial in $u$, zero at $0$ and of growth $O((1+|u|)^{4/\pi})$ by the sharper limiting sine bound. It vanishes since $4/\pi<2$, recovering every missing moment.
+
+\newpage
+\where{Full arguments in the follow-up report, pp.~37--55.\quad Rational probability check in \texttt{mass\_check.py}.}
+\titleline{3}{Prime neighbours with a fixed factor count}
+\head{Eight small factors and one large prime}
+Here use $x<p\le2x$ and write $y=\log\log x$. Let $\Omega$ count prime factors with multiplicity and $P^+$ denote the largest prime factor. The following \textbf{candidate asymptotic} extends the determinant argument in \Hughes, Theorem 24 and Section 8. For fixed $0<\beta<1/19$ it gives
+\[
+ \#\left\{x<p\le2x:\ p\text{ prime},\ \Omega(p+2)=9,\
+       \frac{p+2}{P^+(p+2)}\le e^{L^\beta}\right\}
+ \ \sim\ \frac{2C_2x}{L^2}\,\frac{(\beta y)^8}{8!}.
+\]
+\sk Write $p+2=mq$ with $q$ the largest prime. Sort the small primes of $m$ by bins $v<\log\ell\le2v$ with successively doubled $v$, starting at $y^2$. Keep eight bins whose indices differ by at least four and whose upper endpoints are at most $L^\beta/8$. Mertens' theorem gives reciprocal mass $(\beta y)^8/8!+O_\beta(y^7\log y)$ for the retained $m$. Close pairs of bins, repetitions and the excluded ends cost $O_\beta(y^7\log y)$. An upper sieve for $q,mq-2$ makes this loss negligible in the count.
+
+The hard step compares $\Lambda(mq-2)$ to the normalized indicator of avoiding small prime divisors. After Cauchy--Schwarz, the equality of two cofactors becomes a determinant equation. The proposed improvement counts a whole path of integer vectors using one common slope. On a fine mesh of slopes, every vector lies in a strip of bounded width. For a prescribed determinant, successive solutions differ by a primitive vector, so only boundedly many fit the strip. Summing the squared norms over auxiliary list sizes before applying the moment bound avoids a further logarithmic loss.
+
+For $K$ separated factors up to $\exp(L^\theta)$, take the list length near $L^{1-2\theta}$ and the moment order near $L^{1-\theta}$, both slightly reduced. The saving requires
+$K(1-2\theta)-(1-\theta)>6+4\theta$. For $K=8$ this gives $\theta<1/19$. In the comparison model, a linear sieve on $q$ gives the factor $2C_2$. The path count and its transfer to integers are the main steps requiring independent review.
+
+\head{How much of the predicted count is covered?}
+For fixed $k\ge9$, let $N_k$ count primes in this interval with $\Omega(p+2)=k$ and put $H_k=(2C_2x/L^2)y^{k-1}/(k-1)!$. If $U_{(i)}$ are the ordered values of $k-1$ independent uniform points in $[0,1]$, set $b=\Pr(U_{(i)}\ge(i-7)/(2i+3)\text{ for all }8\le i<k)$. The proposal gives
+\[
+ 1-b\le\liminf N_k/H_k\le\limsup N_k/H_k\le1+3b .
+\]
+\sk Under reciprocal prime weights the coordinates $\log\log\ell/y$ become uniform by Mertens' theorem. Use the first qualifying $K$ and bound the remaining mass $b$ by four times its prediction via the upper linear sieve. At $k=100$ the resulting interval is $[0.99825,1.00524]$. At $k=9$ the lower constant is only $19^{-8}$. No such selection is available for twins.
+
+\head{When the factor count grows slowly}
+A separate argument using \Hughes's (2.2), (2.7) and Lemma 20 gives a proposed $N_k\sim H_k$ whenever $k\to\infty$ and $k=o(y)$. Remove the largest prime first. Count the occupied size ranges of the other $k-1$ factors one at a time under reciprocal weights. This bounds the relative loss from too few separated ranges by $O_\epsilon((1/2+\epsilon)^k)$ for fixed $0<\epsilon<1/2$. Avoiding a factor growing with $y$ here is essential for arbitrarily slow growth of $k$.
+
+\newpage
+\where{First report, pp.~1--22. Follow-up report, pp.~33--36 and 56--75. Linked sources are shown in teal.}
+\titleline{4}{Where the four conjectures stand}
+Write $\lambda(n)=(-1)^{\Omega(n)}$ and $L=\log x$. The estimates below distinguish prior work from the proposed extensions. The latter have no formal verification.
+
+\head{1\quad Elliott--Halberstam \enspace\textnormal{\small / \enspace signed progressions}}
+For fixed $b\ne0$, $\delta,\eta>0$, $x^\delta\le Q$, $2Q\le x^{1-\delta}$, any interval $J\subset(Q,2Q]$ and multiplicative $|g|\le1$, the proposed consequence of \Hughes's prime comparison is
+\[
+ \left|\sum_{\substack{d\in J\\(d,b)=1}}g(d)
+ \left(\pi(x;d,b)-\frac{\pi(x)}{\varphi(d)}\right)\right|
+ \ll_{\delta,\eta,b} xL^{-2+\eta}.
+\]
+\sk In $p-b=dk$ select primes in separated size ranges from $d$, or from $k$ if $d$ has too few. Multiplicativity separates the selected weights. When both selections fail, the two avoidance sieves each save nearly $L^{1/2}$. Removing the prime log weight supplies another $L$. Arbitrary signs and the maximum over residue classes remain beyond this argument.
+
+\head{2\quad Chowla at shift two \enspace\textnormal{\small / \enspace prior result}}
+Apply \href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI 007, Theorem 1.1} to $n,n+2$. The determinant is $2\ne0$, so its bound $O(xL^{-c})$, $c>0$, implies the requested $o(x)$. \Hughes's Corollary 10 also gives $\sum_{p\le x}\lambda(p+2)=o(\pi(x))$. This average does not evaluate the divisor-weighted moments on page 2.
+
+\head{3\quad Shifted products \enspace\textnormal{\small / \enspace candidate proof}}
+For $AB=x$, $A,B\ge x^\delta$ and arbitrary complex coefficients of modulus at most one, the first report proposes
+\[
+ \left|\sum_{a\le A,\,b\le B}\alpha_a\beta_b\lambda(ab+2)\right|
+ \ll_{\delta,\eta}xL^{-1/2+\eta}.
+\]
+\sk Subtract the components of $\alpha$ that correlate with $a^{it}$ on small residue classes. Treat these by selecting factors of $a$. For the remainder select factors of $ab+2$ and apply the determinant comparison. The critical extension keeps vectors with a bounded common divisor. A change of lattice basis keeps the area of the summation box independent of that bound. This is the main unverified step. The supplement treats coefficients supported on prime pairs.
+
+\head{4\quad Local Fourier uniformity \enspace\textnormal{\small / \enspace restricted supremum}}
+For $2\le H\le L^B$, one proposed special case allows $J\le H$ prescribed centres $\alpha_j(u)=t_j/u+b_j$ with $|t_j|\le x^2/H^2$. Write $E(u)$ for the union of the arcs of radius $1/H$ around these centres modulo one. The proposed bound is
+\[
+ \frac1{Hx}\int_x^{2x}\sup_{\alpha\in E(u)}
+ \left|\sum_{u<n\le u+H}\lambda(n)e^{2\pi i\alpha n}\right|\,du
+ \ll_B \sqrt{J/H}+L^{-3/100}.
+\]
+
+\sk Discard a set of density $O(L^{-3/100})$ to obtain strong two-point estimates with multiplicative twists. Use the phase $t_j\log u+b_ju$ with derivative $\alpha_j(u)$. A Fourier expansion handles the bounded local phase error. Summing the $J$ second moments gives $\sqrt{J/H}$. The bound tends to zero as $x,H\to\infty$ with $J=o(H)$, leaving the full circle unresolved.
+\end{document}

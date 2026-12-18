@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Two marked primes and a lower distribution threshold\\[3pt]
+\large A conditional direct bound below $2.5$}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+The volume 11 direct estimate \cite{V} gives $2.497784$ under a distribution hypothesis at exponent $0.90$. We reduce the exponent to $0.874$, use only a subset of moduli and allow an explicit remainder. The required distribution estimate remains open.
+
+\section{Statement}
+Put $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$ and $N=2C_2P/L$ with $C_2$ the twin prime constant. Write $n=p+2$ for primes $p\in I$ and put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+               \Omega(n)\in\{2,4,\ldots,100\}}}W(n).
+\]
+Fix $b=4/27$. For odd squarefree $d$ let $a(d)$ be the product of its prime factors at least $x^b$. Define
+\[
+ \Delta_d=\#\{p\in I\cap\PP:d\mid p+2\}-P/\ph(d),\qquad
+ \mathcal E_\theta=\frac1N
+ \sum_{\substack{x^{.49}<d\le x^\theta,\ d\ {\rm odd,\ squarefree}\\
+     a(d)\le\sqrt x,\ \Omega(a(d))\le2}}|\Delta_d|.
+\]
+\begin{theorem}
+With the volume 9 tail estimate, each row gives $\limsup_{x\to\infty}(S_{100}-\mathcal E_\theta)<U$. This remains true with $\mathcal E_\theta$ replaced by the single signed sum $\mathcal J_\theta$ of Section 3. The multiplier $K$ is explained in Section 4.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\theta$&$K$&$U$\\\midrule
+$0.874$&$10/3$&$2.498054$\\
+$7/8$&$10/3$&$2.492217$\\
+$0.880$&$4$&$2.485886$\\
+$0.900$&$10/3$&$2.364486$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+For example $\limsup\mathcal J_{7/8}\le0.0077$ would imply $\limsup S_{100}<2.5$. This allows cancellation in one signed sum. Even $\liminf\mathcal J_{7/8}\le0.0077$ would suffice for $\liminf S_{100}<2.5$. This benchmark alone does not imply infinitely many twin primes.
+
+\newpage
+\section{Cancellation on the rough composites}
+Put $R(n)=\ind_{P^-(n)\ge x^b}$ and $W^*(n)=W(n)L/\log n$. Write $C$ for the number of composite successors with $R(n)=1$, divided by $N$. Then
+\[
+ S_{100}=\frac1N\sum_{p\in I\cap\PP}(W^*(n)-R(n))+C-\mathcal T+o(1),
+ \qquad \limsup|\mathcal T|<0.00190886.
+\]
+Here $\mathcal T$ is the normalized sum of $W$ on squarefree successors with more than 100 factors \cite[Section 2 onward]{M}. Indeed the first summand vanishes at every prime successor. On composites, replacing $W^*$ by $W$ costs $o(1)$ by the absolute estimate of \cite{A}. The nonsquarefree terms are negligible by the same paper, and $W$ is zero at squarefree composites with an odd number of factors by pairing complementary divisors.
+
+In $C$ we may discard the at most two integers above $x$ and the $O(x^{1-b})$ integers with a repeated large prime. For a remaining product of $r$ primes, $2\le r\le6$, write $u_i=\log q_i/\log n$, so $\sum_i u_i=1$. Put
+\[
+ k_*=\#\{i:u_i<1/2\},\qquad
+ D_*=\#\{i<j:u_i+u_j<1/2\}.
+\]
+Equalities with $1/2$ cannot occur since $n$ is squarefree. Let $k$ count distinct prime factors of $n$ in $[x^b,\sqrt x]$ and $D$ count unordered pairs of distinct prime factors each at least $x^b$ with product $\le\sqrt x/2$. Thus $k\ge k_*$ and $D\le D_*$ for large $x$, and
+\[
+ 1\le k-D+X,\qquad X=(1-k_*+D_*)_+ .
+\]
+The correction $X$ is small for structural reasons.
+\begin{itemize}
+\item For two factors, $k_*=1$ and $D_*=0$. For three factors, either $k_*=3$, $D_*=0$ or $k_*=2$, $D_*=1$. All these cases give $X=0$.
+\item For four factors one pair in each complementary split is counted, so $D_*=3$ and $X$ is the indicator of a factor above $\sqrt n$.
+\item For $r=5,6$ every factor is below $\sqrt n$, since $4b>1/2$. Each four-element subset contains at least three counted pairs by complementary splitting within the subset. Hence $D_*\ge3\binom r4/\binom{r-2}2\ge r-1$, and $X=D_*-(r-1)$.
+\end{itemize}
+For $R(n)(k-D)$ the discarded integers can be restored at cost $o(N)$, since both counts are bounded and zero on prime successors.
+
+\newpage
+\section{Three disjoint sieve remainders}
+Use the ordinary Rosser weights in the dimension-one linear sieve \cite[Chapter 12]{FI}, with the support in \cite[Definition 5.1]{P}. Write $F,f$ for the upper and lower functions divided by $e^\gamma$ where $\gamma$ is Euler's constant. For $1\le s\le2$, $sF(s)=2$, $sf(s)=0$. For $s>2$ they satisfy
+\[
+ (sF(s))'=f(s-1),\qquad (sf(s))'=F(s-1).
+\]
+Use lower weights on $R$, upper on $Rk$ and lower on $RD$. Put $a$ equal to the product of the marks, with $a=1$ for no marks. Sieve $n/a$ to $x^b$ at level $x^\theta/a$, using only odd primes strictly below $x^b$. The local densities $1/(q-1)$ give complement product asymptotic to $2C_2 e^{-\gamma}/(bL)$. The empty divisor in $-R$ cancels exactly against that of $W^*$, even in the pointwise upper estimate. The completed mean of $W^*$ is $2+o(1)$ by \cite[Theorem 1]{A}.
+
+Let $\mathcal H_\theta$ consist of the moduli in $\mathcal E_\theta$ with $a=a(d)\le\sqrt x/2$ if $\Omega(a)=2$, subject to the following condition. Write $d=ah$ and $h=q_1\cdots q_r$ in decreasing prime order. Require
+\[
+ a q_1\cdots q_{j-1}q_j^3\le x^\theta\qquad
+ (1\le j\le r,\ \Omega(a)+j\ \text{even}).
+\]
+These are exactly the Rosser conditions at odd positions for one mark and even positions otherwise. The lower sieve condition $q_1^2\le x^\theta/a$ is automatic since $2b<\theta-1/2$. The marks are recoverable from $d$, so each modulus occurs once. Its coefficient in $-R+Rk-RD$ after sieving is $(-1)^{1+\Omega(a)}\mu(h)=-\mu(d)$. By Bombieri--Vinogradov through $x^{.49}$ the normalized error therefore equals
+\[
+ \mathcal J_\theta+o(1),\qquad
+ \mathcal J_\theta=-\frac1N\sum_{d\in\mathcal H_\theta}\mu(d)\Delta_d
+ \ \le\ \mathcal E_\theta .
+\]
+
+Write $B=1/b$, $A=B/2$, $s=\theta B$. The three main terms for $-R+Rk-RD$ divided by $N$ are bounded above in the limit by
+\[
+ -Bf(s)+B\int_1^A F(s-v)\frac{\dd v}{v}
+ -B\int_2^A f(s-v)\log(v-1)\frac{\dd v}{v}.
+\]
+Indeed the mark weight is $1/\ph(a)$. Apply Mertens' theorem in $v=\log a/(bL)$. The pair density follows from
+$\frac12\int_1^{v-1}\dd t/(t(v-t))=\log(v-1)/v$.
+Repeated primes contribute negligibly and the factor $1/2$ in the product cutoff leaves the same limiting exponent. The sieve main term bounds are uniform since the arguments lie in a compact subinterval of $(2,\infty)$.
+
+\newpage
+\section{Counting the excess on products}
+On the simplex of exponents $u_i\ge b$ with sum one, use the measure
+$\dd\nu_r=\dd u_1\cdots\dd u_{r-1}/(r!\prod u_i)$.
+The normalized excess on shifted primes is at most $K\sum_{r=4}^6\int X\dd\nu_r+o(1)$. Indeed partition into ordered prime boxes and upper sieve the product minus two as in \cite[Section 7]{A}. The classical level $1/2$ gives $K=4$. For $K=10/3$ distinguish the smallest prime of exponent between $b$ and $1/4+o(1)$ and apply the level $3/5$ argument of \cite[Section 5]{U} using Pascadi's preprint \cite{P}. Its lower cutoff $.155$ can be replaced by $b$ because the required distinguished scale runs from $x^{2\delta}$ to $x^{1/3+\delta}$ for sufficiently small $\delta$. All exponents stay away from zero. The weight $X$ is bounded and its discontinuities have simplex measure zero. In particular the estimate applies to the entire nonnegative excess before splitting its integral into signed terms.
+
+For $v\ge1$ let $H_r(v)$ be the simplex mass with minimum $1/v$, with $H_1(v)=1$ and $H_r(v)=0$ for $v<r$. Fixing the smallest coordinate $t$, scaling the others to sum one and setting $y=1/t$ gives
+\[
+ H_r(v)=\int_r^v H_{r-1}(y-1)\frac{\dd y}{y-1}\qquad(v\ge r,\ r\ge2).
+\]
+In particular $H_2(v)=\log(v-1)$ for $v\ge2$. For four factors mark the unique large one. For five and six mark each counted pair and then subtract the constant term. The resulting integrals are
+\begin{align*}
+ C_4&=\int_A^{B-3}H_3(B-v)\frac{B\dd v}{v(B-v)},\\
+ C_r&=\int_2^A H_2(v)H_{r-2}(B-v)\frac{B\dd v}{v(B-v)}
+       -(r-1)H_r(B),\qquad r=5,6.
+\end{align*}
+Here $v$ is $B$ times the marked sum. Scaling the remaining coordinates supplies $B/(B-v)$ and gives their new minimum $1/(B-v)$. The pair density is the one computed in Section 3.
+
+Adding $K(C_4+C_5+C_6)$ to the three sieve terms of Section 3 and $2.00190886$ gives the asserted bounds by the integer calculations on the next page.\hfill$\square$
+
+\newpage
+\section{Integer checks}
+The script \texttt{twlev\_check.py} uses mesh $1/m$ with $m=32000$ in the coordinates $s,v$. The endpoints $A,B,s$ for all four rows occur on the grid. All enclosures use integers in units of $1/Q$, $Q=10^{16}$. At each step round a lower increment down and an upper increment up.
+
+First compute lower and upper bounds for $sF(s)$ and $sf(s)$ from the differential equations in Section 3. Both products increase weakly. For an increment of $sF(s)$ over $[i/m,(i+1)/m]$, let $j=i-m$. Use the lower bound of $tf(t)$ at $t=j/m$ divided by $j+1$ for the lower increment. For the upper increment use the upper bound of $tf(t)$ at $(j+1)/m$ divided by $j$. Interchange $F$ and $f$ for the other recursion. The same rule computes $H_r$ using $H_{r-1}$ at the preceding argument.
+
+For the integrals bound each nonnegative factor separately using the endpoints. For example the pair subtraction uses the lower bound for $H_2(v)$ at $i/m$ and that for $(s-v)f(s-v)$ at $v=(i+1)/m$, dividing by the upper bounds for $v$ and $s-v$. For the excess use upper integrals, with the subtractions rounded down before applying the minus sign. This gives $C_4<0.002196$, $C_5+C_6<0.030758$.
+
+For reference, at exponent $7/8$ the initial lower bound exceeds $3.789289$, the single-mark upper bound is below $4.908621$ and the pair subtraction exceeds $0.738869$. The final checker retains the unrounded rational enclosures in each sum.
+
+\begin{thebibliography}{9}\small
+\bibitem{V} Project Gemini, \emph{A direct upper bound for the 100-factor sum}, \texttt{elevenmain.pdf}, Section 5.
+\bibitem{A} Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{M} Project Gemini, \emph{The 100-factor error with a moving cutoff}, \texttt{ninthmain.pdf}.
+\bibitem{U} Project Gemini, \emph{An upper sieve and a phase estimate for rough shifts}, \texttt{tenthanalytic.pdf}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010.
+\bibitem{P} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}, Sections 4--5.
+\end{thebibliography}
+\end{document}

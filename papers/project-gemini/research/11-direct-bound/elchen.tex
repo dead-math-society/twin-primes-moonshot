@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A limit of divisor tests with zero weight on primes\\[3pt]
+\large Partial transfers from triples to semiprimes}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+A suitably chosen squarefree number with three prime factors below $\sqrt{x}$ can be replaced by three semiprimes so that \emph{every} nontrivial divisor count through $\sqrt{x}$ stays the same. This observation limits what a direct upper bound can extract from these counts. We quantify it while imposing upper bounds on all individual factor densities.
+
+\section{Comparison measures on composite integers}
+Let $J=(x/2+2,x+2]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, and $N=2C_2P/L$ with $C_2$ the twin prime constant. Write
+\[
+ F(n)=\mu^2(n)\ind_{\Omega(n)\in\{2,4,\ldots,100\}}
+      \sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,
+ \qquad S_{100}(a)=\frac1N\sum_{n\in J}a(n)F(n).
+\]
+The original statistic uses $a(n)=\ind_{n-2\in\PP}$. For $n$ a product of $r$ distinct primes $q_i$, put $u_i=\log q_i/\log n$ and spread the mass $a(n)/N$ equally over all labelings. On the simplex $\Delta_r$ of positive $u_i$ with $\sum u_i=1$ use the reference measure
+\[
+ \dd\nu_r=\frac{\dd u_1\cdots\dd u_{r-1}}{r!\prod_i u_i}.
+\]
+\begin{theorem}
+For each row there are weights $0\le a(n)\le1$ supported on odd composite $n\in J$, depending on $x$, such that for every fixed $H>0$ uniformly for odd $1<d\le x^D$,
+\begin{equation}\label{div}
+ \sum_{d\mid n}a(n)=\frac{P}{\ph(d)}+O_H\left(\frac{P}{dL^H}\right).
+\end{equation}
+The limiting densities relative to $\nu_r$, tested on continuous functions of compact support in $\Delta_r$, are at most $K$ for $r=2$ and at most $2$ for every $r\ge3$. Yet
+\[
+\begin{array}{cccc}\toprule
+ D &K&C&\lim_{x\to\infty}S_{100}(a)\text{ exceeds}\\\midrule
+ 0.500&3.2&0.4999&3.8118\\
+ 0.500&2&0.4999&2.6661\\
+ 0.533&2&0.4669&2.5010\\\bottomrule
+\end{array}
+\]
+Here $C$ is the cutoff in the construction.
+\end{theorem}
+
+\newpage
+\section{The scope of the obstruction}
+In the switched upper sieve of \cite{S}, a level exponent $\theta$ gives a local multiplier $2/\theta$ for the semiprime integral. The first cap $K$ is at least as restrictive as those multipliers whenever $\theta\le5/8$. The other two examples allow the stronger hypothetical multiplier two everywhere. The construction imposes these caps on artificial measures. It makes no assertion that such caps hold for shifted primes.
+
+\paragraph{Consequence for a class of majorants.}
+Suppose that for every odd composite $n\in J$ one has
+\[
+ F(n)\le \sum_{\substack{d\mid n\\1<d\le x^D}}\alpha_d+
+             \sum_{r=2}^R \ind_{\mu^2(n)=1,\ \Omega(n)=r} h_r(u),
+ \qquad\sum_{1<d\le x^D}|\alpha_d|/d\ll L^A,
+\]
+where the $d$ are odd, $A,R$ are fixed and the $h_r$ are nonnegative symmetric continuous functions on $\Delta_r$ with $h_r(u)=O_r(\min_i u_i)$. The coefficients $\alpha_d$ can be signed and depend on $x$. Put $K_2=K$, $K_r=2$ for $r\ge3$. Then
+\[
+ \liminf_{x\to\infty}\frac{L}{2C_2}
+       \sum_{1<d\le x^D}\frac{\alpha_d}{\ph(d)}
+       +\sum_{r=2}^R K_r\int h_r\,\dd\nu_r
+ \ \ge\ \lim_{x\to\infty}S_{100}(a)
+\]
+for the weights in the corresponding row. Indeed, average the pointwise inequality against these weights and use \eqref{div} with $H>A+2$. The density comparison extends to the stated functions by the small-coordinate estimate below. This allows cancellation between the factor counts in establishing the pointwise inequality. Even if one were given the indicated upper estimates, this particular calculation could not give $2.5$.
+
+\paragraph{Why the modulus one is absent.}
+The term for $d=1$ has nonzero weight on every prime successor. In the first example the total composite mass is $P+(1.8118\ldots+o(1))N$, which is larger than $P$. Consequently the example does not model the full nonnegative sequence of shifted primes. One could impose total mass $P$ by allowing negative weight on prime successors, which would not affect any of the tests here. We do not use the example against arguments with more information, such as larger moduli, joint restrictions on $n$ and $n-2$, or additional correlations. In particular it gives no lower bound for the actual $S_{100}$.
+
+\paragraph{Related constructions.}
+The companion note \cite{L} uses full transfer and reaches higher levels $D$ at $K=3.2$. Here we select a fraction of each triple to move, so that the density stays below a prescribed cap even when full transfer would concentrate too much mass near the balanced semiprimes.
+
+\newpage
+\section{The marked starting measure}
+Use the same additive mark as \cite{L}. For odd $n\in J$ put
+\[
+ b(n)=\frac{2C_2}{\log(n-2)}g(n)\big(1+\lambda(n)(1-2H(n))\big),
+ \qquad g(n)=\prod_{p\mid n}\frac{p-1}{p-2},
+\]
+\[
+ \lambda(n)=(-1)^{\Omega(n)},\qquad H(n)=\sum_{\substack{q\mid n,\ q\text{ prime}\\q\le x^C}}\frac{\log q}{\log(x+2)}.
+\]
+Set $b(n)=0$ on even integers. Since $0\le H\le1$, these weights are nonnegative. They vanish on primes and are uniformly $o(1)$ since the factors in $g$ from $p\le L$ give $O(\log L)$ by Mertens and the rest contribute $O(1)$ by counting prime factors.
+
+The calculations in \cite[Sections 2--3]{L} give \eqref{div} for $b$, including $d=1$, and the limiting densities
+\[
+ 1+(-1)^r\left(1-2\sum_{i:\ u_i\le C}u_i\right).
+\]
+For clarity, the progression argument needs only $C+D\le0.9999$. Expanding the mark requires the prime number theorem for the Liouville function on multiples of $[d,q]\le x^{C+D}$, leaving a variable of length at least a fixed power of $x$. The main term uses the product identity
+\[
+ \frac{g(d)}d\prod_{p>2,\ p\nmid d}\left(1+\frac1{p(p-2)}\right)
+ =\frac1{C_2\ph(d)} .
+\]
+On compact parts of a simplex, fixing all but the largest prime and using the prime number theorem and reciprocal prime summation gives the densities. To test a weight $O_r(\min_i u_i)$ one may pass to the whole simplex. Indeed $g(n)\le2^r$. With minimum in $(\delta/2,\delta]$ use the upper bound $O_r(x/(mL))$ on the largest prime count for fixed product $m$ of the others. Mertens gives cost $O_r(\delta(1+|\log\delta|)^{r-2})$ after normalization, summable on dyadic bands. This applies to the ramp since pairing divisors at a smallest prime bounds its absolute value by $O_r(\min_i u_i)$.
+
+\paragraph{The original sum on the starting measure.}
+The signed integral identity in \cite[Section 3]{L} gives
+\[
+ \left|\lim S_{100}(b)-2\right|\le8\cdot12^{101}/101!<10^{-49}.
+\]
+Indeed the unmarked ramp integrals over even factor counts sum to one with absolute values bounded by $2\pi^{r-2}/r!$ for $r\ge4$. For a mark $v\le C$ the odd generating function on the remaining variables vanishes at one. The logarithm in its exponential has magnitude at most $-\log(1-2C)\le\log 5000<8.8$. Thus $\pi+\log 5000<12$ and the degree $k$ coefficient has magnitude at most $12^k/k!$. The stated error bounds the two tails using the first omitted odd index $101$.
+
+\newpage
+\section{Moving part of the triple mass}
+On $u+v+w=1$ with $\max(u,v,w)\le C$, the initial triple measure is $\dd\beta=2\dd\nu_3=\dd u\,\dd v/(3uvw)$. Let $\xi\le\beta$ be a fixed symmetric measure there with piecewise smooth density. Let $\pi_\xi$ be the sum of its three coordinate projections. We require
+\begin{equation}\label{constraints}
+ \dd\pi_\xi(t)\le\frac{K-2+2t}{t(1-t)}\dd t
+ \qquad (1-2C\le t\le C).
+\end{equation}
+On each triple of distinct primes remove the fraction $\dd\xi/\dd\beta$ of its mass at the normalized logarithms, taking value zero on cell boundaries and outside the region.
+
+For each of its three primes $q$ separately add a copy of the removed mass, divided equally among the semiprimes $qr\in J$ with $r$ prime. Here $q\le(x+2)^C<x^D$ and $r>x^D$ for sufficiently large $x$. Every product of two factors of a removed triple exceeds $x^D$ since $1-C>D$. Thus its only nontrivial divisors through $x^D$ are precisely its three primes. Each recipient has exactly one of these divisors. This preserves \eqref{div} term by term.
+
+The new weights still lie between zero and one for large $x$. For fixed $q$ there are $O_C(x/(qL))$ triples concerned, summing a prime-counting upper bound for the last factor over the middle one by Mertens. Indeed all factors exceed a fixed power since $1-2C>0$. Each removed weight is $O_C(1/L)$. There are $\gg_C x/(qL)$ receiving semiprimes by the prime number theorem, and transfers for distinct $q$ go to disjoint sets.
+
+On the smaller semiprime coordinate $t$, the initial density relative to $\dd t/(t(1-t))$ is $2-2t$ on the transfer interval and $2$ above it. The added measure converges to $\pi_\xi$ since the exponent of $q$ changes by $O(1/L)$ uniformly. Thus \eqref{constraints} proves the required cap. Changes are on a compact part of each simplex so the preceding small-coordinate estimates still apply. The cost in $F$ of a semiprime is $2\log q/L$ and for the triple it is zero. Hence
+\[
+ \lim(S_{100}(a)-S_{100}(b))=2\int t\,\dd\pi_\xi(t)
+ =2\int(u+v+w)\dd\xi=2\int\dd\xi.
+\]
+The total mass increases by the same amount in units of $N$.
+
+\paragraph{A constant density for $K=2$.}
+Put $A=2/(3(3C-1)(1-C))$ and $\dd\xi=A\,\dd u\,\dd v$ throughout the triangle. Since $A<9\le1/(3uvw)$ this is permitted. The three projections add to $3A(2C-1+t)\dd t$. Their bound \eqref{constraints} holds because $(2C-1+t)(1-t)$ increases up to $C$. The area is $(3C-1)^2/2$, by the substitution $u'=C-u$ and likewise for $v,w$. Thus the gain is $A(3C-1)^2$, exceeding $0.66613$ and $0.50109$ respectively.
+\newpage
+\section{Restoring the total by a signed measure}
+The three examples admit a refinement. Allow negative mass on prime $n$ only. Then one can keep \emph{all} the counts including $d=1$, uniformly over subintervals $U\subset J$, with the same limiting densities on composites and the same limits of $S_{100}$. Specifically, there are weights $\widetilde a$ with $0\le \widetilde a\le1$ on composites, $-1\le\widetilde a\le0$ on primes, and for every odd $1\le d\le x^D$,
+\[
+ \sum_{n\in U,\ d\mid n}\widetilde a(n)
+ =\frac1{\ph(d)}\int_U\frac{\dd t}{\log(t-2)}
+    +O_H\left(\frac{P}{dL^H}\right).
+\]
+
+Indeed, the starting measure $b$ satisfies this estimate by \cite[Section 2]{L}. Partition $J$ into $\lceil\exp(L^{1/3})\rceil$ equal intervals, each of length $Y$. Carry out all the preceding transfers within each interval. Additionally, in that same interval distribute the negative of twice its removed mass evenly among the prime $n$. This restores the total exactly. No prime $n$ has divisors $1<d\le x^D$, so every other required count is also preserved on the full interval.
+
+To check the weights, the classical prime number theorem error $O(z\exp(-c\sqrt{\log z}))$ is negligible relative to $z\exp(-L^{1/3})/L$ for every $z$ between fixed positive powers of $x$. Hence there are $\gg Y/L$ prime recipients and $\gg Y/(qL)$ semiprime recipients per $q$. For each $q$ at most $O_C(Y/(qL))$ triples contribute, by the same prime count on the last factor and reciprocal summation on the middle one. Summing reciprocals over $q$ costs $O_C(1)$. Since each removed weight is $O_C(1/L)$, the change in any individual weight is $O_C(1/L)$. In particular all weights are in the stated ranges, and the limiting changes on the simplices are unaffected.
+
+Only two boundary intervals need be considered for an arbitrary $U$. On each, the absolute change in the count at modulus $d$ is $O(Y/d+1)$ by the individual weight bounds. This fits in the allowed error for every $H$. As the summand $F$ vanishes at the prime recipients, the same conclusions hold for $S_{100}$. The signed variant makes explicit which hypothesis fails if one uses nonnegativity of the prime-pair count.
+
+\newpage
+\section{An integer certificate for the first row}
+Use $M=6000$, $Z=10^6$, $m=M/2-2$ and note that $(m+1)/M<C$. For each $r=1,2$ use index triples
+\[
+ 1\le i\le j\le k\le m,\qquad i+j+k=M-r .
+\]
+The coordinates are in the respective cells $(i/M,(i+1)/M)$ and likewise for $j,k$. Each triangle in the simplex has area $1/(2M^2)$ in its first two coordinates. We specify a constant density $x_{ijk}/Z$ there and then symmetrize by averaging over all six permutations. The variables $x_{ijk}$ are nonnegative integers. If $e$ is $6$ for three equal indices, $2$ for exactly two equal and $1$ otherwise, a sufficient bound to ensure $\xi\le\beta$ is
+\[
+ x_{ijk}\le\left\lfloor\frac{2ZM^3}{e(i+1)(j+1)(k+1)}\right\rfloor .
+\]
+Indeed a labeled cell receives $e/6$ of the specified density.
+
+In cell $l$, at $t=(l+h)/M$ with $0<h<1$, the length of a section at a given coordinate is $(1-h)/M$ for $r=1$ and $h/M$ for $r=2$. Symmetrization leaves the sum of the projections unchanged. Thus for each $r$ separately it suffices to impose
+\[
+ \sum_{i,j,k} x_{ijk}\#\{\text{occurrences of } l \text{ in }(i,j,k)\}
+ \ \le\
+ \left\lfloor
+  \frac{ZM^3}{(l+1)(M-l-1)}
+      \left(\frac65+\frac{2l}M\right)
+ \right\rfloor .
+\]
+The right side divided by $ZM$ bounds $(K-2+2t)/(t(1-t))$ from below throughout the cell. The two sectional lengths, after multiplication by $M$, sum to one, giving the required marginal bound.
+
+The program \texttt{elchen\_check.py} initializes the unused capacities by the last display. For each $r$, traverse in increasing $j$ and then increasing $i$, assigning the largest integer satisfying the cell bound and all three available capacities with their multiplicities. Subtract each allocation once per occurrence. The exact output is
+\[
+ 2\int\dd\xi=\frac{\sum x_{ijk}}{ZM^2}
+   =\frac{2174173334831}{1200000000000}>1.81181.
+\]
+No optimality claim is needed. This proves \eqref{constraints} and the theorem.\hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{S}Choosing the switched prime for each sieve remainder, \texttt{tenthswitch.pdf}, Sections 2--4.
+\bibitem{L}A divisor obstruction beyond the square root, \texttt{ellptransfer.pdf}, Sections 2--3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A four-factor transfer at level $5/8$\\[3pt]
+\large An obstruction using all six pair divisors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Replacing a triple by three semiprimes preserves the counts of its individual prime divisors. We now preserve the counts of products of two primes as well. The construction changes the contributions from two and four factors while keeping the weights of all composites nonnegative.
+
+\section{The comparison result}
+Use the notation of \cite{T}. Thus $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, $N=2C_2P/L$ with $C_2$ the twin prime constant, and $S_{100}(a)$ denotes the weighted composite sum. On the simplex of $r$ positive exponents $u_i$ of sum one, put $\dd\nu_r=\dd u_1\cdots\dd u_{r-1}/(r!\prod u_i)$.
+
+\begin{theorem}
+There exist weights $0\le a(n)\le1$, depending on $x$ and supported on odd composites in $I+2$, such that for each fixed $A>0$, uniformly on subintervals $J\subset I+2$ and odd $1<d\le x^{5/8}$,
+\[
+ \sum_{n\in J,\ d\mid n}a(n)
+ =\frac1{\ph(d)}\int_J\frac{\dd y}{\log(y-2)}
+      +O_A\left(\frac{P}{dL^A}\right).
+\]
+On each fixed squarefree factor simplex with $r\ge2$, the limiting density of $a/N$ relative to $\nu_r$ on compact subsets of the interior is bounded by $3.2$ if $r=2$ and $2$ if $r\ge3$. Yet
+\[
+ \boxed{\displaystyle\lim S_{100}(a)>2.5468.}
+\]
+\end{theorem}
+This rules out a certificate below $2.5$ using only these divisor estimates with zero weight on primes and the stated factor caps. The weights do not model the total mass at $d=1$, other residue classes, or the additional requirement that $n-2$ be prime.
+
+\paragraph{Starting point.}
+Take $C=0.3749$, $D=5/8$. Use the initial weights and the full triple transfer of \cite[Sections 2--4]{T}, now with these parameters. The same proof applies since $C+D<1$ and $1/3<C<1/2$. The original limit is within $10^{-70}$ of two, and the transfer adds more than $0.14165+10^{-70}$ by the rational check below.
+
+\newpage
+\section{The simultaneous exchanges}
+Put $K=0.3751$, $w=1-2K$, $\rho=31/40$ and $\delta=\exp(-L^{1/3})$. Let $\mathcal Q$ be the part of the four-factor simplex where all six pair sums lie in $[K,1-K]$ and each coordinate is at most $C$. The three sums involving a fixed coordinate $u$ add to $1+2u$, so
+$u\ge(3K-1)/2>1/16$.
+
+For each squarefree $n=q_1q_2q_3q_4\in I+2$ with normalized logarithms in $\mathcal Q$ and $n\le(x+2)/(1+\delta)^2$, perform the following exchange with mass $\rho\,2C_2/L$. The $q_i$ are prime. For each of the six pairs choose a prime $r_{ij}$ uniformly in
+\[
+ [q_kq_l,(1+\delta)q_kq_l],\qquad \{i,j,k,l\}=\{1,2,3,4\}.
+\]
+For each $i$ also choose a prime $s_i$ uniformly in $[n/q_i,(1+\delta)n/q_i]$. Take the average over independent choices conditional on $r_{ij}\ne r_{kl}$ for complementary pairs. By the prime number theorem each choice from $[z,(1+\delta)z]$ has $(1+o(1))\delta z/\log z$ options uniformly, so conditioning increases probabilities by a factor of at most $1+o(1)$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Entry & Number of entries & Mass change per entry in exchange units\\\midrule
+$n$ & 1 & $+1$\\
+$q_i q_j r_{ij}$ & 6 & $-1$\\
+$q_i s_i$ & 4 & $+2$\\
+$r_{ij}r_{kl}$ & 3 & $+1$\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry lies in $[n,(1+\delta)^2n]$. Only the $q_i$, their six pair products and the $r_{ij}$ can be nontrivial divisors through $x^D$. Indeed $1-K<D$, $K>C$, $1-C>D$, and any product of three of the $q_i$ has exponent greater than $D$ with a fixed margin. For each $q_i$ the net change is $1-3+2=0$. For each pair product and each $r_{ij}$ the two occurrences cancel. Also $q_i r_{ij}\ge n/q_j>x^D$, and the complementary primes exceed every $q_i$. The triples removed here have a unique prime above $x^C$ and are disjoint from those removed in the first transfer.
+
+\paragraph{Gain in the statistic.}
+The ramp for $n$ equals $-1+\sum |1-2s|+o(1)$, where $s$ runs over one pair sum from each complementary split. This follows by expanding at divisors with zero, one and two prime factors. The last row contributes $\sum(1-|1-2s|)+o(1)$, the third gives $4\sum u_i+o(1)=4+o(1)$, and the triples do not enter. The gain is six per unit up to $o(1)$.
+
+\newpage
+\section{Positivity and the divisor errors}
+Consider a particular triple $q_iq_j r$ losing mass. Write $a,b,c$ for its exponents normalized by its own logarithm, $s=a+b=1-c$. We have $s,c\in[K,1-K]$ up to $o(1)$. The original mass in units $2C_2/L$ is $2s+o(1)$ uniformly by the formula in \cite{T}. The two smaller primes lie below $x^C$ since the generating four-factor integer $n$ is at most $x$.
+
+Each possible source has complementary product $pq\in[r/(1+\delta),r]$ of primes $p<q$. Its smaller exponent is at least
+\[
+ \ell=\max(c-C,K-s/2)
+\]
+up to $o(1)$. Indeed the other exponent is at most $C$ and both sums with $a,b$ are at least $K$. The number of such products is bounded above by
+\[
+ \frac{\delta r}{\log r}\left(\log\frac{c-\ell}{\ell}+o(1)\right)
+\]
+uniformly for attainable triples. To see this, fix $p$ with exponent $v$ from $\ell$ to $c/2$ up to $o(1)$. Counting $q$ by the prime number theorem as in Section 2 and using Mertens on $p$ leaves $\int_\ell^{c/2} c\,\dd v/(v(c-v))$. If an endpoint differs by $o(1)$ the integral changes by $o(1)$ since all exponents are bounded away from zero. Each product chooses $r$ with probability at most $(1+o(1))\log r/(\delta r)$. Thus the loss in the same units is at most
+\[
+ \rho\log\frac{c-\ell}{\ell}+o(1)
+ \ \le\ \rho\begin{cases}
+ \log\frac{3/8}{5/8-s} & 3/8\le s\le1/2,\\
+ \log\frac{5/8-s/2}{3/8-s/2} & 1/2\le s\le5/8
+ \end{cases}
+ +o(1).
+\]
+Both branches are convex. Their endpoint values are $\rho\log(3/2),\rho\log3,\rho\log5$, all strictly less than $2s$ there. Thus the new mass is nonnegative uniformly.
+
+\paragraph{Other pointwise bounds.}
+All positive additions at a single integer are $O(1/L)$. For fixed $q_i s_i$, the complementary product of three primes lies in $[s_i/(1+\delta),s_i]$. There are $O(\delta s_i/L)$ possibilities by counting the last prime as above and summing the reciprocal of the others over exponents above $1/16$. The probability of choosing $s_i$ is $O(L/(\delta s_i))$. For $r_{ij}r_{kl}$ apply the corresponding two-prime estimates to both products, multiplying their counts and the two probability bounds. These estimates also bound the sums of the absolute changes at any integer. Only entries within $O(\delta x)$ of a boundary of $J$ can leave an uncancelled effect on the divisor test. For each $d$ this costs $O(\delta x/d+1)$ by counting multiples, which suffices.
+
+\newpage
+\section{Factor densities}
+The measure of the added four-factor terms converges to $\rho\,\dd\nu_4$ on $\mathcal Q$ by the prime number theorem argument in \cite[Section 3]{T}. Omitting the short endpoint strip costs $o(N)$ even by counting integers. All changes to other factor counts are the corresponding projections of this measure because the new logarithms differ from the projected ones by $O(\delta/L)$. The projections have densities by ordinary linear changes of variables. The four-factor density was zero on $\mathcal Q$ since all four exponents were marked and sum to one. Triple densities only decrease. It remains to check the semiprime cap.
+
+\paragraph{Small first factor.}
+On the smaller coordinate $v$ the reference measure is $\dd v/(v(1-v))$. The density before the four-factor exchange is
+\[
+ 2(1-v)+2\left(\log\frac{C}{1-v-C}\right)_+
+ \qquad(v\le C)
+\]
+by \cite[Section 4]{T}, and two above $C$. The former is at most $2.07$ by checking the endpoints of both branches. From the third row of the exchange the additional density at $v\le C$ is
+\[
+ \frac{8\rho}{24}\int_{(v,b,z,y)\in\mathcal Q}
+             \frac{1-v}{bzy}\dd b\,\dd z
+   =\rho\int_{(v,b,z,y)\in\mathcal Q}\frac{\dd b\,\dd z}{bz},
+ \qquad y=1-v-b-z .
+\]
+Here $1-v=b+z+y$ and the three terms are symmetric. The next section bounds this by $0.718$.
+
+\paragraph{Large first factor.}
+For the last row put $s=a+b$, $c=1-s=z+y$ for a labeled quartic $(a,b,z,y)$. Order the two pairs so $K\le s\le1/2$. There are three complementary splits and two choices of the smaller side, giving the additional density
+\[
+ \frac{\rho sc}{4}\int_{(a,s-a,z,c-z)\in\mathcal Q}
+ \frac{\dd a\,\dd z}{a(s-a)z(c-z)} .
+\]
+The difference $|a-b|$ is at most $w<1/4$ by comparing $a+z$ and $b+z$. Also $z,y\le C<3/8$. Integrating over these relaxed intervals gives the bound
+\[
+ \rho\log\frac{s+1/4}{s-1/4}\log\frac{3/8}{5/8-s}.
+\]
+The first logarithm decreases and the second increases. On $[3/8,7/16]$ this costs at most $\rho\log5\log2$ and on $[7/16,1/2]$ at most $\rho\log(11/3)\log3$. Both are below $1.2$. Since $K>C$, the two additions are disjoint and the stated cap follows.
+
+\newpage
+\section{Integer certificates}
+The program \texttt{ellpfour\_check.py} uses the logarithm bounds from \cite{T}. It also checks two integrals as follows.
+
+\paragraph{Small-coordinate projection.}
+Enlarge the region by using $3/8$ for both $K,C$. Use mesh $1/M$ with $M=320$, writing $B=120$, $H=20$. For $v,b$ in cells with left indices $i,j\in[H,B)$ we need $i+j+2\ge B$ and $i+j\le M-B$. The possible values of $Mz$ lie between
+\[
+ \max(H,B-i-1,B-j-1,M-B-i-j-2)
+ \quad\text{and}\quad
+ \min(B,M-H-i-j,M-B-i,M-B-j).
+\]
+These bounds use $z,y\in[1/16,3/8]$ and the pair inequalities for $v+z,b+z$. For each $j$ sum $1/(jk)$ over integer $k$ from the lower bound up to but excluding the upper bound. The two reciprocal factors bound the two cell integrals by left rectangles. Round the reciprocals $1/k$ upwards at scale $10^{14}$, use prefix sums and round upwards again after division by $j$. The maximum over $i$ after summing over $j$ and multiplying by $\rho$ is below $0.718$.
+
+\paragraph{Total gain.}
+With $s=a+b$ as before, let $X=a-b$, $Y=z-y$. Restrict to $s\le1/2$, $X,Y\ge0$ by the eight symmetries of the two ordered pairs. Since the absolute Jacobian is $1/4$,
+\[
+ 6\rho\int_{\mathcal Q}\dd\nu_4
+   =8\rho\int\frac{\dd s\,\dd X\,\dd Y}
+       {(s^2-X^2)((1-s)^2-Y^2)}.
+\]
+The region is $K\le s\le1/2$, $X,Y\ge0$, $X+Y\le w$, $Y\le2C-1+s$. The bound $X\le2C-s$ is automatic. Indeed the four cross pair sums are $(1\pm X\pm Y)/2$.
+
+Use mesh $1/M$, now with $M=10000$. For cells of left indices $i,j,k$ take
+\[
+ 3751\le i<5000,\qquad j,k\ge0,\qquad
+ j+k+2\le2498,\qquad k+1\le7498-M+i .
+\]
+These cells are wholly inside. The gain on each is at least
+\[
+ \frac{8\rho M}{((i+1)^2-j^2)((M-i)^2-k^2)}.
+\]
+Round the second reciprocal down at scale $10^{15}$, sum over $k$ by prefix sums and round down again after division by the first denominator. Multiplying by $8\rho M$ after summation gives a lower bound above $0.40516$. Together with Section 1 this proves a limit exceeding $2.5468$.\hfill$\square$
+
+\newpage
+\section{Restoring the count at one}
+A signed variant also preserves the divisor test at $d=1$. Impose $0\le a\le1$ on composites and allow $-1\le a\le0$ on primes. The same conclusion then holds with $1\le d\le x^D$ odd. This strengthens the conditions that a majorant with zero weight on primes would have to use. As in the triple case, the only negative masses will be on prime successors.
+
+To see this, keep the initial weights $b$ from \cite{T}. They already satisfy the required estimate at one. For each triple transfer the net mass added is twice the removed mass. For each exchange in Section 2 the net addition in exchange units is
+\[
+ 1-6+8+3=6.
+\]
+Repay each such addition by a negative weight, divided equally among prime integers in the same cell as the original source, using the equal cells of \cite[Section 4]{T}. All recipients are larger than $x^D$. This leaves every divisor test with $d>1$ unchanged, as well as the composite statistic.
+
+Let $Y\asymp\delta x$ be the cell length. By the prime number theorem with its classical error there are $\gg Y/L$ prime recipients in each cell. For each fixed factor count used as a source, there are $O(Y/L)$ sources in the cell. Indeed all source primes exceed $x^{1/16}$ for large $x$. Fix all but the largest, count the last in its corresponding interval by the prime number theorem and sum reciprocals over the fixed factors by Mertens. Thus the total payment is $O(Y/L^2)$ in a cell and each individual negative weight is $O(1/L)$.
+
+Every exchange now has zero total mass and moves it by at most $O(\delta x)$. For an arbitrary subinterval only sources within $O(\delta x)$ of its endpoints need to be considered at $d=1$. Their absolute contribution is $O(\delta x)$ by the bounded number and size of the changes per source. This proves the signed variant with the same arbitrary logarithmic savings.
+
+In particular, consider any divisor majorant of the composite summand that is zero on primes and has coefficients of at most polylogarithmic size and variation. Summing the divisor errors by partial summation costs $o(N)$, because $\sum_{d\le x^D}1/d=O(L)$. The predicted cost must exceed $2.5468N$ for large $x$. This conclusion allows arbitrary cancellation among the factor counts before applying the majorant.
+\begin{thebibliography}{9}\small
+\bibitem{T}A divisor obstruction beyond the square root, \texttt{ellptransfer.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={One-sided parity estimates at shift two}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The finite calculations have been checked by computer. The proofs await peer review.}
+\titleline{1}{One-sided parity estimates at shift two}
+We prove a parity estimate at the exact gap two when the first number can have up to three prime factors. For a prime first number we raise the sufficient threshold on the same interval from $0.1600$ to $0.1855$. \textbf{The required upper estimate for primes remains open.}
+
+\head{The test}
+Take $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$ and $N=2C_2P/L$ for the twin prime constant $C_2$. Let $T$ count primes $p\in I$ with $p+2$ prime. Among the primes $p\in I$ for which the least factor of $p+2$ is at least $x^a$, write $R_a$ for the count and $Q_a$ for the sum weighted by $\lambda(p+2)=(-1)^{\Omega(p+2)}$. Here $\Omega$ counts prime factors with multiplicity.
+
+\boxline{The new estimate is $2T+Q_a-cR_a\ge(0.02636-o(1))N$, uniformly for the cutoffs in each row.\par\smallskip
+\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Cutoff interval $J$ & Sufficient $c$ & Where proved\\\midrule
+$[0.260,0.274]$ & $0.1740$ & pp.~4--14\\
+$[0.265,0.268]$ & $0.1855$ & pp.~4--14\\
+$[0.267,0.269]$ & $0.1870$ & pp.~4--14\\
+$[0.2675,0.2685]$ & $0.1877$ & pp.~4--14\\\bottomrule
+\end{tabular}\par}
+For any row, $\liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le c$ would imply $\limsup T/N\ge0.01318$. The first assertion is a lower bound on a combination involving $T$. The second requires a one-sided upper bound on the bias itself.
+
+\head{Why this would cross 1.989}
+For squarefree $n=p+2$ with an even number of factors from 2 to 100, sum
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+
+\]
+over $p\in I$ prime and divide by $N$ to obtain $S_{100}$. Here $u_+=\max(u,0)$.
+The volume 9 estimate $\limsup|T/N+S_{100}-2|<0.00190886$ would then give
+\[
+ \liminf S_{100}<2.00190886-0.01318=1.98872886 .
+\]
+This volume keeps that truncation bound unchanged.
+
+\head{What a failure would force}
+For the original interval $[0.265,0.268]$ the switched sieve in fact gives a margin above $0.02661$ before the limiting error. If $\liminf S_{100}\ge1.989$, then $\limsup T/N<0.01290886$. Subtracting twice this upper bound would force $(Q_a-0.1855R_a)/N>0.00079$ at \emph{every} sufficiently large scale, uniformly in $a$ on this interval.
+
+\newpage
+\where{The first-side restriction is the unresolved step. See pp.~15--20 for the complete calculation.}
+\titleline{2}{What we can prove at the exact gap}
+\head{Enlarge the first set, keep the second test}
+Take $0.265\le a\le0.268$. Replace the primes in $I$ by integers $m$ with at most $k$ prime factors, all at least $x^{1/h}$. Keep the test that $m+2$ has no prime factor below $x^a$. On the resulting set $\mathcal D$ the average of $\lambda(m+2)$ has the following upper bounds for all sufficiently large $x$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+First entry & Average below & $d$\\\midrule
+$h=7$, at most three factors & $0.1313$ & $0.4099$\\
+$h=8$, at most four factors & $-0.0019$ & $1.7582$\\\bottomrule
+\end{tabular}
+\end{center}
+In each row $\sum_{m\in\mathcal D}(\lambda(m+2)-0.1855)<-dN$.
+
+\sk A surviving $m+2$ has one, two or three prime factors. Sieve its predecessor $m$ from above for the two-factor case and from below for the other two. Remove first entries with too many factors by reversing the two roles and sifting $m+2$. Integer convolution bounds the volumes lost in this reversal. The proof needs distribution only up to level $1/2$.
+
+\boxline{It would now suffice to show in either row that
+\[
+ \limsup_{x\to\infty}\ \sup_{0.265\le a\le0.268}
+ \frac1N\sum_{\substack{m\in\mathcal D\\m\ {\rm composite}}}
+      (\lambda(m+2)-0.1855)\ge-d .
+\]
+Subtracting this contribution would leave $Q_a-0.1855R_a\le o(N)$ on a sequence. The composite sum could still account for the entire observed saving.}
+
+\head{Why the prime-side threshold increased}
+Let $C_a$ count the triples among the successors of primes. In this range $2T+Q_a=R_a-2C_a$. For the lower bound on $R_a$, grouping prime factors of the sieve moduli into three parts raises a restricted lower sieve level from $22/37$ to $3/5$. To bound $C_a$, we choose the distinguished prime of each triple separately for each sieve remainder. The decision can change between remainders even in the same box of prime sizes. The two numerical certificates check the allowed groupings and the resulting integrals.
+
+\head{The same weight on both numbers}
+Pages 51--53 give another approach. On pairs with no factor below $x^{1/4}$, give a prime weight $1$ and a composite weight $-t$. A bounded completely multiplicative function $g_t$ realizes this rule up to a negligible set. Counting each pair from both ends gives
+\[
+ \frac1N\sum_{m\in I\cap\mathbb Z}g_t(m)g_t(m+2)
+ \le(1+t)^2T/N-2.28148t+3.10936t^2+o(1).
+\]
+For $t=0.361$ a limit superior of at least $-0.3939$ on the left would suffice. This lower estimate remains open.
+
+\newpage
+\where{Page links work in the combined report. The arithmetic checks are in tenthguide\_check.py.}
+\titleline{3}{Two other estimates that would suffice}
+\head{A phase on a single band}
+Use the discrepancy $D_{b,a}$ on p.~22 with $b=1/5$. It compares the prime average with a reference average over integers, weighting prime factors below $x^{1/5}$ by zero, those up to $x^a$ (exclusive) by $-i$ and larger ones by $-1$. Uniformly for $0.265\le a\le0.267$ we obtain
+\[
+ Q_a/N\le D_{1/5,a}+0.008+o(1).
+\]
+Indeed in the proof on pp.~22--23 take $B=0.2$. The quartic error is below $0.00893$ after subtracting the reference term. In $m(a)$ replace the elementary triple lower bound by the nine-term moment lower bound on p.~34. The exact unmarked mean $b(a)-1-c(a)$ decreases since $c'/b'<0.62$ in that notation. Evaluate its upper bound at the left end of each of 32 equal cells, the increasing $H(a)$ at the right end, and add the four-mark bound on p.~23. The total is below $0.00783$. The mesh on p.~13 gives $(2T+Q_a)/N\ge0.1705-o(1)$ on this interval. Thus $\liminf_x\inf_a D_{1/5,a}\le0.136$ here would give $\limsup T/N\ge(0.1705-0.008-0.136)/2=0.01325$.
+
+At $a=0.260$, use this endpoint for both $A,U$ in $H$ and the four-mark term. In the two-mark quartic integral enlarge the marked band to $[0.2,0.267]$ and let the other factors start at $0.260$. The exclusions $4B+a>1$ and $2B+3a>1$ still hold. The total cost is below $0.01081$. By p.~10, $\liminf_x D_{1/5,0.260}\le0.1506$ would give $\limsup T/N\ge(0.18777-0.01081-0.1506)/2=0.01318$.
+
+\head{A single Fourier coefficient}
+On pp.~38--39 replace $z$ by $0.1877$ and take $J'=[0.2675,0.2685]$. The major arc and removal estimates are linear in the weights and still apply. The function $D(a)=(1+z)(1+c(a))-(1-z)b(a)$ there increases since $(1+z)0.62<1-z$. The same moments give $D(0.2675)>0.47669$. Thus the one-sided condition $\liminf_x\inf_{a\in J'} U'_a(x)\le0.47669$ would suffice by the fourth row on page 1. Both the phase and Fourier estimates needed for primes are open. The estimates for almost all shifts leave room for an exception at two.
+
+\head{Contents}
+\begin{center}
+\begin{tabular}{@{}rl@{}}\toprule
+Pages & Article\\\midrule
+4--9 & A stronger lower sieve for the rough parity test\\
+10--14 & Choosing the switched prime for each sieve remainder\\
+15--20 & A one-sided parity bound at gap two\\
+21--26 & An upper sieve and a phase estimate for rough shifts\\
+27--32 & A test using the two smallest prime factors\\
+33--39 & The parity test over short ranges of shifts\\
+40--50 & The same rough counts with opposite answers\\
+51--53 & The same weight on both sides of a pair\\\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Sifting a second time on a marked cofactor\\[3pt]
+\large Direct bounds for the signed sum and the semiprime row}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, with $C_2$ the twin prime constant. Write $n=p+2$ for primes $p\in I$ and put
+\[
+ \ell(n)=\log n/L,\qquad W(n)=\sum_{d\mid n}\mu(d)(\ell(n)-2\log d/L)_+ .
+\]
+For $j=2,100$ define
+\[
+ S_j=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+              \Omega(n)\in\{2,4,\ldots,j\}}}W(n),
+\]
+where $\Omega$ counts prime factors with multiplicity. In particular $S_2$ uses weight $2\log q/L$ at $n=qr$ with primes $q<r$.
+
+\begin{theorem}
+Using the analytic inputs of volumes 9--12, including Pascadi's preprint \cite{P}, we obtain the following direct estimates without using nonnegativity of the twin count.
+\[
+ \boxed{\displaystyle\limsup_{x\to\infty}S_{100}<4.675571,\qquad
+          \limsup_{x\to\infty}S_2<4.397925.}
+\]
+\end{theorem}
+The corresponding bounds in \cite{A} were $4.6977$ and $4.41131$. The second estimate here is a separate calculation. Adding upper bounds for the individual factor counts would lose the cancellation used for the first estimate.
+
+\paragraph{Sources of the gain.}
+On the original sequence of shifted primes we use the improved lower sieve in \texttt{thlow.pdf}. For the composites to be restored, we sieve their predecessors by the signed polynomial of \texttt{thmark.pdf}. A separate change to the evaluation of this polynomial saves a further $.00289942$ in the first estimate and $.00395332$ in the second.
+
+We select the level again after exposing the least prime factor of a cofactor. The linear sieve differential equations let us bound the gain directly without recomputing the entire main term. At the original levels the new decomposition would give exactly the old cost.
+
+The direct estimate remains above $2.5$. For a different approach that would suffice under an additional distribution hypothesis see \texttt{thlev.pdf}. The signed error in that argument remains uncontrolled.
+
+
+\newpage
+\section{The signed contribution of the successors}
+Set $a=.276$, $R(n)=\ind_{P^-(n)\ge x^a}$, where $P^-$ is least prime factor. Put
+\[
+ E(a)=\frac1N\sum_p(W(n)-\ell(n)R(n)),\qquad
+ C(a)=\frac1N\sum_{p,\ n\ {\rm composite}}R(n).
+\]
+Here and below the sum over $p$ is on $I$. By \cite[Sections 1--2]{A},
+\[
+ S_{100}=E(a)+C(a)-\mathcal T_{100}+o(1),\qquad
+ \limsup|\mathcal T_{100}|<.00190886 .
+\]
+Indeed $W-\ell R$ vanishes on primes, and pairing complementary divisors gives $W=0$ on squarefree composites with odd factor count. The cited argument discards nonsquarefree composites and replaces $\ell$ by one only in the restoration of the rough composites, where $C(a)=O(1)$. The signed tail $\mathcal T_{100}$ contains only squarefree composites with more than 100 factors. Its bound is the part of volume 9 dealing with these strata.
+
+The empty divisor cancels identically in its upper estimate. In particular every gain in \texttt{thlow.pdf} is attached to at least one marked prime. By that paper
+\[
+ E(a)\le2-L_{13}(a)+o(1),\qquad
+ L_{13}(a)=1.18884-2\log\frac{3a}{2-5a}>.61025264 .
+\]
+
+\paragraph{Restoration.}
+Start with a squarefree product $m\in I+2$ of two or three primes, all of exponent at least $a$, where exponent means logarithm divided by $L$. We need the count with $l=m-2$ prime. For the weighted estimate instead start with two factors of exponents at least $\epsilon>0$ and weight $2v$ with $v$ the smaller exponent. The contribution below $\epsilon$ is $O(\epsilon)$ by \cite{A}. Send $\epsilon$ to zero last.
+
+The bounds from \texttt{thmark.pdf} before our change are $3.28681347$ for $\limsup C(a)$ and $4.401878$ for $\limsup S_2$. We change only the evaluation of the negative terms with a single marked prime in the polynomial majorizing $\ind_{l\in\PP}$. Such a prime $q\mid l$ has exponent $t\ge .110$. Write $c(t)$ for its positive coefficient in absolute value, including normalization by the denominator 348. Its contribution is
+\[
+ -c(t)\ind_{P^-(l/q)\ge x^z},\qquad z=.110 .
+\]
+We use $t\in[.110,.248]$. All double and triple terms and the positive correction keep their previous bounds. In particular the pointwise majorant does not depend on any of the new levels.
+
+\newpage
+\section{Exposing the least prime of the cofactor}
+Let $D_0=D_0(t)$ denote the total level exponent used for a single mark on the product box, including $t$. Put $X=D_0-t$. With $F,f$ the ordinary linear sieve functions and $\gamma$ Euler's constant, set
+\[
+ U(s)=s e^{-\gamma}F(s),\qquad V(s)=s e^{-\gamma}f(s).
+\]
+The lower estimate for the cofactor at cutoff exponent $z$ has multiplier $V(X/z)/X$, per unit of unrestricted product mass and before the mark density $\dd t/t$. To improve it put $h=.070$. Use the exact identity
+\[
+ \ind_{P^-(b)\ge x^z}=\ind_{P^-(b)\ge x^h}
+ -\sum_{\substack{r\mid b,\ r\in\PP\\x^h\le r<x^z}}\ind_{P^-(b/r)\ge r}
+ \quad(b=l/q).
+\]
+This counts the least prime once, including in case of repetition. Put $u=\log r/L$. Use the old level on the first term and an upper sieve at total level $D(t,u)\ge D_0$ on each term subtracted. At the old level throughout, the change would be zero since
+\[
+ \frac{V(X/z)}X=\frac{V(X/h)}X-
+ \int_h^z\frac{U((X-u)/u)}{X-u}\,\frac{\dd u}u .
+\]
+Indeed $V'(s)=U(s-1)/(s-1)$ for $s>2$, and $X>2z$. Thus the improvement per unit of product mass is at least the integral of
+\[
+ c(t)\left[\frac{U((D_0-t-u)/u)}{D_0-t-u}
+        -\frac{U((D-t-u)/u)}{D-t-u}\right]
+       \frac{\dd u\,\dd t}{u t}.
+\]
+The positive sign of the saving comes from the negative coefficient of the original lower sieve. Because the old estimate is enclosed from above in the signed cost, subtracting a lower bound for this saving is valid even if the old enclosure has slack.
+
+\paragraph{Application on cells.}
+Take fine intervals for both exponents. For each $r$ one may upper sieve to the left endpoint of its interval and charge the right endpoint in the remaining level. Mertens' theorem gives $\dd u/u$ as the intervals shrink. The local factor $1/(r-1)$ is the same as for the other marked prime. Use fixed losses before the limiting calculation, as detailed next.
+
+\newpage
+\section{Validity of the new levels}
+Use the same ordered product boxes and interval verification as \cite[Sections 3--4]{A}. For the unchanged level the second prime $r$ can be regarded as the first slot after $q$ in the original lower sieve. Indeed prepending $r$ to the upper sieve supplies the even cubic constraints of the lower sieve. Also $t+2u\le D_0$. All exponents after $q$ are at most $.110$. This justifies using the old level in each part of the preceding identity, including on cells with no improved level.
+
+\paragraph{New support.}
+For an entry in \texttt{thbuch.raw} the first slots are $t,u$, in that order, where $1000t\in(j,j+2]$ and $1000u\in(i,i+2]$. The subsequent slots do not exceed $u$. For the complete decreasing list $a_k$, including the two marks, the required inequalities are
+\[
+ \sum_{p<k}a_p+2a_k\le D\quad(k\ge1),\qquad
+ \sum_{p<k}a_p+3a_k\le D\quad(k\ge3\text{ odd}).
+\]
+These hold by the first two square inequalities and the upper sieve support on the remaining slots. The verifier relaxes the later cap to $(i+2)/1000$. It uses the same three groups as \cite{A}, of loads satisfying
+\[
+ X_1\le\nu,\qquad 2\nu+X_2+2X_3\le1,\qquad 2\nu+5X_2+2X_3\le2.
+\]
+The file records $i,j$ and 81 letters per row. A omits a level and B through Y encode $.601$ through $.624$. The first letter is verified on $[0,1/3]$ by consecutive intervals of length $.002$ clipped at $1/3$. Later letters use $\nu\in[k,k+5]/1000$, $k=0,5,\ldots,395$. The code \texttt{thbuch\_check.cpp} uses exactly the interval algorithm of \cite{A}, starting at these two slots. The extra recursion budget can only reject candidates. It accepts 37367 levels on 1212 rows.
+
+\paragraph{Distribution.}
+The first letter permits the uniform argument of \cite[Section 4]{A} for balanced semiprimes and all smaller distinguished scales. For the other letters take an intact prime of $m$ as the distinguished variable. Each complete remainder can use its own choice. After $q$ alone the first lower sieve keeps the exact cutoff $h$, since $h/(1-\eta)<.110$ for small $\eta$. After $q,r$ use a total level below $(1-2\eta)D$ and sift the last cofactor to $(1-2\eta)$ times the left endpoint in exponent units. Trim mark intervals before dividing slot sizes by $1-\eta$ for verification. At boundary strips in $t$ keep the old bound. At strips in $u$ next to the cutoff one may drop the subtraction in the signed cost involving $q$ only on those exceptional products, by charging the upper count with $qr\mid l$ and $P^-(l/(qr))\ge x^{h/2}$. This is $O_\epsilon(x/(qrL^2))$ by the two-class sieve of \cite{A} since $qr\le x^{.358}$. Reciprocal summation gives a vanishing cost. The slack, small-prime component and Siegel--Walfisz estimates are as in \cite{A}, using \cite[Proposition 4.4]{P}. Shrink the trims and losses before taking the small-$v$ limit.
+
+\newpage
+\section{A lower bound on the savings}
+For $s\le3$ in our range $U=2$. For $3\le s\le5$,
+\[
+ U'(s)=2\log(s-2)/(s-1),\qquad
+ U''(s)=2\frac{(s-1)/(s-2)-\log(s-2)}{(s-1)^2}\ge0 .
+\]
+The last inequality follows from $4/3>\log 3$. Thus $H=U-sU'$ is decreasing in the weak sense and positive through $5$, the endpoint checked below. The negative derivative of $U(y/u)/y$ with respect to $y$ is $H(y/u)/y^2$.
+
+On the cell $i,j$ take $d$ the largest available new level in thousandths and $b$ an upper bound for $1000D_0$. For $b$ take the maximum of $600$, $500+(j+2)/2$ and the earlier level entries for the single mark. Use the uniform column and all fixed columns for which the corresponding prime of $m$ is available. Thus $b$ covers \emph{either} of the choices in the old cost minimum. For $d\le b$ keep the old level. Otherwise set $w=d-j-i$, omitting cells with $w>5i$. Then $y=D-t-u\le w/1000$ throughout the change. Integration of the derivative, using the two right endpoints for the reciprocal mark densities, gives a lower bound per unit of mass
+\[
+ \frac{4000(d-b)c(t)H(w/i)}{w^2(i+2)(j+2)} .
+\]
+Since the estimate holds for either old choice, it can be deducted after their minimum has been taken. All other terms of \texttt{thmark.pdf} are untouched.
+
+\paragraph{Integer check.}
+The script \texttt{thbuch\_check.py} rounds the argument of $H$ upwards on a grid of step $1/K$ with $K=20000$. Starting at 3, bound the increments of $\log(s-2)$ from below and above by right and left rectangles. For $U'$ use the lower logarithm at the left and denominator at the right. Then subtract $sU'$ using the upper logarithm at the node. Round outwards at scale $10^{16}$, verify positivity and round each cell saving down on the same scale.
+
+\paragraph{Summation.}
+Use precisely the product cells and lower mass bounds of \cite[Section 5]{A}. Above smaller exponent $.400$, use only the uniform column with masses $\log(3/2)>.40546$ and $2\log(6/5)>.36464$ for the two-factor terms. The unweighted gains on two and three factors exceed $.00275339$ and $.00014603$. The weighted gain exceeds $.00395332$. Consequently
+\begin{align*}
+ \limsup S_{100}&<2.00190886-.61025264+3.28681347-.00289942<4.675571,\\
+ \limsup S_2&<4.401878-.00395332<4.397925 .
+\end{align*}
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{Sharper direct bounds with two marked primes}, volume 12.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}An obstruction for the semiprime weight\\[3pt]
+\large A positive kernel and matching bounds at full level}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We revisit the question studied by Remainder in Flight at the Dead Math Society's second conference (round 18, island 2, note 052). The method pays for a Selberg square and then pays four times model mass for the remaining positive shortfall. We optimize this rule on the two-factor weight of $S_{100}$. We grant the main term for every square even at level one. This is a question about the rule itself. It gives no lower bound on the actual count of semiprimes two above primes.
+
+\section{Price in the continuous model}
+Put $v=2\log q/\log x$ for the smaller prime $q$ of a semiprime, $0<v<1$. The weight is $v$ and the limiting product measure is $\dd v/m(v)$ with $m(v)=v(1-v/2)$. Thus the model mass is $2\log 2$. Use the operator
+\[
+ (Lh)(v)=v(1-v)h(v)-\int_0^1 K(v,w)h(w)\dd w,\qquad
+ K(v,w)=vw-(v+w-1)_+ .
+\]
+It is positive semidefinite since $K\ge0$ and $\int_0^1 K(v,w)\dd w=v(1-v)/2$. For a real $a$, bounded measurable $h$ and relative support $0<r\le1$, set
+\[
+ E=a^2+\langle h,Lh\rangle,\qquad
+ D(v)=\begin{cases}a v/r+(Lh)(v/r)&v<r,\\ a&v\ge r.\end{cases}
+\]
+These are the energy and response from \cite[Section 1]{S}, using exponent $\alpha=r/2$, allowing arbitrary mean $a$ and reversing the sign of its centered profile. For any finite family $(a_i,h_i,r_i)$ the ratio of the cost to model mass is
+\[
+ \mathcal B=\frac1{\log 2}\left[\sum_i\frac{E_i}{r_i}
+       +2\int_0^1\frac{(v-\sum_i D_i(v)^2)_+}{m(v)}\dd v\right].
+\]
+\begin{theorem}
+Even allowing different supports for different squares,
+\[
+ \boxed{\displaystyle 2.00460<\inf\mathcal B<2.00463 .}
+\]
+A single square at $r=1$ suffices for the upper estimate. The lower estimate also holds asymptotically for arbitrary discrete diagonal coefficients as specified in Section 4.
+\end{theorem}
+The floor exceeds twice model mass by over $.23\%$ in relative terms. Write $\mathcal B_c$ when the multiplier four changes to $c$, replacing the coefficient two inside the brackets by $c/2$. Section 2 gives a uniform gap for every $c>2$, including $10/3$.
+
+\newpage
+\section{Increasing the support and constructing a dual weight}
+Write $J(v,w)=(v+w-1)_+$ and $Jf$ for integration against this kernel. Define a quadratic form on bounded real functions $g$ by
+\[
+ A_r(g)=r\left(\int_0^1g(v)\min(v/r,1)\dd v\right)^2
+         +r^3\langle g(r\,\cdot),L g(r\,\cdot)\rangle.
+\]
+Cauchy--Schwarz in the scalar component and the form of $L$ gives
+\[
+ \left(\int_0^1 gD\right)^2\le (E/r) A_r(g).
+\]
+The diagonal multiplier of $A_r$ is $v(r-v)_+$. Its integral kernel is $(v+w-r)_+$ if both arguments are below $r$, $\min(v,w)$ if exactly one is below, and $r$ otherwise. This follows by expanding the square and changing variables. For fixed arguments the pieces join continuously. Differentiating the Lipschitz coefficients and collecting the diagonal gives, almost everywhere,
+\[
+ \frac{\dd}{\dd r}A_r(g)=
+ \frac12\iint_{\substack{v,w<r\\v+w>r}}(g(v)-g(w))^2\dd v\dd w
+       +\left(\int_r^1 g(v)\dd v\right)^2\ge0 .
+\]
+In particular $A_r(g)\le A_1(g)$, whose kernel $J$ is nonnegative.
+
+\paragraph{A weighted sum of squares.}
+Take a positive step function $f$ bounded above and away from zero with $\int_0^1 vf(v)\dd v=1$. Put
+\[
+ R(v)=v(1-v)f(v)+(Jf)(v)=v+(Lf)(v),\qquad
+ p(v)=\min\left(\frac{f(v)}{R(v)},\frac2{m(v)}\right) .
+\]
+Then
+\[
+ \int_0^1\frac{R}{f}g^2-A_1(g)
+ =\frac12\iint J(v,w) f(v)f(w)
+       \left(\frac{g(v)}{f(v)}-\frac{g(w)}{f(w)}\right)^2\dd v\dd w\ge0.
+\]
+Hence $(\int gD)^2\le(E/r)\int g^2/p$. Test with $g=pD$ on $[\epsilon,1]$ and zero elsewhere, then let $\epsilon\downarrow0$. This proves $\int pD^2\le E/r$. Summing over the squares and using $p\le2/m$ for the shortfall proves
+\[
+ \mathcal B\log 2\ge\int_0^1 vp(v)\dd v .
+\]
+
+\paragraph{Any fixed multiplier above two.}
+If the multiplier four is replaced by $c>2$, replace the price cap by $c/(2m)$. Take $t=\min(1/2,c/2-1)$, $b=1/(4(1+t))$ and $f=1+t\ind_{[0,b]}$ before normalization. Compute $R=v(1-v)f+Jf$ before the same normalization. The ratio $p=f/R$ is unchanged and obeys the cap since $R\ge m$. On $v\le b$ we gain
+\[
+ v(p-1/m)=\frac{t v^3}{2mR}\ge \frac{tv}{2(1+t)} .
+\]
+Elsewhere the loss is at most $tv(v+b-1)_+^2/(2m^2)$ since $J\ind_{[0,b]}=(v+b-1)_+^2/2$. Here $v/m^2\le4$ on $[1-b,1]$. Integrating gives a gain at least $tb^2/(4(1+t))-2tb^3/3=t/(192(1+t)^3)$. Uniformly over all profiles and finite mixtures,
+\[
+ \mathcal B_c\ge 2+\frac{t}{192(1+t)^3\log 2}\qquad(c>2).
+\]
+For $c\ge3$ this is $2+1/(1296\log 2)$. At $c=2$ the price $1/m$ is feasible and the zero profile attains two.
+
+\newpage
+\section{An explicit pair of certificates}
+For the upper estimate choose $a=990000664/10^9$, $r=1$, $h=af$. Then $D=aR$ and $E=a^2\int fR$ by normalization. The same $f$ gives the lower estimate. We therefore bracket the optimum times $\log 2$ between
+\[
+ \int_0^1 \min\left(\frac{vf}{R},\frac2{1-v/2}\right)\dd v
+ \quad\text{and}\quad
+ a^2\int_0^1 fR\dd v
+       +2\int_0^1\frac{(1-a^2 R^2/v)_+}{1-v/2}\dd v.
+\]
+
+\paragraph{Finding positive integers.}
+The script \texttt{thdual\_check.py} first tries to arrange $aR=\sqrt v$ when the price cap is inactive and $m f=2R$ when it is active. The trial update, with $k(v)=\int K(v,w)f(w)\dd w$, takes
+\[
+ \frac{\sqrt v/a-v+k(v)}{v(1-v)}
+\]
+or its minimum with $(v-k(v))/(m(v)/2-v(1-v))$ for $v>2/3$. It uses 30 iterations starting at one, evaluating $k$ on a mesh of $1/8000$ with cellwise constant input and linear interpolation. No convergence estimate is needed. The only data used in the proof are the resulting positive integers from rounding the final trial values times $10^{12}$.
+
+\paragraph{Integer verification.}
+Put $n=500000$, $H=2n^2$. Use nodes $i^2/H$, $0\le i\le n$, and their reflections about $1/2$. On each cell $[l/H,r/H]$ let $b$ be the integer from its midpoint. Put $Q=\sum (r^2-l^2)b$. Use the exact step function $f=2H^2 b/Q$, which has $\int vf=1$.
+
+Since $(Jf)''(v)=f(1-v)$ almost everywhere with both initial data zero, $Jf$ is quadratic on each cell. The checker stores $QJf$ and $Q(Jf)'/(2H)$ at the left endpoint as $j,z$. For $d=r-l$ and reflected integer $b'$ the new values are $j+2dz+d^2b',z+db'$. Simpson integration of $fR$ on each cell is exact.
+
+The quotient $Jf(v)/v$ is nondecreasing by the kernel formula. Bound $R/v=(1-v)f+Jf/v$ from both sides by taking separate endpoints. Use its upper bound for the lower integral and its lower bound in $R^2/v=v(R/v)^2$ for the upper integral. At zero use the trivial upper bound one for the positive part. Round the two integrands outwards at scale $10^{20}$. For $\log 2$ use $2\operatorname{arctanh}(1/3)$ through degree 29 with a geometric remainder. The resulting ratio bounds exceed $2.0046050$ and fall below $2.0046274$, respectively.
+
+\newpage
+\section{Arbitrary diagonal coefficients}
+For $Y\to\infty$ give odd squarefree $d\le Y$ probability proportional to $\prod_{q\mid d}1/(q-2)$. Let $\E$ denote expectation for this law. At odd primes $q\le Y$ write $v_q=\log q/\log Y$, $c_q=1/(q-1)$ and $\nu_q=v_qc_q$. Set
+\[
+ B_q(d)=1-\ind_{q\mid d}/c_q .
+\]
+For arbitrary real functions $F_i$ on this finite space define $E_i=\E F_i^2$, $D_i(q)=\E(F_i B_q)$. These are the full-support energy and response in the probability normalization of the diagonal construction in \cite{S}. Consider the price
+\[
+ \mathcal B_Y=\frac1{\log 2}\left[\sum_i E_i+
+       2\sum_{q\le Y,\ q>2}\nu_q\frac{(v_q-\sum_i D_i(q)^2)_+}{m(v_q)}\right].
+\]
+We prove $\liminf_Y\inf\mathcal B_Y>2.00460$, allowing a varying finite number of terms. This prices diagonal vectors regardless of any distribution result for the corresponding sieve weights.
+
+Fix $\epsilon>0$ and restrict primes to $v_q\ge\epsilon$. By the one- and two-prime estimates of \cite[Section 1]{S}, for $G_{qs}=\E B_qB_s$ uniformly there,
+\[
+ G_{qs}=J(v_q,v_s)+o(1)\quad(q\ne s),\qquad
+ \nu_q G_{qq}=v_q(1-v_q)+o(1).
+\]
+Indeed $\Pr(q\mid d)/c_q=1-v_q+o(1)$ and for distinct primes the corresponding ratio is $(1-v_q-v_s)_++o(1)$. Mertens' theorem gives convergence of $\sum_q\nu_q\delta_{v_q}$ to Lebesgue measure on this interval. For the fixed positive step function $f$ above it follows that
+\[
+ \sum_s \nu_s |G_{qs}| f(v_s)\le R(v_q)+o(1).
+\]
+Uniformity follows by Lipschitz continuity of $J$ in its first argument, and omitting primes below the interval can only reduce the limiting integral.
+
+Put $p_q=p(v_q)$. Since $R$ is bounded below here, the weighted row sums $\sum_s \nu_s p_s |G_{qs}| f(v_s)/p_s$ are at most $(1+o(1)) f(v_q)/p_q$. The Schur test in measure $\nu_qp_q$ with weight $f(v_q)/p_q$ therefore gives $\sum_q\nu_q p_q D_i(q)^2\le(1+o(1))E_i$ by the Gram matrix bound. Sum and use the price cap. The limit inferior times $\log 2$ is at least $\int_\epsilon^1 vp(v)\dd v$. Let $\epsilon\downarrow0$ to finish. The same argument for the step function and modified cap of Section 2 gives the corresponding asymptotic lower bound for every fixed $c>2$, replacing the coefficient two in $\mathcal B_Y$ by $c/2$.
+
+\begin{thebibliography}{9}\small
+\bibitem{S} Project Gemini, \emph{A Selberg square adapted to the semiprime term}, volume 6.
+\end{thebibliography}
+\end{document}

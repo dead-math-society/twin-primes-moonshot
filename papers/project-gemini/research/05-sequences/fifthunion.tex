@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{\color{navy}Recovering the loss from overlapping intervals\\[2pt]
+\large An estimate for the support of the signed difference}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+A minimum over covers still counts some intervals more than once. We estimate the saving from using their union. A random translation turns the overlap into an integral against the distribution of the distance between two random points of a set. Only the length of that set is needed for our estimate. All probability estimates here refer to independent variables.
+
+\section{The two quantities}
+Take independent $V_i$ with density $(3/2)\sqrt v$ on $0<v<1$. Put $w_i=\prod_{j\le i}V_j$, $w_0=1$, $D_n=\min_{0\le i\le n}2^i w_i$ and
+\[
+ \mathcal S_n=\bigcup_{\epsilon_i=\pm1}
+ \left(\sum_{i=1}^n\epsilon_i (w_{i-1}-w_i)+[-w_n,w_n]\right),\qquad
+ F_n=\frac1{2\sqrt{D_n}}\int_{\mathcal S_n}\phi(t)\dd t,\quad
+ \phi(t)=\frac{24}7(1+|t|)^{-4}.
+\]
+Thus $\mathcal S_0=[-1,1]$. These sets are nested under extension of a list on the right. In particular $|\mathcal S_n|/2\le D_n$.
+
+Let $P(d)=1.6089-2.8764d+4.1772d^2-3.3153d^3+1.0469d^4$ be the polynomial in the companion calculation \cite{T}. For $n\ge7$ write
+$B_n=\E[\sqrt{D_{n-7}}P(D_{n-7})]$. For any sequence $a$ write
+\[
+ \overline{a}=\frac19\sum_{i\ge0}(8/9)^i a_{\min(160,76+2i)}.
+\]
+\begin{theorem}
+We have $\overline B-\overline{\E F}>0.03210$. In particular,
+$\overline{\E F}<0.32865$.
+\end{theorem}
+The last conclusion uses $\overline B<0.36075$ from the polynomial and moment calculation in \cite[Sections 2--4]{T}. We will compute a lower bound for the saving directly.
+
+\section{The last seven steps}
+Build the list by adding a fresh ratio at the front. The state consists of $d=D_n$ and the set $S=\mathcal S_n$, with $u=|S|/2$. For a new ratio $v$ the update is
+\[
+ d'=\min(1,2vd),\qquad S'=(1-v+vS)\cup(-1+v+vS).
+\]
+Call $2vd\ge1$ a reset. The set itself is always updated by this formula.
+\newpage
+For a function $f$ on $(0,1]$ define
+\[
+ Hf(d)=\frac{3\sqrt2}{8d^2}\int_0^{\min(1,2d)}z f(z)\dd z,
+ \qquad r(d)=\frac{(1-(2d)^{-3/2})_+}{\sqrt d}.
+\]
+Then $\E_v[\sqrt{d'/d}\,f(d')]=Hf(d)+r(d)f(1)$ by substitution.
+Let $L_s(d,t)$ be the function from \cite[Section 2]{T}. Equivalently, start from $d$ and a point $t$, updating $d$ as above and the point by
+$t'=\pm(1-v)+vt$ with a fresh fair sign on each nonreset. On a reset draw a new independent uniform point of $[-1,1]$. Then $L_s$ is the expectation of $\phi$ at the final point times the square root of the final $d$ divided by $\sqrt d$. The function is even in $t$.
+
+Write $m_s=\int_0^1 L_s(1,t)\dd t$ and $\rho_s(d)$ for the part of $L_s$ contributed by paths with at least one reset. It is independent of the initial point, and conditioning on the first step gives
+\[
+ \rho_0=0,\qquad \rho_{s+1}=H\rho_s+r m_s .
+\]
+Choose a nonnegative decreasing step function $C_0(d)\le P(d)-\rho_7(d)$ as in Section 4. Starting with any such state $(d,S)$, the expected final $F$ after seven further steps satisfies
+\begin{equation}\label{last}
+ \E(F_{\rm final}\mid d,S)
+ \le\sqrt d\,[P(d)- C_0(d)(1-u/d)].
+\end{equation}
+Indeed, on a path with a reset, start with the whole interval $[-1,1]$ at the last reset, and count the subsequent intervals with multiplicity. The bound integrated over these paths is $\sqrt d\,\rho_7(d)$. On paths with no reset, count the images of $S$ with multiplicity. The normalized length is multiplied at each step by $2v$ and $d$ is multiplied by that same factor. Consequently the contribution is at most
+\[
+ \sqrt d\ \frac ud\ \frac1{2u}\int_S (L_7(d,t)-\rho_7(d))\dd t
+ \le \sqrt d\ \frac ud\ (P(d)-\rho_7(d)).
+\]
+We used the pointwise polynomial bound from \cite{T}. Adding the two contributions proves \eqref{last}.
+
+\section{How to propagate a saving}
+For $s\ge0$ we seek nonnegative step functions $G_s,C_s$ such that, after $s$ additional steps from any $(d,S)$,
+\begin{equation}\label{ind}
+ \E\big[\sqrt{d_s}\,C_0(d_s)(1-u_s/d_s)\mid d,S\big]
+ \ \ge\ \sqrt d\,[G_s(d)+C_s(d)(1-u/d)] .
+\end{equation}
+Here $u_s$ is half the length of the updated set. Take $G_0=0$. We use $C=C_s$ decreasing in the weak sense and $G=G_s$. There is no monotonicity requirement on $G$.
+
+By \eqref{last} and \eqref{ind} starting at $d=u=1$ we have
+\[
+ B_n-\E F_n\ \ge\ G_{n-7}(1).
+\]
+It suffices to update the two functions for $s$ through 153.
+\newpage
+\paragraph{The overlap integral.}
+Write $X=u/d$, $\delta=2(1-v)/v$, $O(\delta)=|S\cap(S+\delta)|/2$. Then $u'=2vu-vO(\delta)$. Put
+\[
+ e(d)=\tfrac65\sqrt d\, (1-(2d)^{-5/2})_+ .
+\]
+The next lower bound in \eqref{ind}, after division by $\sqrt d$, is obtained by taking the expectation of
+$\sqrt{d'/d}\,[G(d')+C(d')(1-u'/d')]$. This equals
+\begin{align}
+ &HG(d)+r(d)G(1)+HC(d)(1-X)\notag\\
+ &\qquad + e(d) C(1)(1-X)-(e(d)-r(d))C(1)\label{res}\\
+ &\qquad +\frac{3\sqrt2}{8d}\int_0^2 v^3 C(d')\sqrt{\max(1,2dv)}\,O(\delta)\dd\delta .\notag
+\end{align}
+Indeed $e(d)$ integrates $2vd/\sqrt d$ on the reset region. For the last line put $v=2/(2+\delta)$ and use $|\dd v/\dd\delta|=v^2/2$. The first line alone always gives a lower bound, by dropping the entire nonnegative $C$ contribution on resets and ignoring overlaps elsewhere.
+
+Let $Y,Z$ be independent uniform points of $S$. Then $|Y-Z|$ has density $O(\delta)/u^2$ for positive $\delta$. Its mean is at most $1-u/3$. In fact the quantile $Q(t)$ of $Y$ lies between $-1+2ut$ and $1-2u(1-t)$ by the bound on the density. Insert these two estimates on the two halves of the integral $2\int_0^1(2t-1)Q(t)\dd t=\E|Y-Z|$. Thus
+\[
+ \int_0^2(1-\delta/2)O(\delta)\dd\delta\ge u^2(1/2+u/6).
+\]
+
+\paragraph{An affine bound.}
+On a cell of $d$ let $\lambda\ge0$ be any common lower bound for
+\[
+ \frac{v^4}{2v-1}C(\min(1,2dv))\sqrt{\max(1,2dv)},\qquad 1/2<v\le1.
+\]
+Since $1-\delta/2=2-1/v$, the last line of \eqref{res} is at least
+\[
+ t(X^2+aX^3/3),\qquad 0\le a\le d,\quad 0\le t\le 3\sqrt2\,a\lambda/16.
+\]
+Choose lower bounds $a,t$ first. The tangent at $q=0.82$ gives the further lower bound
+\[
+ t\left[2q-q^2+a(q^2-2q^3/3)-(2q+aq^2)(1-X)\right].
+\]
+Both coefficients of $1$ and $1-X$ can now be rounded down. Use the resulting coefficients of the entire expression as $G_{s+1},C_{s+1}$, or use just the first line of \eqref{res} when preferable. Reducing $C_{s+1}$ to its running minimum preserves the inequality. This proves the induction.
+
+\newpage
+\section{Finite verification}
+The following details specify the integer computations. Only the seven estimates on $m_s$ and the polynomial and moment bounds are needed from \cite{T}.
+
+\paragraph{Initialization.}
+The script \texttt{fifthsmooth\_check.py} uses \texttt{fifthtail\_check.cpp} to certify upper bounds for $10^8m_s$, $0\le s\le6$, of
+\[
+ 100272716,\ 80170753,\ 75121131,\ 71928948,\ 69454602,\ 67397389,\ 65626093.
+\]
+It bounds $\rho_s$ above on $2^{17}$ equal cells at scale $10^{13}$. Use the right endpoint for the increasing $r(d)$ and the upper integration limit in $H$, and the left endpoint for the denominator $d^2$. For the first cell the integral vanishes throughout these seven steps, since a reset requires $2^sd\ge1$. Integrate the factor $z$ exactly in each cell. Subtract the result from the decreasing $P$ evaluated at the right endpoint. Take running minima, rounding down at scale $10^6$, and keep the bounds up to $1/128$ and then at 16 equally spaced right endpoints per doubling up to 1. This defines $C_0$ using each bound on the interval up to its endpoint.
+
+\paragraph{Grid for the induction.}
+The files \texttt{fifthunion\_check.py} and \texttt{fifthunion\_check.cpp} use $N=4096$, $K=24N$ and endpoints
+\[
+ d_i=(1+(i\bmod N)/N)2^{\lfloor i/N\rfloor-24},\quad 0\le i\le K.
+\]
+Each cell ends at $d_i$, starting just after the previous endpoint or at $0^+$ for $i=0$. Take the bound for $C_0$ at the cell's upper endpoint. For $HC$, use the upper endpoint throughout, since the representation as an integral of $\sqrt{2v}\,C(2dv)$ on $2vd<1$ against the ratio law shows that $HC$ decreases. For $HG$, take the smaller integration limit at the lower endpoint and the larger denominator at the upper one. The arrays of partial integrals store $\int_0^{d_i}2z f(z)\dd z$ in units of $(2^{\lfloor i/N\rfloor-24}/N)^2$, dividing down by four at each doubling. Both $r,e$ increase on $(0,1]$.
+
+Use 48 equal intervals of $v$ in $[1/2,1]$ to obtain $\lambda$. The rational factor is minimized at $2/3$ or the nearest endpoint. For $C$ use the largest argument, rounded up to the grid, and for the square root use the smallest. On cells $i>0$ with upper endpoint at most $0.88$, use all of \eqref{res} if the resulting coefficients are nonnegative. Else use only its first line. The scale is $10^{10}$ with integer square roots and directed rounding. The build enables signed overflow traps.
+
+\paragraph{Final sum.}
+For $s=69,71,\ldots,153$ take $G_s(1)$. The smallest bound exceeds $0.03084$. Using weights $(8/9)^i/9$ for $0\le i<42$ and $(8/9)^{42}$ at $i=42$ gives a rational lower bound above $0.03210939$. This proves the theorem. The length is capped at 160 in the average.
+
+\begin{thebibliography}{1}
+\bibitem{T}\emph{The minimum of a random product and a signed sum}, companion research draft, \texttt{fifthtail.pdf}.
+\end{thebibliography}
+\end{document}

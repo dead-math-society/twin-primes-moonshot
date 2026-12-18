@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Choosing the modulus groups at each marked prime\\[3pt]
+\large A saving on two parts of the composite sum}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Write $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/\log x$, with $C_2$ the twin prime constant. Take $m$ a squarefree product of two or three primes in $I+2$. The switched sieve estimates the count with $m-2$ prime in units of $N$. A prime of exponent $\nu$ means a prime of size $x^\nu$. Let
+\[
+ J=[.276,.400],\qquad
+ \dd\mu_2(v)=\frac{\dd v}{v(1-v)},\qquad
+ \dd\mu_3(v,w)=\frac{\dd v\,\dd w}{vw(1-v-w)}.
+\]
+Use the ordered simplex, $v$ the smallest exponent and $w$ the second in a triple, with sum one in the limit.
+
+\section{Three savings}
+The switched sieve costs consist of the initial and marked sieve terms, followed by a positive correction. We call the former terms together the main cost. In the single-mark sieve of \cite[Section 3]{A} the original main cost is at most $3.133$ times the corresponding weighted measure. In the two-mark sieve of \cite{B} the analogous constant is $3.0975287$.
+\begin{theorem}
+For each row, reduce the indicated main cost by at least the stated amount, up to $o(1)$. For this table keep the original positive corrections. Section 5 improves the two-mark correction separately.
+\[
+\begin{array}{lcrr}
+\toprule
+\text{Products and range} &\text{Sieve} & \text{Original main cost}&\text{Saving}\\\midrule
+\text{Two primes},\ v\in J &\text{single}& 3.133\int_J 2v\dd\mu_2& .010910\\
+\text{Two primes},\ v\in J &\text{double}&3.0975287\int_J\dd\mu_2&.016359\\
+\text{Three primes},\ v\ge.276&\text{double}&3.0975287\int_{v\ge.276}\dd\mu_3&.002850\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+The first row concerns the weighted semiprime sum, and the last two together save $0.019209$ for the rough composite count. These are reductions in the sieve bounds. We partition the original products by their prime sizes and alter the levels separately in each sieve term. The combinatorial inequality and the set of products charged to the correction remain unchanged.
+
+\newpage
+\section{The modulus supports}
+The original level exponent is $3/5$ without marks. For one or two marked prime divisors of $m-2$, write $t$ for the largest marked exponent. The original total level exponent, including the marks, is
+\[
+ \rho(t)=\begin{cases}3/5&t\le1/5,\\
+ \min((1+t)/2,1-3t/2)&t>1/5.
+ \end{cases}
+\]
+For each product box select one prime factor of $m$ of exponent $\nu\in J$. We may change this choice with the largest-mark band. Let $D=d/1000$ for an entry $d>600$ of \texttt{twpar.raw}. Each row begins with $i$, indexing $\nu\in[i,i+5]/1000$. The next entry is for the unmarked sieve and the last 17 are for $t\in[j,j+1]/100$, $j=11,\ldots,27$. An entry 600 always keeps the original level. Otherwise take $D$ in the unmarked sieve and $\max(\rho(t),D)$ in a marked sieve. It suffices to justify the change where $D$ improves the original level. Treat all exponents as limiting ones.
+
+Write $a_1\ge\cdots\ge a_k$ for the exponents of the large prime slots in any single convolution in the factorable sieve remainder, including all marks. At level $D$ the support obeys
+\begin{align}
+ \sum_{h<l}a_h+2a_l&\le D\qquad(1\le l\le k),\label{squares}\\
+ \sum_{h<l}a_h+3a_l&\le D\qquad(l\ge3\text{ odd}).\label{cubes}
+\end{align}
+Without marks the cubic condition also holds for $l=1$ and all slots are at most $.160$, since the actual cutoffs are at most $.155$. For one mark, prepend $t$ to the lower sieve. Its even cubic conditions yield \eqref{cubes}. Also $2t\le\rho(t)$ and the remaining sifting cutoff does not exceed $(\rho(t)-t)/2$ in exponent units. With two marks $s\le t$, prepend both to the upper sieve. The support in \cite{B} ensures $t+2s\le\rho(t)$. The odd cubic inequalities now start at position three. All further square constraints follow from the cubic bounds and decreasing order.
+
+In both marked cases the first slot belongs to the specified $t$-band. Every later slot is at most $.190$, or $.160$ for $j\ge26$. For two marks the claim for the second slot follows from the positive pair coefficients in \cite{B}, checked by the program. All remaining slots are bounded by the sifting limit.
+
+\newpage
+\section{Placing the slots}
+Use the three-group argument from \cite[Sections 2--3]{S}. For group loads $X,Y,Z$ we need
+\[
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2.
+\]
+Put $L=2D-1$, $U=(2-2D)/3$ and $H=U-L$. All table entries to certify have $H>0$ and $\nu\le1-D$. Capacities $(\nu,y,D-\nu-y)$ suffice whenever $L\le y\le\min(U,D-\nu)$. Start with capacities $(\nu,U,1-D-\nu)$. Stop at the first crossing
+\[
+ Y\ge L\quad\text{or}\quad Z\ge D-U-\nu.
+\]
+For the first crossing set $y=Y$ and close the second group. For the second set $y=D-\nu-Z$ and close the third. This includes an immediate stop if $D-U-\nu\le0$. The two open groups now suffice by \eqref{squares}, since for each incoming slot their total free capacity is at least twice the incoming size. If neither crossing occurs, every slot of size at most $H$ fits, since the enlarged capacities sum to $D+H$. At the end without a crossing take $y=L$.
+
+\paragraph{Finite check.}
+Use units of $1/120000$ and write $[n,m']$ for the whole interval of $\nu$. The function \texttt{solve} starts with an empty prefix or the interval for the first marked slot. For a prefix of intervals open on the left, tighten endpoints by ordering and \eqref{squares}--\eqref{cubes}, rounding upper endpoints up. Empty boxes are finished. The function \texttt{place} tries assignments of prefix slots using their upper sizes and capacities $(n,U,1-D-m')$. Lower loads $Y\ge L$ or $Z\ge D-U-n$ certify a crossing throughout the box. Any earlier actual crossing works as well. A placement without a certified crossing suffices if the next slot is absent or at most $H$. Thus we may append a slot above $H$ for the remaining cases, up to its bound by support and ordering. Otherwise bisect a widest interval. Every terminal node has a justification, with no approximation of the underlying exponents by grid points. The computation certifies 410 entries.
+
+\paragraph{Arithmetic application.}
+Use the prime boxes and convolution remainders of \cite[Section 4]{A}. Take the distinguished prime of $m$ as the Siegel--Walfisz variable in \cite[Proposition 4.4]{P}. The other prime factors give a bounded coefficient on ordered, disjoint boxes. The sign of the shift is fixed by $m\equiv2$ modulo the sieve modulus. The three inequalities just verified are precisely the required bounds before fixed level losses.
+
+\newpage
+Apply this argument first off thin strips about all band boundaries of the marks. On the strips retain the original levels. After fixing the strips, use a total level below $(1-2\eps)D$ and a fine enough mesh to ensure the support at $(1-\eps)D$. Divide slot exponents by $1-\eps$ before the packing check. Choose $\eps$ small enough that all marked slots remain in their intervals and below their required caps after rescaling. The unmarked slots have fixed slack in their caps. Scaling the loads back leaves margins at least $\eps\min(\nu,1-2\nu)$ for dyadic subdivisions and the small-prime component. The marked-sieve argument in \cite{B} applies with these groups, retaining its handling of distinct primes and endpoint errors. Send the losses and strip widths to zero. For triples the distinguished prime is chosen separately for each column of the table. This changes no main-term density.
+
+\section{Verifying the savings}
+The checker \texttt{twpar\_check.py} uses the rational sieve tables in \texttt{twmarks\_check.py}. It evaluates the two-mark costs by the same upper integrals as \cite{B}. In the single-mark calculation put $z=.155$, let $D_0$ be the initial level exponent, and $V(t)$ the chosen marked level exponent minus $t$. The multiplier is bounded above using
+\[
+ \frac{F^*(D_0/z)}{D_0}
+ -\int_z^{.260} \frac{f^*(V(t)/z)}{2tV(t)}\dd t ,
+\]
+where $F^*(u),f^*(u)$ are $ue^{-\gamma}$ times the usual linear sieve functions. Both are increasing in the weak sense. On each cell of length $10^{-5}$ use $V$ at the right for the numerator and at the left for the denominator, taking $t$ at the right. For each row use the smaller cost of the resulting estimate and the original multiplier.
+
+On a semiprime cell $[l,r]\subset J$ use mass at least $2(r-l)/(1-l)$ with the weight $2v$, or $(r-l)/(r(1-r))$ without it. For triples use cells of width $1/1000$ with ordered left indices $i,j,k\ge276$ summing to $998$ or $999$. Choose the largest available level entry in each column from indices below 400. Each labeled triangle has area $1/(2\cdot1000^2)$. Hence use mass at least $500/((i+1)(j+1)(k+1)e)$ with $e$ the product of factorials of index multiplicities. Round each triple saving down at scale $10^{14}$. Summation proves the table.\hfill$\square$
+
+\newpage
+\section{A smaller correction by switching a group}
+For the two-mark method applied to all products with $P^-(m)\ge x^{.276}$, we can also reduce the single positive correction to
+\[
+ \boxed{.131840+o(1)} .
+\]
+In the notation of \cite{B}, the correction on $l=m-2$ carries weight $G(l)/B$ and has positive limiting volume only at four and five prime factors. As in that paper, count these $l$ with an upper sieve on $l+2$. We now retain the full sifting exponent $.276$. For every level exponent $.6\le D\le.625$ this gives multiplier $2/D$, since $1<D/.276<3$.
+
+\paragraph{Choice of variable.}
+For each ordered prime box for $l$, one can distinguish a product of any one, two or three of the primes. In disjoint intervals the product coefficient is bounded by unique factorization. The Siegel--Walfisz property follows by summing on one prime first for logarithmic moduli, then summing reciprocals over the others. The extra coprimality constraint with $d'$ removes at most $\omega(d')$ choices of that prime with a power saving next to its scale, allowing the permitted divisor power of $d'$. Larger moduli are covered by counting integers with the bounded product coefficient. Split into dyadic ranges, using interval differences in the prime sum if needed. This verifies the same convolution input for the opposite residue $-2$.
+
+At distinguished exponent $\nu$ we may use $D=\min(1-\nu,(2+3\nu)/5)$ whenever this improves on $.6$. Indeed capacities $(\nu,D-\nu,0)$ suffice by \eqref{squares} and the three inequalities of Section 3. In addition the list \texttt{VR} in the checker gives levels in units of $.001$ on consecutive intervals of width $.005$ starting at $.110$. Its entries above 600 are verified by the same unmarked argument with cap $.210$ instead of $.160$, since $3a_1\le D$ on the upper sieve support. A 600 entry keeps the original level using the smallest prime alone.
+
+\paragraph{Summation.}
+Subdivide the exponent cells of \cite[Section 5]{B} into $h=4$ parts per axis for four factors and $h=2$ for five. Apply the same secant bound with scale $100h$, retaining the multiplicity divisor of the original cell since all labeled subdivisions are included. For refined left indices $i_j$ let $t=100h-\sum i_j$. A subset of size $b$ and index sum $a$ gives
+\[
+ a+\max(0,t-r+b)\ \le\ 100h\nu\ \le\ a+\min(t,b)
+\]
+by restricting the remaining $r-b$ coordinates. Use the best level guaranteed throughout this interval, taking the minimum of the tabulated levels it meets when using \texttt{VR}. Integrate with the resulting multiplier and round each summand upwards at scale $10^{18}$. The contributions are below $.121868$ and $.009972$ respectively.
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{A direct upper bound for the 100-factor sum}, volume 11.
+\bibitem{B}Project Gemini, the two-mark argument in this volume, \texttt{twmarks.pdf}.
+\bibitem{S}Project Gemini, \emph{Choosing the switched prime for each sieve remainder}, volume 10.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\end{thebibliography}
+\end{document}

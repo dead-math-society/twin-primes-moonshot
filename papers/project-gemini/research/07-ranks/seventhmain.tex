@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}\newtheorem{lemma}{Lemma}
+\title{\color{navy}A sharper absolute tail for the 100-factor test\\[3pt]
+\large Measuring the loss in Cauchy--Schwarz by ranks}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The earlier Fourier estimate used the support of a difference and the integral of its square. It lost the fact that the two values being subtracted come from the same real function. On averaging over a prime-factor coordinate, comparisons of those values must be consistent across triples of points. This forces a definite saving on the overlap of two translated supports. We prove a weighted version using ranks, including the contribution from points where the function vanishes.
+
+\section{Statement}
+For $I=(x/2,x]$ write $L=\log x$, $P=\pi(x)-\pi(x/2)$, $T=\#\{p\in I:p,p+2\text{ prime}\}$ and $N=2C_2P/L$, where $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Write
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\ n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}}W(n)
+\]
+with $u_+=\max(u,0)$, $\mu$ the M\"obius function, and $\omega$ the distinct prime factor count.
+\begin{theorem}\label{result}
+For each fixed even integer $K\ge100$ we have
+\[
+ \limsup_{x\to\infty}|T/N+S_K-2|\le
+ \mathbf{3.003150816}(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.
+\]
+At $K=100$ the right side is below $0.0083167$.
+\end{theorem}
+In particular, for $\tau^*=\limsup T/N$ we obtain
+\[
+ 2-\tau^*-0.0083167\le\liminf S_{100}\le 2-\tau^*+0.0083167 .
+\]
+Use a sequence realizing $\tau^*$ for the upper bound, noting boundedness by the upper sieve. This gives $S_{100}<2.0083167$ for all sufficiently large $x$ and would make $S_{100}\le 1.991683$ along an unbounded sequence sufficient for infinitely many twin primes. None of these estimates rules out $\tau^*=0$.
+
+\newpage
+\section{The inequality for a difference}
+Let $S\subseteq[-1,1]$ be symmetric and a finite union of intervals, and let $f$ be real, even, bounded and measurable, vanishing outside $S$. For $x,y\in\mathbb R$, $0<d\le1$, put
+\[
+ v=(1+|x-y|/2)^{-1},\qquad
+ K(x,y)=\frac{v}{(1+\max(|x|,|y|))^2},\qquad
+ q=\sqrt{\min(1/v,2d)} .
+\]
+Write $U=\{x\in S\ \text{or}\ y\in S\}$ and $O=S\times S$. All double integrals below use $\dd x\dd y$ on $\mathbb R^2$.
+\begin{lemma}\label{rank}
+Suppose $|S|\le 2d$. For $i=\lceil20d\rceil$ set $\alpha=\alpha(d)$ equal to entry $i$ of this list divided by $1000$,
+\[
+ \begin{array}{rrrrrrrrrr}
+ 911&848&800&763&732&707&685&667&650&636\\
+ 578&527&481&440&425&418&412&406&405&405 .
+ \end{array}
+\]
+Then
+\[
+ \boxed{\displaystyle
+ \left(\iint K|f(x)-f(y)|\right)^2
+ \le\iint \frac{K}{q}(\ind_U-\alpha\ind_O)\,
+       \iint K q(f(x)-f(y))^2 .}
+\]
+\end{lemma}
+The saving is a fraction of the overlap integral. It need not be such a fraction of the total.
+
+\begin{proof}
+Normalize $q$ by dividing by $\min(1,\sqrt{2d})$, which leaves the assertion invariant. In the rest of the proof $q$ denotes this normalized function.
+ Write $a=i/20$ and $k=\min(1,1/\sqrt{2a})$. Thus $k\le 1/q\le1$. Given any scale of $f$, we claim
+\begin{equation}\label{deficit}
+ \iint_U\frac{K}q\left(q|f(x)-f(y)|-1\right)^2
+ \ \ge\ \alpha\iint_O K/q .
+\end{equation}
+Expanding and minimizing over nonnegative scalar multiples of $f$ proves the lemma.
+
+\paragraph{Reducing to independent pairs.}
+For $i\ge15$ the stronger geometric argument in \cite{R} gives
+\[
+ \alpha=0.405+0.26(\max(k,0.738)-0.738)
+\]
+or better, sufficient for the last six entries. Here we prove the first fourteen. If $d\le1/2$ the normalized $q$ is constant, and the gain is especially large.
+
+For each $x\in S$ keep all $y\in S$ and a fraction of $y\notin S$ having $K$-mass $r$ times $\int_S K(x,y)\dd y$. Include the latter in both orientations. We may take
+\[
+ M(a)=4\left(\frac a{1+a}+\log\frac{1+a/2}{1+a}\right),\quad
+ r=\frac{0.378+(1-a)/4}{M(a)}.
+\]
+Indeed $\int_S K(x,y)\dd y\le\int_{-a}^a K(0,y)\dd y=M(a)$. Replace the maximum by $|y|$ and superpose level sets of the three factors $\ind_S,v,(1+|y|)^{-2}$. Their intersections are largest when all are centered intervals of the given lengths. On $|y|>1$ pair $y,-y$ and use convexity in the distance from $x$ to get mass at least $4(1/2+\log(2/3))>0.378$. On $[-1,1]\setminus S$ use $K\ge1/8$. Let $\rho_x$ denote the exterior conditional probability law, proportional to $K(x,y)\dd y$ off $S$.
+\newpage
+Fold both coordinates to their absolute values. The resulting measure of $K\dd x\dd y$ on $O$ is a positive mixture of laws $\mu\otimes\mu$ with $\mu$ a nonatomic probability on $S\cap[0,1]$. Indeed
+\[
+ (1+u/2)^{-1}=\int_0^\infty (a-u)_+\,\frac{4\,\dd a}{(2+a)^3}
+\]
+for $u\ge0$. For $u=|x-y|$ the triangle $(a-u)_+$ integrates products of indicators that $x,y$ lie in the same moving interval of length $a$. The other factor in $K$ is a positive mixture of products of indicators of centered intervals. Restrict both factors to $S$ and push each forward under $x\mapsto|x|$, then normalize each nonzero component. Conditional on the folded pair, restore the two possible distances using probabilities proportional to $v$ at each distance. This restores the correct $q$ in the aggregate. Attach the exterior mass in each component in proportion $r$ to its first marginal and reflect to the other orientation. The exterior values of $f$ are all zero.
+
+\paragraph{A correction invisible to all differences.}
+Fix a component and use $\E$ for independent $x,y$ of law $\mu$, including the conditional choice of distance in $q$. Use $\E_e$ for $x$ of law $\mu$ paired with an exterior point of law $\rho_x$. All ranks refer to folded coordinates.
+ Order $x$ by $(f(x),x)$ lexicographically, writing $H(x,y)=1$ for the larger first point and $-1$ otherwise. Let $b_x=\E_y H(x,y)$ and $\sigma_x=1$ if $f(x)\ge0$, $-1$ otherwise. Set $m=\E\sigma_x$. Then $b_x$ is uniform on $[-1,1]$ by the probability integral transform, using the nonatomic tie breaker within each atom of the distribution of $f$. Also $\sigma_x=1$ just when $b_x>-m$, up to null sets.
+
+For $R=r$ define
+\[
+ C=H-\frac{b_x-b_y+R(\sigma_x-\sigma_y)}{1+R},\qquad
+ Z_x=\frac{\sigma_x-m-b_x}{1+R}.
+\]
+As $\E_y C=-R Z_x$ and $C$ is antisymmetric,
+\[
+ \E[C(f(x)-f(y))]+2R\E[Z_x f(x)]=0.
+\]
+We use
+\begin{align*}
+ D&=\E[CH]+2R\E[Z_x\sigma_x]=1-\frac2{3(1+R)},\\
+ \E Z_x^2&=\frac1{3(1+R)^2},\qquad
+ E=\E C^2=D-\frac{2R}{3(1+R)^2}.
+\end{align*}
+To see the first identity use $\E b_x^2=1/3$ and $2\E b_x\sigma_x=1-m^2$. For the others, $\sigma_x-m-b_x$ is uniform on $[-1,1]$ by splitting at $-m$. Also $H-C$ and $\sigma_x-Z_x$ are differences of the same potential with values $(b_x+R\sigma_x)/(1+R)$ at $x$ and $-m/(1+R)$ outside. The cancellation identity applied to these differences gives $D=\E C^2+2R\E Z_x^2$.
+
+\newpage
+\paragraph{Bounding the deficit with the weight in place.}
+Write $X=CH$, $Y=Z_x\sigma_x$, $F(u)=2u-u^2$, $\Delta=f(x)-f(y)$. The contribution to the left side of \eqref{deficit} from this component is
+\[
+ \mathcal D=\E\left[\frac{(H-q\Delta)^2}q\right]
+ +2r\E_e\left[\frac{(\sigma_x-q f(x))^2}q\right].
+\]
+By the nonnegativity of $(H-q\Delta-C)^2/q$ we have
+\[
+ (H-q\Delta)^2/q\ge F(X)/q-2 C\Delta.
+\]
+Use the analogous inequality outside, replacing $C$ by $Z_x$. The last terms cancel \emph{without} any $q$ factor. Hence
+\begin{align*}
+ \mathcal D-\alpha\E(1/q)&\ge
+ \E\frac{F(X)-\alpha}{q}+2r\E_e\frac{F(Y)}q\\
+ &\ge D-\alpha-(1-k)\left(\E[(F(X)-\alpha)_+]+2r\E[F(Y)_+]\right).
+\end{align*}
+Here $\E F(X)+2r\E F(Y)=D$ by the preceding identities. Put $\beta=1/(1+r)$ and $u=|b_x-b_y|/2$. Since the signs are ordered with the ranks,
+\[
+ F(X)=1-\beta^2(2u+r|\sigma_x-\sigma_y|)^2\le1-4\beta^2u^2 .
+\]
+The density of $u$ on $[0,1]$ is $2(1-u)$. Also $Y/\beta=1-\sigma_x(b_x+m)$ has density at most one on $[-1,1]$, by considering each sign separately. Thus with $z=\min(1,\sqrt{1-\alpha}/(2\beta))$ the two positive parts are bounded by
+\begin{align*}
+ \E[(F(X)-\alpha)_+]&\le(1-\alpha)(2z-z^2)-8\beta^2(z^3/3-z^4/4),\\
+ \E[F(Y)_+]&\le\int_0^1 F(\beta t)\dd t=\beta-\beta^2/3 .
+\end{align*}
+For $i\le14$ these bounds leave a margin greater than $0.00009$ in the deficit inequality. The rational check in \texttt{seventhmain\_check.py} takes an upper bound for $M(a)$, thus choosing a slightly smaller admissible $r$. It evaluates $\log u$ via $2\sum_{j=0}^{15}w^{2j+1}/(2j+1)$ with $w=(u-1)/(u+1)$ and error at most $2|w|^{33}/(33(1-w^2))$. Square roots are rounded down at $10^{-10}$, adding $10^{-10}/\beta$ to the first bound to cover the integration endpoint. Thus $\mathcal D\ge\alpha\E(1/q)$. Integrating over all components proves \eqref{deficit}. Null $S$ is immediate.
+\end{proof}
+\newpage
+\section{The prime-factor integral}
+We give the details of the change of weight in \cite{P}. For even $r=j+2$ set
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(\sum_i\epsilon_i a_i)_+,\qquad
+ I_r=\int_{\sum a_i=1,\ a_i>0}|W_r(a)|\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+For a positive vector $b$ of length $j+1$ write $w=\sum b_i$,
+\[
+ G_b(u)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(u+\sum_i\epsilon_i b_i)_+,\qquad
+ \dd\nu_j(b)=\frac1{(j+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Let $p(b)$ be $s\sqrt t/(1+s/(5t))$ where $s<t$ are the smallest two components, ignoring ties of measure zero.
+ Delete $k\le j-10$ components successively, each chosen with probability proportional to its size among those remaining. Let $v_i$ be the ratio of total mass after to before step $i$. Use $D_k=\min_{0\le l\le k}2^l\prod_{i\le l}v_i$, $S_k$ and $S_k^\pm$ as in \cite{U}, so the normalized position belongs to the union of intervals
+\[
+ \sum_{i\le k}\epsilon_i(1-v_i)\prod_{l<i}v_l+
+   \left(\prod_{i\le k}v_i\right)[-1,1].
+\]
+The sign at the first step distinguishes $S_k^+,S_k^-$. Outside $S_k$, $G_b(wz)=0$ by affine cancellation on the remaining components. Write $O_k=S_k^+\cap S_k^-$ and $h(z)=(1+|z|)^{-2}$. Average the deletion choices by $\E_b$. Let $d$ be $D_{k-1}$ for the suffix after the first deletion. Define $p'$ to be $p$ of the vector remaining after the first deletion, and put
+\begin{align*}
+ A_j'&=(3/2)^j\int \E_b\left[\frac{p'}{2w\sqrt{D_k}}\int_{\mathbb R}
+ h(u/w)(\ind_{S_k}-\alpha(d)\ind_{O_k})(u/w)\dd u\right]\dd\nu_j(b),\\
+ B_j'&=(3/4)^j\int \E_b\left[\frac{\sqrt{D_k}}{p'}\int_{\mathbb R}
+ h(u/w)G_b(u)^2\dd u\right]\dd\nu_j(b).
+\end{align*}
+We claim
+\begin{equation}\label{cs}
+ I_{j+2}^2\le\frac8\pi(8/9)^j A_j' B_j'.
+\end{equation}
+As in \cite[Section 2]{P}, symmetry in the simplex, oddness of $G_b$, and radial integration give
+\[
+ \Gamma(3/2)I_{j+2}
+ =\int \frac1{\sqrt w}\int_\mathbb R h(u/w)|G_b(u)|\dd u\,\dd\nu_j(b).
+\]
+The usual Cauchy--Schwarz argument here would lack the overlap deduction.
+
+\newpage
+\paragraph{Why the two-point inequality applies.}
+Write $a$ for the first deleted component, $b'$ for the remaining vector, $W=\sum b_i'$, $\xi=b'/W$. The choice probability $a/(W+a)$ and $j+1$ symmetric choices give the measure
+\[
+ \frac{e^{-a}\dd a}{W+a}\dd\nu_{j-1}(b').
+\]
+Fix $\xi$ and the subsequent deletion order. Put $d=D_{k-1}$ and $S=S_{k-1}$ on that remaining normalized path. For $a>0$ set
+\[
+ x=(u+a)/W,\qquad y=(u-a)/W,\qquad v=W/(W+a).
+\]
+Then $x>y$, $v=(1+(x-y)/2)^{-1}$, $D_k=\min(1,2vd)=v q^2$ using the original $q$ of Lemma~\ref{rank}. We have
+\[
+ G_b(u)=W(f(x)-f(y)),\quad f=G_\xi,\qquad
+ h(u/w)=\frac{v^{-2}}{(1+\max(|x|,|y|))^2}.
+\]
+Here $f$ is even by reflection and affine cancellation since $\xi$ has even length $j$. Its support is contained in $S$, and $|S|\le2d$ by the union bound at each prefix of the suffix. The union and intersection correspond exactly to $U$ and $O$ of the lemma.
+
+In each integral the common radial factor before $\dd W/W$ is $W^{3/2}e^{-W/v}$. To check the remaining factors, $\dd u\,\dd a/(W+a)=(Wv/2)\dd x\dd y$, and $p'=W^{3/2}p(\xi)$. After integrating $W$, and suppressing common constants and the explicit prefactors in $A_j',B_j'$, the three kernels are
+\[
+ K|f(x)-f(y)|,\qquad p(\xi)\frac Kq(\ind_U-\alpha(d)\ind_O),\qquad
+ \frac{Kq}{p(\xi)}(f(x)-f(y))^2 .
+\]
+Reflection doubles all three integrals equally. Apply Lemma~\ref{rank}, then Cauchy--Schwarz over the common remaining variables. Restoring the prefactors gives \eqref{cs}, since $2/\Gamma(3/2)^2=8/\pi$.
+
+\newpage
+\section{Giving extra weight to the smallest coordinate}
+We detail the changes to the independent-ratio estimates of \cite{P}. The only change to its weight $s\sqrt t$, for the two smallest coordinates $s<t$, is division by $1+\delta s/t$, where $\delta=1/5$. This new $p$ is homogeneous of degree $3/2$ and increasing in both inputs. Consequently deleting a coordinate never decreases $p$.
+
+\paragraph{Support factor.}
+In $A_j'$ the first deletion uses $p'$ exactly. On subsequent deletions use $p(\text{current})\le p(\text{remaining})$. All weights are nonnegative. At each step integrating the homogeneous radial variable gives the independent ratio density $\tfrac32\sqrt v$. For $m=j-k\ge10$, we thus have
+\[
+ A_j'\le a_m \E_* F_k,\qquad
+ a_m=(3/2)^m\int p(b)\dd\nu_m(b)
+\]
+with $F_k$ the corrected support integral of \cite{U}. In Section 2 of \cite{P} use $v=\int_t^\infty e^{-z}\dd z/z$. In the formula there for $a_m$, the factor $(1-e^{-t})/t$ is now
+\[
+ \int_0^1 \frac{e^{-ty}}{1+\delta y}\dd y
+ \ \le\ g\frac{1-e^{-t}}t+\frac{\delta t}{12},\qquad
+ g=\frac{\log(1+\delta)}{\delta}.
+\]
+The covariance of the two factors is at most $t\delta/12$, by differencing two independent uniform samples and using the Lipschitz constants $t,\delta$. Use this only for $v\ge1$, where $t\le0.745e^{-v}$ and $t^{3/2}\le e^{-3(v+\gamma_{\rm E})/2} e^{0.42}$. For $v<1$ bound the new factor by one. With the old bound $0.42225$, integrating the additional exponential yields
+\[
+ a_m\le0.42225g+(1-g)\frac{(3/2)^{10}}{9!\cdot8.5}
+ +\frac{\delta\cdot0.745}{12}e^{0.42-3\gamma_{\rm E}/2}(3/5)^{10}<0.384977 .
+\]
+
+\paragraph{Fourier factor.}
+In $B_j'$ replace $p'$ in the denominator by the smaller $p(b)$. The proof of \cite[Lemma 1]{P} gives, for $90\le k\le\min(160,j-10)$,
+\[
+ B_j'\le (1.80843+0.84672\delta)F(k)+(1+\delta)0.000741 ,
+\]
+where $F(k)$ denotes the signed position average in \cite{V}.
+ Indeed the first 36 transfers require only homogeneity, invariance on deleting any but the two smallest coordinates, and positivity. The scalar comparisons use in addition the monotonicity of $p$. All moment errors, including the products of two square roots, increase by at most $1+\delta$ since the Fourier measure is multiplied by $1+\delta s/t$. The main term uses a more accurate bound.
+
+In the notation of \cite[Section 4]{P}, insertion of $s/t$ in the total Fourier mass replaces
+\[
+ H(z)=\int_0^z 4\sin^2 y\,\frac{\dd y}{y^2}
+ \quad\text{by}\quad \frac{J(z)}z=\frac1z\int_0^z4\sin^2 y\,\frac{\dd y}y
+\]
+when integrating the smallest coordinate after dropping $e^{-s}$. The new factor is at most $H(z)$, so use the same small-frequency and tail bounds. For the integral on $[0,64]$, keep the previous interval enclosures of $U=(\sin z/z)^2$ and also accumulate upper bounds on $J'=4zU$ by integrating $4z$ exactly in each cell. For $J(z)/z$ take the smaller of the upper bound on $H$ and the upper endpoint bound on $J$ divided by the lower endpoint of $z$, using only $H$ on the initial cell. The corresponding mass is below $0.84672$ by the supplied integer check. This explains all changes to Lemma 1 of \cite{P}.
+
+\newpage
+\section{Summation and numerical comparison}
+Put $j=K+2i$ and $k=\min(160,90+2i)$. Average over $i\ge0$ with weights $(8/9)^i/9$, indicated by a bar. The two computations in \cite{U,V} give
+\[
+ \overline{\E_*F_k}\le0.12181773,\qquad
+ \overline{F(k)}\le0.18369827.
+\]
+Thus \eqref{cs} and Cauchy--Schwarz in $i$ give
+\[
+ \frac{\sum_{i\ge0}I_{K+2i+2}}{9(8/9)^{K/2}}
+ \le\sqrt{\tfrac8\pi\,0.384977\cdot0.12181773
+        \cdot0.364203}<0.20855214 .
+\]
+By the absolute expansion and sieve bound stated in \cite[eq.\ (1)]{P}, the resulting factor is $9(8/5)\cdot0.20855214=3.003150816$. Indeed, apply the bound to the omitted terms through a fixed even count, then send the count to infinity by absolute convergence. The signed simplex integrals together cost below $10^{-20}$, and $12\sum_{i\ge0}(8/21)^{K/2+i}=(252/13)(8/21)^{K/2}$. This proves Theorem~\ref{result}.
+
+\paragraph{An alternative estimate.}
+The three-sign inequality of \cite{F} uses the old $s\sqrt t$ and no rank correction. The support calculation with zero penalty then gives mean at most $0.13317748$. With its Fourier multiplier, \cite{F} gives the alternative bound
+\[
+ \sqrt{\tfrac8\pi(0.42225\cdot0.13317748+0.000132)\,0.316845}
+\]
+on the same normalized sum of $I_r$. It is weaker than $0.20855214$. The saving from projecting onto ranks cannot simply be combined with that from the sign constraint, since changing the sign function by the rank correction need not preserve its range.
+
+\paragraph{Reproduction.}
+Run \texttt{seventhmain\_check.py}. The support, independent position and Fourier bounds have their own checkers. These calculations verify finite inequalities only. The claimed asymptotic results also rely on the cited analytic arguments.
+
+\begin{thebibliography}{9}\small
+\bibitem{R}\emph{A weighted inequality for differences}, companion draft, \texttt{seventhrank.pdf}.
+\bibitem{P}\emph{Following the Fourier energy in space}, earlier research draft, \texttt{sixthmain.pdf}.
+\bibitem{U}\emph{An overlap penalty for the weighted union}, companion draft, \texttt{seventhunion.pdf}.
+\bibitem{V}\emph{The signed position after every deletion}, earlier draft, \texttt{sixthoptimal.pdf}.
+\bibitem{F}\emph{A Fourier estimate using three signs at a time}, companion draft, \texttt{seventhfilter.pdf}.
+\end{thebibliography}
+\end{document}

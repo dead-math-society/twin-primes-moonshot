@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\allowdisplaybreaks
+\title{\color{navy}A Selberg square adapted to the semiprime term\\[3pt]
+\large An unconditional joint bound for two, three and four factors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and
+$N=2C_2 P/L$, with $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes.
+Throughout, $n$ runs over $p+2$ for primes $p\in I$, and $T$ counts
+the prime $n$. For factorizations into distinct primes we always list
+the primes in increasing order. Write $u_q=\log q/L$ and put
+\[
+ B=\sum_{n=qr,\ q<r}2u_q,\qquad
+ R=\sum_{\substack{n=qrs\ \mathrm{or}\ qrst\\q<r<s,\ s<t\ \mathrm{if\ present}\\r\ge x^{1/4}}}
+ m(u_q),\qquad m(u)=\min(60u^2,1.95u).
+\]
+Thus $B/N$ is exactly the two-factor term in the normalized sum $S_{100}$.
+The extra term $R$ uses the \emph{second} smallest prime to set the cutoff.
+
+\begin{theorem}\label{main}
+As $x\to\infty$,
+\[
+ \boxed{\displaystyle
+   B+\tfrac23 T+R\le (3.4809+o(1))N.}
+\]
+\end{theorem}
+The earlier bound in \cite{S} was $3.5741$ with $R$ omitted.
+We choose an additive function of the prime factors in the diagonalized
+Selberg sieve. It controls the entire profile of the square on semiprimes
+through a single piecewise linear function. The same square contributes to
+$R$ because the sieve sees at most one of the primes in those factorizations.
+The resulting upper bound still allows $T=0$ and $B/N=4\log2$.
+
+\section{A family of exact second moments}
+Fix $0<\alpha<1/4$ and put $Y=x^\alpha$. For odd squarefree $r$ set
+\[
+ g(r)=1/\ph(r),\qquad h(r)=\prod_{q\mid r}\frac1{q-2},
+ \qquad Z=\frac{\log Y}{2C_2}.
+\]
+In sums involving $g,h$ we restrict the integers to be odd and squarefree.
+For a bounded continuous real function $f$ on $[0,1]$, put
+\[
+ v_q=\log q/\log Y,\quad
+ c=1-\int_0^1(1-v)f(v)\dd v,\qquad
+ F(r)=c+\sum_{q\mid r}v_q f(v_q)\quad(r\le Y).
+\]
+The sum of the $v_q$ here is at most one, so $F$ is bounded uniformly.
+Choose weights by inversion, with $\lambda_d=0$ outside the stated support,
+\[
+ y_r=\frac{\mu(r)h(r) F(r)}{Z},\qquad
+ g(d)\lambda_d=\sum_{d\mid r,\ r\le Y}\mu(r/d)y_r,\qquad
+ \Lambda(n)=\sum_{d\mid n}\lambda_d .
+\]
+Define
+\begin{align}
+ D(v)&=1-(1-v)\big(c+vf(v)\big)
+              -\int_0^{1-v}(1-v-w)f(w)\dd w,\qquad 0\le v\le1,\label{D}\\
+ \mathcal E&=1+\int_0^1 f(v)(v-D(v))\dd v.\label{energy}
+\end{align}
+Extend $D$ by $1$ on $v>1$.
+
+\begin{lemma}\label{square}
+For fixed $f$ and $\alpha$ one has
+\[
+ \frac1N\sum_n\Lambda(n)^2=\frac{\mathcal E}{\alpha}+o(1),
+ \qquad \lambda_1=1+o(1).
+\]
+For each fixed $\delta>0$ and primes $q\ge x^\delta$ we have
+$\lambda_1+\lambda_q=D(v_q)+o(1)$ uniformly.
+\end{lemma}
+\begin{proof}
+First,
+\[
+ H(t):=\sum_{r\le t}h(r)=\frac{\log t}{2C_2}+O(1)\qquad(t\ge1).
+\]
+Indeed the Dirichlet series of $h$ is $\zeta(1+s)$ times an Euler product
+with factors $(1+q^{-s}/(q-2))(1-q^{-1-s})$ at odd primes and
+$1-2^{-1-s}$ at two. The product converges absolutely for
+$\Re s>-1/2$ and equals $1/(2C_2)$ at zero. Convolution with the
+harmonic sum proves the estimate. Consequently
+$|\lambda_d|\ll_f h(d)/g(d)\le\tau(d)$ up to a constant, where $\tau$
+counts divisors.
+
+Expanding the square and applying Bombieri--Vinogradov gives
+\[
+ \sum_n\Lambda(n)^2=P\sum_{d,e\le Y}\lambda_d\lambda_e g([d,e])+o(N)
+ =P\sum_{r\le Y}\frac{y_r^2}{h(r)}+o(N).
+\]
+Indeed $[d,e]\le x^{2\alpha}$, and its coefficient is
+$O_f(\tau([d,e])^4)$. Cauchy--Schwarz removes this divisor power using
+arbitrary logarithmic savings and the crude discrepancy bound
+$O(x/\ph(k))$ at each modulus $k$, since
+$\sum_{k\le x}\tau(k)^8/\ph(k)\ll (1+L)^{256}$ by the Euler product.
+The second equality uses
+$g([d,e])=g(d)g(e)\sum_{r\mid(d,e)}1/h(r)$ and
+$\sum_{r\mid d,\ d\le Y}g(d)\lambda_d=y_r$.
+
+Write $\M(G)=Z^{-1}\sum_{r\le Y}h(r)G(r)$.
+Then $\M(1)=1+o(1)$ and $\lambda_1=\M(F)=1+o(1)$.
+For details, upon marking any prime $q\ge x^\delta$ in $r$,
+\[
+ \M(\mathbf1_{q\mid r})=h(q)\big(1-v_q+o(1)\big)
+ \qquad(x^\delta\le q\le Y).
+\]
+This follows by summing over $r/q$, using $H$ and excluding multiples
+of $q$ at relative scale $O(h(q))$ in the parentheses. With two distinct
+marked primes $q,\ell\ge x^\delta$ we similarly obtain
+$h(q)h(\ell)((1-v_q-v_\ell)_++o(1))$. Mertens' theorem supplies
+$\dd v/v$ for the prime sums with weight $h(q)$. Terms with
+$q<x^\delta$ in $F$ cost $O_f(\delta/\alpha)+o(1)$ in mean absolute
+value, by $\sum_{q<x^\delta}v_qh(q)\ll\delta/\alpha+o(1)$.
+These estimates give the asserted mean by first using a fixed cutoff
+and then removing it. Expanding $F^2$ gives
+\[
+ \M(F^2)=1+\int_0^1 v(1-v)f(v)^2\dd v
+  +\int_{[0,1]^2}\!\big((1-v-w)_+-(1-v)(1-w)\big)f(v)f(w)\dd v\dd w+o(1)
+ =\mathcal E+o(1).
+\]
+In the two-prime sum the excluded diagonal on fixed compact ranges has
+vanishing mass. The last identity follows from \eqref{D}. Since
+$P/(NZ)=1/\alpha$, this proves the second moment assertion.
+
+Finally, $\lambda_q=-\M(\mathbf1_{q\mid r}F(r))/g(q)$ for $q\le Y$.
+With $q\ge x^\delta$ marked, the same calculation applies uniformly
+to the other primes. Indeed, after division by $h(q)$, a second prime
+below $x^\eta$ costs $O_f(\eta/\alpha)+o(1)$ for fixed $0<\eta<\delta$.
+On the complementary range the Mertens limit is uniform in $v_q$ by
+uniform continuity of $(1-v_q-w)_+ f(w)$. As $h(q)/g(q)=1+o(1)$
+we obtain $\lambda_q=D(v_q)-1+o(1)$. For $q>Y$ the weight vanishes.
+\end{proof}
+
+\section{Applying the square}
+We recall the switched sieve used for the semiprime corrections.
+For any nonnegative continuous weight $w$ on $[0,1/2]$ with
+$w(u)=O(u)$ at zero, one has
+\begin{equation}\label{sw}
+ \limsup_{x\to\infty}\frac1N\sum_{n=qr}w(u_q)
+ \le\int_0^{1/2}\frac{2w(u)}{\theta(u)u(1-u)}\dd u,\quad
+ \theta(u)=
+ \begin{cases}
+  5/8-u&0\le u\le1/8,\\
+  1/2&1/8<u<1/3,\\
+  \min(1-u,(2+3u)/5)&1/3\le u\le1/2.
+ \end{cases}
+\end{equation}
+As throughout the proof, discard $n>x$ at bounded cost for the target
+sums. Here are details of the inputs for \eqref{sw}. On compact
+subintervals away from zero and $1/2$, put $q,r$ in boxes of ratio
+$1+L^{-10}$ and upper sieve $qr-2$ for primality. The main term from
+a level $x^{\theta-o(1)}$ gives multiplier $2/\theta$ by the dimension
+one linear sieve at parameter two, with density $1/(\ell-1)$ at odd
+primes $\ell$. The box summation gives $\dd u/(u(1-u))$ by Mertens'
+theorem and the prime number theorem. For the first range use the proof
+of Lemma 1 of \cite{S} with its shorter variable equal to $q$ and the
+other variable the prime $r$. The lemma's lower bound on the number
+of factors is unnecessary once the shorter prime has size at most
+$x^{1/8}$ and both primes exceed $x^\delta$. In particular both box
+indicators are one-bounded, with Siegel--Walfisz for the shorter one.
+Writing $u$ for the upper box exponent, the three modulus levels
+$1,x^{1/4},x^{3/8-u-25\eps}$ satisfy the two product constraints
+in \cite[Proposition 4.4]{P} with savings $x^{50\eps}$.
+The well-factorable remainder and squarefree projection are exactly
+as in \cite[Sections 2--3]{S}. On the middle range use the ordinary
+level $1/2-\eps$ from \cite[Section 3]{F}. For $q,r\ge x^\delta$
+the middle term $x^{5/6}$ in that large sieve estimate becomes
+$O(x^{1-\delta/2})$, still sufficient. The same bound handles the
+strip at $1/2$. For the last range use \cite[Section 5]{S}.
+In all three cases send the level losses to zero.
+
+To justify omission of $q<x^\delta$, take $\delta<1/8$. For each
+such odd $q$, sieve the integer $k=n/q$ with $P^-(k)\ge x^{1/4}$ and
+$qk-2$ prime. A dimension two upper sieve up to $x^{1/10}$, at
+level $x^{1/2}$, gives $O(N/q)$ possibilities uniformly. There are
+two classes removed at every odd prime except $q$, with a bounded
+single local correction there. The remainder is
+$O(\sum_{d\le x^{1/2}}2^{\omega(d)})=O(x^{1/2}L)$ per $q$, negligible.
+Here $P^-$ denotes the least prime factor. This applies to the omitted
+semiprimes and to $R$, so a weight $O(u_q)$ costs $O(\delta N)$ in total.
+For fixed $\delta$ the number of $n$ with all factors above $x^\delta$
+is $O_\delta(N)$ by the same two-class sieve applied to $n,n-2$,
+sieving only up to $x^{\min(\delta,1/10)}$.
+
+Put $A=2/3$ and use $A\Lambda(n)^2$. On twins it equals $A+o(1)$.
+On semiprimes and on the support of $R$, for $q\ge x^\delta$, it equals
+$A D(u_q/\alpha)^2+o(1)$, since every other prime exceeds $Y$.
+Thus Lemma~\ref{square} and \eqref{sw} bound the cost of semiprimes in
+excess of the square by using $w(u)=(2u-A D(u/\alpha)^2)_+$.
+We shall verify that
+\begin{equation}\label{retained}
+ A D(4u)^2\ge m(u)\qquad(0\le u\le1/3).
+\end{equation}
+For $u\ge1/4$ this follows already from $m(u)\le1.95/3<A$.
+For fixed $\delta$, pass first to the limit superior in $x$ and then
+let $\alpha\uparrow1/4$. The relative error on the $R$ terms vanishes
+by uniform continuity of $D$ and the bound $O_\delta(N)$ on their count.
+The integral in \eqref{sw} passes to the limit by $w(u)\le 2u$.
+Finally send $\delta\downarrow0$. The resulting upper coefficient for
+Theorem~\ref{main} is
+\begin{align}
+ 4A\mathcal E
+ &+\int_0^1\frac{2(v/2-A D(v)^2)_+}
+     {v(1-v/4)\max(1/2,5/8-v/4)}\dd v\label{cost}\\
+ &+\int_{1/3}^{1/2}\frac{2(2u-A)}{\theta(u)u(1-u)}\dd u.\notag
+\end{align}
+
+\newpage
+\section{Numerical certificate}
+The function $f$ is linear between $i/40$ for $0\le i\le40$. In order,
+the values of $10^4 f$ at these points are
+\begin{verbatim}
+-27402 -27020 -26055 -26497 -22687 -20097 -18210 -16757 -15599 -14646
+-13846 -13158 -12560 -12029 -11554 -11123 -10727 -10360 -10015  -9687
+ -9371  -9063  -8759  -8455  -8145  -7825  -7487  -7124  -6727  -6281
+ -5768  -5163  -4426  -3498  -2277   -586    177    -61     35    -40   0
+\end{verbatim}
+The accompanying \texttt{sixthsieve\_check.py} uses exact rational
+arithmetic to check \eqref{retained} and the first two terms of
+\eqref{cost}. Indeed $D$ is cubic or lower on each interval, since
+the grid is invariant under reflection. Integrate \eqref{energy} exactly.
+For the other estimates subdivide each interval into 200 equal parts
+and write polynomials on each part in the Bernstein basis
+$\binom{d}{i}t^i(1-t)^{d-i}$, where $t$ rescales the part to $[0,1]$.
+All basis functions are nonnegative and have integral $1/(d+1)$.
+For \eqref{retained} the difference has nonnegative coefficients,
+using the branch point $v=0.13$ of $m(v/4)$.
+To upper bound the small-end integral, cancel $v$ in the numerator
+and denominator on the first of the 40 intervals. On each subinterval
+bound the remaining denominator factors separately from below and
+integrate the numerator after replacing negative Bernstein coefficients
+by zero. The first two terms are respectively below $3.010559$ and
+$0.06035$. For the last term, split the integral at $3/8$ and use
+partial fractions as in \cite[Section 5]{S}. This gives
+\[
+ 6\log\frac{25}{24}+\frac83\log\frac{16}{15}
+       -\frac{10}{3}\log\frac98+\frac{16}{15}+\frac43\log\frac35
+ <0.409991.
+\]
+The script checks the inequality by truncating
+$\log v=2\sum_{j\ge1,\ j\ {\rm odd}}t^j/j$ at $j=11$, with
+$t=(v-1)/(v+1)$ and error at most $2|t|^{13}/(13(1-t^2))$.
+The sum of the three bounds proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{P} A. Pascadi, \emph{On the exponents of distribution of primes
+and smooth numbers}, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}.
+\bibitem{F} Earlier research draft, \emph{The semiprime term in
+the twin expansion}, \texttt{fourthsemi.pdf}.
+\bibitem{S} Earlier research draft, \emph{A sharper sieve for many prime
+factors}, \texttt{fifthswitch.pdf}.
+\end{thebibliography}
+\end{document}

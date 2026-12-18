@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Twin primes $\cdot$ Two and three factors}}
+\fancyhead[R]{\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\color{accent}\bfseries #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\rough}{P^-}
+\newcommand{\limu}{\limsup_{x\to\infty}}
+\newcommand{\liml}{\liminf_{x\to\infty}}
+\begin{document}
+{\color{accent}\LARGE\bfseries A test using only two and three prime factors\par}
+\smallskip
+An upper bound on a single nonnegative sum over composites would imply
+infinitely many twin primes. This note gives explicit constants for that test
+and an unconditional upper bound in the same normalization. The gap between
+the two upper bounds remains open in this argument.
+
+\hd{1. The test and the gap}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$ and $L=\log x$. Write $T$ for the
+number of primes $p\in I$ with $p+2$ prime. Throughout $p,q,\ell$ denote primes.
+Set
+\[
+ C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right),\qquad
+ N=\frac{2C_2 P}{L},\qquad a=\frac19,\quad u_q=\frac{\log q}{L}.
+\]
+Write $v_+=\max(v,0)$ and $P^-(n)$ for the least prime factor of $n$.
+For $k=2,3$ define
+\[
+ B_k=\sum_{\substack{p\in I,\ n=p+2,\ n\ \mathrm{squarefree}\\
+                 P^-(n)\ge x^a,\ \Omega(n)=k}}
+ \left(1-\sum_{q\mid n}(1-3u_q)_+\right)_+ .
+\]
+Here $\Omega(n)$ counts prime factors with multiplicity. Each summand belongs to
+$[0,1]$. For example, a semiprime with smaller prime factor $q$ receives
+weight $\min(3u_q,1)$.
+
+\textbf{Proposition.} With these definitions,
+\begin{equation}\label{bracket}
+ \boxed{\displaystyle (2.617-o(1))N\le T+B_2+B_3\le(3.972+o(1))N.}
+\end{equation}
+In particular $\liml(B_2+B_3)/N<2.617$ suffices for infinitude.
+This asks for an upper estimate on the composite terms alone.
+
+In the usual prime-density model $B_k$ has main term $M_kN$.
+Section 4 computes $M_2<1.557$ and $M_3<0.523$. Hence either of
+the following estimates would suffice.
+\begin{align*}
+ \liml(B_2+B_3)/N&\le 1.25(M_2+M_3),\\
+ \limu B_2/N&\le M_2\qquad\text{and}\qquad \liml B_3/N\le2M_3 .
+\end{align*}
+Indeed $1.25(1.557+0.523)=2.600$ and $1.557+2(0.523)=2.603$.
+No assumption about the model is needed for \eqref{bracket}. These bounds
+allow a substantial error in the model comparison, particularly in the
+three-factor term. They still require new information at the twin-prime scale.
+
+\newpage
+\hd{2. The sieve estimates used}
+Let $z=x^a$, and let $S_d$ count primes $p\in I$ with $d\mid p+2$ and
+$P^-(p+2)\ge z$. Only $d$ composed of primes $\ge z$ will occur.
+We use the linear sieve functions with the Euler factor removed,
+$F_0=e^{-\gamma}F$ and $f_0=e^{-\gamma}f$. Their equations are
+\[
+\begin{aligned}
+ sF_0(s)&=2\ (s\le3),& sf_0(s)&=0\ (s\le2),\\
+ (sF_0(s))'&=f_0(s-1)\ (s>3),& (sf_0(s))'&=F_0(s-1)\ (s>2).
+ \end{aligned}
+\]
+Write $s_0=1/(2a)=9/2$ and define
+\[
+ \theta(u)=\begin{cases}4/7 &u<2/7,\\1/2&u\ge 2/7.\end{cases}
+\]
+For nonnegative piecewise continuous $g$ on $[a,1/3]$, we use
+\begin{equation}\label{single}
+ f_0(s_0)-o(1)\le a S_1/N\le F_0(s_0)+o(1),
+\end{equation}
+\begin{align}
+ \frac{a}{N}\sum_{a\le u_q\le1/3}g(u_q)S_q
+ &\le \int_a^{1/3} g(u) F_0\left(\frac{\theta(u)-u}a\right)\frac{du}{u}+o(1).
+ \label{one}
+\end{align}
+The reverse bound in \eqref{one} uses $f_0$ and $-o(1)$. For $b=19/100$
+and nonnegative continuous $c$ on $[a,b]^2$ we also use
+\begin{equation}\label{two}
+ \frac{a}{N}\sum_{\substack{q<\ell\\u_q,u_\ell\in[a,b]}}
+ c(u_q,u_\ell) S_{q\ell}
+ \le \int_{a<u<v<b} c(u,v) F_0\left(\frac{1/2-u-v}a\right)
+ \frac{du\,dv}{uv}+o(1).
+\end{equation}
+
+To see these statements, the local densities for odd sieving primes $r<z$
+are $1/(r-1)$, and their product of complementary factors is
+$V(z)\sim 2C_2 e^{-\gamma}/(aL)$ by Mertens' theorem. For each $d$, the
+model mass is $P/\ph(d)$. For $m$ a squarefree product of sieving primes,
+the remainder for $dm$ is
+\[
+ E_{dm}=\#\{p\in I:p\equiv-2\pmod{dm}\}-P/\ph(dm).
+\]
+At level $x^{1/2-\epsilon}$ for $dm$, Bombieri--Vinogradov gives arbitrary
+logarithmic savings in the sum of absolute errors. In \eqref{one} and
+\eqref{two}, first partition the logarithmic prime sizes into fixed small
+intervals and use the sieve level $x^{1/2-\epsilon-v_*}$ for $m$,
+where $v_*$ bounds $\log d/L$ from above on that cell. The primes $\ge z$
+in $dm$ determine $d$ uniquely. Thus summing costs no multiplicity.
+For \eqref{two} we have $1/2-2b>a$. Taking successively the limits in $x$,
+mesh size and $\epsilon$ gives the displayed integrals with level $1/2$,
+since $\sum_{x^u\le q\le x^v}1/(q-1)\to\log(v/u)$ for fixed $0<u<v$.
+
+\newpage
+\hd{The larger level for one prime divisor}
+For a cell with $u_q\le v<2/7$, choose $\epsilon>0$ so that $2v<\tau=4/7-\epsilon$.
+Use Iwaniec's linear sieve with well-factorable remainder at level $D=x^{\tau-v}$.
+We use the form in \cite[Theorem 2.10]{Lichtman}, from
+\cite[Theorem 12.20]{FI}. At any prescribed small loss $O(\eta)$ in
+the sieve functions, the remainder is a sum of $O_\eta(1)$ forms
+$\sum_{q\text{ in cell}}\sum_{m\mid\prod_{2<r<z}r}\lambda_m E_{qm}$ with well-factorable
+sequences of level $D$. Apply the sieve to the combined multiset of
+$(p+2)/q$ for all $q$ in the cell, so the same weights serve throughout.
+If the actual multiset size is used as model mass, replacing it by
+$\sum_q P/\ph(q)$ costs a negligible error by Bombieri--Vinogradov,
+even after multiplying by $\sum_{m\le D}1/\ph(m)\ll L$.
+
+First project each $\lambda$ onto integers with prime factors in $(2,z)$.
+This preserves convolution factorizations by projecting both factors.
+A further twist by any completely multiplicative phase also preserves them.
+The convolution with the prime indicator of the cell is well-factorable
+at level $x^\tau$. Indeed for $AB=x^\tau$, say $A\ge B$, use a factorization
+of $\lambda$ at levels $A/x^v,B$. Convolve the first factor with the prime
+indicator. The new factor is still 1-bounded since the prime $q\ge z$
+is unique. Bombieri--Friedlander--Iwaniec \cite[Theorem 2.2]{Lichtman}
+now gives the needed arbitrary logarithmic savings, also at $x/2$ by a
+slight reduction of $\epsilon$ in that theorem.
+
+To enforce squarefreeness of $m$ even if absent from a factorization,
+insert $\mu^2(m)=\sum_{h^2\mid m}\mu(h)$. For $h\le L^5$ squarefree,
+$\one_{h^2\mid m}$ is a superposition of completely multiplicative phases
+of total variation at most $3^{\omega(h)}$, with $\omega(h)$ the number
+of distinct prime factors. Indeed for each $r\mid h$ prime, subtract the
+indicators of valuations 0 and 1 from 1, using Fourier inversion in the
+valuation for each indicator. Thus only a power of $L$ is lost.
+For $h>L^5$ Brun--Titchmarsh gives a total
+$\ll P\sum_q(q-1)^{-1}\sum_{h>L^5}\sum_{h^2\mid m,\ m\le D}1/\ph(m)
+\ll PL(\log L)L^{-5}=o(N)$, where $q$ runs over the cell. This proves
+\eqref{one} on taking step-function bounds for $g$ and letting $\eta$,
+cell sizes and $\epsilon$ go to zero. Use the smaller level at the transition.
+
+\hd{3. Polynomial inequalities}
+Write $w(u)=(1-3u)_+$. The primes with $p+2>x$ cost $O(1)$ and those
+with $p+2$ divisible by $q^2$ for some $q\ge z$ cost $O(x/z)$.
+All divisor polynomials used here are bounded on the sifted set since
+there are at most ten prime factors. For the remaining $n=p+2$ with
+$P^-(n)\ge z$, a product of $k\ge4$ primes has
+$\sum_{q\mid n}w(u_q)\ge k-3\log n/L\ge1$. Therefore
+\[
+ T+B_2+B_3\ge S_1-\sum_{a\le u_q\le 1/3} w(u_q) S_q-o(N).
+\]
+This is the lower-bound weighted sieve. Its upper-bound counterpart
+uses a quadratic polynomial.
+
+\newpage
+For $a\le u,v\le b$ put $c(u,v)=0.69-1.5(u+v)$.
+For the $m$ prime divisors of $n$ in that interval write $w_i=1-3u_i$.
+Then
+\[
+ 1-\sum_i w_i+\sum_{i<j}c(u_i,u_j)
+ =1-0.31\binom m2+\frac{m-3}{2}\sum_i w_i\ \ge0 .
+\]
+Indeed $0.43\le w_i\le2/3$. For $m\le3$ use the upper endpoint.
+For $m\ge4$ the lower endpoint gives $(0.25m-1)(0.24m-1)\ge0$.
+Since $c\ge0$, the polynomial dominates $(1-\sum_{q\mid n}w(u_q))_+$.
+Thus an upper bound for $T+B_2+B_3$ is
+\[
+ S_1-\sum_{a\le u_q\le b} w(u_q)S_q+
+ \sum_{\substack{q<\ell\\u_q,u_\ell\in[a,b]}}c(u_q,u_\ell)S_{q\ell}+o(N).
+\]
+For $s>2$, $f_0(s)\ge 2\log(s-1)/s$. For $1\le s\le5$ we have
+\[
+ F_0(s)=\frac2s(1+J(s)),\quad
+ J(s)=\int_2^{\max(2,s-1)}\frac{\log(v-1)}v\,dv .
+\]
+In particular $(1/2-u-v)/a\le5/2$ on the square $[a,b]^2$. Substituting
+\eqref{single}--\eqref{two} gives lower and upper constants respectively
+\begin{align*}
+ A_-&=4\log(7/2)-\int_a^{1/3}\frac{2(1-3u)(1+J(9(\theta(u)-u)))}
+          {u(\theta(u)-u)}\,du,\\
+ A_+&=4(1+J(9/2))-\int_a^b\frac{2(1-3u)\log(9(4/7-u)-1)}
+          {u(4/7-u)}\,du+\int_a^b\!\int_a^b
+          \frac{c(u,v)\,du\,dv}{uv(1/2-u-v)} .
+\end{align*}
+The last term is at most $h^2(3/2-0.06/(1/2-2(b-a)/h))$, $h=\log(b/a)$,
+by Jensen's inequality for the convex reciprocal under $du/(hu)$ and $dv/(hv)$.
+
+\hd{4. Model comparison}
+For products of $k$ primes $n\in I+2$ with all prime factors $\ge z$, weight
+as in $B_k$. Replacing the condition that $n-2$ is prime by its model
+density $2C_2/L$ gives $M_kN+o(N)$ by the prime number theorem.
+Indeed for ordered factors, sum over the largest prime last. For fixed
+product $d$ of the others this prime ranges over $(x/(2d),x/d]$ up to
+endpoint shifts of $O(1)$. Its logarithmic size is $1-\log d/L+O(1/L)$.
+The ordering boundary has zero limiting mass and the remaining prime
+variables have harmonic measures $du/u$. Equivalently one may first
+partition their sizes into fixed intervals, using upper and lower sums.
+The density $2C_2/L$ comes from the usual local factors for odd rough
+integers. Its use here specifies a benchmark for the open test.
+
+\newpage
+For two factors the integral gives
+\[
+ M_2=\int_a^{1/2}\frac{\min(3u,1)}{u(1-u)}\,du=3\log(4/3)+\log2.
+\]
+For three factors use ordered logarithmic sizes $u\le v\le 1-u-v$,
+so $a\le u\le1/3$, $u\le v\le (1-u)/2$. The weight is
+$(3u+3v-1)_+$ when $v\le1/3$, and $3u$ otherwise.
+Integrating against $du\,dv/(uv(1-u-v))$ first in $v$ gives,
+with $m=\max(u,1/3-u)$,
+\[
+ M_3=\int_a^{1/3}\left(
+ \frac{3u-1}{u(1-u)}\log\frac{1/3}{m}
+ +\frac{2}{u(1-u)}\log\frac{1-u-m}{2/3-u}
+ +\frac3{1-u}\log(2-3u)\right)du.
+\]
+
+\hd{5. Numerical certificate}
+The companion script \texttt{loworder\_check.py} uses integer upper and
+lower sums with mesh $1/12600$. All breakpoints are grid points. For
+$1\le t\le7/2$ it encloses $\log t$ using the first 24 terms of
+$2\sum_{j\text{ odd}}((t-1)/(t+1))^j/j$ and a geometric tail bound.
+In units of $10^{-11}$ the tail is at most one and the rounding loss at
+most 24. The integrand of $J$ increases throughout the needed interval.
+The positive integrands in the single integrals defining $A_-$ and $A_+$
+decrease on each level interval. The script uses left sums for the
+subtracted term of $A_-$ and right sums for that of $A_+$. For $M_3$ it
+bounds the factors separately on each cell, using the lower logarithm
+bound in the first term with its negative coefficient. The outputs imply
+\[
+ A_-\ge2.6173845,\qquad A_+\le3.9719070,\qquad
+ M_2\le1.556194,\qquad M_3\le0.522705.
+\]
+This proves \eqref{bracket} with the stated rounded constants.
+The sieve controls the sum including twins. It leaves open how much
+of the mass can come from the two composite terms.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{accent}References}
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}
+\bibitem{FI} J. Friedlander and H. Iwaniec. \emph{Opera de Cribro}, AMS, 2010.
+\bibitem{Lichtman} J. D. Lichtman. A modification of the linear sieve, and the count of twin primes.
+\emph{Algebra \& Number Theory} 19 (2025), 1--38.
+\href{https://arxiv.org/abs/2109.02851}{arXiv:2109.02851}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A growth obstruction for the 100-factor sum\\[3pt]
+\large From discrete cancellation to a bound on a single coefficient}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+We study an alternating sum of logarithmically weighted factor counts on the successors $p+2$ of primes. A failure to cross $1.989$ forces large values at infinitely many points of every sufficiently fine arithmetic progression of test parameters. The proof uses analytic continuation from samples, then Bernstein's inequality. The required upper estimates on the samples are open.
+
+\section{Three tests}
+Take $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, $C_2=\prod_{q>2}(1-(q-1)^{-2})$ over primes, $N=2C_2P/L$. All sums over $n$ below use $n=p+2$ squarefree with $p\in I\cap\PP$. Write $t=\#\{n\in\PP\}/N$,
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\quad
+ S_K=\frac1N\sum_{\omega(n)\in\{2,4,\ldots,K\}}W(n),\qquad B=S_\infty.
+\]
+Here $u_+=\max(u,0)$ and $\omega$ counts distinct prime divisors. Write
+\[
+ M_r=\frac{(r-1)!\,r!}{N}\sum_{\omega(n)=r}\ \prod_{q\mid n,\ q\in\PP}\frac{\log q}{\log n},
+ \qquad
+ G_{x,b}(z)=2+(z-1)c_x+\sum_{k\ge2}M_{k+1+b}\frac{z^k}{k!}.
+\]
+Use any fixed even integer $b\ge0$. Either $c_x=B$ or $c_x=S_{100}/(1-J_*)$, where the calibration in Section~\ref{arith} has $0<J_*<2.59\cdot10^{-114}$. Both tests use composite successors only. A third, unmodified polynomial is
+\[
+ G_x^{\rm nat}(z)=\sum_{k\ge0} M_{k+1}\frac{z^k}{k!}.
+\]
+Here $M_1=t$. In the limits below one can replace it by $2-B$ since $B+t=2+o(1)$ by \cite{A}. All three tests give $e^z$ in the model with $M_r=1$, $B=1$ and $S_{100}=1-J_*$.
+
+\newpage
+\section{The obstruction}
+Fix an unbounded sequence $X$ of scales tending to infinity and $0<h<\pi$. For any of the polynomials put
+\[
+ \kappa=\limsup_{m\to\infty}\frac{\log^+\left(e^{hm}
+       \limsup_{x\to\infty,\ x\in X}|G_x(-hm)|\right)}{\sqrt{hm}},
+ \qquad m\in\mathbb N,
+\]
+where $\log^+y=\log\max(1,y)$. In particular $m$ is held fixed in the inner limit.
+
+\begin{theorem}\label{main}
+For $G_{x,b}$ take $D=4$ for all $b$, or $D=16/5+6/(b+3)^2$ when $b\ge74$. If $D\kappa^2\le8$ then
+\[
+ \boxed{\displaystyle \limsup_{x\in X}c_x\le 1+D\kappa^2/8 .}
+\]
+For $G_x^{\rm nat}$ we have
+\[
+ \boxed{\displaystyle \liminf_{x\in X}t\ge (0.380862-\kappa^2)/1.454 .}
+\]
+\end{theorem}
+Here and below limits on $X$ are as $x\to\infty$. For $b=74$ the nonlinear terms only see successors with at least 77 prime factors. For $c_x=S_{100}/(1-J_*)$, failure of $\liminf_{x\in X}S_{100}<1.989$ forces
+\[
+ \kappa\ge\sqrt{8(1.989/(1-J_*)-1)/D}>1.57 \qquad(b=74,\ D=16/5+6/77^2).
+\]
+Thus for infinitely many $m$ the inner limsup exceeds $\exp(-hm+1.57\sqrt{hm})$. Similarly if $t\to0$ on $X$ then for $c_x=B$ one must have $\kappa\ge\sqrt{8/D}$.
+
+Using $\limsup|S_{100}+t-2|<0.00259588$ from \cite{E}, we obtain the following \emph{conditional} bounds. Each row assumes only the indicated growth estimate for its own test.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Upper bound on $\kappa$ & $\limsup_X S_{100}$ below & $\liminf_X t$ above\\
+\midrule
+$S_{100}/(1-J_*)$, $b=0$ & $1.40$ & $1.9800$ & $0.0174$\\
+$S_{100}/(1-J_*)$, $b=74$ & $1.57$ & $1.9863$ & $0.0111$\\
+$B$, $b=74$ & $1.57$ & $1.9889$ & $0.0137$\\
+Natural & $0.60$ & $1.9883$ & $0.0143$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sharp} strengthens the first three rows. The first two bounds on $S_{100}$ use no truncation estimate. Proving any one of these four hypotheses along some $X$ would imply infinitely many twins.
+
+\newpage
+\section{Uniform bounds on the coefficients}\label{arith}
+The normalization $J_*$ is the signed model tail
+\[
+ J_*=\sum_{r\ge102,\ r\ \mathrm{even}}
+ \frac{(-1)^{r/2+1}}{\pi r!}\int_0^\infty(2\arctan v)^r\frac{\dd v}{v^2}.
+\]
+Its positivity and bound follow by alternation and the final estimate of \cite{D}, see also \cite{R}. The quantities $S_{100}$, $t$, $B$ are bounded by \cite{A} and the classical twin upper sieve. For each fixed $r\ge2$,
+\begin{equation}\label{mass}
+ 0\le\limsup M_r\le4,\qquad
+ \limsup M_r\le16/5+6/r^2\quad(r\ge77).
+\end{equation}
+Indeed, put $a_q=\log q/\log n$. With weight $r!\,(r-1)!\prod a_q$ the simplex measure $\dd a_1\cdots\dd a_{r-1}/(r!\prod a_q)$ becomes uniform probability on the simplex $\sum a_q=1$. Apply the box sieve of \cite[Section 7]{A} with this nonnegative continuous weight on the truncated simplex $\min a_q\ge\delta$. That proof uses only the supremum in a box and the vanishing oscillation there, giving multiplier 4. For $r\ge77$ the box proof of \cite[Sections 3--4]{P} instead gives multiplier at most $16/5+6\min a_q$. The box sieve is unchanged for odd $r$ since factor parity occurs only in the chosen test. Under uniform probability $\Pr(\min a_q>v)=(1-rv)_+^{r-1}$ for $v\ge0$, so the mean minimum is $1/r^2$.
+
+For completeness, remove the largest prime $q$ of $n=mq$, so $R=2x/m\ge q\ge(x/2)^{1/r}$. The uniform two-class upper sieve \cite[Section 2]{G} gives
+\[
+ \#\{q\le R:q,mq-2\in\PP\}\ll H(m)R/\log^2 R,\qquad
+ H(m)=\prod_{\ell\mid m,\ \ell\in\PP,\ \ell>2}\frac{\ell-1}{\ell-2}.
+\]
+Here $m$ is odd. Using $a_q\le1$, $\log n\ge L/2$ and $N\asymp x/L^2$ gives
+\[
+ \frac{M_r}{(r-1)!}\ll r^2 r!
+ \sum_{\substack{m\le2x,\ \omega(m)=r-1\\m\ \mathrm{squarefree}}}
+ \frac{H(m)}m\prod_{\ell\mid m,\ \ell\in\PP}\frac{2\log\ell}L.
+\]
+For fixed $r$ the part with $\min a_q\le\delta$ costs $O_r(\delta)$ by Mertens on the smallest prime $\ell\le(2x)^\delta$ and on the remaining factors separately. This permits $\delta\downarrow0$ above.
+
+\newpage
+For uniformity in $r$, insert the majorant $e^r m^{-r/(2L)}\ge1$ in the last sum and discard the restriction on the product. Chebyshev's estimate and partial summation give
+\[
+ \sum_{\ell\in\PP}\frac{2H(\ell)\log\ell}{L\ell^{1+r/(2L)}}\ll \frac1r.
+\]
+Indeed $H(\ell)\le2$ and the integral against $\sum_{\ell\le u}\log\ell\ll u$ starts at $2$, which absorbs the extra factor $1+r/(2L)$. Dividing by $(r-1)!$ for unordered tuples now gives, for an absolute $C$,
+\[
+ M_r/(r-1)!\ll r^3 e^r(C/r)^{r-1}.
+\]
+This ensures uniform convergence of the tails on compact sets even after shifting $r$ by a fixed $b$. In particular, on any subsequence with all individual coefficients convergent, each polynomial family converges locally uniformly to an entire function.
+
+\section{A semiprime lower bound for the natural test}
+The weighted dyadic Chen inequality of \cite{C} gives $t+Q\ge0.905598-o(1)$ where
+\[
+ Q=\frac1N\sum_{n=qr,\ x^{1/10}\le q<r}
+     w(\log q/L),\qquad w(u)=1-\tfrac12\ind_{u<1/3},
+\]
+with $q,r$ prime. The summand for $M_2$ on this set is $2u(1-u)+O(1/L)$ with $u=\log q/L$. The upper sieve for fixed $r=2$ in Section~\ref{arith} gives multiplier 4 against $\dd u/(u(1-u))$ for the smaller factor. This applies to bounded piecewise continuous tests supported away from zero by upper approximation, including the cutoff at $1/2$ since the box bound excludes an atom there. In particular $Q=O(1)$. Hence for $a=0.454$,
+\[
+ aQ-M_2\le4\int_{1/10}^{1/2}\left(\frac{aw(u)}{u(1-u)}-2\right)_+\dd u+o(1)
+ <0.030279+o(1).
+\]
+For the last constant use the two intervals starting at $1/10,1/3$ with respective right endpoints $(1-\sqrt{1-2aw})/2$ for $w=1/2,1$. A primitive before taking the positive part is $aw\log(u/(1-u))-2u$. The rational check in \texttt{ninthdirect\_check.py} gives the displayed bound. We conclude
+\begin{equation}\label{chen}
+ \boxed{\displaystyle M_2+0.454t\ge 0.380862-o(1) .}
+\end{equation}
+
+\paragraph{A one-sided alternative at a single point.}
+For comparison, drop the negative terms of degree at least three. By \eqref{mass}, compact convergence and \eqref{chen}, for fixed $s>0$,
+\begin{align*}
+ G_{x,74}(-s)&\le 2-(1+s)c_x+(16/5+6/77^2)(\cosh s-1)+o(1),\\
+ G_x^{\rm nat}(-s)&\le(1+0.454s)t-0.380862s+4(\cosh s-1)+o(1).
+\end{align*}
+Since $\cosh(0.60)-1<0.185466$, $\limsup_X G_{x,74}(-0.60)\ge-0.58$ would give
+$\liminf_X c_x\le(2.58+3.2011\cdot0.185466)/1.6<1.984$.
+Also $\cosh(0.095)-1<0.004517$ gives $\limsup_X t>0.0173$ if $\limsup_X G_x^{\rm nat}(-0.095)\ge0$.
+Both lower estimates are open. These alternatives need only one sample but directly involve the small coefficients we wish to bound.
+
+\newpage
+\section{Recovering an entire function from discrete estimates}
+\begin{lemma}\label{sample}
+Let $G(z)=\sum_{k\ge0}a_kz^k/k!$ with $a_k\in[\alpha,\beta]\subset\mathbb R$. For some $K\ge0$, $0<h<\pi$ assume for every $\eps>0$ that
+\[
+ |G(-hm)|\ll_{\eps}\exp(-hm+(K+\eps)\sqrt{hm})\qquad(m\in\mathbb N).
+\]
+Then $|a_1-a_0|\le (\beta-\alpha)K^2/4$.
+\end{lemma}
+\begin{proof}
+Put $H(z)=e^{-z}G(z)$. We first prove
+\begin{equation}\label{type}
+ |H(z)|\ll_\eps e^{\eps|z|}\qquad (z\in\mathbb C,\ \eps>0).
+\end{equation}
+Let $A(w)=\sum_{k\ge0}a_k w^{-k-1}$ for $|w|>1$, fix $1<R<\pi/h$, and define
+\[
+ D(y)=\sum_{m\ge0} G(-hm)y^m,\qquad
+ I_R(u)=\frac1{2\pi i}\oint_{|w|=R}\frac{A(w)\dd w}{1-e^{h(u-w)}} .
+\]
+The samples give holomorphy of $D$ for $|y|<e^h$. The function $I_R$ is holomorphic for $|u|<R$ because $e^{hw}$ is injective on the closed disk. Coefficient extraction gives
+\[
+ G(z)=\frac1{2\pi i}\oint_{|w|=R}A(w)e^{wz}\dd w.
+\]
+For real $-R<u<-1$ use the same formula at radius $1<\rho<-u$ and sum the geometric series to get $D(e^{hu})=I_\rho(u)$. Enlarging the circle gives
+\[
+ I_R(u)-D(e^{hu})=A(u)/h.
+\]
+This identity extends to the connected region $1<|u|<R$, $\Re u<1$ by analytic continuation. Thus the left side times $h$ continues $A$ into $|u|<R$, $\Re u<1$. Together with its original domain this covers $\mathbb C\setminus\{1\}$. Deform the circle in coefficient extraction to $|w-1|=\eps$ and multiply by $e^{-z}$ to obtain \eqref{type}.
+
+We next interpolate between samples. Write $t/h=n+s$ with $n$ integral, $|s|\le1/2$, take $0<\delta<1/2$ fixed and $M=\lfloor\delta n\rfloor$. Interpolate $H(-h(n+v))$ at $v=-M,\ldots,M$ and evaluate at $v=s$. Each Lagrange coefficient has modulus at most one. Indeed for nonintegral $s$ it is bounded by
+\[
+ \frac{|s|(M!)^2}{|s-j|(M-j)!(M+j)!}\le1
+\]
+at node $j$, by pairing opposite roots of the nodal polynomial.
+
+\newpage
+In the Cauchy formula for the interpolation remainder on $|v|=4M$ the product of nodal ratios is at most $2^{-2M-1}$ since $|s-j|\le M+1/2$ and $|v-j|\ge3M$. The remaining integral costs $O_\eps(\exp(\eps h(n+4M)))$ by \eqref{type}. Taking $\eps$ small depending on $\delta$ makes this remainder exponentially small in $n$. The interpolant itself costs
+\[
+ O_\eta\big((2M+1)\exp((K+\eta)\sqrt{h(n+M)})\big)
+\]
+for each $\eta>0$. Letting $\eta,\delta\downarrow0$ after the limsup gives
+$|H(-t)|\ll_\eps\exp((K+\eps)\sqrt t)$ for all real $t\ge0$.
+
+Finally $F(w)=H(w^2)$ takes values in $[\alpha,\beta]$ on the real axis, since for $v\ge0$ the value $H(v)$ is a Poisson average of the coefficients. On the imaginary axis it grows at most as $O_\eps(\exp((K+\eps)|w|))$. Therefore
+\[
+ |F(w)|\ll_\eps\exp((K+\eps)|\Im w|).
+\]
+To see this, multiply $F$ in the upper quadrants by $e^{i(K+\eps)w}$ and in the lower ones by $e^{-i(K+\eps)w}$. Each product is bounded on the two rays and has log positive part $o(R^2)$ on the radius-$R$ arc by \eqref{type}. At fixed interior $w$ the harmonic measure of that arc in the truncated quadrant is $O_w(R^{-2})$, by mapping to the upper half disk by squaring and scaling, then reflecting the harmonic measure oddly across the diameter near zero. The maximum principle for log modulus gives the claim.
+
+For clarity, Bernstein's inequality gives $\|F''\|_\infty\le K^2(\beta-\alpha)/2$ on the real line. Indeed take $g=F-(\alpha+\beta)/2$. For $A>K$ integrate
+\[
+ \frac{g(y+z)}{z^2\cos(Az)}
+\]
+over squares with sides at real and imaginary parts $\pm n\pi/A$, for $y$ real. The integral tends to zero by the growth estimate with $K+\eps<A$. The residue at zero is $g'(y)$ and the others have total absolute value at most
+$\|g\|_\infty A^{-1}\sum_{j\in\mathbb Z}((j+1/2)\pi/A)^{-2}=A\|g\|_\infty$.
+Apply the result again to $g'$, which has the same growth bound by Cauchy's formula, and let $A\downarrow K$. Now $F''(0)=2(a_1-a_0)$ gives the lemma.
+\end{proof}
+\newpage
+\section{Proof of Theorem~\ref{main} and scale of the loss}
+Take any subsequence along which $c_x\to c$ or $t\to t_0$ as appropriate. Pass to a further subsequence on which all coefficients converge. The entire limit satisfies Lemma~\ref{sample} with $K=\kappa$ when $\kappa$ is finite, by taking limits separately at each sample. For $G_{x,b}$ only the case $c>1$ requires proof. The first two coefficients are $2-c,c$, and all others lie in $[0,D]$ by \eqref{mass}. Thus
+\[
+ 8(c-1)\le \kappa^2\big(\max(c,D)-\min(2-c,0)\big).
+\]
+For $c\ge D$ this would imply $\kappa^2\ge4$, impossible since $D>2$ and $D\kappa^2\le8$. For $2<c<D$ it would give $D(c-1)\le D+c-2$, also impossible. Hence $c\le2$ and the claimed inequality follows. For the natural test it suffices to treat $t_0\le1$. All coefficients lie in $[0,4]$, so $\lim M_2-t_0\le\kappa^2$. Applying \eqref{chen} proves the second assertion.
+
+\paragraph{Why a square root appears.}
+The model family below shows that a loss of order $\kappa^2$ cannot be removed from an argument based solely on coefficient intervals and the linear constraint. Fix $0<d\le1/2$ and take
+\[
+ G(z)=e^z\left(2-d/2-\sum_{j\ge0}\frac{(-dz)^j}{(j!)^2}\right).
+\]
+Its exponential coefficients are $a_k=2-d/2-L_k(d)$ where
+$L_k(v)=\sum_{j=0}^k\binom kj(-v)^j/j!$. For $k\ge1$ the polynomial satisfies
+$vL_k''+(1-v)L_k'+kL_k=0$ by direct substitution. The derivative of $L_k^2+(v/k)(L_k')^2$ is $(2v-1)(L_k')^2/k$, so $|L_k(d)|\le1$ by the value at zero. Thus $a_k\in[0,3]$ and $a_0=1-d/2$, $a_1=1+d/2$. On $z=-hm$ the series in parentheses subtracted from $2-d/2$ grows as $\exp((2+o(1))\sqrt{dhm})$, by retaining $j=\lfloor\sqrt{dhm}\rfloor$ and using Stirling for the lower bound, and squaring $\exp(\sqrt{dhm})$ for the upper bound. Hence $a_1-1=\kappa^2/8$.
+
+These are abstract coefficients. The sieve bounds alone allow even a persistent parity bias $a_k=1-\rho(-1)^k$ with $0<\rho\le1$, for which $G(-hm)=e^{-hm}-\rho e^{hm}$ and $\kappa=\infty$. The missing step is cancellation at large negative arguments for the actual arithmetic sums.
+\newpage
+\section{Sharper bounds by three simultaneous residue identities}\label{sharp}
+The real values of $F$ in Lemma~\ref{sample} are Poisson averages of \emph{one} coefficient sequence. Accounting for this gives the following stronger conditional results on $X$.
+\begin{theorem}\label{improved}
+For either choice of $c_x$ in $G_{x,b}$,
+\[
+ \begin{array}{rcl}
+ b=0,\quad \kappa\le 1.44 &\Longrightarrow& \limsup_X c_x < 1.979,\\
+ b=74,\quad \kappa\le 1.729 &\Longrightarrow& \limsup_X c_x < 1.983.
+ \end{array}
+\]
+In particular if $\liminf_X S_{100}\ge1.989$, the $b=74$ test with $c_x=S_{100}/(1-J_*)$ has $\kappa>1.729$. For $c_x=B$, the second row would give $\liminf_X t>0.017$ and $\limsup_X S_{100}<1.9856$.
+\end{theorem}
+\begin{proof}
+Use the limiting coefficients as in Section 6 with $c>1$, and $D=4$ or $16/5+6/77^2$ respectively. Since $\kappa<2$, the same Bernstein argument excludes $c\ge D$. For every real $y\ge1$ we have $0\le H(y)\le D$. Indeed $a_0+a_1y=2-c+cy\ge2$ and all coefficients are at most $D$.
+
+Choose $v=4.75$ or $3.30$, respectively. Then $\pi/\sqrt v>\kappa$. Integrate $F(\sqrt v\,z)/(z^{2d}\sin(\pi z))$ around squares with sides at real and imaginary parts $\pm(n+1/2)$. For $d=1,2,3$ the integral tends to zero by the growth bound in Lemma~\ref{sample}. The residues at zero and the nonzero integers give
+\begin{equation}\label{identity}
+ \sum_{k=0}^d a_k \frac{v^k}{k!}C_{d-k}
+ =2\sum_{j\ge1}(-1)^{j+1}j^{-2d}H(vj^2),\qquad
+ C_i=[u^i]\frac{\pi\sqrt u\,e^{-vu}}{\sin(\pi\sqrt u)}.
+\end{equation}
+Take the linear combination with weights $w_d$ below and write $f(j)=\sum_{d=1}^3 w_d j^{-2d}$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$v$ & $10^8w_1$ & $10^8w_2$ & $10^8w_3$ & bound on $c$\\
+\midrule
+$4.75$ & $9563827$ & $-2667651$ & $-892584$ & $1.979$\\
+$3.30$ & $15189945$ & $-9047884$ & $-5495487$ & $1.983$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights come from numerical linear optimization. Only the displayed integers are needed for verification.
+
+\newpage
+Expand the first four $H$ terms on the right of \eqref{identity} and bring them to the left. The resulting coefficient of $a_k$ is
+\[
+ r_k=\sum_{1\le d\le3,\ d\ge k} w_d\frac{v^k}{k!}C_{d-k}
+   -2\sum_{j=1}^4(-1)^{j+1}f(j)e^{-vj^2}\frac{(vj^2)^k}{k!}.
+\]
+For $j\ge5$ we have $0<f(j)\le w_1/j^2$, so the remaining right side is bounded by
+\[
+ R=2D\left(\sum_{5\le j\le401,\ j\ \mathrm{odd}} f(j)+\frac{w_1}{802}\right).
+\]
+Here the last term follows by integrating $u^{-2}/2$ from 401. Since $a_0=2-c$, $a_1=c$, and $0\le a_k\le D$ for $k\ge2$, we obtain
+\[
+ (r_1-r_0)c\le R-2r_0+D\sum_{k\ge2}(-r_k)_+ .
+\]
+The script \texttt{ninthdirect\_check.py} checks positivity of the coefficient on the left and bounds $c$ with a total allowance of $10^{-8}$ on the right.
+
+Here are the details of the allowance. In the identity before bounding the $a_k$ terms, truncate $k$ at 250. Since $vj^2\le80$ for the four expanded terms and $|a_k|\le4$, the error is below $64\cdot80^{251}/251!<10^{-9}$ by geometric summation. Replacing each $e^{-vj^2}$ by a rational within $10^{-65}$ costs at most $32 e^{80}10^{-65}$. The script uses Taylor expansion at $vj^2/128$ and takes an inverse power. For the local terms it substitutes $3.141592653589793$ for $\pi$, an error below $10^{-15}$ by Machin's identity. Indeed
+\[
+ \frac{\pi\sqrt u}{\sin(\pi\sqrt u)}=
+ 1+\frac{\pi^2 u}6+\frac{7\pi^4u^2}{360}+\frac{31\pi^6u^3}{15120}+O(u^4).
+\]
+For $3<\pi<4$, $v<5$, differentiating these polynomials after multiplication by $e^{-vu}$ gives derivative below $100$ in absolute value for each $C_i$, $i\le3$. Thus this substitution costs at most $4e^5\cdot100\cdot10^{-15}$, since $\sum |w_d|<1$. Using the rational approximations throughout with the stated allowance gives the two strict bounds in the table.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{A} \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{G} \emph{Almost-prime neighbours of primes}, \texttt{generating.pdf}.
+\bibitem{R} \emph{Random cuts and the parity of a shifted prime}, \texttt{fifthtwo.pdf}.
+\bibitem{P} \emph{A sharper sieve for many prime factors}, \texttt{fifthswitch.pdf}.
+\bibitem{C} \emph{A sign test for one multiplicative correlation}, Sections 2 and 7, \texttt{sixthscale.pdf}.
+\bibitem{D} \emph{Sharp absolute decay and faster signed decay}, \texttt{eighthdecay.pdf}.
+\bibitem{E} \emph{Cancellation across the 100-factor cutoff}, \texttt{eighthmain.pdf}.
+\end{thebibliography}
+\end{document}

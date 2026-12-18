@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The minimum of a random product and a signed sum\\[2pt]
+\large A finite probability estimate for the linear ramp}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The support of a high order difference can be covered by $2^i$ intervals whose common length decreases as $i$ increases. The best step $i$ is allowed to depend on all the lengths. We estimate the total length and the effect of weighting the intervals by their positions in a model with independent beta ratios. The argument uses a random walk identity and seven steps of a two-variable integral recursion.
+
+\section{Probability estimate}
+Let $V_1,\ldots,V_n$ be independent variables with density $\alpha v^{\alpha-1}$ on $0<v<1$, $\alpha=3/2$. Put
+\[
+ R_i=\prod_{j=1}^i V_j,\qquad R_0=1,\qquad
+ D_n=\min_{0\le i\le n} 2^i R_i,\qquad
+ \kappa=\min\{i:2^iR_i=D_n\}.
+\]
+Let $\epsilon_i$ be independent fair signs and $U$ uniform on $[-1,1]$, all independent of each other and the $V_i$. Define
+\[
+ T_n=\sum_{i=1}^{\kappa}\epsilon_i R_{i-1}(1-V_i)+R_\kappa U,\qquad
+ \phi(t)=\frac{24}{7}(1+|t|)^{-4},\qquad
+ B_n=\E\sqrt{D_n},\quad A_n=\E[\sqrt{D_n}\,\phi(T_n)] .
+\]
+Conditionally on the $V_i$, $T_n$ samples the intervals uniformly with their multiplicities. Indeed each choice of signs gives one center and the residual term ranges over a symmetric interval of radius $R_\kappa$. Also $\int_0^1\phi(t)\dd t=1$.
+
+\begin{theorem}\label{thm}
+The following are upper bounds.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Number of steps & $B$ & $A$ \\
+\midrule
+$n=70$ & 0.41125 & 0.38414\\
+$n=76$ & 0.40268 & 0.37634\\
+Geometric average starting at $K\ge100$ & 0.38564 & 0.36075\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the last row means, for $F=A$ or $B$ and integer $K\ge100$,
+\[
+ \frac19\sum_{i=0}^\infty (8/9)^i F_{\min(160,K+2i-24)}.
+\]
+The same upper bounds hold with any greater numbers of steps in the corresponding terms.
+\end{theorem}
+
+\section{A polynomial upper bound after seven steps}
+Start with $(D_0,|T_0|)=(1,|U|)$ and add a fresh ratio $v$ at the \emph{front} of the list. Given the previous values $(d,t)$, the new state is
+\[
+ \begin{cases}
+ (1,|U'|),&2vd\ge1,\\
+ (2vd,\,|1-v\pm vt|),&2vd<1.
+ \end{cases}
+\]
+The new sign and uniform variable $U'$ are independent. This follows directly by comparing the index zero with all positive indices in the minimum. The fair choice of sign for the new first summand handles either sign of the old $T_n$.
+
+For $d>0$ let $L_s(d,t)$ be the expected weighted observable $\sqrt{D}\,\phi(T)$ after $s$ more steps from $(d,t)$, divided by $\sqrt d$. Thus $L_0(d,t)=\phi(t)$. Write
+\[
+ r=\min(1,(2d)^{-1}),\qquad h=2dr,\qquad
+ m_s=\int_0^1 L_s(1,u)\dd u,
+\]
+\[
+ J_s(d,t)=\frac{3\sqrt2}4
+ \int_0^1 w\sum_{\pm}L_s(hw,|1-rw(1\pm t)|)\dd w.
+\]
+A change $v=rw$ in the second branch of the transition gives the exact formulas
+\begin{equation}\label{iter}
+ L_{s+1}(d,t)=
+ \begin{cases}
+ J_s(d,t),&0<d\le1/2,\\
+ \sqrt{2r}\,m_s+r^2(J_s(d,t)-\sqrt2\,m_s),&1/2\le d\le1.
+ \end{cases}
+\end{equation}
+These also specify continuous extensions to $d=0$ by induction. In the second branch the coefficient of $m_s$ is nonnegative.
+
+The finite bound verified in Section~\ref{cert} for the full square $[0,1]^2$ is
+\begin{align}
+ L_7(d,t)&\le P(d),\label{pol}\\
+ P(d)&=1.6089-2.8764d+4.1772d^2-3.3153d^3+1.0469d^4.\notag
+\end{align}
+The polynomial is decreasing and $P(d)+2dP'(d)>0$ throughout $[0,1]$. For $n\ge7$ it follows that
+\begin{equation}\label{majorant}
+ A_n\le \E\big[\sqrt{D_{n-7}}\,P(D_{n-7})\big].
+\end{equation}
+The right side decreases weakly with $n$, since $D_n$ decreases under extension of a list at the \emph{end}, and $\sqrt d P(d)$ is increasing. This suffices to compare different lengths without any monotonicity assumption on $A_n$.
+
+
+\newpage
+\section{Moments by the random walk minimum identity}
+For real $p>0$ put $f_n(p)=\E D_n^p$. By the definition of $D_n$,
+$\log D_n=\min_{0\le j\le n}S_j$ for
+$S_j=\sum_{i=1}^j\log(2V_i)$. Spitzer's identity gives
+\begin{equation}\label{spitzer}
+ f_0(p)=1,\qquad n f_n(p)=\sum_{i=1}^n f_{n-i}(p)\,g_i(p),\qquad
+ g_i(p)=\E e^{p\min(S_i,0)}.
+\end{equation}
+
+Here is a direct proof for this distribution. Condition on a list of $n$ labelled increments and average over all orderings. Almost surely no nonempty subset has sum zero and no two distinct nonempty subsets have the same average. There is a bijection from permutations written as cycles to ordered lists of the labels. Rotate each cycle so its walk lies above the chord joining the endpoints, strictly so at all interior vertices. This rotation is unique, by starting just after the lowest partial sum of the increments centered by their cycle average, with only one of the two endpoints included. Sort the resulting words by increasing cycle average and concatenate. Conversely, the segments of the lower convex hull of the resulting walk recover these words in order. Indeed their chords give a convex minorant meeting the walk at the junctions, and any convex minorant lies below the chords. The same construction recovers cycles from an arbitrary ordering by cutting at the vertices of its lower convex hull.
+
+The path minimum is the sum of the negative cycle totals. After exponentiating and undoing the conditioning, disjoint cycles contribute independent factors with means $g_i(p)$ at length $i$. In a uniform permutation the cycle of the first label has length uniform on $1,\ldots,n$ and the remaining labels carry a uniform permutation. This proves \eqref{spitzer}.
+
+Since $-\log V_i$ is exponential of rate $\alpha$, $i\log2-S_i$ has gamma density $\alpha^i u^{i-1}e^{-\alpha u}/(i-1)!$ on $u>0$. Splitting at $u=i\log2$ and integrating by parts gives, for $E_i(z)=\sum_{k=0}^{i-1} z^k/k!$,
+\[
+ g_i(p)=1-2^{-\alpha i} E_i(\alpha i\log2)
+ +2^{-\alpha i}\left(\frac{\alpha}{\alpha+p}\right)^i
+ E_i((\alpha+p)i\log2).
+\]
+We use just $p=1/2,3/2,5/2,7/2,9/2$. For $B_n$ take $f_n(1/2)$ and for \eqref{majorant} take the indicated linear combination of the five moments at $n-7$. In the geometric average it suffices to take $K=100$. All terms from $i=42$ onward use $n=160$ and have total weight $(8/9)^{42}$.
+
+
+\newpage
+\section{Finite certificate}\label{cert}
+The two supporting files are \texttt{fifthtail\_check.py} and
+\texttt{fifthtail\_check.cpp}. Run the Python script, which compiles the integer computation with \texttt{g++}. The arithmetic uses rational numbers or scaled integers. Floating point output is only for display.
+
+\paragraph{Seven iterations.}
+Take $N=590$ equal closed cells per axis, labelled from zero. Store upper bounds on $L_s$ throughout every cell in $(d,t)$. Start at the left endpoint of each $t$ interval for $L_0$. To bound $m_s$ average the top $d$ row. For cells $i,l,j$ in $d,t,w$, respectively, set $a=\max(N,2i)$ and $b=\max(N,2i+2)$, so $N/b\le r\le N/a$. The argument $hw$ is in the $j$th cell if $2i\ge N$. Otherwise it is in
+\[
+ [2ij/N^2,\,2(i+1)(j+1)/N^2].
+\]
+For either sign write $[q/N,(q+1)/N]$ for the interval of $1\pm t$.
+The second argument is the absolute value of a number in
+\[
+ \frac1N\left[N-\left\lceil\frac{(j+1)(q+1)}a\right\rceil,\,
+ N-\left\lfloor\frac{jq}b\right\rfloor\right].
+\]
+Take the maximum stored bound over the cells covering this rectangle of arguments. Integrate $w$ exactly over the cell with mass $(2j+1)/(2N^2)$. All endpoint ties are covered by closed cells.
+
+Insert these upper bounds in \eqref{iter}. For the second branch, after inserting the upper bound for $m_s$ in both terms, bound $\sqrt{2r}$ from above. Choose the upper or lower endpoint for $r^2$ according to the sign of its coefficient after rounding that coefficient upward. Round outward at scale $10^{-8}$ throughout. Stored values are checked to be at most 10 in ordinary units. Thus, for example, the inner sum before multiplying by $3\sqrt2/(8N^2)$ is at most $20\cdot10^8 N^2$ in scaled units. Products needing extra precision use 128-bit integers.
+
+\paragraph{Final comparisons.}
+Bound each term of $P'$ above at the appropriate endpoint on 500 equal intervals, and each term of $P+2dP'$ below in the same manner on 5000 intervals. The upper bounds for $L_7$ in each row fall below $P$ at the right endpoint by more than $0.00019$. For \eqref{spitzer}, bound $\sqrt2$ by integer square root and $\log 2$ by the first 50 terms of $2\operatorname{arctanh}(1/3)$ with error below $3\cdot3^{-101}$. Use outward rounding at scale $10^{-35}$ for Taylor terms and moments, retaining the factor $2^{-\alpha i}$ with exact rational endpoints. The upper bounds on the geometric averages are less than $0.38563863$ and $0.36074944$ respectively. The same calculation checks both fixed lengths in Theorem~\ref{thm}.
+
+\end{document}

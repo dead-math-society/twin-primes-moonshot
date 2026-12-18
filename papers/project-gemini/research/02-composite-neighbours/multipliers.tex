@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\om}{\Omega}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\av}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\title{\color{navy}Prime pairs with a small multiplier\\[2pt]\large Fixed numbers of factors and almost all prime moduli}
+\author{Research draft on the equation $p+2=aq$}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Starting from the prime comparison in Hughes \cite[Theorem 36]{H}, we derive asymptotics for pairs of primes $p,q$ linked by $p+2=aq$, where the multiplier $a$ has a sufficiently large \emph{fixed} number of prime factors. The first result counts a specified part of the fixed-factor problem for $p+2$. The second gives an asymptotic for almost every prime $q$, with a rough multiplier as small as a super-logarithmic-power function of $q$. The comparison is used as a preprint input. Neither the arguments below nor this application have been formally verified.
+\end{abstract}
+
+\section{Statements}
+Set $L=\log X$, $y=\log L$, and
+\[
+ C_2=\prod_{\ell>2\ {\rm prime}}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+Let $\om$ count prime factors with multiplicity, $P^-$ denote the least prime factor, and $P^+$ the largest. Throughout $p,q$ are primes. Fix $0<\theta<1/2$.
+\begin{theorem}\label{window}
+There are constants $J_0$ and $C$ depending on $\theta$ such that the following holds for every fixed integer $j\ge J_0$. Suppose
+\[
+ L^C\le Z<Y\le \exp(L^\theta),\qquad D=\log\frac{\log Y}{\log Z}\longrightarrow\infty .
+\]
+The number of primes $X<p\le2X$ for which
+\[
+ p+2=aq,\quad a\le Y,\quad P^-(a)>Z,\quad \om(a)=j
+\]
+is
+\[
+ \frac{2C_2X}{L^2}\frac{D^j}{j!}\left(1+O_{\theta,j}(D^{-1})\right).
+\]
+In this range $q=P^+(p+2)$ is unique.
+\end{theorem}
+For fixed $0<\beta\le\theta$ this yields the unrestricted formula
+\begin{equation}\label{simple}
+ \#\left\{X<p\le 2X:\om(p+2)=j+1,\
+ \frac{p+2}{P^+(p+2)}\le e^{L^\beta}\right\}
+ \sim \frac{2C_2 X}{L^2}\frac{(\beta y)^j}{j!}.
+\end{equation}
+Thus an explicitly specified region of the factor sizes gives exactly its predicted contribution for fixed $j$. The condition $a=1$ would give the twin-prime problem and is outside the theorem.
+
+\begin{theorem}\label{typical}
+With the same parameter ranges and $j\ge J_0+1$, put
+\[
+ S(q)=\#\{Y<a\le2Y:\om(a)=j,\ P^-(a)>Z,\ aq-2\text{ prime}\},\quad
+ M=\frac{2C_2Y}{L\log Y}\frac{D^{j-1}}{(j-1)!}.
+\]
+Then
+\[
+ \frac{1}{\pi(2X)-\pi(X)}\sum_{X<q\le2X}\left|\frac{S(q)}M-1\right|
+ \ll_{\theta,j} D^{-1}.
+\]
+In particular $S(q)\sim M$ outside a proportion $O_{\theta,j}(D^{-1/2})$ of primes, with relative error $O_{\theta,j}(D^{-1/2})$ there on the complementary set.
+\end{theorem}
+One may take $Z=L^C$ and $Y=L^{\psi(X)}$ with $\psi(X)\to\infty$ arbitrarily slowly. For $Y=\exp(L^\beta)$ with $\beta$ as above one can again drop the least-factor cutoff in the asymptotic, with $D$ replaced by $\beta y$. We prove both assertions below.
+
+\section{A separated set of prime factors}
+Take $\theta<\vartheta<1/2$, $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$, $c=2$, and accuracy $12$ in \cite[Theorem 36]{H}. It supplies fixed $K,B,C_\flat$. We spell out exactly the input we need. On a block $T<n\le2T$ with $\log T\sim L$, choose a sequence of prime bands with logarithmic endpoints $(v,2v]$ where $v$ starts between $C_\flat\log\log T$ and $(\log T)^\kappa$ and grows by a factor of $16$, with $2v\le(\log T)^\vartheta$. If $\cA$ is the set of products of one prime from each of any $K$ selected bands, then
+\begin{equation}\label{input}
+ \left|\sum_{T<n\le2T}(\Lambda(n)-\Lambda_w(n))
+ \sum_{\substack{dh=n+2\\d\in\cA}}\xi(d)\gamma(h)\right|
+ \ll T L^{-12},\qquad
+ \Lambda_w(n)=\prod_{\ell\le w,\ \ell\ {\rm prime}}
+ \left(\frac{\ell}{\ell-1}\ind_{\ell\nmid n}\right).
+\end{equation}
+Here $|\gamma|\le1$, $\xi$ is a product of functions of modulus at most one on the selected primes, and $w=L^{B+5}$ (increase $B$ to at least 2). This follows by the triangle inequality in $h$ from that theorem. Our choices work simultaneously on the bounded number of blocks used in each application.
+
+
+Take $C>\max(B+6,C_\flat+5)$ and $J_0=4(K-1)+1$. Use the disjoint bins
+\[
+ \cP_i=\{\ell\text{ prime}:2^i C\log L<\log\ell\le2^{i+1}C\log L\},\quad i\ge0 .
+\]
+Every fourth bin belongs to one legal sequence of bands. Indeed the four starts are $2^i C\log L$, $0\le i\le3$, and the bins we use have upper logarithmic endpoint at most $2L^\theta$. We use the intersection of a bin with a specified interval by putting zero prime weight on the excluded part.
+
+For a fixed $s\ge J_0$ and a fixed $0<\delta<1/s$ let $\cB_s$ contain products $b$ of $s$ primes in $(Z,Y^\delta]$, all in distinct bins. By Mertens' theorem,
+\begin{equation}\label{mass}
+ \sum_{b\in\cB_s}\frac1b=\frac{D^s}{s!}+O_{s,\delta}(D^{s-1}).
+\end{equation}
+Indeed the total reciprocal mass of these primes is $D+\log\delta+O(1)$, and that of each bin is bounded. In ordered tuples, two positions in the same bin cost at most a constant times $D^{s-1}$ by summing the squares of the bin masses. Divide by $s!$ on the remaining tuples.
+
+For each pattern of $s$ bins, choose the first residue modulo 4 containing at least $K$ of its indices and the first $K$ of those indices. Write $b=dm$ where $d$ uses these selected bins. The number of patterns is $O_s((1+\log L)^s)$. The point of this choice is that for $n+2=bq$ with $q>\sqrt{n+2}$, or $n+2=brq$ with $q>\sqrt{n+2}$ and $r$ a prime larger than the small factors, the cofactor $h=(n+2)/d$ can be decoded from $h$ alone. In the first case take $q=P^+(h)$ and $m=h/q$. In the second take also $r=P^+(h/q)$ and $m=h/(rq)$. One checks the required remaining bins on $m$ and any individual restrictions on $q,r$. In the uses below we enforce $q$ large directly in $\gamma$, which prevents extraneous factorizations. We may weight $q$ by any function of modulus at most one. Separated factors $d^{it}$ can be included in $\xi$.
+
+\paragraph{Two elementary estimates.}
+Write $H(a)=\prod_{\ell\mid a,\ \ell>2}(\ell-1)/(\ell-2)$, so $H(a)\le2^j$ if $\om(a)=j$. For odd $a$ the upper-bound sieve gives, uniformly in $a$ and $R\ge3$,
+\begin{equation}\label{upper}
+ \#\{q\le R:aq-2\text{ prime}\}\ll H(a)R/(\log R)^2.
+\end{equation}
+At each prime $\ell$ one excludes one class if $\ell\mid 2a$, two otherwise. The standard upper-bound sieve, for instance the large sieve with denominators $\le\sqrt R$ and primes $\le R^{1/10}$, gives the result. More explicitly the full normalizing product is $\prod(1-\nu_\ell/\ell)^{-1}\gg(\log R)^2/H(a)$ with $\nu_\ell$ the number of forbidden classes. In the expansion with independent inclusion probabilities $\nu_\ell/\ell$ the expectation of the logarithm of the divisor is $\le(1/5)\log R+O(1)$, so the denominator cutoff retains a positive fraction. Cases with one prime at most $R^{1/10}$ cost $O(R^{1/10}+1)$.
+
+We will also need the following model calculation. For $U\to\infty$ with $u=\log U/\log w\to\infty$ and any positive integer $g$ having no prime factor $\le w$,
+\begin{equation}\label{model}
+ \sum_{U<r\le2U,\ r\ {\rm prime}}\Lambda_w(gr-2)
+ =\frac{2C_2 U}{\log U}\left(1+O\left(u^{-1}+w^{-1}+(\log U)^{-1}\right)\right).
+\end{equation}
+For odd $\ell\le w$ the condition on $r$ removes one reduced class modulo $\ell$, of density $1/(\ell-1)$ among primes. There is no exclusion at 2. Apply the fundamental lemma of the linear sieve at level $U^{1/3}$ with sifting limit $w$. Its relative error in the main term is $O(e^{-c_0 u})$ for some $c_0>0$. The dimension-one product condition follows from Mertens' theorem. The sum of the remainders is $O(U/\log^5 U)$ by Bombieri--Vinogradov, uniformly in the reduced classes, before multiplication by the normalizer $O(\log w)$. The normalized density is
+$2\prod_{2<\ell\le w}(1-(\ell-1)^{-2})=2C_2+O(1/w)$.
+The prime number theorem gives \eqref{model}. All prime sums in this calculation use only positive arguments for large $U$.
+
+\section{A fixed number of small factors}
+In Theorem~\ref{window} first use only $b\in\cB_j$, with $\delta=1/(4j)$. Then $b\le Y^{1/4}$. For a fixed pattern impose $q=P^+(h)>X^{2/3}$, $h=mq$, and the remaining restrictions on $m$ as above. This is automatic for the desired terms, and enforces the indicated factorization exactly. Apply \eqref{input} on $T=X$ and sum the patterns. Higher prime powers contribute $O(\sqrt X L^2)$ since $q$ is unique. Thus the log-weighted count is
+\[
+ \sum_{b\in\cB_j}\sum_{X<bq-2\le2X}\Lambda_w(bq-2)
+ +O(XL^{-10}).
+\]
+In the model use \eqref{model} with $U=X/b$, $g=b$. Shifting the two endpoints costs $O(\log w)$ per $b$, and $\log(X/b)=L+O(L^\theta)$. Hence the count after division by $L$ is
+\[
+ \frac{2C_2 X}{L^2}\frac{D^j}{j!}\big(1+O_{\theta,j}(1/D)\big),
+\]
+using \eqref{mass} and $\log p=L+O(1)$.
+
+
+The omitted $a$ have two factors in the same bin (including a repeated prime) or at least one prime factor above $Y^\delta$. The latter range has bounded reciprocal mass. Thus $\sum_{\rm omitted}1/a\ll_j D^{j-1}$ by the ordered-tuple argument for \eqref{mass}. Apply \eqref{upper} with $R=3X/a$ to conclude. For $Y=\exp(L^\beta)$ and $Z=L^C$, the additional odd $a$ with at least one prime below or equal to $Z$ have reciprocal mass $O_j((1+\log\log Z)y^{j-1})=o(y^j)$, and even $a$ cannot occur. This proves \eqref{simple}.
+
+\section{Keeping the large prime fixed}
+In Theorem~\ref{typical} put $s=j-1$, $\delta=1/(4j)$. First restrict to
+\[
+ a=br,\qquad b\in\cB_s,\qquad r\ {\rm prime},\qquad
+ Y/b<r\le2Y/b .
+\]
+In particular $r>Y^{3/4}$ and $r$ is the unique largest prime factor of $a$. Also $r>Z$ for large $X$. For a prime $q\in(X,2X]$ write $S_0(q)$ for this restricted count and
+\[
+ M_0(q)=\sum_{b\in\cB_s}\sum_{Y/b<r\le2Y/b,\ r\ {\rm prime}}\Lambda_w(brq-2).
+\]
+By \eqref{model} with $g=bq$, $u\gg\log Y/\log Z=e^D$ and \eqref{mass},
+\begin{equation}\label{M0}
+ M_0(q)=LM\big(1+O_{\theta,j}(1/D)\big)
+\end{equation}
+uniformly in $q$. To replace $\log(Y/b)$ by $\log Y$ the error relative to the reciprocal mass is $O_j(1/D)$, since
+\[
+ \sum_{b\in\cB_s}\frac{\log b}{b}
+ \ll_j D^{s-1}\sum_{t\le Y^\delta,\ t\ {\rm prime}}\frac{\log t}{t}
+ \ll_j D^{s-1}\log Y .
+\]
+
+We claim that
+\begin{equation}\label{compare}
+ \sum_{X<q\le2X}\left|\sum_{b\in\cB_s}
+ \sum_{Y/b<r\le2Y/b,\ r\ {\rm prime}}
+ (\Lambda-\Lambda_w)(brq-2)\right|
+ \ll_{\theta,j} XY L^{-9}.
+\end{equation}
+Choose phases on $q$ realizing the absolute values. Insert the automatic condition $XY/2<n\le4XY$ with $n=brq-2$, and work with the three dyadic blocks. Since $br>Y$ and $q>X$, the lower endpoint holds for large $X$. Both $q$ and $r$ are decoded as above, imposing $X<q\le2X$, $Y^{3/4}<r\le2Y$ and the remaining bins on $m$. The only nonseparated restriction is $Y<dmr\le2Y$. For integer $v$ write
+\[
+ \ind_{Y<v\le2Y}=\int_{\mathbb R} F(t)v^{it}\,dt,\qquad
+ \|F\|_1\ll 1+\log Y.
+\]
+To see this, convolve the interval indicator with endpoints $\log(\lfloor Y\rfloor+1/2)$ and $\log(\lfloor 2Y\rfloor+1/2)$ with a fixed smooth probability bump rescaled to radius $1/(100Y)$. Its transform is $O(\min(1,1/|t|)(1+|t|/Y)^{-2})$, and the convolution is exact at logarithms of positive integers. With $v=dmr$, absorb $d^{it}$ into $\xi$ and $(mr)^{it}$ into $\gamma$ in \eqref{input}, together with the phases on $q$. The transform cost and the number of patterns give \eqref{compare}.
+
+For the retained factorizations $q>\sqrt{n+2}$, so prime powers again cost $O(\sqrt{XY}L^2)$ in total. Actual primes have $\log n=L+O(\log Y)$. As $\pi(2X)-\pi(X)\asymp X/L$, \eqref{M0} and \eqref{compare} give
+\[
+ \av_q |S_0(q)/M-1|\ll_{\theta,j}D^{-1}
+\]
+where the average is over those primes $q$. Indeed changing $\log n$ to $L$ costs $O((\log Y)/L)$ relatively in the positive sum. In addition, outside $O(XL^{-6})$ primes the comparison error including higher powers is at most $Y L^{-3}$ by Markov's inequality. Thus $S(q)\ge M(1-O_{\theta,j}(1/D))$ with this smaller exceptional set.
+
+For arbitrary remaining $a$, remove one largest prime $r$. The product $b=a/r$ has $s$ factors, and $r\ge Y^{1/j}$. If $b\in\cB_s$ we would have counted $a$. Otherwise its factors repeat a bin or meet $(Y^\delta,2Y]$, costing reciprocal mass $O_j(D^{s-1})$. For each possible $b$, $\pi(2Y/b)\ll_j Y/(b\log Y)$ since $2Y/b\ge Y^{1/j}$. Hence the number of omitted $a$ is
+$\ll_j YD^{s-1}/\log Y$. For each such $a$ use \eqref{upper} in $q$ with $R=2X$, giving
+$\av_q(S(q)-S_0(q))\ll_j M/D$. This proves Theorem~\ref{typical}. When $Y=\exp(L^\beta)$ and $Z=L^C$, the further $b$ with at least one prime $\le Z$ cost $O_j((1+\log\log Z)y^{s-1})=o(y^s)$ in reciprocal mass, proving the stated unrestricted asymptotic in mean.
+
+\paragraph{The loss at $a=1$.}
+For each configuration we had to extract $K$ distinct primes in separated bands. Small factors drawn from the indicated logarithmic range almost always supply them when there are sufficiently many draws. With only one allowed multiplier $a=1$, there are no draws. The initial comparison then has no term corresponding to the desired prime pair.
+
+\begin{thebibliography}{9}
+\bibitem{H} S. D. Hughes, \href{https://arxiv.org/abs/2612.15815v1}{\emph{Two-point Chowla and multiplicative functions at shifted primes}}, December 2026, especially Theorem 36 and the remarks after Theorem 12.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53 (2004), Chapters 6, 7 and 17.
+\end{thebibliography}
+\end{document}

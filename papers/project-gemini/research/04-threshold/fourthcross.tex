@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Twin primes $\cdot$ One parity estimate}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\color{navy}\LARGE\bfseries One parity estimate sufficient for twins\par}
+\smallskip
+{\large Smooth moduli with one exceptional prime, or a single multiplicative function\par}
+\medskip
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$,
+$C_2=\prod_{p>2}(1-(p-1)^{-2})$ over primes, $N=2C_2P/L$, and
+$T=\#\{p\in I:p,p+2\text{ prime}\}$. Throughout, $p,q$ denote primes,
+$\lambda=(-1)^\Omega$ and $P^-$ is the least prime divisor. Put
+\[
+ a=1/9,\qquad b=11/30,\qquad
+ S_d=\sum_{\substack{p\in I\\d\mid p+2}}\lambda(p+2).
+\]
+We give two independent one-sided inequalities using classical sieve
+inputs. Both leave an open parity estimate. No prime-distribution
+hypothesis is used to prove the inequalities.
+
+\begin{theorem}\label{mod}
+For each fixed $\delta>0$ there exist real
+sieve weights $\beta_x(d)\ll_\delta 1$, independent of prime counts,
+such that
+\[
+ \boxed{\displaystyle 2T\ \ge\ 0.009\,N-\sum_d\beta_x(d) S_d}
+\]
+for all sufficiently large $x$. The weights are supported on odd
+squarefree $d\le x^{14/25}$ with the following restrictions.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item All prime factors are below $x^{1/9}$, apart from at most
+one prime $q<x^{11/30}$.
+\item For $d\ge\sqrt x$ even this exception satisfies $q<x^{7/25}$.
+\item Each $d$ is a product of an integer $s\le x^\delta$ and at most
+$J_\delta$ primes, for a fixed $J_\delta$.
+\end{itemize}
+\end{theorem}
+If $S_1=o(P)$, the same inequality holds with $S_d$ replaced by
+$S_d-S_1/\ph(d)$ and an additional $o(N)$ error. In that formulation
+$d=1$ drops out. Here $S_1=o(P)$ follows, for instance, from
+Hughes \cite[Corollary 10]{H} if one takes that preprint as input.
+The conclusion would follow from an upper bound $0.008N$ for this
+single weighted discrepancy along any unbounded sequence. A bound
+of the form $\sum|S_d-S_1/\ph(d)|=o(N)$ over the displayed support
+would also suffice.
+
+\newpage
+\hd{An alternative with a completely multiplicative function}
+Define the completely multiplicative function $g_x$ by
+\[
+ g_x(q)=
+ \begin{cases}
+  0 & q<x^a,\\
+  -(100+10i)/101 & x^a\le q<x^b,\\
+  -1 & q\ge x^b.
+ \end{cases}
+ \qquad c=1+\frac{99}{20}i .
+\]
+In particular $|g_x|\le1$. Let
+\[
+ Z_x=\sum_{p\in I}g_x(p+2),\qquad
+ Z_x^{\rm mod}=\frac{2C_2}{L}\sum_{n\in I+2}g_x(n).
+\]
+\begin{theorem}\label{mult}
+Unconditionally,
+\[
+ \boxed{\displaystyle 2T\ge(0.083-o(1))N-\Re(cZ_x),\qquad
+         \Re(c Z_x^{\rm mod})\le(0.028+o(1))N.}
+\]
+In particular $|Z_x-Z_x^{\rm mod}|\le0.01N$ along an unbounded
+sequence implies $T\ge(0.00225-o(1))N$ there.
+\end{theorem}
+Indeed $|c|=5.05$. This is a single specific test, and its expected
+size is on the scale $x/L^2$. A comparison error $o(P)$ alone is
+too large. The cost of replacing actual primes by the model on
+this particular test remains unknown.
+
+\hd{The parity selector}
+For an integer $n$ set
+\[
+ m(n)=\#\{q\mid n:x^a\le q<x^b\},\qquad U_j=1-j/2,\qquad
+ U(n)=\ind_{P^-(n)\ge x^a}\, U_{m(n)} .
+\]
+Let $C$ count the primes $p\in I$ for which
+\[
+ n=p+2=qrs,\qquad x^a\le q<x^b\le r<s,\quad q,r,s\in\pr .
+\]
+We can omit nonsquarefree rough $n$ at cost $O(x^{1-a})$ by summing
+over square divisors, and $n>x$ at cost $O(1)$, whenever the
+weights are bounded. Then
+\begin{equation}\label{odd}
+ \sum_{p\in I}(1-\lambda(n))U(n)\le 2T+C+o(N).
+\end{equation}
+For $m(n)\ge2$ the summand is nonpositive. With no small prime
+there are at most two factors since $3b>1$. With one small prime
+there are at most three factors. Only odd numbers of factors
+contribute, and a triple counted in $C$ contributes one.
+
+\newpage
+Write $z=(100+10i)/101$ and $w_j=\Re(c z^j)$. The point of the
+complex value is that
+\begin{equation}\label{interp}
+ w_0=1,\quad w_1=\tfrac12,\qquad
+ U_j\le w_j\le\min\left(0,U_j+\tfrac1{200}\binom j3\right)
+       \quad (2\le j\le8).
+\end{equation}
+These rational inequalities follow by iterating
+$w_j=(100/101)(2w_{j-1}-w_{j-2})$ and are checked in
+\texttt{fourthcheck.py}. For squarefree rough $n\le x$ one has
+$m(n)\le8$ since nine distinct primes $\ge x^{1/9}$ have product
+$>x$. Thus $U(n)-\Re(cg_x(n))=U_j-\lambda(n)w_j$ for $j=m(n)$.
+For $j\ge2$ this is nonpositive for either sign, and for $j=0,1$
+it equals the summand of \eqref{odd}. Consequently
+\begin{equation}\label{complex}
+ \sum_{p\in I} U(p+2)-\Re(c Z_x)\le 2T+C+o(N).
+\end{equation}
+
+\hd{An upper bound for the remaining triples}
+Write
+\[
+ V=\frac12\int_a^{1-2b}
+          \log\frac{1-u-b}{b}\frac{\dd u}{u(1-u)}.
+\]
+We claim that $C\le(8V+o(1))N$. Before imposing primality of
+$n-2$ the number of triples is $(2V+o(1))x/(2L)$.
+In fact, fix $q,r$ and sum on $s$ using the prime number theorem.
+The harmonic measures of the first two primes in logarithmic sizes
+are $\dd u/u,\dd v/v$ by Mertens. The factor from $s$ is
+$1/(1-u-v)$, with $b\le v\le(1-u)/2$. Its integral against $\dd v/v$
+is $\log((1-u-b)/b)/(1-u)$. The ordering boundaries have zero
+limiting mass, so fixed upper and lower Riemann sums justify the
+calculation.
+
+For clarity, we include the distribution argument for this switch.
+Allow both orders of $r,s$ and divide by two. Repetitions cost
+$O(x^{1-a})$ in the enlarged product count. Use boxes of ratios
+$1+L^{-10}$ in each prime, including the fixed thresholds as endpoints.
+Enlarge to full boxes meeting $I+2$. The excess at the endpoints
+is $O(xL^{-10}+1)$ since multiplicities are bounded. There are at
+most a fixed power of $L$ boxes. On each, the primes $q$ and the
+products $rs$ have bounded coefficients on scales $M_1,M_2\gg x^a$
+with $M_1 M_2\asymp x$.
+
+Test $n\equiv2\bmod d$ for odd $d\le x^{1/2-\eps}$. The principal
+character gives the box size divided by $\ph(d)$ with error
+$O(x^{1-a}/\ph(d))$ from products not coprime to $d$.
+For nonprincipal characters write $d=kh$ with conductor $h>1$,
+restricting coefficients to arguments coprime to $k$. At $h\le L^B$,
+Siegel--Walfisz gives arbitrary logarithmic savings on $q$, since
+only $O_a(1)$ primes are removed. The conductor count and the sum
+over $k$ cost $O(L^{B+1})$. For $h\asymp R>L^B/2$ use
+$\ph(kh)\ge\ph(k)\ph(h)$, Cauchy--Schwarz and the multiplicative
+large sieve on each coefficient sequence. At fixed $k$ the total
+is at most
+\[
+ \ll \frac{\sqrt x}{R\ph(k)}
+       \sqrt{(M_1+R^2)(M_2+R^2)}
+ \ll \frac{x/R+x^{1-a/2}+\sqrt x R}{\ph(k)}.
+\]
+Summing in $k,R$ gives any required logarithmic saving for large $B$.
+Apply the upper linear sieve to $n-2$ with densities $1/(p-1)$
+at odd primes, level $x^{1/2-\eps}$ and cutoff $x^{1/5}$.
+The factor relative to the density $2C_2/L$ is
+$2/(1/2-\eps)+o(1)$ by the initial formula for the upper sieve
+function. Sending $\eps$ to zero yields the claim.
+
+\hd{Constructing the progression weights}
+Use $f_0,F_0$ for the lower and upper linear sieve functions after
+multiplication by $e^{-\gamma_{\rm E}}$. Take $\theta=14/25$ or
+$\theta=4/7$. Define
+\begin{align*}
+ \theta(u)&=\begin{cases}\theta&u<\theta/2,\\1/2&u\ge\theta/2,\end{cases}\\
+ A_\theta&=\frac1a f_0(\theta/a)
+    -\frac1{2a}\int_a^b F_0\left(\frac{\theta(u)-u}{a}\right)
+                  \frac{\dd u}{u}.
+\end{align*}
+For each fixed small $\zeta>0$ we construct a divisor sum
+$B(n)=\sum_{d\mid n}\beta_x(d)$ with
+\begin{align}
+ B(n)&\le U(n)\quad(n\text{ odd}),\label{minor}\\
+ \sum_{p\in I}B(p+2)&\ge(A_\theta-O(\zeta)-o_\zeta(1))N,\qquad
+ \sum_d\frac{\beta_x(d)}{\ph(d)}\ll_\zeta 1/L . \label{mass}
+\end{align}
+The second estimate for the coefficients is a signed sum.
+The error $O(\zeta)$ can be made arbitrarily small.
+
+\hd{Pointwise corollary of the linear sieve}
+We give details to separate two issues, pointwise validity and
+support. We use Iwaniec's linear sieve in the form of
+\cite[Theorem 2.10, p.~8, (2.3)--(2.5)]{L}, citing
+\cite[Theorem 12.20]{FI}. For odd primes let $g(p)=1/(p-1)$,
+extend multiplicatively to squarefree integers, and put
+$P(z)=\prod_{2<p<z}p$, $V(z)=\prod_{p\mid P(z)}(1-g(p))$.
+Condition (2.3) there is
+$V(w)/V(z)=(\log z/\log w)(1+O(1/\log w))$ for $2\le w\le z$,
+which follows from Mertens' theorem.
+Use $F=e^{\gamma_{\rm E}}F_0$, $f=e^{\gamma_{\rm E}}f_0$.
+
+Here is precisely the input. For fixed sufficiently small $e>0$,
+large $H$ and $s=\log H/\log z\ge1$, there are signed coefficients
+$k_\pm$ such that for every finite set $\mathcal A$,
+\[
+ \begin{split}
+ |\mathcal A|V(z)(f(s)-O(e))+\sum_{m\mid P(z)}k_-(m)r_{\mathcal A}(m)
+ &\le S(\mathcal A,z)\\
+ &\le |\mathcal A|V(z)(F(s)+O(e))
+             +\sum_{m\mid P(z)}k_+(m)r_{\mathcal A}(m).
+ \end{split}
+\]
+Here $S$ counts elements coprime to $P(z)$ and
+$r_{\mathcal A}(m)=\#\{n\in\mathcal A:m\mid n\}-g(m)|\mathcal A|$.
+We absorb the printed minus sign of the lower remainder into $k_-$.
+Each $k_\pm$ is a sum of $O_e(1)$ well-factorable sequences of
+level $H$, meaning that for every $H=H_1H_2$, $H_i\ge1$, each
+sequence is a Dirichlet convolution of two $1$-bounded sequences
+supported up to $H_1,H_2$ respectively. Crucially the coefficients
+are fixed independently of $\mathcal A$, as also seen from their
+construction in \cite[(5.15), (5.17)]{L}. We need no particular
+support description from that construction.
+
+Restrict $k_\pm$ to $m\mid P(z)$ and keep the coefficients at
+$m>1$. Choose the new coefficient at $1$ to be the maximum (upper)
+or minimum (lower), over $t\mid P(z)$, of
+\[
+ \ind_{t=1}-\sum_{1<m\mid t} k_\pm(m).
+\]
+Denote the resulting divisor sums by $R_\pm(n)$, and take expectations
+$E$ over independent prime divisibility with probabilities $g(p)$.
+Then
+\[
+ R_-\le\ind_{(n,P(z))=1}\le R_+,\qquad
+ E R_-\ge V(z)(f(s)-O(e)),\quad E R_+\le V(z)(F(s)+O(e)).
+\]
+Indeed our choice enforces the pointwise bounds. Applying the input
+to $\mathcal A=\{t\}$ bounds the maximum above by
+$V(z)(F(s)+O(e))-\sum_{1<m\mid P(z)}k_+(m)g(m)$, and bounds
+the minimum below analogously. This proves the expectation bounds.
+On avoidance only the coefficient at $1$ contributes, and off
+avoidance $R_-\le0\le R_+$. Thus the new coefficients at $1$ lie
+respectively in $[f(s)-O(e),1]$ and $[1,F(s)+O(e)]$. The correction
+to $k_\pm(1)$ is bounded, since the factorization $H=H\cdot1$ bounds
+$k_\pm$ by $O_e(1)$. A bounded multiple of the point mass at $1$
+is harmless for factorization.
+
+\hd{Forcing the short factor}
+For a desired level $D=x^t$ with fixed $t>a$, choose
+$0<\sigma<\min(\delta,t/2,t-a)$ small, $H=x^{t-\sigma}$,
+$z=x^a$ and $y=x^\eta$ with $0<\eta<\min(a,\sigma)$.
+Condition $R_\pm$ on avoiding $P(y)$ by deleting all terms
+containing these primes. The resulting $L_-,L_+$ sandwich avoidance
+of the primes in $[y,z)$ pointwise. Their expectations satisfy
+\[
+ E L_-\ge \frac{V(z)}{V(y)}(f((t-\sigma)/a)-O(e)),\qquad
+ E L_+\le \frac{V(z)}{V(y)}(F((t-\sigma)/a)+O(e)).
+\]
+Indeed off the conditioning event $R_-\le0\le R_+$, and the
+remaining primes are independent of the event. The opposite
+bounds follow from the pointwise inequalities with factor $1$.
+
+Use the same pointwise corollary at cutoff $y$ and level $x^\sigma$
+to obtain $l_- ,l_+$ for the smaller primes. Both expectations
+are $V(y)(1+O(e))$ on taking $\eta$ sufficiently small, since
+$f(s),F(s)\to1$ as $s\to\infty$. Define the divisor coefficients
+$\alpha_D^\pm$ by the following products of divisor sums:
+\[
+ \sum_{m\mid n}\alpha_D^+(m)=L_+l_+,\qquad
+ \sum_{m\mid n}\alpha_D^-(m)=L_-l_++L_+l_--L_+l_+ .
+\]
+These sandwich avoidance of $P(z)$. Indeed for the two avoidance
+indicators $A,B$ the lower bound follows by expanding
+$(L_+-A)(l_+-B)\ge0$ and using $L_+,l_+\ge0$.
+The two prime ranges are disjoint, so expectations factor. Thus
+$\sum_m\alpha_D^\pm(m)g(m)$ lies between $V(z)$ and the appropriate
+outer bound $V(z)(F(t/a)+O(\zeta))$ or $V(z)(f(t/a)-O(\zeta))$
+on taking $\sigma,e$ sufficiently small by continuity.
+
+Each coefficient is bounded, supported on odd squarefree $m\le D$
+with primes below $z$, and $m$ is a product of a number up to
+$x^\sigma$ and at most $\lfloor t/\eta\rfloor$ primes.
+For distribution estimates each product above is a sum of
+$O_e(1)$ bounded multiples of well-factorable sequences of level $D$,
+up to deletion of moduli containing $p^2$ for some $p\ge y$.
+Indeed restrict the original components of $k_\pm$ to numbers
+with all prime factors in $[y,z)$. This is a completely multiplicative
+restriction so preserves all factorizations. For $D=D_1D_2$ with
+$D_1\ge D_2$, factor each such restricted component at levels
+$D_1/x^\sigma,D_2$. Convolve the first factor with the coefficients
+of $l_\pm$, supported up to $x^\sigma$. The ranges of prime factors
+are disjoint so the convolution is bounded by a fixed constant,
+absorbed by rescaling. Deleting the indicated nonsquarefree moduli
+now gives exactly the desired coefficients.
+
+\hd{Assembling the weights}
+Partition $[a,b)$ into sufficiently short fixed cells $J$ with
+right endpoints $v$, having $\theta/2$ as a boundary. Use level
+$x^\tau$ for the lower sieve with $\tau<\theta$ sufficiently close
+to $\theta$. For each cell below $\theta/2$ with $2v\ge\tau$,
+use the smaller level $1/2$ in place of $\theta(u)$ throughout
+that cell. The total length of these cells can be made arbitrarily
+small. Denote the resulting levels in exponent notation by
+$\tau_J=\tau$ on the retained lower cells, and $1/2-\eps'$ on
+the others for small fixed $\eps'>0$. Choose all losses small
+enough that $(\tau_J-v)/a>1$, possible since $1/2-b>a$. Set
+\[
+ B(n)=\sum_{m\mid n}\alpha^-_{x^\tau}(m)
+       -\frac12\sum_J\sum_{\substack{q\mid n\\ \log q/L\in J}}
+          \sum_{m\mid n}\alpha^+_{x^{\tau_J-v}}(m).
+\]
+This gives \eqref{minor} since each $q$ is outside the sieve.
+There is only one way to recover $q$ from $d=qm$. Thus the
+coefficients are bounded for fixed parameters. For $\theta=14/25$
+the support restrictions of Theorem~\ref{mod} follow from the levels
+and the prime ranges. The short factor property just proved
+survives adjoining one prime, taking the maximum of the bounds over
+the finitely many cells.
+
+For every low-level cell ($\tau_J<1/2$) Bombieri--Vinogradov suffices.
+For the others, a well-factorable sequence of level $x^{\tau-v}$
+restricted to odd integers composed of primes below $x^a$ retains
+all its convolution factorizations. Convolving with the prime
+indicator of $J$ gives a well-factorable sequence of level $x^\tau$.
+Indeed, given levels $A'B'=x^\tau$, $A'\ge B'$, use levels
+$A'/x^v,B'$ before the convolution and adjoin $q$ to the first
+factor. Its coefficients are bounded by one by uniqueness of $q$.
+Thus Bombieri--Friedlander--Iwaniec
+\cite[Definition 2.1 and Theorem 2.2]{L} applies to these cells and
+the lower sieve at $x$ and $x/2$, with fixed residue $-2$.
+The deleted moduli have total absolute distribution error
+$\ll P\sum_{p\ge y}\sum_{p^2\mid d,\ d\le x^\tau}1/\ph(d)
+\ll PL/y=o(N)$ by Brun--Titchmarsh and
+$\ph(p^2h)\ge\ph(p^2)\ph(h)$. Here one takes the smallest $y$
+used in the construction. Thus all distribution errors are $o(N)$.
+
+Finally evaluate $\sum_d\beta_x(d)/\ph(d)$ using the displayed mass
+of the sieve weights and Mertens' theorem for $\sum_{q\in J}1/(q-1)$.
+Since $V(x^a)\sim2C_2e^{-\gamma_{\rm E}}/(aL)$, the sum is
+$O_\zeta(1/L)$ and at least
+$(2C_2/L)(A_\theta-O(\zeta)-o_\zeta(1))$ on making the
+mesh, strip width and sieve losses sufficiently small, by continuity
+on each smooth range. This proves \eqref{mass}.
+
+\hd{The resulting inequalities}
+For the progression version multiply \eqref{minor} by $1-\lambda(n)$
+and sum over the shifted primes. Equations \eqref{odd}--\eqref{mass}
+give
+\[
+  2T\ge (A_\theta-8V-O(\zeta)-o_\zeta(1))N
+                   -\sum_d\beta_x(d)S_d.
+\]
+At $\theta=14/25$, $A_\theta-8V>0.0101$ by the certificate below.
+Take the losses sufficiently small once and for all. This proves
+Theorem~\ref{mod}. Centering costs $O(S_1/L)$ in absolute value,
+as claimed. For Theorem~\ref{mult} use \eqref{complex} and the
+lower bound on $\sum U$ obtained from \eqref{minor}--\eqref{mass}
+with $\theta=4/7$, then let the losses tend to zero. Here
+$A_\theta-8V>0.0836$.
+
+\hd{The comparison value of the multiplicative test}
+For nonnegative weights of the logarithmic sizes $u_i=\log q_i/L$
+of the distinct prime factors of a rough $n\in I+2$, use the model
+integral on $\sum u_i=1$, $u_i\ge a$, with measure
+\[
+ \frac{\dd u_1\cdots \dd u_{r-1}}{r!\prod_i u_i}
+\]
+for $r$ prime factors, including an atom of mass one at $r=1$.
+This gives the corresponding count in units of $x/(2L)$ by the
+prime number theorem and Mertens as in the triple calculation.
+For the bounded step functions used here this follows by summing
+over a largest prime and using that all internal boundaries have
+zero measure. The calculation extends by linearity to signed weights.
+Repeated factors are negligible.
+
+The integral of $\lambda(n)U(n)$ is
+\[
+ -\rho(8)+\frac12\int_a^b
+       \rho(8-9u)\frac{\dd u}{u(1-u)},
+\]
+where $\rho(v)=1$ on $[0,1]$ and $v\rho'(v)=-\rho(v-1)$ for $v>1$.
+Indeed with cutoff $1/s$ the integral of the sign alone is
+$-\rho(s-1)$ for $s\ge1$. Multiply the integrand by $\sum u_i$
+and cancel each denominator in turn. By symmetry the result is
+\[
+ -\sum_{j\ge0}\frac{(-1)^j}{j!}
+ \int_{\substack{t_1,\ldots,t_j\ge1\\\sum t_i\le s-1}}
+                  \prod_i\frac{\dd t_i}{t_i}.
+\]
+The sum without the initial minus is the Dickman function. Indeed
+differentiating each simplex integral at $v=s-1$, multiplying by
+$v$ and canceling a denominator gives the displayed delay equation
+with the required initial condition. Marking one factor of size $u$
+and rescaling the others to total one yields the term involving
+$\rho(8-9u)$, since the remaining cutoff is $a/(1-u)$.
+The identity $v\rho(v)=\int_{v-1}^v\rho(t)\dd t$ for $v\ge1$
+implies positivity and monotonicity, and hence
+$\rho(8-9u)\le1/(4.7\cdot3.7\cdot2.7\cdot1.7)$ in this integral.
+
+The model integral of $\binom{m(n)}3$ is at most
+$1+(9/6)(\log(3.3))^3$. When $n$ has exactly three factors, their
+sum being one forces each marked size to exceed $1-2b>1/4$,
+so the full three-factor integral on this region is at most
+$4^3(1/4)^2/(2\cdot 3!)<1$. Otherwise mark three distinct factors
+in the band. For the remaining factors of total size $v$ the
+unsigned integral is at most $1/a=9$. To see this the normalized
+unsigned model $B(s)$ at cutoff $1/s$ satisfies
+$B(s)=1+\int_1^{s-1}B(t)\dd t/t$ for $s\ge2$, with $B(s)=1$
+for $1\le s\le2$, by the same differentiation with positive signs.
+Thus $B(s)\le s$ by induction and $B(v/a)/v\le1/a$.
+Integrating the three marked variables with factor $1/3!$ proves
+the bound. From \eqref{interp} the real projection of the model,
+in units of $N$, is therefore bounded above in the limit by
+\[
+ \frac{\log(88/19)}{2\cdot4.7\cdot3.7\cdot2.7\cdot1.7}
+ +\frac1{200}\left(1+\frac96\log^3(3.3)\right)<0.028.
+\]
+Here $\log(88/19)$ is $\int_a^b\dd u/(u(1-u))$.
+This proves Theorem~\ref{mult}.
+
+\hd{Numerical certificate}
+The script \texttt{fourthcheck.py} uses integer interval arithmetic.
+Put $J(s)=\int_2^{\max(2,s-1)}\log(v-1)\dd v/v$ and $s_0=9\theta$.
+The sieve equations give $F_0(s)=2(1+J(s))/s$ for $1\le s\le5$.
+Thus
+\[
+ A_\theta=\frac2\theta\left(\log(s_0-1)
+     +\int_3^{s_0-1}J(s)\frac{\dd s}s\right)
+   -\int_a^b \frac{1+J(9(\theta(u)-u))}{u(\theta(u)-u)}\dd u.
+\]
+On the grid of step $1/63000$, bound numerator and denominator
+factors separately by their endpoint extrema in each integral.
+All breakpoints are grid points. At scale $10^{12}$ evaluate
+$\log t$ for $1\le t\le5$ by the first 40 odd terms of
+$2\sum_{j\ {\rm odd}} ((t-1)/(t+1))^j/j$. The tail is less than
+one scaled unit and downward rounding costs at most 40 units.
+The code obtains $V\le0.110425376858$ and
+\[
+ \begin{array}{c|cc}
+ \theta & A_\theta\text{ lower bound}& A_\theta-8V\text{ lower bound}\\\hline
+ 14/25&0.893542954239&0.010139939375\\
+ 4/7&0.967045703723&0.083642688859
+ \end{array}
+\]
+The script also checks the rational comparisons in \eqref{interp}
+and the upper estimate for the model. The analytic arguments require
+separate review.
+
+\begin{thebibliography}{4}
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}
+{\emph{A modification of the linear sieve, and the count of twin primes}},
+Theorems 2.2 and 2.10, Section 5.1.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+AMS Colloquium Publications 57, 2010, Theorem 12.20.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004, Chapters 6, 7 and 17.
+\bibitem{H} S. D. Hughes, \href{https://arxiv.org/abs/2612.15815v1}
+{\emph{Two-point Chowla and multiplicative functions at shifted primes}},
+Corollary 10.
+\end{thebibliography}
+\end{document}

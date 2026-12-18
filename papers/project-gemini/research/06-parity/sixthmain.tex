@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Following the Fourier energy in space\\[2pt]
+\large Error below one per cent for the original twin prime test}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\newcommand{\AAA}{\mathcal A}\newcommand{\BB}{\mathcal B}\newcommand{\E}{\mathbb E}\newtheorem{lemma}{Lemma}
+The earlier argument used the lengths and positions of intervals on one side of a Cauchy--Schwarz inequality. Here we track position on the second side as well. The squared difference has two translated diagonal terms. Averaging the cross term against a slowly changing weight makes it small, so the position evolves approximately by independent random signs. This gives a sharper estimate of the omitted sum. A sufficient saving for the retained sum itself remains open.
+
+\section{Statement}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, where $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Write $T$ for the number of primes $p\in I$ with $p+2$ prime. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ Z_r=\frac1N\sum_{\substack{p\in I,\ p\ \mathrm{prime}\\\omega(p+2)=r}}
+          \mu^2(p+2)W(p+2),\qquad
+ S_K=\sum_{\substack{2\le r\le K\\ r\ \mathrm{even}}}Z_r .
+\]
+Here $\omega$ counts distinct prime factors, $\mu$ is the M\"obius function and $t_+=\max(t,0)$.
+\begin{theorem}\label{main}
+For every fixed even $K\ge100$,
+\[
+ \limsup_{x\to\infty}|T/N+S_K-2|
+ \le 3.206952(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.
+\]
+At $K=100$ the right side is less than $0.008882$.
+\end{theorem}
+In particular, putting $t^*=\limsup T/N$,
+\[
+ 2-t^*-0.008882\ \le\ \liminf S_{100}\ \le\ 2-t^*+0.008882 .
+\]
+Use the upper estimate on a sequence where $T/N$ tends to its limsup. Finiteness follows from the usual upper sieve. The target $S_{100}\le1.989$ on an unbounded sequence would now give $T/N\ge0.002118-o(1)$ there. Even $1.9911$ would suffice. Conversely $t^*>0.019882$ would force $\liminf S_{100}<1.989$. The proof here cannot rule out $t^*=0$.
+
+\newpage
+\section{Cauchy--Schwarz with a weight on each side}
+For even $r$ write $j=r-2$ and define
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)\big(\sum_i\epsilon_i a_i\big)_+,
+ \qquad I_r=\int_{\sum a_i=1,\ a_i>0}|W_r(a)|\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+Let $J_r$ be the corresponding signed integral. By the absolute expansion \cite{A} and the sieve calculation \cite{S} using Pascadi, we have
+\begin{align}
+ &\lim_{M\to\infty}\limsup_{x\to\infty}|T/N+S_M-2|=0,\qquad
+ 2\sum_{r\ge102,\ r\ {\rm even}} |J_r|<10^{-20},\notag\\
+ &\limsup_{x\to\infty}|Z_r|\le(8/5)(I_r+|J_r|)+12(8/21)^{j/2}\qquad(r\ge102).\label{arith}
+\end{align}
+For $b$ with $j+1$ positive coordinates define
+\[
+ G_b(z)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(z+\sum_i\epsilon_i b_i)_+,\qquad
+ \dd\nu_j(b)=\frac1{(j+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Write $w=\sum b_i$, $y=b/w$, let $s<t$ be the two smallest coordinates and set $p(b)=s\sqrt t$. Ties have measure zero. The function $G_b$ is supported on $[-w,w]$ by affine cancellation. It is odd for even $j$, when $W_r(z,b)=2G_b(z)$.
+
+Delete $k$ coordinates of $b$ successively, choosing proportionally to size among the remaining coordinates. Let $v_i$ be the ratio of remaining mass after the $i$th deletion to that before. Put
+\[
+ w_0=1,\quad w_i=\prod_{a\le i}v_a,\quad D_k=\min_{0\le i\le k} 2^i w_i,\quad
+ T_i(z)=\sum_{a\le i}\epsilon_a(w_{a-1}-w_a)+w_i z .
+\]
+Let $\mathcal S_k$ be the union of $T_k([-1,1])$ over signs. If $k\le j-10$, $G_y$ vanishes off $\mathcal S_k$ by cancellation over the coordinates left. The nested covers give $|\mathcal S_k|\le2D_k$. Use
+\[
+ h(z)=(1+|z|)^{-2},\qquad A(v)=\frac1{2\sqrt{D_k}}\int_{\mathcal S_k} h(z)\dd z .
+\]
+With $\E_b$ averaging over the deletions only, define
+\begin{align*}
+ \AAA_j(f)&=(3/2)^j\int p(b)\E_b f(v)\dd\nu_j(b),\\
+ \BB_j(f)&=(3/4)^j\int\frac1{p(b)}\int_{\mathbb R} G_b(z)^2\E_b f(v,z/w)\dd z\dd\nu_j(b).
+\end{align*}
+These definitions apply also to odd $j$. For even $j\ge100$ we claim
+\begin{equation}\label{cs}
+ I_{j+2}^2\le\frac8\pi(8/9)^j\AAA_j(A)\BB_j(\sqrt{D_k}\,h).
+\end{equation}
+
+Indeed inserting $\sum a_i=1$ and using symmetry cancels the first denominator. Put $a_1=z/(1+z)$ and $a_{i+1}=y_i/(1+z)$. The inner integral is
+$2\int_0^1 |G_y(z)|h(z)\dd z$ by support. Oddness and a change of radial variable as in \cite[Section 2]{R} give the exact formula
+\[
+ I_{j+2}=\frac1{\Gamma(3/2)}
+ \int \frac{1}{\sqrt w}\int_{\mathbb R}|G_b(z)|h(z/w)\dd z\dd\nu_j(b).
+\]
+The radial integrand before $\dd w/w$ and the exponential has degree $3/2$. Apply Cauchy--Schwarz on $(b,v,z)$, placing $G_b(z)^2 h(z/w)\sqrt{D_k}/p(b)$ in one factor. The other factor integrates in $z$ to $2p(b)A(v)$, proving \eqref{cs}.
+
+Write $\E_*$ for independent ratios of density $\beta(v)=\frac32\sqrt v$ on $(0,1)$ and independent fair signs. The first comparison is
+\begin{equation}\label{aaa}
+ \AAA_j(A)\le0.42225\,\E_* A\qquad (k\le j-10).
+\end{equation}
+As in \cite[Lemma 1]{R}, designate the deleted coordinate $a$ and use $b,w$ for the remaining list and its total. The choice probability replaces $\dd a/a$ by $\dd a/(w+a)$ and the choices cancel the extra factorial. Use $p(a,b)\le p(b)$ and change variables to $v=w/(w+a)$. Integrating the radial variable now supplies $v^{3/2}$ because the exponential becomes $e^{-w/v}$. Including the normalization gives $\beta(v)\dd v$. Iterate to get a factor $\AAA_m(1)$ for $m=j-k$. For $m\ge10$ mark the two smallest coordinates $s<t$ in the remaining integral and set $v=E(t)=\int_t^\infty e^{-z}\dd z/z$. Integrating $s$ gives
+\[
+ \AAA_m(1)=\frac{(3/2)^m}{(m-1)!}
+    \int_0^\infty t^{3/2}\frac{1-e^{-t}}{t}v^{m-1}\dd v .
+\]
+For $v<1$ use $t\le1/(e^v-1)\le1/v$, by $e^{-z}\le1/(1+z)$. For $v\ge1$ the exponential integral formula gives $v\le-\gamma_{\rm E}-\log t+t$. Its right side at $t=0.28$ is below one, so $t<0.28$ by monotonicity of $E$. Hence $t\le e^{-\gamma_{\rm E}-v+t}\le0.745e^{-v}$. Using $e^t\le1+1.16t$ gives $t\le0.562e^{-v}(1+1.16\cdot0.745e^{-v})$. Taylor's formula gives
+\[
+ e^{3t/2}(1-e^{-t})/t=\int_{1/2}^{3/2}e^{ut}\dd u
+ \le1+t+0.83t^2\le1+0.562e^{-v}+e^{-2v},
+\]
+since $13e^{0.42}/24<0.83$. Integrating and using $\gamma_{\rm E}>0.57721$ yields
+\[
+ \AAA_m(1)\le\frac{(3/2)^m}{(m-1)!(m-3/2)}
+    +e^{-3\gamma_{\rm E}/2}(1+0.562(3/5)^m+(3/7)^m)<0.42225 .
+\]
+\section{The Fourier comparison}
+Let $F(n)=\sup_{|z|\le1}\E_*[\sqrt{D_n}h(T_n(z))]$.
+\begin{lemma}\label{position}
+For $j\ge100$ and $90\le k\le\min(160,j-10)$,
+\[
+ \BB_j(\sqrt{D_k}\,h)\le1.80843\,F(k)+0.000741 .
+\]
+\end{lemma}
+For use in the proof put $g(u)=4\sin^2 u$ and
+\[
+ \dd M_m=(3/4)^m\frac{\prod_i g(ub_i)}{\pi p(b)u^4}\dd u\dd\nu_m(b),\qquad u>0.
+\]
+By Plancherel after two distributional differentiations, integrating out $u$ inserts $\|G_b\|_2^2$, so the mass is $B_m=\BB_m(1)$. Inserting $u^{-2}$ also gives the corresponding integral with $\|J_b^0\|_2^2$, where $J_b^0$ is the compactly supported primitive of $G_b$. This primitive exists since the signed differences annihilate quadratic polynomials.
+
+Write $T_m^0=\int t\dd M_m$, $U_m=\int u^{-1}\dd M_m$ and $V_m=\int u^{-2}\dd M_m$.
+Section 4 proves the estimates
+\begin{align}
+ B_j&\le1.80843\quad (j\ge100),\qquad
+ T_m^0\le6.53(3/5)^m,\quad V_m\le16.14(3/7)^m\quad(m\ge10),\notag\\
+ B_m&\le10,\qquad V_m\le40(3/7)^m\quad (m\ge64).\label{mass}
+\end{align}
+
+\begin{proof}[Proof of Lemma~\ref{position}]
+For $0\le l\le36$ let
+\[
+ f_l(v_{l+1},\ldots,v_k,z)=
+ \E_{*,1:l}\left[\sqrt{D_k}\,h(T_l(z))\right],
+\]
+where only the first $l$ ratios and signs are averaged. In particular
+$f_0=\sqrt{D_k}\,h$. Write $m=j-l$. For $l<36$ we show
+\begin{equation}\label{transfer}
+ \BB_m(f_l)\le\BB_{m-1}(f_{l+1})
+   +\tfrac43 T_m^0 + \tfrac{13}4\sqrt{B_{m-1}V_{m-1}}.
+\end{equation}
+Under $M_m$ the radial variable $w$ has law proportional to $w^{1/2}e^{-w}\dd w$, independently of the normalized coordinates $b/w$ and $uw$. Thus insertion of $1/w$ together with any factor homogeneous of degree one under $(b,u)\mapsto(cb,u/c)$ multiplies its integral by $2/3$.
+
+As in the first comparison designate the next deleted coordinate by $a$. Deleting one of the two smallest costs at most $\frac43T_m^0$ since the probability is at most $2t/w$ before deletion. On the other choices $p$ is unchanged. Use $b,w$ now for the remaining coordinates and their sum. Extend the integral in $a$ down to zero, permissible since its integrand is positive. The part now to bound is
+\[
+ \frac34(3/4)^{m-1}\int\frac{\dd\nu_{m-1}(b)}{p(b)}
+ \int_0^\infty\frac{e^{-a}\dd a}{w+a}
+ \int_{\mathbb R} (G_b(z+a)-G_b(z-a))^2
+ \E_b f_l\left(\frac w{w+a},v',\frac z{w+a}\right)\dd z ,
+\]
+where $v'$ denotes the later deletion ratios.
+
+On expanding the square, the two diagonal terms together give $\BB_{m-1}(f_{l+1})$. Indeed shift $z$ to center the corresponding square, then use $v=w/(w+a)$ and the radial integral as in \eqref{aaa}. The density is $(3/4)\cdot 2\sqrt v$, since $\|G_b\|_2^2/p(b)$ has degree $3/2$. The new position for input $z/w$ is $v(z/w)\pm(1-v)$, as required by the composition of the maps in $T_l$.
+
+For the cross term put $y=z-a$ and fix $b,v'$ and $|y|\le w$. Use the primitive $\frac12 J_b^0(y+2a)$ for $G_b(y+2a)$. In
+\[
+ K(a,y)=\frac{e^{-a}}{w+a}
+ f_l\left(\frac{w}{w+a},v',\frac{y+a}{w+a}\right),
+\]
+the last factor is bounded by one and has absolute derivative at most $(1/2+4)/(w+a)$ almost everywhere. Indeed for fixed previous ratios the square root is the minimum of a constant and a multiple of $(w+a)^{-1/2}$, and $h$ is 2-Lipschitz while the position changes at speed at most $2/(w+a)$. The integrands are locally absolutely continuous with these uniform bounds, so the average has the same property. Hence
+\[
+ \sup_y |K(0,y)|+\int_0^\infty \sup_y|\partial_a K(a,y)|\dd a\le\frac{6.5}w ,
+\]
+where the derivative can equivalently be bounded by the common majorant
+$-(e^{-a}/(w+a))'+4.5e^{-a}/(w+a)^2$. Integration by parts, including the factor two from the cross term, and Cauchy--Schwarz in $y$ give an absolute bound
+$6.5\|G_b\|_2\|J_b^0\|_2/w$ inside the remaining $b$ integral. Removing $1/w$ costs the factor $2/3$ by homogeneity as above, since the product of norms divided by $p$ has degree $5/2$. Apply Cauchy--Schwarz in $b$ and include $3/4$ to obtain \eqref{transfer}.
+
+After 36 steps, replacing the position input by zero costs at most $2(3/5)^{36}B_{j-36}$ since $\E_* w_{36}=(3/5)^{36}$. For $36\le l\le k$ define
+\[
+ a_l=\E_{*,1:l}\left[\sqrt{D_k}h(T_{36}(0))\right].
+\]
+This is increasing in each remaining ratio. Its supremum is at most $b_l=1$ for $l<76$ and $b_l=0.2$ thereafter. Indeed for the latter case use $D_k\le D_{76}$ and replace $T_{36}(0)$ by $T_{76}(0)$ at cost $2(3/5)^{36}$. The certificate in \cite{P} gives $F(76)\le218576677269/2^{40}<0.199$. Likewise $a_k\le F(k)+2(3/5)^{36}$.
+
+\paragraph{Comparing the denominators before taking errors.}
+Put $c=a_k$. For each $l\ge36$ write $b_l^*=\E_*[\sqrt{D_l}h(T_{36}(0))]$, so $a_l\le b_l^*\le b_l$. For $76\le l<k\le160$ we have
+\[
+ 0\le b_l^*-c\le \E_*[\sqrt{D_l}-\sqrt{D_k}]
+ <0.00134(k-l)
+\]
+by the calculation following the proof. Let $e_l=0.07$ for $l\ge76$ and $e_l=0.15$ otherwise. For $36\le l<k$, $m=j-l$, we claim
+\[
+ \BB_m(a_l-c)\le\BB_{m-1}(a_{l+1}-c)
+   +\tfrac43(b_l^*-c)T_m^0+e_l V_{m-1}.
+\]
+
+Use the Fourier integral, since the observable now depends only on ratios. Designate $a$ as before. Replace $1/p(a,b)$ by $1/p(b)$ on the \emph{whole} range $a>0$. Their difference is nonnegative and bounded by $1/p(a,b)$, vanishing unless $a$ is one of the two smallest coordinates. Its contribution is therefore at most $\tfrac43(b_l^*-c)T_m^0$ by the deletion probability bound. In the remaining term replace $g(ua)=2-2\cos(2ua)$ by $2$ to obtain $\BB_{m-1}(a_{l+1}-c)$ by radial integration. We bound the omitted cosine on the next page.
+
+\paragraph{A second integration by parts.}
+With later ratios $v'$ fixed, and $w$ the sum of the remaining list, consider the kernels
+\[
+ K_0(a)=\frac{e^{-a}}{w+a},\qquad
+ K_1(a)=K_0(a)\,a_l\left(\frac{w}{w+a},v'\right).
+\]
+The unaccounted contribution is the integral against $\dd M_{m-1}$ and later deletion choices of $-\frac32\int_0^\infty(K_1-cK_0)\cos(2ua)\dd a$. Since $K_0(a)=\int_0^\infty e^{-tw-(1+t)a}\dd t$, its cosine integral is bounded above by $(w^{-1}+w^{-2})/(4u^2)$ by direct integration.
+
+Before averaging over the first $l$ ratios and signs, the second kernel has the form
+\[
+ K_0(a)H\min(1,\sqrt{Cw/(w+a)}),
+ \qquad H=\sqrt{D_l}\,h(T_{36}(0)),\quad C\ge0
+\]
+with $H,C$ independent of $a$. Indeed the later terms in the minimum defining $D_k$ all contain the next ratio. This kernel $f$ is convex on each side of the possible switch. The downward derivative jump there has size at most $H/(2w^2)$. Integrating twice gives
+\[
+ \int_0^\infty f(a)\cos(2ua)\dd a
+ =\frac1{4u^2}\int_0^\infty(1-\cos(2ua))\dd f'(a)
+ \ge-\frac{H}{4u^2w^2}.
+\]
+Average this estimate, using $\E_* H=b_l^*$. In the measure $u^{-2}\dd M_{m-1}$ the radial variable has gamma shape $7/2$ and rate one, so its inverse moments of orders one and two are $2/5,4/15$. The total cosine cost is at most
+\[
+ \tfrac38\left((b_l+c)\tfrac4{15}+c\tfrac25\right)V_{m-1}\le e_l V_{m-1}.
+\]
+This proves the claim. It also gives $B_{m-1}\le B_m+0.25V_{m-1}$ by taking the observable $-1$, dropping the nonpositive denominator error and using only $K_0$.
+
+Telescope to $\BB_{j-k}(a_k-c)=0$ and recover $c B_j$ by this last inequality for the first 36 steps. Since $m-1\ge24$ when $l<76$ and $k-l\le m-10$, all scalar errors are at most, with $r=3/5$ and $s=3/7$,
+\[
+ \tfrac43\cdot6.53\left(\frac{0.00134 r^{11}}{(1-r)^2}+\frac{r^{25}}{1-r}\right)
+ +16.14\,\frac{0.07 s^{10}+0.08s^{24}}{1-s}<0.000740 .
+\]
+The errors of \eqref{transfer} and the two position replacements total at most
+\[
+ \sum_{n\ge64}\left(\tfrac43\,6.53\cdot0.6^{n+1}+65(3/7)^{n/2}\right)
+ +40\cdot0.6^{36}<0.000001 .
+\]
+This proves the lemma.
+\end{proof}
+\input{seventhwalk.tex}
+
+\section{Fourier integrals and finite bounds}
+We give details because the number of deletions and the transfer error depend on these constants. Set
+\[
+ H(z)=\int_0^z g(y)\frac{\dd y}{y^2},\quad Q(z)=g(z)z^{-3/2}H(z),\quad
+ J(z)=\int_0^z g(y)\frac{\dd y}{y},\quad
+ R(u,z)=\int_z^\infty g(y)e^{-y/u}\frac{\dd y}{y}.
+\]
+For $B_m,T_m^0,U_m,V_m$, respectively, take
+$(\alpha,d)=(3/2,0),(5/2,1),(5/2,0),(7/2,0)$. Mark the two smallest coordinates $s<t$ in $M_m$. Drop $e^{-s}$, integrate $s$ to obtain $uH(ut)$ and put $z=ut$. The other $m-1$ coordinates give $R(u,z)^{m-1}$. Each quantity is at most
+\[
+ \frac{(3/4)^m}{\pi(m-1)!}\int_0^\infty Q(z)z^d\int_0^\infty
+ u^{-1-\alpha}e^{-z/u} R(u,z)^{m-1}\dd u\dd z .
+\]
+Divide throughout the estimates below by $(3/(2\alpha))^m$. Write $r=\alpha/2$ temporarily. Since $R(u,0)=\log(1+4u^2)$ by differentiation, the change $v=R(u,0)$ gives
+\[
+ u^{-1-\alpha}\dd u=2^{\alpha-1}e^{-rv}(1-e^{-v})^{-1-r}\dd v.
+\]
+For $v\le V$, use $R(u,z)\le v$ and $(1-e^{-v})^{-1-r}\le(1+1/v)^a$, $a=\lceil1+r\rceil$. The bound per unit $Q(z)z^d\dd z$ is then
+\[
+ \frac{2^{\alpha-1}}\pi\mathcal L_m(\alpha,V),\qquad
+ \mathcal L_m(\alpha,V)=\E[(1+1/X)^a\ind_{X\le V}],\quad X\sim\mathrm{Gamma}(m,\text{rate }r).
+\]
+This decreases with $m$ by adding independent exponential variables.
+
+For $u\ge U$ and $z\le Z$ use $R(u,z)\le v-e^{-Z/U}J(z)$. Translate $v$ by the subtracted amount and extend the translated gamma integral to the full positive axis. This gives per unit $Q(z)z^d\dd z$
+\[
+ \frac{2^{\alpha-1}}\pi (1+1/(4U^2))^a \exp(-r e^{-Z/U}J(z)).
+\]
+The same estimate for all $z$ holds with $J(\min(z,Z))$ in place of $J(z)$.
+
+For the region $z>Z\ge1$ we also use a second estimate, covering all $u$. Put $y=z/u$ and $E(y)=\int_y^\infty e^{-t}\dd t/t$. For $y\ge1$ use $R\le4$. For $0<y\le1$ integration by parts in the cosine gives $R\le2(E(y)+e^{-y}/Z)$. Since $E(y)+e^{-y}/Z+\log y$ is increasing, this is at most $2(\log(1/y)+c)$ for $c\ge(1+1/Z)/e$. The substitution gives $z^{-\alpha}y^{\alpha-1}\dd y$. Translate the gamma integral in $\log(1/y)$ by $c$ in the small $y$ part. Using $H\le2\pi$ by the squared sinc integral and $g\le4$, the bound for this entire region after division by $(3/(2\alpha))^m$ is
+\[
+ \mathcal H_m(\alpha,d,Z,c)=\frac{8Z^{-\alpha-1/2+d}}{\alpha+1/2-d}
+ \left(\frac{e^{\alpha c}}2+\frac{\Gamma(\alpha)4^{m-1}r^m}{(m-1)!}\right).
+\]
+
+\paragraph{Applying the bounds.}
+For $B_m,V_m$ and $m\ge64$ split at $Z=1$, using $\int_0^1 Q\le6.4$ by $g(z)\le4z^2$. On the first part take $V=\infty$ and use
+$\mathcal L_m\le(1+r/(m-a))^a$ by gamma moments. Add $\mathcal H_m$ with $c=0.8$ to get the bounds $10$ and $40$ in \eqref{mass}. For the sharper $B_j$ with $j\ge100$, split at $U=10^8$. Use $\int Q<60$, from the bounds on $H$ just used, and $\log(1+4U^2)<39$. The result is
+\[
+ B_j\le\frac{\sqrt2}\pi\left(60\mathcal L_{100}(3/2,39)
+  +1.0000001\int_0^\infty Q(z)e^{-0.749999J(\min(z,64))}\dd z\right)<1.80843.
+\]
+For $T_m^0,V_m$ and $m\ge10$ split at $Z=2$, and for $z\le2$ use $U=3$, $V=3.62>\log37$. In $\mathcal H_m$ we may replace $4^{m-1}$ by $(3/2)^{m-1}$ since $R\le4/e<3/2$ for $y\ge1$. Write $\mathcal H'_m$ for this version. For either scaled quantity we have the upper bound
+\[
+ \frac{2^{\alpha-1}}\pi\int_0^2 Q(z)z^d
+ \left[\mathcal L_{10}(\alpha,3.62)+(37/36)^3 e^{-0.64J(z)}\right]\dd z
+ +\mathcal H'_{10}(\alpha,d,2,0.56).
+\]
+Here $0.64<(5/4)e^{-2/3}$ and $0.56>1.5/e$. At $(\alpha,d)=(5/2,1)$ and $(7/2,0)$ the bounds are respectively below $6.53$ and $16.14$. The estimates decrease with $m$ in the stated ranges and prove finiteness of all required integrals.
+\paragraph{Numerical certificate.}
+In \texttt{sixthmain\_check.py}, $\mathcal L$ is computed by expanding the power and using the integer gamma distribution function. The integral through infinity in the sharper $B_j$ estimate is below $4.01729$. For the integrals through two, the bounds for $\int Q z^d$ are $14.598,17.458$, and with the extra exponential they are $4.489,3.936$, in order $d=0,1$. Unrounded bounds are used in the script.
+
+Here are details on the enclosures. Split $[0,64]$ into cells of width $1/N$, $N=2^{14}$. Use $U(z)=(\sin z/z)^2$, so that $H'=4U$, $J'=4zU$, $Q=4\sqrt z\,U H$. Bound $U$ from its midpoint value using $|U'|\le\min(1,4/z^2)$, by the integral of the cosine on $[0,1]$ for sinc and by direct differentiation for $z\ge1$. Use the upper endpoint for $H$ and lower for $J$, integrating the factors $1,z$ exactly in their bounds. After 64 use $\int_{64}^\infty Q\le8\pi(1+1/128)/8$ by integrating the cosine term by parts once.
+
+The midpoint sines and cosines are obtained by rotating in increments of $1/N$, using four Taylor terms for the initial vector and the rotation. At scale $10^{24}$ each initial or rotation entry is accurate within two units. With the stored vector entries checked to have absolute value at most two in ordinary units, Euclidean error grows by at most 16 scaled units per step, since exact rotation is an isometry. All other integral bounds round outwards at scale $10^{15}$ and use $e^{-z}\le(1+z/2^{20})^{-2^{20}}$ for $z\ge0$.
+
+\section{Summation}
+Take $j=K+2i$ and $k=\min(160,90+2i)\le j-10$. A bar denotes averaging with weights $(8/9)^i/9$ over $i\ge0$. The two independent-ratio calculations \cite{U,P} give
+\[
+ \overline{\E_* A}\le0.13853961,\qquad \overline{F(k)}\le0.18369827 .
+\]
+By \eqref{cs}, \eqref{aaa}, Lemma~\ref{position} and Cauchy--Schwarz in $i$,
+\[
+ \frac{\sum_{i\ge0}I_{K+2i+2}}{9(8/9)^{K/2}}
+ \le\sqrt{\frac8\pi\,0.42225\cdot0.13853961
+      (1.80843\cdot0.18369827+0.000741)}<0.222705.
+\]
+Apply \eqref{arith} up to a fixed count and then let that count tend to infinity. The first coefficient is $(8/5)9\cdot0.222705=3.206952$. This proves Theorem~\ref{main}. With the earlier multiplier $4$ in \cite{A} the error at $K=100$ is still below $0.011102$.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, earlier draft, \texttt{absolute.pdf}.
+\bibitem{S}\emph{A sharper sieve for many prime factors}, earlier draft, \texttt{fifthswitch.pdf}.
+\bibitem{R}\emph{Following the support through successive prime factors}, earlier draft, \texttt{fifthmain.pdf}.
+\bibitem{U}\emph{A weighted bound for the union of signed intervals}, companion, \texttt{sixthunion.pdf}.
+\bibitem{P}\emph{The signed position after every deletion}, companion, \texttt{sixthoptimal.pdf}.
+\end{thebibliography}
+\end{document}
+
+

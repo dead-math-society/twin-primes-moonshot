@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.90in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy,pdftitle={Parity of a shifted prime from almost all its factors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks
+\title{\color{navy}Parity of a shifted prime from almost all its factors\\[2pt]
+\large A joint count with a varying modulus and one hidden interval of primes}
+\author{Research draft on Conjectures 1 and 3 and the finite twin-prime test}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+Suppose we know the full prime factorization of $p+2$ outside a specified interval $(U,V]$, including all prime powers above $V$. We show, assuming the prime comparison in Hughes \cite[Theorem 36]{H}, that even this information is insufficient to predict the sign of $\lambda(p+2)$ with a fixed advantage if $\log V/\log U\to\infty$ in the range below. The result holds jointly with the modulus in almost all progressions to a fixed residue. We give a lower bound for the error and identify the part of this problem that carries the finite twin-prime test. The new argument is a proposal for review. It does not need the nonprimitive determinant extension of our earlier drafts.
+
+\section{The joint law}
+Fix $b\in\mathbb Z\setminus\{0\}$, $0<\delta<1$ and $0<\theta<1/2$. Put $L=\log X$ and take
+\[
+ (\log L)^4\le A=\log U\le D=\log V\le L^\theta,\qquad R=D/A.
+\]
+Write $\cB$ for the primes in $(U,V]$. Factor every integer $k\ge1$ uniquely as
+\[
+ k=st,\qquad s\in\cS,\quad t\in\cT,
+\]
+where $\cS$ consists of integers having no prime factor in $\cB$ and $\cT$ consists of integers having only prime factors in $\cB$. Both sets contain $1$. Thus $s$ records the full factorization outside the interval. Let $\lambda(n)=(-1)^{\Omega(n)}$, counting prime factors with multiplicity.
+
+For $1\le Q\le X^{1-\delta}/2$ take integers $Q\le q<2Q$ coprime to $b$. Count primes $X<p\le2X$ of the form $p=qst+b$. For $s\in\cS$ and $\epsilon=\pm1$ write $P_{s,\epsilon}(q)$ for the number with $\lambda(st)=\epsilon$. Set
+\[
+ T_s(q)=\#\{t\in\cT:\ X<qst+b\le2X\},\qquad
+ \mathfrak S(c;b)=
+ \ind_{(c,b)=1}\prod_{\ell\mid cb}\frac{\ell}{\ell-1}
+ \prod_{\ell\nmid cb}\left(1-\frac1{(\ell-1)^2}\right),
+\]
+where $\ell$ runs over primes. In particular the product vanishes if $cb$ is odd.
+
+\begin{theorem}\label{main}
+Assume the prime comparison of \cite[Theorem 36]{H}. For every fixed $J\ge1$ there exists $C>0$ such that, outside $O(Q L^{-J})$ exceptional moduli,
+\begin{equation}\label{law}
+ \boxed{\displaystyle
+ \sum_{s\in\cS}\sum_{\epsilon=\pm1}
+ \left|P_{s,\epsilon}(q)-\frac{\mathfrak S(qs;b)}{2L}\,T_s(q)\right|
+  \ll \frac{X}{\ph(q)L}\frac{(1+\log R)^C}{R}.}
+\end{equation}
+The analogous sum of errors over all the moduli is $\ll (X/L)(1+\log R)^C/R$. Constants may depend on $b,\delta,\theta,J$. The exceptional moduli may depend on $U,V$.
+\end{theorem}
+
+Here $q=1$ is included by taking $Q=1$. Terms $t=1$ in the reference law can be omitted within its stated error. The following quantity measures the best possible gain from knowing the exterior factors,
+\[
+ \Delta(q)=\sum_{s\in\cS}|P_{s,+}(q)-P_{s,-}(q)|.
+\]
+It is the maximal excess in correct over incorrect guesses of $\lambda(p-b)$ made using $q,s$, since $\lambda(q)$ is known. Theorem~\ref{main} bounds $\Delta(q)$ by the same error. Section 6 gives a lower bound for almost all moduli up to $X^{1/2-\delta'}$ for fixed $\delta'>0$. In particular we have unconditionally
+\begin{equation}\label{low}
+ \Delta(1)\ \ge\ (2-1/R+o(1))\,\frac{X}{LR}.
+\end{equation}
+Thus the power of $R$ is sharp up to logarithms. For example, take $U=\exp(L^{1/5})$ and $V=\exp(L^{2/5})$. Under the comparison hypothesis, the best success probability for a uniform random prime minus $1/2$ lies between $(1+o(1))L^{-1/5}$ and $L^{-1/5+o(1)}$. The conclusion concerns an average over the possible factorizations, allowing exceptional factorizations with deterministic signs.
+
+\paragraph{Proof plan.}
+On integers $t$ with sufficiently many separated prime factors, Hughes's comparison allows arbitrary weights depending jointly on $q,s$ and the sign. The unsigned contribution of other $t$ is bounded by sieving. In the comparison model remove one prime divisor of $t$ to average the local prime conditions. The key analytic estimate then concerns a sum of $\lambda(t)$ in a moving dyadic interval with all factors in $\cB$. We prove an absolute integral bound independent of $R$ using Fourier inversion in the logarithmic variable. This last step permits revealing arbitrarily large prime factors, without assuming their independence.
+
+\section{A uniform integral bound for the hidden factors}
+
+\begin{lemma}\label{fourier}
+Under the above restrictions on $U,V$,
+\[
+ G(y)=e^{-y}\sum_{\substack{e^y<t\le2e^y\\1<t\in\cT}}\lambda(t)
+ \qquad\text{satisfies}\qquad
+ \int_{\mathbb R}|G(y)|\,\dd y\ll1.
+\]
+The corresponding unsigned integral is of order $R$ for $R\to\infty$.
+\end{lemma}
+\begin{proof}
+Write $K(y)=e^{-y}\ind_{[-\log 2,0)}(y)$. Then $G=\sum_{1<t\in\cT}\lambda(t)t^{-1}K(\cdot-\log t)$ and $\int K=1$. With the Fourier convention $e^{-i\xi y}$,
+\[
+ \widehat G(\xi)=\widehat K(\xi)(F(\xi)-1),\qquad
+ F(\xi)=\prod_{\ell\in\cB}(1+\ell^{-1-i\xi})^{-1}.
+\]
+Here $\sum_{t\in\cT}1/t=\prod_{\ell\in\cB}(1-1/\ell)^{-1}\asymp R$ by Mertens, giving absolute convergence and the unsigned assertion. Both $\widehat K$ and $\widehat K'$ are $O((1+|\xi|)^{-1})$ by integration by parts. In particular
+\[
+ |F|\ll R,\qquad |F'|\ll R\sum_{\ell\in\cB}\frac{\log\ell}{\ell-1}\ll RD .
+\]
+For $|\xi|\le L^{10}$ the classical prime number theorem gives
+\begin{equation}\label{pnt}
+ \log F(\xi)=-\int_A^D e^{-i\xi v}\frac{\dd v}v +O(L^{-50}),
+\end{equation}
+also with differentiated error $O(L^{-50})$, using the continuous logarithm from the Euler factors. Indeed quadratic and higher terms cost $O((1+\log U)/U)$ together with one derivative. In partial summation the prime number theorem error $O(z\exp(-c\sqrt{\log z}))$ gives a bound
+$O((1+|\xi|)(1+D)^3\exp(-c'\sqrt A))$ for the remaining errors. This uses $\sqrt A\ge(\log L)^2$.
+
+For $|\xi|D\le1$ the real part of the integral in \eqref{pnt} is $\log R+O(1)$. For $1/D<|\xi|\le1/A$ split at $1/|\xi|$, getting real part $\log(1/(A|\xi|))+O(1)$ by integration by parts on the second piece. Above $1/A$ the complex integral is $O(1/(A|\xi|))$. Its derivative is $O(\min(D,1/|\xi|))$ throughout. Consequently
+\[
+ |F(\xi)-1|\ll\min(1,1/(A|\xi|)),\qquad
+ |F'(\xi)|\ll\min(A,1/|\xi|)
+ \qquad (|\xi|\le L^{10}).
+\]
+In the first frequency range the second estimate uses $D/R=A$. The tail $|\xi|>L^{10}$ costs $O((RD)^2L^{-10})$ in either squared norm by the crude estimates. It follows by Plancherel that
+\[
+ \int |G|^2\ll A^{-1},\qquad
+ \int y^2|G(y)|^2\,\dd y\ll A.
+\]
+The differentiated transform is justified also directly by the absolute first logarithmic moment of $1/t$ on $\cT$. Cauchy--Schwarz with the integrable weight $(1+(y/A)^2)^{-1}$ proves the lemma.
+\end{proof}
+
+\section{Averaging over the exterior factors}
+
+Put $Y=X/q\ge X^\delta$, $w=L^B$ where $B$ is a sufficiently large fixed constant, and
+\[
+ H_w(c)=\prod_{\ell\mid c,\ \ell\le w}(1-1/\ell)^{-1},\qquad
+ \Lambda_w(j)=\left(\prod_{\ell\le w}(1-1/\ell)^{-1}\right)\ind_{(j,\prod_{\ell\le w}\ell)=1}.
+\]
+We repeatedly use the upper bound
+\begin{equation}\label{density}
+ \sum_{\substack{z<s\le z(1+\alpha)\\s\in\cS}} H_w(s)
+       \ll_\delta \alpha z/R
+ \quad (X^{\delta/3}\le z\le 4X,\ L^{-10}\le\alpha\le1).
+\end{equation}
+Indeed expand $H_w(s)=\sum_{d\mid s,\ d\mid\prod_{\ell\le w}\ell}1/\ph(d)$. For $d\le X^{\delta/10}$, the upper sieve in $s/d$ avoiding $\cB$ gives $O(\alpha z/(dR))$ since $d$ is prime to every band prime. Summing uses $\sum 1/(d\ph(d))\ll1$. For larger $d$ use the unrestricted count $\alpha z/d+1$ up to $2z$, with $\sum_{d\le 2z}1/\ph(d)\ll L$ and $\sum_{d>D_0}1/(d\ph(d))\ll D_0^{-1/2}$. This proves \eqref{density}. Here an elementary sieve suffices. Truncate inclusion-exclusion after $2\lceil100\log L\rceil$ factors. The relative prime density is $\prod_{\ell\in\cB}(1-1/\ell)\asymp1/R$. The next-order density error is $\ll L^{-20}$ by the factorial bound and all counting errors total $V^{O(\log L)}=X^{o(1)}$.
+
+Write $\mathfrak S_w(c;b)$ for the finite product in $\mathfrak S(c;b)$ over $\ell\le w$, retaining the indicator. Since $w>|b|$, this is the mean of the small-prime model $\Lambda_w(c t+b)$ over unit residues $t$ modulo $\prod_{\ell\le w}\ell$. Indeed for $\ell\nmid cb$ exactly one of $\ell-1$ units is forbidden. For $\ell\mid cb$ either all units are allowed or all fail. In particular
+\begin{equation}\label{densitycorrection}
+ 0\le\mathfrak S_w(qs;b)\ll_b \frac q{\ph(q)}H_w(s),\qquad
+ \mathfrak S(qs;b)=\mathfrak S_w(qs;b)(1+O(L/w))
+\end{equation}
+on the range $s\ll X$, by the number of distinct prime divisors.
+
+\begin{lemma}\label{exterior}
+For every $q$ under consideration,
+\[
+ \sum_{s\in\cS}\mathfrak S_w(qs;b)
+ \abs{\sum_{\substack{t\in\cT\\ X<qst+b\le2X}}\lambda(t)}
+ \ll_{b,\delta}\frac{Y}{R}\frac q{\ph(q)} .
+\]
+\end{lemma}
+\begin{proof}
+The term $t=1$ has the required bound by \eqref{density}. Moving the endpoints to $Y<st\le2Y$ costs $O_b(\log w)$ by uniqueness of the factorization and the pointwise bound $\mathfrak S_w\le\prod_{\ell\le w}(1-1/\ell)^{-1}$. For $s\le X^{\delta/2}$ one must have $t\ge X^{\delta/2}$, and the total count is at most
+\[
+ 2Y\sum_{\substack{t\ge X^{\delta/2}\\t\in\cT}}t^{-1}
+ \ll Y R \exp(-\delta L/(2D)).
+\]
+This follows by Rankin's trick with exponent $1/D$, since $\sum_{\ell\le V}(\ell^{1/D}-1)/\ell\ll1$.
+
+For the remaining $s$, by \eqref{densitycorrection} it suffices to bound
+\[
+ \sum_{\substack{X^{\delta/2}<s\le2Y\\s\in\cS}}
+      \frac{H_w(s)}s\, |G(\log(Y/s))| \ll 1/R .
+\]
+Divide the argument of $G$ into intervals of length $\Delta=L^{-8}$. The mass of each interval under the displayed weights is $O(\Delta/R)$ by \eqref{density}. The oscillation of $G$ in any one interval is $O(\Delta)$ since, when it can be nonzero, $e^y\gg U$ and moving the endpoints changes at most $O(\Delta e^y+1)$ summands. The change of the prefactor is of the same normalized order. Thus the sum is bounded by
+\[
+ \ll R^{-1}\left(\int_{\mathbb R}|G(y)|\,\dd y+L\Delta\right),
+\]
+as claimed by Lemma~\ref{fourier}.
+\end{proof}
+
+\section{Removing the local prime conditions}
+
+\begin{lemma}\label{model}
+Define
+\[
+ M_{s,\epsilon}(q)=
+  \sum_{\substack{t\in\cT,\ X<qst+b\le2X\\\lambda(st)=\epsilon}}
+           \Lambda_w(qst+b).
+\]
+Then uniformly in $q$,
+\[
+ \sum_{s\in\cS,\ \epsilon=\pm1}
+ \left| M_{s,\epsilon}(q)-\tfrac12\mathfrak S(qs;b)T_s(q)\right|
+ \ll_{b,B,\delta}\frac{Y}{R}\frac q{\ph(q)} .
+\]
+\end{lemma}
+\begin{proof}
+For $t=1$ the sum of the reference terms is acceptable by \eqref{density} and \eqref{densitycorrection}. For the model apply the sieve of \eqref{density} to $s$, additionally forbidding $qs+b\equiv0\bmod\ell$ at primes $\ell\le w$ not dividing $q$. The prime sets are disjoint. Multiplying by the model normalization leaves a density $O(H_w(q)/R)$. The same truncation works since the total reciprocal mass is at most $2\log L$.
+
+For $t>1$ we first show that replacing $\Lambda_w(qst+b)$ by $\mathfrak S_w(qs;b)$ inside each sum before taking absolute errors costs $O(Y/R)$ in total. Write $t=r p$ where $p$ is its largest prime factor, so $p\ge P^+(r)$ with $P^+(1)=1$. This is unique even for repeated prime factors. The sign restriction now tests only $\lambda(sr)$. Divide the possible $p$ into intervals $(Z,2Z]$ starting at $Z=U$, truncating at $V$. At fixed $s,r,Z$ there is one interval for $p$ and the local conditions concern $cp+b$ with $c=qsr$. Since $r$ is a unit at every prime up to $w$, $\mathfrak S_w(c;b)=\mathfrak S_w(qs;b)$.
+
+In each such interval we have the bound
+\begin{equation}\label{primeav}
+ \left|\sum_{p\ {\rm in\ interval}}
+       \left(\Lambda_w(cp+b)-\mathfrak S_w(c;b)\right)\right|
+ \ll_B (\log w)\, Z\big((\log Z)^{-20}+L^{-20}\big).
+\end{equation}
+If $(c,b)>1$ both terms vanish. Otherwise sieve the primes $p$ against the forbidden unit classes modulo $\ell\le w$, $\ell\nmid cb$. Truncate inclusion-exclusion using the two adjacent orders $j=2\lceil100\log L\rceil$ and $j+1$. The product density error is $\ll L^{-20}$ by the factorial bound with reciprocal mass $\sum_{\ell\le w}1/(\ell-1)\le2\log L$. The squarefree moduli are at most $w^{j+1}\le Z^{1/4}$ for sufficiently large $X$ since $\log Z\ge(\log L)^4$. Each modulus determines at most one reduced class, with coefficient of modulus at most one. Bombieri--Vinogradov for primes with maximum over endpoints gives total distribution error $O(Z(\log Z)^{-20})$ for this interval. Multiplication by the normalization $\ll\log w$ proves \eqref{primeav}.
+
+The number of possible pairs $s,r$ for a given $Z$ is
+\[
+ \ll \frac YZ \frac{\log(2Z)}D.
+\]
+Indeed the product $sr\le3Y/Z$ determines the pair by unique factorization. It has no prime factor in $(2Z,V]$, so the sieve of \eqref{density} applies with lower endpoint $2Z$ when $2Z<V$. Otherwise use the trivial bound. This counting gain matters when the first dyadic intervals have small logarithmic length. Summing \eqref{primeav} over pairs and intervals now costs
+\[
+ \ll_B Y(\log w)
+ \left(\frac{1}{DA^{18}}+L^{-20}D\right)
+ \ll Y/R .
+\]
+The estimate used the triangle inequality after fixing $r$, so all exterior profiles and both signs are already included.
+
+After the replacement, splitting the sign indicator as
+$(1+\epsilon\lambda(s)\lambda(t))/2$ leaves the signed term bounded in total by Lemma~\ref{exterior}, including the negligible cost just established for $t=1$. Lastly \eqref{densitycorrection} and $\sum_s T_s(q)\ll Y$ show that extending the local factor to all primes costs $O(Y(\log w)L/w)$, acceptable for $B\ge4$.
+\end{proof}
+
+\section{Comparison on the marked part}
+
+We state precisely the hypothesis from \cite[Theorem 36]{H}. Take $J_1=J+10$ and choose $\theta<\vartheta<1/2$ and $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$. There are fixed $K,B,C_\flat$, with $B$ sufficiently large, for which
+\begin{equation}\label{hughes}
+ \left|\sum_{X<n\le2X}(\Lambda(n)-\Lambda_w(n))
+        \sum_{\substack{a v=n-b\\a\in\cA}}\Gamma(v)\right|
+ \ll X L^{-J_1},\qquad |\Gamma(v)|\le\tau(v).
+\end{equation}
+Here $\Lambda$ is the von Mangoldt function, $\tau$ counts divisors and $\cA$ consists of products of one prime per selected band, for any $K$ bands from a sequence
+\[
+ e^{w_i}<p\le e^{2w_i},\quad w_{i+1}=16w_i,\quad
+ C_\flat\log L\le w_1\le L^\kappa,\quad 2w_i\le L^\vartheta .
+\]
+Use the prime part of that theorem at accuracy $2J_1+10$ with the fixed shift $-b$, multiplier weights one and $w=L^B$ in its permitted range, increasing $B$ to at least four. Bounded cofactor weights follow by duality. The divisor bound follows by truncating at $L^{J_1+5}$ and using the bounded estimate on the normalized weight. Indeed the discarded part costs
+\[
+ \ll L^{-J_1-4}\sum_{a\in\cA}\sum_{v\le3X/a}\tau(v)^2
+ \ll X L^{-J_1-1},
+\]
+since $\sum_{a\in\cA}1/a\ll_K1$. This is the only step using a recent preprint.
+
+Take all bins
+\[
+ \cP_i=\{\ell\ {\rm prime}:2^i A<\log\ell\le2^{i+1}A\},
+ \qquad 0\le i<\lfloor\log_2 R\rfloor .
+\]
+The possible final partial bin is unused. Bins in any one residue class of indices modulo four fit a permitted sequence in \eqref{hughes}. If the first logarithmic endpoint exceeds $L^\kappa$, prepend terms dividing by 16 successively until falling in $(L^\kappa/16,L^\kappa]$. Otherwise use that endpoint directly, since $A\ge(\log L)^4$. The last endpoint is admissible by $\theta<\vartheta$.
+
+A bin is occupied when one of its primes divides $k$. Call $k$ marked if some residue class of bin indices modulo four contains at least $K$ occupied bins. Denote its indicator by $W(k)$. Put $E(n)=\Lambda(n)-\Lambda_w(n)$. We claim
+\begin{equation}\label{marked}
+ \sum_q\sum_{s\in\cS,\ \epsilon=\pm1}
+ \left|\sum_{\substack{t\in\cT,\ X<qst+b\le2X\\ \lambda(st)=\epsilon}}
+                   W(st)E(qst+b)\right|
+ \ll X L^{-J_1+1},
+\end{equation}
+where $q$ runs over the moduli in the statement. Indeed assign arbitrary phases $\alpha(q,s,\epsilon)$ to these sums. Choose the first successful residue class of indices and its first $K$ occupied bins, with index set $T$. From each chosen bin extract one prime of $k$, giving $k=ar$. In terms of $r$ define
+\[
+ \rho_T(r)=\prod_{i\in T}(1+\omega_i(r))^{-1},
+\]
+where $\omega_i$ counts distinct prime divisors from bin $i$. Set this weight to zero unless earlier residue classes have fewer than $K$ occupied bins of $r$, and every skipped bin of the chosen class preceding $\max T$ is empty. All these tests can be made on $r$ because they concern bins disjoint from the extracted primes. If no bin prime divides $k$ twice, summing this weight over all choices and divisors gives exactly $W(k)$ by counting the choices in each occupied bin. Otherwise the sum can only decrease. The error for the latter case, summed over $q$, is
+\[
+ \ll L\sum_{Q\le q<2Q}\sum_{p>U}\frac{3X}{qp^2}
+ \ll XL/U.
+\]
+Write $s(r)$ for the exterior part of $r$. Crucially $s(k)=s(r)$ and $\lambda(k)=(-1)^K\lambda(r)$. Thus for a given $T$ use \eqref{hughes} with
+\[
+ \Gamma(v)=\sum_{\substack{q\mid v\\Q\le q<2Q,\ (q,b)=1}}
+     \rho_T(v/q)\,
+     \alpha\big(q,s(v/q),(-1)^K\lambda(v/q)\big).
+\]
+Each divisor $q$ supplies at most one term, regardless of the number of possible exterior factorizations. This proves \eqref{marked} by summing $O_K((1+\log R)^K)$ choices.
+
+\paragraph{The missing multipliers.}
+Uniformly for $q$ in the statement,
+\begin{equation}\label{unmarked}
+ \sum_{\substack{X<qk+b\le2X\\W(k)=0}}
+     \left(L\ind_{qk+b\ {\rm prime}}+\Lambda_w(qk+b)\right)
+ \ll \frac{X}{\ph(q)}\,\frac{(1+\log R)^{4K}}R .
+\end{equation}
+Indeed an unmarked integer occupies at most $4(K-1)$ bins. Choose these bins in $O_K((1+\log R)^{4K})$ ways. Avoiding all the other bins costs a density $O_K(1/R)$ by Mertens since there are only boundedly many omitted bins, each of bounded reciprocal mass, including the last partial bin. For the model, simultaneously avoid $qk+b\equiv0\bmod\ell$ for $\ell\le w$, $\ell\nmid q$. The small primes here are disjoint from the bins, and the argument for $t=1$ in Lemma~\ref{model} applies. For primes sieve $qk+b$ to $X^{\delta/100}$ instead. At every prime common to both sieves the forbidden classes are distinct when both present, since $U>|b|$. Thus the local density is at most the product of the two separate densities, the latter $\ll_\delta q/(\ph(q)L)$.
+
+For completeness, the Selberg upper sieve \cite[Ch.~6]{IK} on the $k$ interval of length $Y$ gives an upper bound by a constant times $Y$ times the local density. Use denominator support $Y^{1/4}$ and write $\nu_\ell\le2$ for the number of forbidden classes at $\ell$. Then $\nu_2\le1$, and the truncated normalizing sum
+\[
+ \sum_{d<Y^{1/4}}\mu^2(d)\prod_{\ell\mid d}
+              \frac{\nu_\ell}{\ell-\nu_\ell}
+ \gg \prod_\ell (1-\nu_\ell/\ell)^{-1}.
+\]
+Indeed in the normalized full product the mean of $\log d$ is
+\[
+ \sum_{\ell\le X^{\delta/100}}\frac{\nu_\ell\log\ell}{\ell}
+ \le (2/100)\log Y+O(1)
+\]
+by Mertens. Markov's inequality gives the bound. The sieve remainder $\ll\sum_{d\le Y^{1/2}}6^{\omega(d)}\ll Y^{1/2}(\log Y)^5$ is negligible, giving \eqref{unmarked}.
+
+\paragraph{Proof of Theorem~\ref{main}.}
+Let $B(q)$ be the sum inside the $q$ sum of \eqref{marked}, plus the contribution of all higher prime powers with weight $\Lambda$. Each prime power $n$ is counted at most $\tau(n-b)$ times, so
+\[
+ \sum_q B(q)\ll XL^{-J_1+1}+X^{1/2+o(1)}.
+\]
+In particular $B(q)\le Y L^{-2}$ outside $O(QL^{-J})$ exceptions, by Markov's inequality. Replacing $\log p$ by $L$ costs $O(X/(\ph(q)L))$ per modulus by Brun--Titchmarsh since $Y\ge X^\delta$. Now combine \eqref{marked}, \eqref{unmarked} and Lemma~\ref{model}, and divide by $L$. This proves \eqref{law} with $C=4K$. Summing the same bounds before dropping any exceptional moduli gives the mean estimate, using $\sum_{Q\le q<2Q}1/\ph(q)\ll1$ by divisor expansion.
+\hfill$\square$
+
+\paragraph{A matching obstruction.}
+For $q=1$, every prime $X<p\le2X$ with $p-b\in\cS$ has $s=p-b$ and $t=1$. No other $t$ can contribute for that $s$, since $t>1$ implies $t>U$. This profile therefore contributes exactly one to $\Delta(1)$. The number of such primes is
+\[
+ (\pi(2X)-\pi(X))\prod_{U<\ell\le V}
+       \left(1-\frac1{\ell-1}\right)+O(X L^{-5})
+ =(1+o(1))\frac{X}{LR}.
+\]
+For the first equality use the two adjacent inclusion-exclusion truncations of orders $2\lceil100\log L\rceil$ and one higher. The moduli are $\le V^{O(\log L)}=X^{o(1)}$, each gives the reduced class $b$ and has coefficient of modulus at most one. Bombieri--Vinogradov treats the errors and the next-order density is $O(L^{-20})$. The second equality follows by Mertens and the prime number theorem. This gives the lower bound with constant one. The next section proves \eqref{low} independently of Hughes. The same proof works for each fixed $q$ with the main term divided by $\ph(q)$, since eventually $U>q$.
+
+\section{The exact leading constant in the comparison model}
+Two refinements clarify the size of the obstruction. As $R\to\infty$, the model discrepancy is
+\begin{equation}\label{modelsharp}
+ \sum_{s\in\cS}|M_{s,+}(q)-M_{s,-}(q)|
+     =(2+o(1))\,\frac{X}{\ph(q)R}
+\end{equation}
+uniformly in the admissible moduli. For actual primes the constant $2$ is an unconditional lower bound at each fixed $q$. The proof of \eqref{modelsharp} makes the sign of the limiting moving-interval sum explicit.
+
+\paragraph{A limiting signed density.}
+Let $\rho$ denote Dickman's function, defined to be one on $[0,1]$ and then successively by $u\rho'(u)=-\rho(u-1)$ for $u>1$. Set its derivative to zero for $u<0$. We have $\rho>0$ on $[0,\infty)$, decreasing to zero. Indeed $u\rho(u)=\int_{u-1}^u\rho(v)\dd v$ for $u\ge1$, by differentiation. This excludes a first zero, and then the differential equation and $\rho(u)\le\rho(u-1)/u$ give the assertions. In particular $\rho'\le0$ with $\int_{\mathbb R}|\rho'|=1$.
+
+For $\Re z>0$ let
+\[
+ B(z)=z\int_0^\infty e^{-zv}\rho(v)\dd v
+     =1+\int_0^\infty e^{-zv}\rho'(v)\dd v .
+\]
+On the positive real axis $B'(z)=e^{-z}B(z)/z$ by the differential equation and $B(z)\to1$ as $z\to+\infty$. Integration and analytic continuation yield
+\[
+ B(z)=\exp\left(-\int_1^\infty e^{-zv}\frac{\dd v}{v}\right).
+\]
+Letting $\Re z\downarrow0$ at any nonzero imaginary part is valid by absolute convergence on the left and integration by parts in the tail on the right.
+
+In the notation of Lemma~\ref{fourier}, as $R\to\infty$,
+\begin{equation}\label{dick}
+ A G(Au)\longrightarrow\rho'(u)
+ \qquad\text{in both } L^2(\mathbb R)\text{ and } L^1(\mathbb R).
+\end{equation}
+In fact at each fixed $\xi\ne0$ the Fourier transform $\widehat K(\xi/A)(F(\xi/A)-1)$ tends to $B(i\xi)-1$ by \eqref{pnt} with $v$ rescaled by $A$ and by $\int K=1$. The bounds of that lemma after rescaling give a majorant $O(\min(1,1/|\xi|))$ up to $A L^{10}$ and total squared tail $o(1)$ thereafter. Plancherel proves $L^2$ convergence. Since $\int u^2|A G(Au)|^2\dd u\ll1$, the $L^1$ tails beyond $|u|>T$ are $O(T^{-1/2})$ uniformly. This proves \eqref{dick}, in particular
+\begin{equation}\label{mass}
+ \int |G(y)|\,\dd y=1+o(1).
+\end{equation}
+
+\paragraph{Averaging the local factor exactly.}
+For an interval $I$ of length $H\ge X^{\delta/3}$ among positive integers the same two adjacent truncations used for \eqref{density} give
+\[
+ \sum_{s\in\cS\cap I}\Lambda_w(qs z+b)
+    =(1+o(1))\frac{H}{R}\frac q{\ph(q)}
+\]
+uniformly for every $z$ coprime to the primes up to $w$. Indeed the excluded classes from $\cB$ and from the small primes are disjoint in their moduli. Primes up to $w$ dividing $q$ impose no condition since $(q,b)=1$. The density after normalization is therefore $H_w(q)\prod_{\ell\in\cB}(1-1/\ell)$, as required by Mertens and $H_w(q)=(1+O(L/w))q/\ph(q)$. The counting error $O((\log w)X^{o(1)})$ and density truncation error $O((\log w)L^{-20})$ are negligible. Averaging over all unit residues $z$ modulo $\prod_{\ell\le w}\ell$ gives the same formula with $\mathfrak S_w(qs;b)$ in place of $\Lambda_w(qsz+b)$.
+
+In the left side of \eqref{modelsharp} the profiles with $t=1$ are disjoint from those with $t>1$, since the ratio between the two endpoints for $st$ is below three. The first group contributes $(1+o(1))Y q/(R\ph(q))$ by the last calculation with $z=1$. In the second group, \eqref{primeav} and the summation following it actually cost $o(Y/R)$. Thus their contribution, up to $o(Y/R)$, equals
+\[
+ Y\sum_{\substack{s\in\cS\\ X^{\delta/2}<s\le2Y}}
+     \frac{\mathfrak S_w(qs;b)}s\, |G(\log(Y/s))|.
+\]
+Here we used the negligible endpoint and small-$s$ estimates of Lemma~\ref{exterior}. As there, use cells of length $\Delta=L^{-8}$ in $\log(Y/s)$. Each whole cell has mass $(1+o(1))\Delta q/(R\ph(q))$ in the measure $\mathfrak S_w(qs;b)/s$, uniformly, by the exact average above. The at most two partial cells cost $O(\Delta q/(R\ph(q)))$ before multiplication by $Y$. The normalized oscillation error is $O(L\Delta)$, and the missing integral beyond $y=\log(Y/X^{\delta/2})$ is $O((A/L)^{1/2})$ by the second moment. Below $y=-\log2$ the function vanishes. Now \eqref{mass} proves \eqref{modelsharp}.
+
+\paragraph{Actual primes.}
+At each fixed $q$ the total signed count with sign $\lambda(t)$ satisfies
+\begin{equation}\label{actual}
+ \sum_{\substack{X<p\le2X\\p\equiv b\bmod q}}\lambda(t)
+     = (1+o(1))\frac{X}{\ph(q) L R^2},
+ \qquad (p-b)/q=st.
+\end{equation}
+We include the argument to make clear that it concerns only the hidden primes. Ignore squares of band primes at cost $O(X/U)$. Replace $\lambda(t)$ by
+$\prod_{\ell\in\cB}(1-2\ind_{\ell\mid k})$. Expand this product over squarefree divisors of $k$, truncating at order $j=2\lceil100\log L\rceil$. If $r$ band primes divide $k$, the error vanishes for $r\le j$ and is at most
+\[
+ 1+\sum_{i\le j}2^i\binom ri \ \le\ 2\cdot3^j\binom rj
+ \qquad (r>j).
+\]
+This follows from $\binom ri\le\binom rj\binom ji$. For each squarefree product $d$ in the truncation or its error, the required condition is $p\equiv b\bmod qd$. For fixed $q$ and sufficiently large $X$, the moduli are distinct and the classes reduced, with $(q,d)=1$. Bombieri--Vinogradov therefore treats the total distribution error to arbitrary logarithmic accuracy, even after multiplication by $2\cdot3^j=L^{O(1)}$. The main density of the error is bounded by
+\[
+ 2\cdot3^j\bigg(\sum_{\ell\in\cB}\frac1{\ell-1}\bigg)^j/j!
+ \ll L^{-20}.
+\]
+The same inequality controls truncation in the independent model of divisibility events of probabilities $1/(\ell-1)$. The full main density is $\prod_{\ell\in\cB}(1-2/(\ell-1))=(1+o(1))/R^2$, proving \eqref{actual}.
+
+The predictor for $\lambda(t)$ which chooses $+1$ when $s$ itself is in the allowed interval for $k$, and $-1$ otherwise, is a function of $q,s$ alone. The first case occurs exactly at $t=1$. Multiplying the prediction by $\lambda(s)$ predicts $\lambda(k)$. Its excess of correct over incorrect guesses is twice the count with $t=1$ minus the left side of \eqref{actual}. Therefore, unconditionally at each fixed $q$,
+\[
+ \boxed{\displaystyle
+ \Delta(q)\ge\frac{X}{\ph(q)L}
+       \left(\frac{2}{R}-\frac{1}{R^2}+o(1/R)\right).}
+\]
+For $R\to\infty$ this attains the model's leading constant as a lower bound. Establishing a matching upper bound for actual primes would require more than the absolute estimate used in \eqref{unmarked}.
+
+\paragraph{An almost-everywhere lower bound.}
+For $2Q\le X^{1/2-\delta'}$ with any fixed $\delta'>0$, the same unconditional lower bound holds outside $O_{J,\delta',b}(Q L^{-J})$ moduli. Indeed repeat the two truncations for the event $t=1$ and for \eqref{actual}. At a prime $\ell\in\cB$ the new model probability for $\ell\mid k$ is $\ph(q)/\ph(q\ell)$, equal to $1/\ell$ if $\ell\mid q$ and $1/(\ell-1)$ otherwise. Both products of main densities are unchanged up to $1+O(1/U)$ in relative terms. The discarded squares cost $O(Y/U)$ per modulus since $\ell^2\mid k$ entails $\ell^2\le3Y$. All combined moduli $m=qd$ are $\le X^{1/2-\delta'/2}$ for large $X$, with multiplicities bounded by $\tau(m)$ and coefficients at most $2\cdot 3^j$. Write $E_m$ for the maximum absolute prime distribution error over reduced classes in $(X,2X]$. Then for any fixed $H>0$
+\[
+ \sum_{m\le X^{1/2-\delta'/2}}\tau(m) E_m
+ \le\left(\sum_m E_m\right)^{1/2}
+     \left(\sum_m\tau(m)^2 E_m\right)^{1/2}
+ \ll_H X L^{-H},
+\]
+where the sums share the displayed range. Use Bombieri--Vinogradov in the first factor and the trivial $E_m\ll X/\ph(m)$ and $\sum_{m\le X}\tau(m)^2/\ph(m)\ll L^{O(1)}$ in the second. Choosing $H$ sufficiently large and applying Markov at threshold $Y L^{-5}$ after including all coefficient costs gives the stated exceptional bound. This proves sharpness up to powers of $\log R$ for almost every modulus throughout this smaller range.
+
+\section{Locating the finite twin-prime test}
+
+This section uses only classical upper sieves. Take $b=-2$, $q=1$, $x=2X$, $L_x=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L_x$ with $C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$ over primes. Define the weights and even factor test of the earlier note \cite{A} by
+\[
+ D(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L_x}\right)_+,
+ \qquad
+ S_m=\frac1N\sum_{\substack{X<p\le2X\\n=p+2\ {\rm squarefree}\\
+                       \omega(n)\in\{2,4,\ldots,m\}}}D(n).
+\]
+Here $p$ is prime, $u_+=\max(u,0)$, and $m$ is fixed and even. Write $S_m^{(0)}$ for the same sum restricted to $t=1$ in $n=st$, and $S_m^{(>V)}$ for its restriction to $P^-(n)>V$. Then
+\begin{equation}\label{test}
+ \boxed{\displaystyle
+ |S_m-S_m^{(0)}|+|S_m-S_m^{(>V)}|
+ \ll_m \frac{\log V}{L}\,(1+\log L)^{m-1}.}
+\end{equation}
+In fact the same bound holds with absolute values inside the discarded sums. Pairing terms that differ by the smallest prime factor gives $|D(n)|\le2^m\log P^-(n)/L_x$ for squarefree $\omega(n)\le m$. It remains to count such products. Write $n=ar$ with $r$ its largest prime, so $r\ge X^{1/m}$. For fixed $a$ the Selberg upper sieve applied to $r,ar-2$ gives
+\[
+ \ll_m \frac{X}{a L^2}\frac{a}{\ph(a)}
+\]
+possibilities. Indeed sieve to $(X/a)^{1/100}$, using two distinct forbidden classes at every odd prime not dividing $a$. The correction factor is $\ll a/\ph(a)$ by comparison of the Euler products. Summing over squarefree $a$ with at most $m-1$ factors costs $O_m((1+\log L)^{m-1})$ by Mertens and the expansion of powers of $\sum_{\ell\le3X}1/(\ell-1)$. Since $t>1$ implies $P^-(n)\le V$, this proves \eqref{test}.
+
+In particular the $S_{100}$ test has, to $o(1)$, its entire contribution in the deterministic part of the prediction problem. The gain in Theorem~\ref{main} applies even after revealing the large factors but leaves an error large enough to hide this part. For $V=\exp(L^\theta)$ the deterministic part has order $X/(LR)$ and the finite test has normalization of order $X/L^2$, smaller by a factor comparable to $L/R$. A bound such as $S_{100}\le1.88$ still requires information within that part.
+
+\small\begin{thebibliography}{9}
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, Theorems 12 and 36. We use the stated estimates as hypotheses.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004. The classical inputs also include the prime number theorem with its classical remainder, Mertens' theorem, Plancherel, Brun--Titchmarsh and Bombieri--Vinogradov.
+\bibitem{A} Earlier research draft, \emph{An absolutely summable expansion for twin primes}. Section 7 here uses only its definition of the finite test. The marking of a variable multiplier follows the earlier note \emph{Fixed classes in very short progressions}.
+\end{thebibliography}
+\end{document}

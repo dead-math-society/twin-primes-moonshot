@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Fixed classes in short progressions}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+\begin{document}
+{\color{navy}\LARGE\bfseries Fixed classes in very short progressions\par}
+\smallskip
+{\large Prime counts, parity and exceptional sets near the endpoint\par}
+\medskip
+For one fixed residue, we propose a mean prime number theorem when
+the progression has only $(\log x)^{F(x)}$ terms, for \emph{any}
+$F(x)\to\infty$. The argument takes as input the comparison in
+Hughes's preprint \cite[Theorem 36]{H}. Hughes's Corollary 37 gives
+a lower bound for the number of primes at a fixed power of $\log x$.
+Here we obtain an asymptotic as the exponent grows, including a
+parity refinement. We have not independently verified the preprint
+or formalized this deduction.
+
+\section{Statements}
+Fix an integer $b\ne0$ and $0<\theta<1/2$. Put
+\[
+ L=\log x,\quad \sqrt x\le Q,\quad Y=x/Q,\quad
+ D=\min(\log Y,L^\theta),\quad H=D/\log L .
+\]
+Assume $H\to\infty$. Let $\cQ$ be either \emph{all} integers $Q<q\le2Q$
+coprime to $b$, or just the \emph{primes} in that interval coprime
+to $b$. Write $N=\#\cQ$. For each sign $\sigma\in\{\pm1\}$ put
+\[
+ P_\sigma(q)=\#\{b<p\le x:\ p\text{ prime},\ p\equiv b\bmod q,\
+                       \lambda(p-b)=\sigma\},\qquad
+ m(q)=\frac{\pi(x)}{2\ph(q)} .
+\]
+\begin{theorem}\label{main}
+Assume Hughes's Theorem 36 for primes. For each fixed $A\ge1$
+there is a fixed $C$ such that, with $M=(1+\log H)^C/H$,
+\begin{align}
+ \sum_{q\in\cQ}|P_\sigma(q)-m(q)| &\ll N\,\frac{Y}{L}M,\label{mean}\\
+ P_\sigma(q)&\ge (1-O(M))m(q),\label{lower}\\
+ |P_\sigma(q)-m(q)| &\ll m(q) M\log L.\label{upper}
+\end{align}
+The last two conclusions hold simultaneously for both signs outside
+$O(N L^{-A})$ exceptions. Constants may depend on $A,b,\theta$.
+\end{theorem}
+
+Summing over the signs gives the same conclusions for the ordinary
+prime count with main term $\pi(x)/\ph(q)$, since the possible prime
+$p=b$ is negligible. Subtracting gives cancellation of $\lambda(p-b)$
+on average in this family. In particular, for $b=-2$ the two values
+of $\lambda(p+2)$ are asymptotically equally represented in almost
+every such progression.
+
+\newpage
+For all moduli together the ordinary version of \eqref{mean} is
+\[
+ \sum_{\substack{Q<q\le2Q\\(q,b)=1}}
+ \left|\pi(x;q,b)-\frac{\pi(x)}{\ph(q)}\right|
+ \ll_{b,\theta} \frac{x}{\log x}\frac{(1+\log H)^{C}}{H},
+\]
+taking $A=1$. This is $o(x/\log x)$ as soon as $H\to\infty$.
+For example, $Y=(\log x)^{\log\log\log\log x}$ suffices. When
+$Y\ge\exp((\log\log x)^{2+\epsilon})$ for fixed $\epsilon>0$,
+\eqref{upper} gives an asymptotic even after demanding an
+exceptional proportion $O_A((\log x)^{-A})$ for any fixed $A$.
+For $Y\ge\exp(L^\theta)$ the relative error in \eqref{upper}
+is $O_\eta(L^{-\theta+\eta})$ for each fixed $\eta>0$.
+The residue remains fixed, and we do not obtain arbitrary powers
+of logarithmic saving in the mean. Both distinctions matter for
+Elliott--Halberstam.
+
+\paragraph{Idea.}
+Write $p=qk+b$. When $k$ has suitably spaced prime divisors, a
+comparison theorem evaluates its contribution to high precision
+after averaging over $q$. The remaining $k$ have density at most
+$O(M)$. Sieving in $k$ for primality at a fixed $q$ could cost a
+factor $L/\log Y$. We instead sieve in $q$ at each remaining $k$.
+For exceptional sets we estimate growing moments by first conditioning
+$q$ on small primes. Splitting the $k$ range into consecutive intervals
+limits the possible prime divisors of the differences $k_i-k_j$ in
+each moment.
+
+\paragraph{Uniformity in the endpoint.}
+Suppose $F=F(Q)$ tends to infinity slowly enough that
+$(\log Q)^F\le Q$. Put
+$h=\min(F,(\log Q)^\theta/\log\log Q)$.
+Outside $O_A(N(\log Q)^{-A})$ moduli, \eqref{lower} and \eqref{upper}
+hold for \emph{every} endpoint $Q(\log Q)^F\le x\le Q^2$ at once,
+with $M$ replaced by $(1+\log h)^C/h$ for a possibly larger $C$.
+Indeed apply the theorem at accuracy $A+4$ on a geometric grid
+with ratio $1+(\log Q)^{-2}$ including the endpoints, using a shorter
+last step if necessary. There are $O((\log Q)^3)$ tests, and
+$H\gg h$ throughout. Use monotonicity of both counts and the prime
+number theorem with logarithmic remainder to interpolate, at a further
+relative cost $O((\log Q)^{-2})$.
+
+\section{The comparison input}
+Take $A$ as in Theorem~\ref{main}, and choose an integer $R>A+20$.
+We consider dyadic blocks $X<n\le2X$ covering $x_0<n\le x$, where
+$x_0=x/2^J$ and $x/(2L^6)<x_0\le x/L^6$. Write
+\[
+ \Lambda_w(n)=\prod_{p\le w}\left((1-1/p)^{-1}\ind_{p\nmid n}\right),
+ \qquad E(n)=\Lambda(n)-\Lambda_w(n)
+\]
+with products over primes. Below, $w=L^B$ with $B$ a sufficiently
+large fixed constant.
+
+We record the precise consequence needed from \cite[Theorem 36]{H}.
+Use $c=2$, $\theta<\vartheta<1/2$ and
+$0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$. The input supplies
+fixed $K,B,C_\flat$ such that for any $K$ prime bands chosen from
+the sequence
+\[
+ e^{v_i}<p\le e^{2v_i},\qquad v_{i+1}=16 v_i,\qquad
+ C_\flat\log\log X\le v_1\le(\log X)^\kappa,\quad
+ 2v_i\le(\log X)^\vartheta,
+\]
+writing $\cA$ for all products of one prime from each chosen band,
+\begin{equation}\label{input}
+ \left|\sum_{X<n\le2X} E(n)
+ \sum_{\substack{ah=n-b\\a\in\cA}} G(h)\right|
+ \ll X L^{-R}\qquad (|G(h)|\le\tau(h)).
+\end{equation}
+Here $\tau$ counts divisors. To see this from the stated theorem,
+use shift $-b$, accuracy $2R+10$, all multiplier weights $1$, and
+increase $B$ to exceed both its required exponent and $10$.
+For $|G|\le L^{R+5}$ the estimate follows by scaling.
+Otherwise bound $|G|\le\tau^2/L^{R+5}$ on this tail. Use
+$|E|\ll L$, $\sum_{h\le t}\tau(h)^2\ll t\log^3(2t)$ and
+$\sum_{a\in\cA}1/a\ll_K1$. The bands and $w$ meet the permitted
+conditions simultaneously on the indicated blocks.
+
+\section{Marking the multiplier}
+Choose $C_0>\max(C_\flat+1,B+2,R+10)$ and use all bins
+\[
+ \cP_i=\{p:\ 2^i C_0\log L<\log p\le 2^{i+1}C_0\log L\},
+ \qquad i\ge0,\quad 2^{i+1}C_0\log L\le D/100 .
+\]
+The number $s$ of bins is $O(1+\log H)$ and $2^{-s}\ll H^{-1}$.
+Every fourth bin belongs to a permitted sequence for \eqref{input}.
+A bin is occupied by $k$ if some prime in it divides $k$. Call $k$
+marked if one residue class of bin indices modulo four has at least
+$K$ occupied bins. Denote the remaining positive integers by $\cU$.
+They occupy at most $4(K-1)$ bins. In the rest of the proof take
+$C=4K+2$ in $M$.
+
+For $t(k)=1$ or $t(k)=\lambda(k)$ we claim
+\begin{equation}\label{marked}
+ \sum_{q\in\cQ}
+ \left|\sum_{\substack{x_0<qk+b\le x\\ k\notin\cU,\ k\ge1}}
+          E(qk+b)t(k)\right|\ll xL^{-R+1}.
+\end{equation}
+To prove this, on each block insert arbitrary phases $\alpha_q$ on
+$\cQ$. Select the least residue class with at least $K$ occupied
+bins and the first $K$ of these, with index set $T$. Write
+$\omega_i(r)=\#\{p\in\cP_i:p\mid r\}$. For $k=ar$ with $a$
+from the chosen bins give $r$ weight
+\[
+ \rho_T(r)=\prod_{i\in T}(1+\omega_i(r))^{-1}
+\]
+subject to the following conditions, and weight zero otherwise.
+All earlier residue classes must have fewer than $K$ occupied
+bins of $r$. Within the selected class no bin preceding $\max T$
+outside $T$ may be occupied by $r$. This description depends only
+on $r$. It counts $k$ with total weight one if marked and free of
+squares of bin primes, and zero if unmarked. Indeed on this support
+there are $\prod_{i\in T}\omega_i(k)$ admissible choices that
+cancel the denominators. With squares the count can only decrease.
+
+The discarded square cases cost
+\[
+ \ll L\sum_{q\sim Q}\sum_{p>L^{C_0}}\frac{2Y}{p^2}
+ \ll x L^{1-C_0}
+\]
+since $k\le 2Y$. For a given $T$ we now have \eqref{input} with
+\[
+ G(h)=\sum_{\substack{q\mid h\\q\in\cQ}}
+      \alpha_q\,\rho_T(h/q)\,t(h/q)
+\]
+up to the sign $(-1)^K$ in the Liouville case. This follows from
+$h=qr$ and complete multiplicativity. There are $O((1+s)^K)$ choices
+of $T$. Summing over $T$ and then geometrically over $X$ proves
+\eqref{marked}.
+
+\section{Two estimates in the multiplier variable}
+Write $V(u)=\prod_{p\le u}(1-1/p)$ and
+$D_u(a)=\prod_{p\le u,\ p\mid a}(1-1/p)^{-1}$. We first bound
+the number of possible unmarked multipliers on a short interval.
+Set
+\[
+ T_0=e^D,\qquad S=L^{4/5}.
+\]
+For any interval of length $T_0$ of positive integers, for
+$u=S$ or $u=w$ and $\gcd(a,b)=1$, one has
+\begin{equation}\label{unmarked}
+ \#\{k\in\cU\text{ in the interval}:\ p\nmid ak+b\ \forall p\le u\}
+ \ll T_0 M V(u)D_u(a).
+\end{equation}
+For $u=S$ only $(a,b,p)=1$ for $p\le S$ is needed.
+Indeed for a prescribed set of at most $4(K-1)$ allowed bins
+exclude $k=0\bmod p$ for primes in the other bins. Also exclude
+one class of $k$ at each $p\le u$ not dividing $a$.
+These prime sets are disjoint. Mertens' theorem gives the density
+product from the bins as $O_K(2^{-s})$, since the individual
+products equal $(1/2)(1+O(1/(2^i C_0\log L)))$. All sieving primes
+are $\le T_0^{1/100}$ for $H$ sufficiently large. The Selberg
+upper sieve in dimension one gives a bound by a constant times
+the length times the local product. For example take denominator
+support $T_0^{1/4}$ and use $\sum_{p\le T_0^{1/100}}(\log p)/p
+\le(\log T_0)/100+O(1)$ to bound the tail of the normalizing sum
+as in Section~\ref{moments}. The remainder is
+$O(T_0^{1/2}\log^3 T_0)$. Summing over the $O_K((1+s)^{4(K-1)})$
+sets gives \eqref{unmarked}.
+
+Consequently the full model weight on unmarked $k\le2Y$ is
+$O(YM q/\ph(q))$ for each $q$, by covering with $O(Y/T_0)$
+intervals of length $T_0$ and taking $u=w$.
+
+\paragraph{The full model.}
+Uniformly in $q\in\cQ$ we have
+\begin{equation}\label{model}
+ \sum_{x_0<qk+b\le x}\Lambda_w(qk+b)t(k)
+ = \ind_{t=1}\frac{x}{\ph(q)}
+   +O\left(MY\frac q{\ph(q)}\right).
+\end{equation}
+To justify this assertion sieve $k$ on the stated interval at
+primes $p\le w$ with $p\nmid q$. The dimension-one fundamental
+lemma with level $Y^{1/10}$ and local densities $1/p$
+gives upper and lower divisor weights of modulus at most one
+with main terms
+\[
+ \frac{x-x_0}q V(w)D_w(q)
+       \left(1+O(e^{-c_1\log Y/\log w})\right),
+\]
+where $c_1>0$ is absolute. The interval rounding errors total
+$O(Y^{1/10})$. Here $\log Y/\log w\ge H/B\to\infty$ and
+$D_w(q)=(q/\ph(q))(1+O(L/w))$ by summing over omitted prime
+divisors. This gives the unsigned formula after division by $V(w)$.
+
+For the signed formula the pointwise difference of upper and lower
+sieves majorizes the error from either replacement even with a
+sign inserted. For each divisor $d\le Y^{1/10}$ in the sieve, the
+condition is $k\equiv-bq^{-1}\bmod d$. Split $d=d_0 d_1$ where
+$d_0\mid\operatorname{rad}(|b|)$ and $(d_1,b)=1$. Then $k=d_0j$
+with $j$ in one reduced class modulo $d_1$. For every fixed $B'>0$,
+\[
+ \sum_{d_1\le Y^{1/10}}\max_{(a,d_1)=1}\max_{z\le 3Y}
+ \left|\sum_{\substack{j\le z\\j\equiv a\bmod d_1}}\lambda(j)\right|
+ \ll_{B'}Y(\log Y)^{-B'} .
+\]
+This follows from the Bombieri--Vinogradov theorem for $\mu$
+by $\lambda(j)=\sum_{r^2\mid j}\mu(j/r^2)$. Sum the estimates at
+length $3Y/r^2$ for $r\le Y^{1/4}$, where necessarily $(r,d_1)=1$.
+The larger $r$ cost $O(Y^{1/10+3/4})$ by trivial summation.
+There are only $O_b(1)$ choices of $d_0$. Taking $B'=5$
+absorbs the model normalization, proving \eqref{model}.
+
+\section{Growing moments for the actual primes}\label{moments}
+Define
+\[
+ U(q)=\#\{k\le2Y:\ k\in\cU,\ qk+b\text{ prime}\}.
+\]
+We prove, for integers $1\le r\le 2\log L$,
+\begin{equation}\label{moment}
+ \frac1N\sum_{q\in\cQ}
+  \left(\frac{U(q)}{q/\ph(q)}\right)^r
+     \le (C_1rYM/L)^r,\qquad
+ \sum_{q\in\cQ} U(q)\ll N YM/L ,
+\end{equation}
+with $C_1$ independent of $r$. This part does not need Hughes's
+comparison.
+
+Break $[1,2Y]$ into at most $3Y/T_0$ intervals of length at most
+$T_0$. Fix one such interval, with count $U_I(q)$. Condition on a
+residue $q\equiv a$ modulo $W=\prod_{p\le S}p$. Since $W=\exp(O(S))$,
+each progression has length $\asymp Q/W$ in the new variable.
+Discard classes incompatible with $(q,b)=1$. In the prime-modulus
+case also require $(a,W)=1$. The possible $k$ lie in a common
+set of size
+\[
+ \ll T_0 M D_S(a)/\log S
+\]
+by \eqref{unmarked} applied on a full interval containing this
+one, since $qk+b>S$.
+
+Let $e=1$ for prime moduli and $e=0$ otherwise. For any $r$ distinct
+such $k_i$, the number of $q\in\cQ$ in this residue for which
+all $qk_i+b$ are prime is
+\begin{equation}\label{tuple}
+ \ll \frac QW\left(\frac{C_2 r\log S}{L}\right)^{r+e}.
+\end{equation}
+Here $C_2$ denotes an absolute sieve constant.
+Indeed sieve the variable $(q-a)/W$ by
+$S<p\le Z=\exp(L/(100(r+1)))$ for the $r$ forms $qk_i+b$
+and, if $e=1$, the form $q$. All sieving primes exceed $|b|$
+and lie below every value of the forms.
+Write $\nu_p$ for the number of excluded classes. Then
+\[
+ 0\le r+e-\nu_p\le
+ \sum_i\ind_{p\mid k_i}+\sum_{i<j}\ind_{p\mid k_i-k_j}.
+\]
+The total reciprocal-prime loss from each $k_i$ is $O(1)$:
+use Mertens up to $L^2$, and $k_i\le2Y$ beyond. The loss from
+all differences is at most
+\[
+ \binom r2\frac{\log T_0}{S\log S}=o(1)
+\]
+since the differences are nonzero and bounded by $T_0$. Consequently
+\[
+ \prod_{S<p\le Z}(1-\nu_p/p)
+ \le e^{O(r)}\left(\frac{\log S}{\log Z}\right)^{r+e}.
+\]
+Here one can compare each factor to $(1-1/p)^{r+e}$ by Taylor
+expansion with total quadratic error $O((r+1)^2/S)$.
+
+\paragraph{Uniformity of the upper sieve.}
+Use Selberg's upper sieve with denominator support $R_0=e^{L/10}$
+as in \cite[Chapter 6]{IK}. The reciprocal of its main denominator
+is at most twice the local product. Indeed in the full expansion of
+$\prod(1+\nu_p/(p-\nu_p))$ normalized to mass one, the expected
+logarithm of the divisor is
+$\sum \nu_p(\log p)/p\le (r+1)(\log Z+O(1))\le L/50$ for large $x$,
+so at least half the mass occurs below $R_0$. The remainder from
+counting classes by the Chinese remainder theorem is at most
+\[
+ O\left(\sum_{d<R_0^2}(3(r+1))^{\omega(d)}\right)
+ \le R_0^2\exp(O((r+1)\log L)).
+\]
+The last inequality up to an absolute factor follows by weighting
+with $R_0^2/d$ and expanding the Euler product. This is negligible
+against $(Q/W)(\log S/\log Z)^{r+e}$ uniformly in the stated range.
+This proves \eqref{tuple}.
+
+For an integer $u\ge0$ write $(u)_r=u(u-1)\cdots(u-r+1)$.
+Summing \eqref{tuple} over ordered distinct choices yields
+\[
+ \sum_{\substack{q\in\cQ\\q\equiv a\bmod W}}
+ (U_I(q))_r
+ \ll\frac QW
+ \left(\frac{C_3 rT_0 M D_S(a)}{L}\right)^r
+ \left(\frac{C_2 r\log S}{L}\right)^e .
+\]
+Divide by $D_S(a)^r\le(q/\ph(q))^r$ to majorize the desired
+normalized sum. There are at most $W$ classes if $e=0$, and
+$\ph(W)\ll W/\log S$ if $e=1$. Since $N\asymp_b Q/L^e$, the
+extra factor after averaging is $O_b(r^e)$, absorbed by increasing
+$C_3$. In the unnormalized case $r=1$ use
+\[
+ \frac1W\sum_{a\bmod W}D_S(a)=
+ \prod_{p\le S}\left(1+\frac1{p(p-1)}\right)\ll1
+\]
+if $e=0$, and $D_S(a)=1$ if $e=1$ on the allowed classes.
+Finally $u^r\le 2^r(u)_r+(2r)^r$ and $T_0 M/L\to\infty$.
+Minkowski's inequality over the intervals proves \eqref{moment}.
+
+\section{Conclusion}
+By Markov's inequality with $r=\lceil\log L\rceil$, \eqref{moment}
+gives $U(q)\ll_A(q/\ph(q))YM\log L/L$ outside $O(NL^{-A})$
+exceptions. For instance increasing the threshold by $e^{A+2}$
+over the $r$th norm suffices. Also the unnormalized first moment
+has no factor $\log L$.
+
+For each $q$ let $B(q)$ be the sum of the two absolute discrepancies
+inside \eqref{marked}, together with the contribution of higher
+prime powers weighted by $\Lambda$ on $x_0<qk+b\le x$. Then
+\[
+ \sum_{q\in\cQ}B(q)\ll xL^{-R+1}+x^{1/2+o(1)}
+\]
+since each prime power $n$ is counted at most $\tau(n-b)$ times.
+In particular $B(q)\le YL^{-2}$ outside $O(NL^{-A})$ exceptions,
+using $N\gg_b Q/L$ and $R>A+20$.
+
+Let $P_\sigma^*(q)$ count the marked primes in $P_\sigma(q)$ above
+$x_0$, so it is a lower bound for $P_\sigma(q)$. The indicator for
+the prescribed sign is $(1+\sigma\lambda(q)\lambda(k))/2$.
+By \eqref{marked}, \eqref{model} and the model bound following
+\eqref{unmarked}, the corresponding sum of $\log p$ is
+\[
+ \frac{x}{2\ph(q)}+
+ O\left(YM\frac q{\ph(q)}+B(q)\right).
+\]
+On this interval $\log p=L+O(\log L)$. The prime number theorem and
+$(\log L)/L\ll M$ thus give
+\[
+ |P_\sigma^*(q)-m(q)|\ll M m(q)+ B(q)/L.
+\]
+The omitted primes are at most $U(q)+O(YL^{-6}+1)$. This proves
+\eqref{lower} and \eqref{upper}. For \eqref{mean} take the first
+moment in these inequalities before discarding exceptions and use
+$\sum_{q\in\cQ}q/\ph(q)\ll_b N$, immediate for prime moduli and
+otherwise from the divisor expansion of $q/\ph(q)$.
+\hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{H} S. D. Hughes, \href{https://arxiv.org/abs/2612.15815v1}
+{\emph{Two-point Chowla and multiplicative functions at shifted primes}},
+arXiv:2612.15815v1, Theorems 12 and 36, Sections 2 and 10.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004.
+\end{thebibliography}
+\end{document}

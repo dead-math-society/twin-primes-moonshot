@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks
+\title{\color{navy}Random cuts and the parity of a shifted prime\\[3pt]\large A conditional rigidity result for the original finite test}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+A restricted progression estimate on moduli containing at least 101 large primes would remove the entire positive error in the upper bound for $S_{100}$. We obtain a stronger conclusion under a fixed-residue form of Elliott--Halberstam. For each fixed factor count, the distribution of relative prime sizes would have the model shape with a single common parity bias. Section 4 shows that even for the full shape result one may omit all moduli with fewer than two large prime factors. For the first estimate Section 5 further restricts every prime in the modulus to be below the square root. The progression hypotheses remain open. The proof combines a marked version of the degree-two asymptotic sieve identity with a random partition argument.
+
+\section{Statements}
+Take $I=(x/2,x]$, $L=\log x$, $P=\#(I\cap\PP)$,
+$N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes.
+Write $n=p+2$ for $p\in I\cap\PP$. Let $T$ count prime $n$.
+Put $u_q=\log q/L$, $t_d=\log d/L$ and
+$E_d=\#\{p\in I\cap\PP:d\mid p+2\}-P/\ph(d)$ for odd $d$.
+
+Fix $r_0\ge1$. The following sufficient condition may be imposed along any unbounded sequence, with every limit below along the same sequence. For every fixed $\alpha,\delta>0$ assume
+\begin{equation}\label{EH}
+ \sum_{\substack{d\le x^{1-\delta},\ d\ {\rm odd,\ squarefree}\\
+             \#\{q\mid d:q\in\PP,\ q\ge x^\alpha\}\ge r_0-1}}
+       |E_d|=o_{\alpha,\delta}(N).
+\end{equation}
+Only certain signed sums are needed, specified in Section 3.
+
+For each $r\ge1$ let $\sigma_r$ be uniform probability on the simplex $\Delta_r=\{a_i\ge0,\sum_{i=1}^r a_i=1\}$. Its density in the first $r-1$ coordinates is $(r-1)!$. Use the unit mass at 1 for $r=1$. Define a positive symmetric measure by
+\[
+ M_r(h)=\frac{(r-1)!}{N}\sum_{\substack{n=q_1\cdots q_r\\
+              q_i\ \text{distinct primes, ordered}}}
+ \bigg(\prod_{i=1}^r u_{q_i}\bigg)
+ h\left(\frac{\log q_1}{\log n},\ldots,\frac{\log q_r}{\log n}\right).
+\]
+All permutations are counted and every sum requires $n-2\in I\cap\PP$.
+In particular $M_1(1)=T/N+o(1)$ by the upper sieve.
+
+\begin{theorem}\label{rigid}
+Assume \eqref{EH}. With $b_x=M_{r_0}(1)$, we have $0\le b_x\le2+o(1)$. For every fixed $r\ge r_0$ and continuous $h$ on $\Delta_r$,
+\[
+ M_r(h)=
+ \big(1+(-1)^{r-r_0}(b_x-1)\big)\int h\dd\sigma_r+o_{r,h}(1).
+\]
+\end{theorem}
+
+For $v_+=\max(v,0)$, write
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(t_n-2t_d)_+,\quad
+ S_K=\frac1N\sum_{\substack{n\ \mathrm{squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}}W(n),
+ \quad
+ J_r=\frac{(-1)^{r/2+1}}{\pi r!}\int_0^\infty
+        (2\arctan v)^r\frac{\dd v}{v^2}
+\]
+for even $K,r\ge2$. Put $J_*=\sum_{r\ge102,\ r\ {\rm even}}J_r$.
+\begin{theorem}\label{finite}
+Under \eqref{EH} at $r_0=102$,
+\[
+ S_{100}=2-T/N-b_xJ_*+o(1)\le 2-T/N+o(1).
+\]
+Under \eqref{EH} at $r_0=1$,
+\[
+ S_{100}=(2-T/N)(1-J_*)+o(1).
+\]
+Here $0<J_*<10^{-20}$. In the latter case any fixed strict saving below $2(1-J_*)$ along an unbounded subsequence suffices for twins, as does a fixed positive mass of any fixed odd factor count under $M_r$.
+\end{theorem}
+The theorem uses the earlier absolute expansion \cite{A}. This still allows $T/N\to0$, as expected from the parity problem. In particular the upper bound strictly below 2 under the second hypothesis has an extremely small deficit that could arise from truncation alone.
+
+\section{Spacing identities}
+For $a\in\Delta_{r+1}$ let $\Pi_r h(a)$ be the average of $h$ over all $\binom{r+1}2$ mergers of two coordinates into their sum. We use symmetric $h$ throughout, since we can always symmetrize it. The central relation is
+\begin{equation}\label{rec}
+ M_r(h)+M_{r+1}(\Pi_r h)=2\int h\dd\sigma_r+o(1)
+ \qquad (r\ge r_0).
+\end{equation}
+We first give its consequences. A cut chosen uniformly and independently on $[0,1]$ splits one of the existing spacings, selecting that spacing proportionally to its length. Conversely deleting one of $r$ independent uniform cuts chosen uniformly among them merges two adjacent spacings. The original $r+1$ spacings have law $\sigma_{r+1}$ by the joint density of order statistics. Their order conditional on the unordered multiset is uniform. Thus averaging over deletions gives $\Pi_r$, and
+$\int \Pi_r h\dd\sigma_{r+1}=\int h\dd\sigma_r$.
+
+Let $h$ have zero mean. For $m>r$ put $h_m=\Pi_{m-1}\cdots\Pi_r h$. Then
+\[
+ \|h_m\|_{L^2(\sigma_m)}^2\le
+ \|h\|_\infty^2\min\left(1,\frac{(r-1)^2}{m-1}\right).
+\]
+Indeed $h_m$ on the unordered spacings of $m-1$ independent uniform cuts is the conditional expectation of the average of $h$ over all subsets of $r-1$ cuts, evaluated on the corresponding spacings. To justify iteration, given the unordered lengths, deleting a uniformly chosen cut amounts to choosing a uniform pair of lengths to merge and uniformly ordering the new list. This follows by counting permutations with the selected pair adjacent, viewing it as one block. Successive deletions leave a uniform subset. Conditional expectation contracts the second moment. Two disjoint subsets have independent centered values, and two random subsets meet with probability at most $(r-1)^2/(m-1)$ by the union bound.
+
+Take any subsequence with weak limits $\nu_r$ simultaneously for every $r\ge r_0$, which is possible on a further subsequence by \eqref{rec} with $h=1$ and compactness. Positivity in \eqref{rec} gives $0\le\nu_m\le2\sigma_m$ as measures. Iteration gives
+\[
+ |\nu_r(h)|=|\nu_m(h_m)|\le2\|h_m\|_{L^2(\sigma_m)}\longrightarrow0 .
+\]
+Therefore $\nu_r$ is a multiple of $\sigma_r$. The masses add to two for adjacent indices. The subsequence principle proves Theorem~\ref{rigid}.
+
+\paragraph{Faces of the simplex.}
+We record an unconditional observation for each fixed $r$. With $a_i=\log q_i/\log n$, the contributions to $M_r(1)$ from $\min a_i\le\eta$ are $O_r(\eta)+o(1)$ and the total is $O_r(1)$. To see this for $r\ge2$, fix the product $m$ of all but the largest prime. The number of possible largest primes $q$ with $mq-2$ prime is $\ll_r x/(mL^2)$ by the two-class Selberg upper sieve \cite{IK}. Here $x/m\gg x^{1/r}$, the correction factor from the odd primes dividing $m$ is bounded in terms of $r$, and even $m$ gives no terms. Sum using $\sum_{q\le y}(\log q)/q\ll\log y$ over primes. The same argument shows
+\begin{equation}\label{faces}
+ \frac1N\sum_{\substack{n\ \mathrm{squarefree},\ \omega(n)=r\\\min a_i\le\eta}}
+ |W(n)|\ll_r\eta(1+|\log\eta|)^{r-2}+o(1).
+\end{equation}
+Pair divisors differing by the smallest prime $s$ to get $|W(n)|\le2^r u_s$. Each of the remaining $r-2$ primes has reciprocal sum $O(1+|\log u_s|)$ by Mertens. Sum in dyadic ranges of $u_s$.
+
+\paragraph{The finite statistic.}
+For each fixed even $r\ge r_0$, apply Theorem~\ref{rigid} with
+\[
+ h(a)=\frac{\sum_{S\subseteq\{1,\ldots,r\}}(-1)^{|S|}
+                   (1-2\sum_{i\in S}a_i)_+}{(r-1)!\,r!\prod_i a_i},
+\]
+first cutting off near the faces. The degree-one homogeneity of $W$ introduces a factor $t_n^{1-r}=1+O_r(1/L)$ on the interior. Remove the cutoff by \eqref{faces} and absolute integrability, using the simplex calculation in \cite[Section 6]{A} for $\int h\dd\sigma_r=J_r$. Thus the normalized count with weight $W$ equals $b_xJ_r+o(1)$ for $r_0=102$ and $(2-T/N)J_r+o(1)$ for $r_0=1$. In the first case sum over $102\le r\le M$ even, then let $M\to\infty$ using $\lim_{M\to\infty}\limsup_{x\to\infty}|T/N+S_M-2|=0$ from \cite{A}. In the second case sum directly over $2\le r\le100$ and use $\sum_{r\ge2,\ r\ {\rm even}}J_r=1$. The first omitted term is positive, and $|J_{r+2}/J_r|\le\pi^2/((r+1)(r+2))<1$ there, so $J_*>0$. The quoted upper bound is from \cite[Section 7]{A}. This proves Theorem~\ref{finite}.
+
+\section{A marked degree-two identity and its exact error}
+For fixed $r\ge1$ write $k=r-1$. Initially take continuous symmetric $h$ supported away from the faces. For an ordered list of $k$ distinct primes write $m=q_1\cdots q_k$ and let
+\[
+ \xi(\mathbf q)=r!\bigg(\prod_{i=1}^k u_{q_i}\bigg)
+                      h(u_{q_1},\ldots,u_{q_k},1-t_m).
+\]
+Extend $h$ by zero outside its simplex in the hyperplane $\sum a_i=1$. Empty lists give $m=1$. On the support, $q_i\ge x^\alpha$ and $m\le x^{1-\alpha}$ for some fixed $\alpha>0$. Put
+\[
+ Z_{r,h}(d)=\sum_{\mathbf q:\,m\mid d}\xi(\mathbf q),\qquad
+ g(v)=(1-v)^2,\qquad
+ g_\eta(v)=g(v)\big(1-\psi((1-v)/\eta)\big),
+\]
+where $\psi$ is smooth, supported in $[-2,2]$ and equal to one on $[-1,1]$. Define
+\[
+ D_{r,\eta}(h)=\frac{(-1)^k}{N}
+ \sum_{\substack{d\le x^{1-\eta}\\d\ \mathrm{odd,\ squarefree}}}
+     \mu(d) g_\eta(t_d) Z_{r,h}(d)E_d .
+\]
+For fixed $h$ and $0<\eta<\alpha/3$, unconditionally,
+\begin{equation}\label{error}
+ M_r(h)+M_{r+1}(\Pi_r h)-2\int h\dd\sigma_r
+   = D_{r,\eta}(h)+O_{r,h}(\eta^{2-4/\pi})+o_{r,h,\eta}(1).
+\end{equation}
+Thus one can replace \eqref{EH} by $\lim_{\eta\downarrow0}\limsup_{x\to\infty}|D_{r,\eta}(h)|=0$ for all such $h$ and $r\ge r_0$. In fact $Z_{r,h}(d)$ is bounded by $r!\|h\|_\infty(\sum_{q\mid d}u_q)^k\le r!\|h\|_\infty$ for $d\le x$, so \eqref{EH} suffices. The part $d\le \sqrt x/L^B$ can be omitted with $o(1)$ error by Bombieri--Vinogradov for sufficiently large fixed $B$. Sending $\eta\downarrow0$ gives \eqref{rec} for interior tests. It extends to continuous symmetric $h$ by the face bound above, since a merger cannot decrease the smallest coordinate.
+
+\paragraph{Proof of \eqref{error}.}
+Consider the normalized sum
+\[
+ U(f)=\frac1N\sum_n\sum_{\mathbf q:\,m\mid n}\xi(\mathbf q)
+                    \sum_{e\mid n/m}\mu(e)f(t_{me}).
+\]
+For $f=g$ the innermost difference vanishes if $\omega(n/m)>2$. Thus $n$ has at most $k+2$ distinct prime divisors. There are $O_k(N\sqrt L)$ such $n$ by Pollack's upper bound \cite[Theorem 1.1]{P} with weight $2^{-\omega(n)}$, excluding residue 2 at odd primes up to $x/2$. We may therefore replace $g(v)$ by $(t_n-v)^2$ with error $o(1)$ in $U(g)$. A squared prime divisor larger than $L^{10}$ costs $O(x/L^{10})$ terms. For a smaller squared prime $\ell$, one has $\ell\nmid m$, and pairing the divisors $e$ differing by this prime gives a weight $O_k(\log L/L)$. Hence nonsquarefree $n$ contribute $o(1)$.
+
+On squarefree $n$, the case $n/m=1$ gives zero. A single remaining prime $s$ gives $u_s^2$ and two primes $s,t$ give $2u_su_t$. Up to $o(1)$ the test $h$ may use the true normalized logarithms instead, by uniform continuity and $M_j(1)=O_j(1)$. In the one-prime term, relative to $M_r(h)$ the extra weight $ru_s$ averages to $t_n$ over all orders. In the two-prime term the factor two permits both orders of the last two primes. Thus the remaining test is $h$ on the list with those two coordinates merged, giving $\Pi_r h$ after permutation. This proves
+\[
+ U(g)=M_r(h)+M_{r+1}(\Pi_r h)+o(1).
+\]
+
+For $U(g_\eta)$ use the count $P/\ph(me)+E_{me}$ for odd $me$. Terms with $(m,e)>1$ have negligible total. Indeed Brun--Titchmarsh bounds their counts by $O_\eta(P/\ph(me))$ and
+\[
+ \sum_{\mathbf q}\frac{|\xi(\mathbf q)|}{\ph(m)}
+ \sum_{\substack{e\le x\\(e,m)>1}}\frac1{\ph(e)}
+ \ll_{r,h} L x^{-\alpha},
+\]
+by $\ph(ab)\ge\ph(a)\ph(b)$, $\sum_{e\le x}1/\ph(e)\ll L$ and Mertens. For coprime terms $\mu(e)=(-1)^k\mu(me)$ if $\mu(e)\ne0$. This gives precisely $D_{r,\eta}(h)$ from the errors. For the infinite sum in the next display only, replace $g_\eta(v)$ by $g_\eta(v)\ind_{v\le1}$. This extension is smooth since the function vanishes near $1$, and agrees on actual divisors for sufficiently large $x$. Keep the original definition for the Fourier estimate below. The main term uses the uniform smooth estimate
+\[
+ \sum_{e\ {\rm odd}}\frac{\mu(e)}{\ph(e)}g_\eta(t_m+t_e)
+ =-\frac{2C_2}{L}g'_\eta(t_m)+O_\eta(L^{-2}).
+\]
+To verify it, the Dirichlet series for the coefficients is $\zeta(1+s)^{-1}H(s)$, with $H(0)=2C_2$ and absolutely convergent correction for $\Re s>-1/2$. The local corrections are $(1-q^{-s}/(q-1))/(1-q^{-1-s})$ at odd primes and $(1-2^{-1-s})^{-1}$ at two. Hence the partial sums decay faster than any inverse power of the logarithm by convolution with the classical prime number theorem bound for $\sum_{e\le y}\mu(e)/e$. Their total sum is zero and the logarithmic moment is $-2C_2$ by differentiation. Partial summation bounds the Taylor remainder by $O_\eta(L^{-2})$. Since $-g'_\eta(t_m)=2(1-t_m)$ on the support, Mertens gives the normalized main term
+\[
+ 2\int_{\Delta_r}r a_r h(a)\dd\sigma_r(a)+o(1)
+ =2\int h\dd\sigma_r+o(1).
+\]
+Here the factors $u_{q_i}$ cancel the reciprocal logarithms in each Mertens measure, and repeated primes contribute negligibly.
+
+
+\paragraph{Endpoint estimate.}
+This adapts the argument of \cite[Section 4]{S} to the marked factors. The Fourier transform of $g-g_\eta$ is $O_A(\eta^3(1+\eta|\tau|)^{-A})$ at every frequency $\tau$ by scaling. For the exponential test $v\mapsto e^{i\tau v}$ the absolute value of the divisor sum over $e$ is
+\[
+ \prod_{q\mid n/m}2|\sin(\tau u_q/2)|.
+\]
+Discard tuples with $(m,n/m)>1$. Uniformly in $\tau$ they cost $o(1)$ after normalization since $n$ then has a squared prime factor $\ge x^\alpha$ and all divisor multiplicities are $x^{o(1)}$. For the remaining tuples sum in absolute value over the marks. The resulting majorant, up to a constant depending on $r,h$, is
+\[
+ F_\tau(n)=\prod_{q\mid n}\big(2|\sin(\tau u_q/2)|+u_q\big).
+\]
+Indeed the expansion includes the product associated to every choice of the marked primes, with only $k!$ orders per choice. For applying Pollack to all integers one may cap $u_q$ at 2 in the additive term. Then $F_\tau(n)\le4^{\omega(n)}$ uniformly, which verifies the growth hypotheses there. As before the sifted condition on $n-2$ gives
+\[
+ \frac1N\sum_n F_\tau(n)\ll
+ \exp\left(\sum_{q\le x+2}\frac{2|\sin(\tau u_q/2)|+u_q}{q}\right)
+ \ll\begin{cases}
+ (1+|\tau|)^{4/\pi}&(|\tau|\le L^{1/3}),\\
+ L^2&\text{otherwise}.
+ \end{cases}
+\]
+For the first bound, primes through $\exp(L/(1+|\tau|))$ cost $O(1)$ in the exponent, and on the remaining primes partial summation with the classical prime number theorem gives the integral of $2|\sin(\tau v/2)|\dd v/v$ from $1/(1+|\tau|)$ to 1 up to $O(1)$. The variation of the sine is $O(1+|\tau|)$ and the lower endpoint in prime size exceeds $\exp(L^{2/3}/2)$, so the error is uniform. Periodicity gives the claimed logarithmic coefficient $4/\pi$. For the other bound use the trivial estimate for the sine and Mertens. Integrating against the Fourier majorant with $A>10$ now gives
+\[
+ |U(g)-U(g_\eta)|\ll_{r,h}\eta^{2-4/\pi}+o_{r,h,\eta}(1)
+\]
+as required.
+
+\section{Recovering the two smallest counts}
+In fact the second conclusion of Theorem~\ref{finite} and all conclusions of Theorem~\ref{rigid} at $r_0=1$ hold assuming only \eqref{EH} at $r_0=3$. Thus only moduli containing at least \emph{two} prime factors above $x^\alpha$ need to be considered, with $\alpha>0$ arbitrarily small and fixed. To prove this, work on any subsequence with $M_3(1)\to b\in[0,2]$. On all fixed counts $r\ge3$, Theorem~\ref{rigid} identifies the limiting measures with those of the following comparison:
+\[
+ {\cal A}(f)=\frac{2L}{x}\sum_{\substack{m\in I+2\\m\ {\rm integer}}}
+    (1+(1-b)\lambda(m)) f(m),\qquad
+ {\cal P}(f)=\frac1N\sum_{p\in I\cap\PP} f(p+2),
+\]
+where $\lambda(m)=(-1)^{\Omega(m)}$ with prime factors counted with multiplicity. Indeed on squarefree integers with $r$ factors the multiplier is $b$ for odd $r$ and $2-b$ for even $r$. The unweighted integer analogue of $M_r$ converges to $\sigma_r$ by the prime number theorem on the last prime and Mertens on the others, with the face bound as above using a single prime count. Explicitly, away from the faces, when the product of the first $r-1$ primes is $m_0$, the logarithmic weight of the last prime has sum $(1+o(1))x/(2m_0L)$, canceling the normalization and leaving $\prod_{i<r}(u_{q_i}/q_i)$ with the factor $(r-1)!$.
+
+\paragraph{Two tests below the square root.}
+Choose smooth $F$ supported in $(-\kappa,\kappa)$ with $F(0)=1$, $0<\kappa<1/2$, and smooth $H$ compactly supported in $(0,1/2-\kappa)$. Use either the marked or unmarked test
+\[
+ B_H(m)=\sum_{q\mid m,\ q\in\PP}H(u_q)\sum_{e\mid m/q}\mu(e)F(t_e),
+ \qquad B(m)=\sum_{e\mid m}\mu(e)F(t_e).
+\]
+In both cases $\mathcal P(B_\bullet)-\mathcal A(B_\bullet)=o(1)$. In the marked case, discard $q\mid e$ at negligible cost by the estimates in Section 3, also for the integers. The moduli $qe$ are below $\sqrt x$ by a fixed power, with bounded multiplicity. Bombieri--Vinogradov and the smooth main term calculation of Section 3 give
+\[
+ {\cal P}(B_H)=-F'(0)\int H(u)\frac{\dd u}{u}+o(1).
+\]
+On integers the counting error for each modulus is $O(1)$. The sum $\sum_e\mu(e)F(t_e)/e=-F'(0)/L+O_F(L^{-2})$ follows from the same calculation with Dirichlet series $1/\zeta(1+s)$. The twisted part contributes $o(1)$ by complete multiplicativity and the classical bound $\sum_{n\le y}\lambda(n)\ll_A y(\log y)^{-A}$ applied after extracting $qe$. Indeed the remaining length is at least a fixed multiple of $\sqrt x$ and $\sum_{q,e}|H(u_q)F(t_e)|/(qe)\ll L$. This proves the equality. For $B$ simply omit $q,H$ and the integral.
+
+
+\paragraph{Separating factor counts.}
+For either test, the endpoint argument in Section 3 with the smooth function $F$ and a fixed factor $2^{\omega(m)}$ shows
+\[
+ (\mathcal A+\mathcal P)(2^\omega|B_\bullet|)\ll_{F,H}1.
+\]
+Indeed $|H(u)|\ll_H u$ for $u>0$, so the same multiplicative majorant applies with each local factor doubled, also when $q^2\mid m$ since the local factor $2|\sin|$ is at most two. Pollack gives $O((1+|\tau|)^{8/\pi})$ for $|\tau|\le L^{1/3}$ and $O(L^4)$ globally. For integer averages use the ordinary Shiu estimate \cite[Theorem A]{P}. Fourier decay of $F$ absorbs these powers. Thus one can truncate uniformly at a large fixed factor count. At each fixed count the nonsquarefree part is negligible by the pairing argument of Section 3: a small prime dividing $m$ is never marked and gives the difference $O_{F,H}(\log L/L)$ when its size is at most $L^{10}$. Near the faces, pairing the smallest prime gives a weight $O_{r,F,H}(\min u_q)$ when it is below the support of the mark, so \eqref{faces} applies to both tests and both measures. In the interior, each test at fixed count is a continuous function of the relative sizes up to $o(1)$, and may be divided by the defining weights of $M_r$ there.
+
+Consequently all counts $r\ge3$ cancel in the difference of the two averages up to $o(1)$. For $B_H$ the prime term vanishes and the semiprime term is simply $H(u_q)$ for the smaller factor $q$, since the other factor exceeds the support cutoff of $F$. As $\kappa$ is arbitrary, this identifies the limiting measure $M_2$ on the open half-simplex $0<a_1<1/2$ with $(2-b)\sigma_2$ there. The diagonal $a_1=1/2$ cannot acquire an atom: the bound for the smallest prime $q$ in an interval $x^{1/2-\eps}\le q\le 2\sqrt x$ is $O(\eps)+o(1)$ after normalization by the two-class bound of Section 2 and Mertens. Symmetry and the face estimates identify the whole measure. Now all composite counts cancel also for $B$, whose value on primes is one. Thus $T/N\to b$. This proves the strengthening by the subsequence principle.
+
+
+\section{A smaller family of moduli for the original tail}
+The estimate
+\[
+                 S_{100}\le 2-T/N+o(1)
+\]
+already follows if one assumes \eqref{EH} at $r_0=102$ \emph{only for moduli whose prime factors all lie below $\sqrt x$}. In fact the test needs only those such $d$ possessing a divisor $m>\sqrt x$ made up of at least 101 distinct primes above $x^\alpha$. This remains a conditional statement.
+
+To prove it, call a shape balanced if $\max_i a_i<1/2$ and denote the balanced region by $V_r$. For $h$ with compact support inside $V_r$ away from all faces, $Z_{r,h}$ in Section 3 only uses $q_i<\sqrt x$ and $m>\sqrt x$, since the last coordinate $1-t_m$ lies below $1/2$. Thus $d/m<\sqrt x$ as well. The restricted assumption gives \eqref{rec} for these tests when $r\ge102$. Removing the cutoff near the faces by the estimates of Section 2 gives \eqref{rec} for all continuous symmetric $h$ supported compactly in $V_r$ relative to the closed simplex.
+
+Take simultaneous weak limits $\nu_r$, available by the unconditional mass bound of Section 2. Positivity gives $0\le\nu_r|_{V_r}\le2\sigma_r|_{V_r}$. If $h$ is compactly supported in $V_r$ then $\Pi_r h$ is compactly supported in $V_{r+1}$, since merging can only increase the largest coordinate. Thus the entire centered iteration in Section 2 applies to any such $h$ of zero $\sigma_r$-mean. Subtracting a multiple of a fixed test supported in $V_r$ with integral one shows that $\nu_r|_{V_r}=b_r\sigma_r|_{V_r}$ with $0\le b_r\le2$. Inserting the same integral-one test into \eqref{rec} yields $b_r+b_{r+1}=2$.
+
+For $r\ge 3$ the simplex numerator of the test for $W$ in Section 2 vanishes whenever $\max_i a_i\ge1/2$. Indeed after fixing the sign of a largest coordinate, the remaining signed sum stays on one side of zero and at least two differences annihilate the affine function there. Off the faces we may therefore approximate this continuous test uniformly by tests supported compactly in $V_r$, even without excluding atoms on its interface. The face estimate \eqref{faces} handles the rest. On the chosen subsequence the limiting normalized contribution for even $r\ge102$ is consequently $b_{102}J_r$. Summing as in Section 2 gives
+$S_{100}=2-T/N-b_{102}J_*+o(1)$ on that subsequence. The asserted upper bound follows for the full sequence since $b_{102}J_*\ge0$ for every choice of weak limits.
+
+\begin{thebibliography}{9}
+\bibitem{A} Earlier draft, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{S} Earlier draft, \emph{The semiprime term in the twin expansion}, \texttt{fourthsemi.pdf}.
+\bibitem{P} P. Pollack, \href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Nonnegative multiplicative functions on sifted sets, and the square roots of $-1$ modulo shifted primes}, Glasgow Mathematical Journal 62 (2020).
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004.
+\end{thebibliography}
+\end{document}
+

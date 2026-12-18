@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Norm}[1]{\lVert#1\rVert}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A Fourier estimate using three signs at a time\\[2pt]
+\large A sharper Cauchy--Schwarz inequality for signed translates}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+For signs $\alpha,\beta,\gamma$ one has $\alpha\beta+\beta\gamma-\alpha\gamma\le1$. This constraint makes the distribution of Fourier energy relevant to an absolute integral. We apply it to three samples separated on the scale of the smallest coordinate, using a positive Fourier multiplier on the sign function and the reciprocal multiplier on the original function.
+
+\section{The two factors}
+Use the notation and bounds of \cite{M}. In particular $j\ge100$, $b$ has $j+1$ positive coordinates of sum $w$, with smallest two $s<t$, $p=s\sqrt t$ and
+\[
+ G_b(z)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+             (z+\sum_i\epsilon_i b_i)_+,\qquad
+ \dd\nu_j=\frac1{(j+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Delete coordinates successively in size-biased order, averaging by $\E_b$. Write $v_i$ for the remaining proportion at step $i$, $w_i=\prod_{a\le i}v_a$, $D_n=\min_{0\le i\le n}2^i w_i$. The cover $\mathcal S_n$ in normalized coordinates is the union of $T_n([-1,1])$ over signs, where $T_n(x)=\sum_{i\le n}\epsilon_i(w_{i-1}-w_i)+w_n x$. Use $s',t',p'=s'\sqrt{t'}$ for the analogues after the \emph{first} deletion. Set
+\[
+ k=\min(160,j-10),\qquad k'=\min(160,j-16),\qquad h(x)=(1+|x|)^{-2}.
+\]
+Use angular Fourier frequency $u$, so translation by $a$ has multiplier $e^{\pm iua}$. Write $P_d$ for the multiplier $P(du)$ with
+\[
+ P(x)=10^{-5}\sum_{i=0}^{12} c_i\cos(ix/4),
+ \qquad 0.134\le P(x)\le1.196 ,
+\]
+\[
+ \begin{aligned}
+ (c_i)={}&(30468,29238,23594,17989,12694,7632,3230,\\[-3pt]
+ &\phantom{(}{-1240},-4962,-6071,-5437,-4296,-2839).
+ \end{aligned}
+\]
+The inequalities are certified in Section~\ref{check}. Define $g_b(z)=\sqrt{h(z/w)}G_b(z)$. For a bounded real function $H$ supported on $\mathcal S_k$, possibly depending on $b$ and the deletions, define $H_b(z)=H(z/w)$.
+Put
+\begin{align*}
+ A_P(H)&=(3/2)^j\int\E_b\left[
+ \frac{p'}{2w\sqrt{D_k}}\langle H_b,P_{s'}H_b\rangle\right]\dd\nu_j,\\
+ B_P&=(3/4)^j\int\E_b\left[
+ \frac{\sqrt{D_k}}{p'}\langle g_b,P_{s'}^{-1}g_b\rangle\right]\dd\nu_j.
+\end{align*}
+Write $A_1$ for the case $P=1$. Use $F(n)=\sup_{|x|\le1}\E_*[\sqrt{D_n}h(T_n(x))]$ where under $\E_*$ the $v_i$ are independent with density $\tfrac32\sqrt v$ on $(0,1)$ and the signs are independent fair signs.
+\begin{theorem}\label{thm}
+We have
+\[
+ B_P\le0.83(1.80843F(k)+0.000741)+0.216455 F(k')+0.000151 .
+\]
+For $H(x)=\sqrt{h(x)}\ind_{\mathcal S_k}(x)\sigma(x)$ with $|\sigma|\le1$,
+\[
+ A_P(H)\le A_1(\sqrt h\ind_{\mathcal S_k})+0.000132.
+\]
+\end{theorem}
+For example, if $j$ is even and $\sigma(x)=\operatorname{sgn}G_b(wx)$, then
+\[
+ I_{j+2}^2\le\frac8\pi(8/9)^j A_P(H)B_P .
+\]
+This follows from the radial formula of \cite[Section 2]{M} by inserting $P_{s'}^{1/2}$ and $P_{s'}^{-1/2}$ in the inner product before Cauchy--Schwarz. For the geometric averaging $j=K+2i$ with weights $(8/9)^i/9$, $K\ge100$, the bounds for $F$ in \cite{F} give $\overline{B_P}\le0.316845$.
+
+\section{Sign correlations and support boundaries}
+For $1\le i\le l$, $i+l\le12$, take the following coefficients $a_{il}$ in lexicographic order, in units of $10^{-5}$.
+\[
+ \begin{array}{rrrrrrrrrrr}
+ 2660&2968&2743&2901&2585&2929&2529&2517&1915&1824&1007\\
+ 3052&2985&2826&2855&2798&2386&1772&1079&481\\
+ 2602&2787&2416&2347&1333&768&374\\
+ 2573&2189&1519&824&297\\
+ 1203&808&259\\
+ 421
+ \end{array}
+\]
+Then $\sum a_{il}<0.7$, $\sum a_{il}(i+l)/8<0.641$, and
+\[
+ P(x)=1+\sum a_{il}\big(\cos(ix/4)+\cos(lx/4)-\cos((i+l)x/4)-1\big).
+\]
+In normalized coordinates the three cosines contribute the integral of
+$\alpha\beta+\beta\gamma-\alpha\gamma$ with $\alpha=H(x-i\delta)$, $\beta=H(x)$, $\gamma=H(x+l\delta)$ and $\delta=s'/(4w)$. The integrand is bounded above by the square of the largest absolute value, by multilinearity and checking signs at the vertices of a cube.
+
+On $\mathcal S_k$ this square is at most $h(x)+2(i+l)\delta$, by the Lipschitz bound on $h$. Outside, a contribution requires both other points in $\mathcal S_k$. Thus $x$ lies in a gap of length at most $(i+l)\delta$. Since $|\mathcal S_k|\le 2D_k$ and every component has length at least $2w_k$, there are at most $D_k/w_k$ gaps. Consequently
+\[
+ \frac1{2w\sqrt{D_k}}\langle H_b,P_{s'}H_b\rangle
+ \le\frac1{2\sqrt{D_k}}\int_{\mathcal S_k}h(x)\dd x+
+ \sqrt{D_k}\left(3\frac{s'}w+0.641\frac{s'}{ww_k}\right).
+\]
+
+We bound the last two terms after inserting $p'$ and integrating. For $m\ge10$, the notation of \cite[Section 2]{M} gives
+\[
+ \AAA_m(s/w)\le0.088(3/5)^m .
+\]
+Indeed by radial homogeneity this equals $\tfrac23\AAA_m(s)$. In the exponential integral formula for $\AAA_m(1)$ use $\int_0^t s e^{-s}\dd s$ in place of $1-e^{-t}$. For $v=E(t)<1$ bound the integral by one and $t$ by $1/v$. For $v\ge1$ use $t^2/2$ and $t\le e^{-\gamma_{\rm E}-v+t}$ with $t\le\min(0.28,0.745e^{-v})$, hence $e^{5t/2}\le1+2.71 e^{-v}$ by convexity. This yields the bound since
+\[
+ \frac23\left(\frac{(5/2)^m}{(m-1)!(m-1/2)}
+ +\frac{e^{-5\gamma_{\rm E}/2}}{2}(1+2.71(5/7)^m)\right)<0.088.
+\]
+Removing the first deleted coordinate in the radial integral preserves $p'$ exactly. For the first error use $\sqrt{D_k}\le1$ and $s'/w\le s'/(ww_1)$. For the second error, $p's'$ can only increase on removing further coordinates. Removing through step $k$ therefore leaves the factor $\AAA_{j-k}(s/w)$ with the deleted ratios governed by $\E_*$, by the same substitution as in \cite{M}. Thus the total is at most
+\[
+ 0.088\left(3(3/5)^{99}+0.641\cdot0.386(3/5)^{10}\right)<0.000132 .
+\]
+Here $\E_*\sqrt{D_k}\le\E_*\sqrt{D_{90}}<0.386$ by the Spitzer calculation of \cite{M}.
+
+\section{Separating the low and high costs}
+Set $R=1/P-0.83$ and $L=\sqrt R$. We use
+\[
+ 0.006<R<6.7,\quad \Norm{L}_\infty<2.6,\quad
+ \Norm{L'}_\infty<1000,\quad \Norm{L''}_\infty<10^7.
+\]
+Let $\mathcal L_s$ denote the operator with multiplier $L(su)$ and set $\widetilde G_b=\mathcal L_s G_b$.
+Use $\BB_m^R$ defined exactly as $\BB_m$ in \cite{M} with $G$ replaced by $\widetilde G$. Equivalently for observables independent of position this inserts the factor $R(su)$ into the positive Fourier measure $\dd M_m$ of \cite[Section 3]{M}. Let $B_m^R,T_m^R,V_m^R$ denote the integrals of $1,t,u^{-2}$ against this modified measure. The estimates established below are
+\begin{align}
+ B_j^R&<0.216455\qquad(j\ge100),\label{massH}\\
+ T_m^R&<0.502(3/5)^m,\qquad V_m^R<1.163(3/7)^m\qquad(m\ge16).\label{massL}
+\end{align}
+
+Since $p'\ge p$, the constant part $0.83$ of $1/P$ contributes at most $0.83(1.80843F(k)+0.000741)$ to $B_P$ by \cite[Lemma 1]{M}. For the residual part we may replace $p',s'$ by $p,s$ for an upper bound up to error at most $6.7\cdot\tfrac43 T_j^0$.
+Indeed the change affects only choices of one of the two smallest coordinates, of combined probability at most $2t/w$. After bounding the operator by $6.7$ use radial integration to remove $1/w$, as in \cite{M}.
+
+Moving $\sqrt h$ past $\mathcal L_s$ costs at most $8\cdot10^7(s/w)\Norm{G_b}_2$ in $L^2$. In fact if $L(x)=\sum_n l_n e^{inx/4}$, then
+\[
+ \sum_n |n/4|\,|l_n|\le
+ \left(\sum_{n\ne0}16/n^2\right)^{1/2}\Norm{L''}_\infty .
+\]
+Use the $1/w$ Lipschitz bound for $\sqrt{h(z/w)}$ on every translation. The cost for squared norms is at most $5.2\cdot8\cdot10^7(s/w)\Norm{G_b}_2^2$. Removing $1/w$ as before and combining the two errors costs less than $4\cdot10^8 T_j^0$. Therefore, since $D_k\le D_{k'}$,
+\[
+ B_P\le 0.83(1.80843F(k)+0.000741)
+ +\BB_j^R(\sqrt{D_{k'}}\,h)+4\cdot10^8 T_j^0 .
+\]
+
+\section{Deletion for the residual part}
+We give the changes to \cite[Section 3]{M}. Throughout the deletion argument there replace $k$ by $k'$. We first follow the positions for 36 deletions. On deleting one of the two smallest coordinates use $6.7$ times the original error. For the other choices $s$ stays fixed, so $\mathcal L_s$ commutes with the two translations in the difference. As in the cited proof we extend the positive integral in the deleted coordinate $a$ to $a>0$ with $s,p$ of the remaining list. The two squares give the next integral by radial homogeneity. The cross term is handled using the primitive $\mathcal L_s J_b^0$, with the notation of \cite{M}.
+
+Here the translates need not have compact support. The primitive tends to zero at infinity by the absolutely summable translation expansion. The derivative estimate used for integration by parts is valid for all positions. Indeed the position has the form
+$X=c_0+w_l(y+a)/(w+a)$ with $|c_0|+w_l\le1$, so $|X'|\le(1+|X|)/(w+a)$ and $|(h(X))'|\le2/(w+a)$ almost everywhere. Thus the cross term costs at most $6.7$ times the original bound by the operator norm on both factors. At step 36 replacing the input position by zero is justified by
+\[
+ \Norm{z\widetilde G_b}_2\le(2.6w+1000s)\Norm{G_b}_2 ,
+\]
+by differentiating the Fourier multiplier. Cauchy--Schwarz bounds the first absolute moment accordingly, with coefficients $6.7$ for the squared norm contribution (using $\Norm L_\infty^2$) and $2600$ for the derivative term.
+
+In the remaining steps use
+\[
+ a_l=\E_{*,1:l}[\sqrt{D_{k'}}\,h(T_{36}(0))],\qquad c=a_{k'} .
+\]
+As in \cite{M} we have $0\le a_l\le b_l$ with $b_l=1$ for $l<76$ and $b_l=0.2$ otherwise. Moreover $a_l-c\le d_l$, where $d_l=1$ for $l<76$ and $d_l=0.00134(k'-l)$ otherwise. We claim that for $36\le l<k'$ and $m=j-l$,
+\begin{align*}
+ \BB_m^R(a_l-c)\le{}&\BB_{m-1}^R(a_{l+1}-c)+\tfrac43 d_l T_m^R
+ +2c T_{m-1}^R +e_l V_{m-1}^R ,
+\end{align*}
+where $e_l=0.15$ before $l=76$, $0.07$ thereafter.
+
+In the Fourier integral replace $R(su)/p$ of the original list by that of the remaining list. The difference need not be positive. Its positive part is at most the original weight on deleting either of the smallest two, giving the first error as before. Its negative part can occur only when the smallest coordinate is deleted. Writing $s,t,w$ now for the remaining list and bounding $a_l-c\ge-c$, this costs at most
+\[
+ \tfrac34 c\int R(su)\dd M_{m-1}
+     \int_0^s \frac{4\dd a}{w+a}
+ \le 2c T_{m-1}^R
+\]
+by $s\le t$ and the same radial calculation. The cosine estimate with two integrations by parts from \cite{M} is unchanged since $R(su)$ of the remaining list is independent of $a$ and invariant under radial scaling. This gives the last error. Using the constant observable $-1$ with the same comparison gives
+$B_{m-1}^R\le B_m^R+2T_{m-1}^R+0.25V_{m-1}^R$.
+
+Telescope and recover the constant $cB_j^R$ as in \cite{M}. With $r=3/5$ and $v=3/7$, the scalar errors including recovery are at most
+\[
+ 0.502\left(\tfrac43\left(\frac{0.00134r^{17}}{(1-r)^2}
+ +\frac{r^{25}}{1-r}\right)+\frac{0.4r^{16}}{1-r}\right)
+ +1.163\,\frac{0.07v^{16}+0.08v^{24}}{1-v}<0.000148.
+\]
+Here $m-1\ge16$, and $m-1\ge24$ if $l<76$. Also $c\le F(k')+2r^{36}$.
+ The cost of the first 36 steps, the two position replacements, and the error from Section 3 is at most
+\begin{align*}
+ &6.7\left(\sum_{n\ge64}(\tfrac43\cdot6.53r^{n+1}+65v^{n/2})+40r^{36}\right)\\
+ &\qquad{}+2r^{36}\cdot2600\cdot\tfrac23\cdot6.53r^{64}
+      +4\cdot10^8\cdot6.53r^{100}<0.000003.
+\end{align*}
+The second line includes the derivative contribution to the first absolute moment at step 36. This proves Theorem~\ref{thm} subject to \eqref{massH} and \eqref{massL}.
+
+\section{Bounding the residual Fourier integral}
+Write $g(y)=4\sin^2 y$, $U(y)=(\sin y/y)^2$ and
+\[
+ H_R(z)=4\int_0^z U(y)R(y)\dd y,\quad
+ Q_R(z)=4\sqrt z\,U(z)H_R(z),\quad
+ J(z)=4\int_0^z yU(y)\dd y .
+\]
+We have $H_R(\infty)<6$ by numerical integration to 16 and the tail bound $4\cdot6.7/16$. The argument of \cite[Section 4]{M} applies exactly, replacing $H,Q$ by $H_R,Q_R$. Indeed the weight $R(us)$ modifies only the integral in the smallest coordinate, where $y=us$. In particular $H_R\le2\pi$, and $\int_0^\infty Q_R\le64$ by $U\le\min(1,z^{-2})$ and $H_R<6$.
+With $\mathcal L_m(\alpha,V)$ denoting the truncated gamma expression of that section, we get
+\[
+ B_j^R\le\frac{\sqrt2}\pi\left(64\mathcal L_{100}(3/2,39)
+ +1.0000001\int_0^\infty Q_R(z)e^{-0.749999J(\min(z,64))}\dd z\right)<0.216455.
+\]
+The integral here is below $0.48084$ and the script uses its unrounded enclosure.
+
+For $T_m^R,V_m^R$ take respectively $(\alpha,d)=(5/2,1),(7/2,0)$. Split at $Z=4$, using $U_0=10$ and $V=6$ for the two frequency ranges of \cite{M}. Since $0.837<(5/4)e^{-0.4}$, the bound after dividing by $(3/(2\alpha))^m$ is
+\[
+ \frac{2^{\alpha-1}}\pi\int_0^4 Q_R(z)z^d
+ \left[\mathcal L_{16}(\alpha,6)+(401/400)^3 e^{-0.837J(z)}\right]\dd z
+ +\frac{8\cdot4^{-a}}{a}
+ \left(\frac{e^{0.18\alpha}}2+
+ \frac{\Gamma(\alpha)(5/2)^{15}(\alpha/2)^{16}}{15!}\right),
+\]
+where $a=\alpha+1/2-d$. To check the tail term put $y=z/u$. For $y\le1/2$ the bound $E(y)+e^{-y}/4\le\log(1/y)+0.18$ follows from
+$E(y)\le-\gamma_{\rm E}-\log y+y$.
+ For $y\ge1/2$ use $4E(1/2)<5/2$. These give the stated term by the same gamma integration as in \cite{M}. The bound decreases with $m$ from $m=16$ on. The two displayed bounds are below $0.502$ and $1.163$, respectively.
+
+\section{Arithmetic checks}\label{check}
+The program \texttt{seventhfilter\_check.py} uses \texttt{seventhwalk.py} for the expected minimum and otherwise needs only the Python standard library. It checks the sign coefficients, the Fourier quadrature, the gamma terms and the numerical sums in the proof. The earlier checks in \cite{M,F} are used for their stated bounds.
+
+For $P$ the coefficient sums give $|P'|\le2$, $|P''|\le6$. Its range is checked throughout $[0,64]$, longer than a full period. This also gives the derivative bounds for $L$ in Section 3 by differentiation. On each cell of width $1/N$, $N=2^{14}$, evaluate $P$ at the midpoint by the Chebyshev recurrence for the cosines. As in \cite{M}, rotations at scale $10^{24}$ give the required sines and cosines there, including $\cos(z/4)$ by a second rotation with step $1/(4N)$. Both rotations have errors at most $4+16i$ units at midpoint $i$ starting from zero. In the recurrence the error at level $n\le12$ is at most $4^n(4+16i)$ units. Indeed the next error is at most twice the last plus the preceding one plus $4(4+16i)+1$, by expanding the difference with the true cosine on the factor carrying coefficient two. The bound follows by induction starting at $n=1$. Since $\sum |c_i|<2\cdot10^5$, the total error in $P$ before rounding to scale $10^{15}$ is below $10^{-8}$. Add $1/N$ for variation in the cell.
+
+Use the lower bound for $P$ to enclose $R$ from above and accumulate $H_R$ with upward rounding. The remaining steps follow the numerical certificate of \cite[Section 4]{M}, using lower values of $J$ and upper values of $H_R$. The bound $H_R\le 2\pi$ permits the same estimate beyond 64. All remaining integral estimates at scale $10^{15}$ round outwards.
+\begin{thebibliography}{9}\small
+\bibitem{M}\emph{Following the Fourier energy in space}, earlier draft, \texttt{sixthmain.pdf}.
+\bibitem{F}\emph{The signed position after every deletion}, earlier draft, \texttt{sixthoptimal.pdf}.
+\end{thebibliography}
+\end{document}
+

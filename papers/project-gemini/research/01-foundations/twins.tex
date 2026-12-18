@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Twin primes $\cdot$ A conditional reduction}}
+\fancyhead[R]{\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\hd}[1]{\par\medskip{\large\color{accent}\bfseries #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Liou}{\lambda}
+\newcommand{\LP}{\log^+}
+\newcommand{\sump}{\sum_{p\in I_x}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ph}{\varphi}
+\DeclareMathOperator{\Rea}{Re}
+\begin{document}
+{\color{accent}\LARGE\bfseries What cancellation would prove twin primes?\par}
+\medskip
+A parity estimate averaged over all primes loses information about the divisors of
+$p+2$. The following reduction isolates the missing information in one weighted
+sum. Its proof uses known results for ordinary primes. The corresponding
+estimate with a Liouville weight remains an assumption.
+
+\hd{1. The exact target}
+Let $I_x=(x/2,x]$, let $P_x$ count primes in $I_x$, and let $T_x$ count those primes
+$p$ for which $p+2$ is prime. Write $\lambda(n)=(-1)^{\Omega(n)}$, let $\mu$ be the
+M\"obius function, and put
+\[
+ L=\log x, \qquad C_2=\prod_{\ell>2\ \mathrm{prime}}\left(1-\frac1{(\ell-1)^2}\right),
+ \qquad \LP u=\max(0,\log u).
+\]
+For odd $q$, define a centered divisor discrepancy
+\[
+ D_q(t)=\sum_{p\le t}\lambda(p+2)
+ \left(\one_{q\mid p+2}-\frac1{\ph(q)}\right).
+\]
+Here and throughout, $p$ runs over primes. Define
+\begin{align*}
+ W(n)&=\sum_{\substack{m^2d\mid n\\m\le L^6}}\mu(m)\lambda(d)\LP\frac n{(md)^2},\\
+ M(n)&=\sum_{\substack{m,d\ge1,\ md\ \mathrm{odd}\\m\le L^6}}
+ \frac{\mu(m)\lambda(d)}{\ph(m^2d)}\LP\frac n{(md)^2},\\
+ \R_x&=\sump\lambda(p+2)\big(W(p+2)-M(p+2)\big).
+\end{align*}
+Both weights depend on $x$. Only moduli $q=m^2d\le L^6\sqrt{x+2}$ occur.
+
+\textbf{Proposition.} As $x\to\infty$, unconditionally,
+\begin{equation}\label{eq:target}
+ \boxed{\displaystyle
+ \sump\Lambda(p+2)=
+ 2C_2\left(P_x-\sump\lambda(p+2)\right)-\frac12\R_x+o(P_x).}
+\end{equation}
+Here $\Lambda$ denotes the von Mangoldt function. Consequently, given the
+cancellation $\sum_{p\le x}\lambda(p+2)=o(\pi(x))$ reported in
+\cite[Corollary 10]{H}, the dyadic Hardy--Littlewood prediction
+$T_x\sim 2C_2 P_x/L$ is equivalent to $\R_x=o(P_x)$.
+A sufficient estimate for this last bound, for any one fixed $\varepsilon>0$, is
+\begin{equation}\label{eq:suff}
+ \sum_{\substack{q\le\sqrt t(\log t)^7\\q\ \mathrm{odd}}}|D_q(t)|
+ \ll_\varepsilon \frac{t}{(\log t)^{2+\varepsilon}}.
+\end{equation}
+The term $D_1$ vanishes identically. The single prime average supplies no estimate
+of the sum in \eqref{eq:suff} by itself.
+
+\newpage
+\hd{2. Pairing complementary divisors}
+Use $*$ for Dirichlet convolution and $s(n)$ for the indicator of squares.
+Since $\lambda*\one=s$ and $\log=\one*\Lambda$, we have
+$\lambda*\log=s*\Lambda$. The inverse of $s$ is supported on squares $m^2$ and has
+value $\mu(m)$ there. Hence
+\[
+ \Lambda(n)=\sum_{m^2\mid n}\mu(m)
+ \sum_{d\mid n/m^2}\lambda(d)\log\frac{n}{m^2d}.
+\]
+If $\lambda(n)=-1$, the divisors $d$ and $n/(m^2d)$ have opposite Liouville
+signs. Pairing them leaves the contribution
+$\lambda(d)\log(n/(md)^2)$ from the smaller member. If $\lambda(n)=1$, the
+only nonzero contributions to $\Lambda(n)$ come from prime powers with even
+exponent. The total weight of these is $O(\sqrt{x}\log x)$ up to $x+2$.
+Truncating the square variable in the paired sum costs at most
+\[
+ O\left(L\sum_{m>L^6}\sum_{d\le(x+2)/m^2}
+ \left\lfloor\frac{x+2}{m^2d}\right\rfloor\right)
+ =O(xL^{-4})=o(P_x).
+\]
+We bounded the absolute tail over all integers up to $x+2$. Thus
+\begin{equation}\label{eq:pair}
+ \sump\Lambda(p+2)
+ =\tfrac12\sump(1-\lambda(p+2))W(p+2)+o(P_x).
+\end{equation}
+
+\hd{3. Evaluating the model}
+Uniformly for $x/2\le n\le x+2$ we claim $M(n)=4C_2+o(1)$.
+Restoring $m>L^6$ costs $O(L^{-4}\log L)$ using $q/\ph(q)\ll\log L$
+for $q\le x+2$. With $Y=\sqrt n$, group the full sum as
+$2\sum_{r\le Y} c(r)\log(Y/r)$, where
+\[
+ c(r)=\one_{r\ \mathrm{odd}}\sum_{md=r}
+ \frac{\mu(m)\lambda(d)}{\ph(mr)}.
+\]
+This function is multiplicative. For $k\ge1$ and odd primes $\ell$,
+$c(\ell^k)=(-1)^k(1+1/\ell)/\ph(\ell^k)$. Writing $u_\ell=\ell^{-1-z}$ gives,
+for $\Rea z>0$,
+\[
+ \sum_{r\ge1}\frac{c(r)}{r^z}=\frac{G(z)}{\zeta(1+z)},\qquad
+ G(z)=\frac1{1-u_2}\prod_{\ell>2}\frac{1-2u_\ell/(\ell-1)}{1-u_\ell^2}.
+\]
+The Dirichlet coefficients $g(a)$ of $G$ are absolutely summable at $z=0$,
+by the $O(\ell^{-2})$ sum of absolute nonconstant terms at odd primes.
+Substitution gives $G(0)=2C_2$. The classical prime number theorem with
+zero-free region gives $\sum_{j\le v}\mu(j)\ll v\exp(-c\sqrt{\log v})$ for some
+$c>0$. By partial summation and the simple zero of $1/\zeta(1+z)$ at $0$ with
+derivative $1$, $F(v)=\sum_{j\le v}\mu(j)j^{-1}\log(v/j)\to1$.
+Thus $2\sum_{a\le Y}g(a)F(Y/a)\to 2G(0)=4C_2$ by dominated convergence.
+
+\newpage
+\hd{4. The ordinary prime distribution estimate}
+We show that $\sum_{p\in I_x}(W(p+2)-M(p+2))=o(P_x)$. This is the only
+place that calls for prime distribution in large moduli. Put
+\[
+ Q=L^6\sqrt{x+2},\quad Q_0=\sqrt x/L^B,\quad
+ E_q(t)=\pi(t;q,-2)-\pi(t)/\ph(q),\quad
+ w(q)=\sum_{m^2\mid q}1 .
+\]
+All moduli below are odd. Choose $B$ large enough for Bombieri--Vinogradov
+with exponent $8$ and with room for a fixed factor in the cutoff.
+Uniformly in $x/2\le t\le x$, the estimates we need are
+\begin{align}
+ \sum_{q\le Q_0}|E_q(t)|&\ll xL^{-8},\label{eq:BV}\\
+ \sum_{Q_0<q\le Q}|E_q(t)|&\ll xL^{-3}(\log L)^3.\label{eq:BFI}
+\end{align}
+The first is Bombieri--Vinogradov. For the second, use
+Bombieri--Friedlander--Iwaniec \cite{BFI} in the form
+\cite[Theorem 1.2]{F} for $a=-2$, upper endpoint $Q\le t^{3/4}$,
+and $\theta=\log Q/\log t$. The bound there is
+\[
+ \ll \left((\theta-\tfrac12)^2\frac{t}{\log t}
+       +\frac{t(\log\log t)^2}{(\log t)^3}\right)
+ \sum_{Q_0<q\le Q}\frac1{\ph(q)}+\frac{t}{(\log t)^8}.
+\]
+Here $|\theta-1/2|\ll(\log L)/L$ and the sum of $1/\ph(q)$ is $O_B(\log L)$
+by dyadic subdivision. In fact $\sum_{U<q\le2U}1/\ph(q)\ll 1$ by expanding
+$q/\ph(q)=\sum_{d\mid q}\mu^2(d)/\ph(d)$.
+
+For each fixed integer $k\ge2$, the Euler product majorant gives
+\begin{equation}\label{eq:mom}
+ \sum_{q\le Q}\frac{w(q)^k}{\ph(q)}\ll_k L.
+\end{equation}
+Indeed $w(\ell^j)=1+\lfloor j/2\rfloor$, so each local sum is
+$1+1/\ell+O_k(\ell^{-2})$. Apply Mertens' theorem.
+By Brun--Titchmarsh, $|E_q(t)|\ll x/(L\ph(q))$ throughout the range.
+Thus Cauchy--Schwarz and \eqref{eq:mom} with $k=2$ bound
+$\sum_{q\in J}w(q)|E_q(t)|$ by $O((x\sum_{q\in J}|E_q(t)|)^{1/2})$
+on either interval $J$ of moduli.
+
+For each pair $m,d$ use partial summation against
+$h(t)=\LP((t+2)/(md)^2)$. The two endpoint terms involve $h(t) E_{m^2d}(t)$,
+and $|h'(t)|\le 1/(t+2)$ almost everywhere. The multiplicity of pairs is
+at most $w(q)$. For $q\le Q_0$ we have $h\ll L$. For $q>Q_0$ we have
+$md=q/m>\sqrt x/L^{B+6}$, giving $h\ll_B\log L$.
+Summing the endpoints and the integrated terms therefore costs
+\[
+ \ll xL^{-3}+xL^{-3/2}(\log L)^{5/2}=o(P_x).
+\]
+This proves the assertion. Substitution into \eqref{eq:pair} and the evaluation
+of $M$ prove \eqref{eq:target}.
+
+\newpage
+\hd{5. What remains after centering}
+We now verify that \eqref{eq:suff} implies $\R_x=o(P_x)$.
+Since $|\lambda|=1$, Brun--Titchmarsh gives $|D_q(t)|\ll x/(L\ph(q))$
+on the same range. For $t\in[x/2,x]$ and $x$ sufficiently large,
+$Q\le \sqrt t(\log t)^7$. Choose an integer $k>(2+\varepsilon)/\varepsilon$.
+H\"older's inequality, \eqref{eq:mom}, and \eqref{eq:suff} give
+\begin{align*}
+ \sum_{q\le Q}w(q)|D_q(t)|
+ &\le\left(\sum_{q\le Q}w(q)^k|D_q(t)|\right)^{1/k}
+ \left(\sum_{q\le Q}|D_q(t)|\right)^{1-1/k}\\
+ &\ll_k x^{1/k}\big(x L^{-2-\varepsilon}\big)^{1-1/k}
+ =o(xL^{-2}).
+\end{align*}
+Partial summation with the same $h$ as before, now using $h\ll L$ throughout,
+yields $\R_x=o(x/L)$ as claimed. This is a sufficient absolute-value
+criterion. The weighted sum $\R_x$ itself allows additional cancellation.
+
+Prime powers of exponent at least two contribute $O(\sqrt x\log^2 x)$
+to the left side of \eqref{eq:target}, while $\log(p+2)=L+O(1)$ on $I_x$.
+Consequently, if $\sum_{p\le x}\lambda(p+2)=o(\pi(x))$, then
+\[
+ (L+O(1)) T_x = 2C_2P_x-\tfrac12\R_x+o(P_x).
+\]
+This proves the claimed equivalence. For infinitely many twin primes alone
+it would suffice to show $\R_x\le(4C_2-\delta)P_x$ for some fixed
+$\delta>0$ along an unbounded sequence of $x$. The dyadic asymptotic,
+if proved, gives $\#\{p\le x:p+2\text{ prime}\}\sim2C_2x/\log^2 x$ by
+summing dyadic intervals down to $\sqrt x$ and bounding the rest trivially.
+
+\hd{6. Relation to the recent preprint}
+Hughes \cite[Corollary 10]{H} reports $\sum_{p\le x}\lambda(p+2)
+\ll_\eta\pi(x)L^{-1/2+\eta}$ for fixed $0<\eta<1/2$. This is sufficient for
+the unweighted term of \eqref{eq:target}. The same corollary gives parity
+equidistribution on squarefree $p+2$ whose least prime factor exceeds $Z$,
+with $\log Z\le L^{1/2-2\eta}$. To force a rough integer with an odd number
+of prime factors to be prime by size alone, one would take $Z>(x+2)^{1/3}$.
+That lies outside the stated range. Neither the proof of \eqref{eq:target}
+nor the implication from \eqref{eq:suff} to $\R_x=o(P_x)$ requires the
+preprint's results. We do not establish \eqref{eq:suff} here.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{accent}References}
+\begin{thebibliography}{3}\setlength{\itemsep}{2pt}
+\bibitem{BFI} E. Bombieri, J. B. Friedlander and H. Iwaniec.
+\href{https://doi.org/10.1090/S0894-0347-1989-0976723-6}{Primes in arithmetic progressions to large moduli. III}.
+\emph{J. Amer. Math. Soc.} 2 (1989), 215--224.
+\bibitem{F} D. Fiorilli. On a theorem of Bombieri, Friedlander and Iwaniec.
+\href{https://arxiv.org/abs/1108.0439v1}{arXiv:1108.0439v1}, 2011.
+\bibitem{H} S. D. Hughes. Two-point Chowla and multiplicative functions at shifted primes.
+\href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

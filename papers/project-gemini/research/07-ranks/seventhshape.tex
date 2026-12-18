@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}A narrower range of moduli for the finite sum\\[3pt]
+\large Conditional bounds from two Fourier integrals}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The earlier conditional estimate \cite{S} requires a distribution statement starting at $x^{0.99}$. We can restrict the range to start at $x^{0.99995}$, impose additional restrictions on the number of factors, and still improve the error. This depends on an open estimate. No positive lower bound for twin primes follows from a smaller truncation error alone.
+
+\section{Statement}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$,
+$N=2C_2P/L$, $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes.
+For $p\in I$ prime put $n=p+2$, let $T$ count prime $n$, and write
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\qquad
+ S_{100}=\frac1N\sum_{\substack{n\ {\rm squarefree}\\\omega(n)=2,4,\ldots,100}}W(n).
+\]
+Here $u_+=\max(u,0)$ and $\omega$ counts distinct primes. For $d$ odd put $E_d=\#\{p\in I\cap\mathbb P:d\mid p+2\}-P/\ph(d)$.
+
+\begin{theorem}
+Choose one row. Along an unbounded sequence assume for all fixed $0<\alpha,\eta<\delta$ that $\sum_d|E_d|=o_{\alpha,\eta}(N)$ for the following odd squarefree $d$ only, with $q$ always prime,
+\begin{align*}
+ &x^{1-\delta}<d\le x^{1-\eta},\qquad q\mid d\Rightarrow q<\sqrt x,\qquad
+   \#\{q\mid d:q\ge x^\delta\}< h,\\
+ &\#\{q\mid d:q\ge x^\alpha\}\ge101,\qquad
+ \prod_{\substack{q\mid d\\q\ge x^\alpha}} q>x^{1-\delta}.
+\end{align*}
+Then on that sequence $\limsup|T/N+S_{100}-2|$ is below the indicated bound.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+$1/\delta$ & $h$ & Bound & $1/\delta$ & $h$ & Bound\\ \midrule
+100&38&$10^{-19}$&100\,000&70&$2\cdot10^{-10}$\\
+1\,000&53&$9\cdot10^{-17}$&1\,000\,000&76&$1.8\cdot10^{-7}$\\
+10\,000&63&$8\cdot10^{-14}$&10\,000\,000&79&$1.6\cdot10^{-4}$\\
+20\,000&65&$7\cdot10^{-13}$&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+For instance the first row requires at least 64 prime divisors in $[x^\alpha,x^{0.01})$. The choice $h=79$ confines the moduli to $d>x^{0.9999999}$.
+\newpage
+\section{Using the factor counts}
+On $\Delta_r=\{a_i>0:\sum a_i=1\}$ put
+\[
+ \dd\nu_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i},\qquad
+ W_r(a)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+      \left(\sum_i\epsilon_i a_i\right)_+,\qquad J_r=\int W_r\dd\nu_r.
+\]
+We use the same formula for $W_r$ off the simplex. It vanishes if a coordinate is at least half the total, for $r\ge3$, since the other differences annihilate affine functions.
+
+Take any subsequence. As in \cite[Section 2]{S}, pass to a further subsequence on which for each fixed $r\ge102$ the measures
+\[
+ M_r(H)=\frac{(r-1)!}{N}\sum_{n=q_1\cdots q_r}^{*}
+    \left(\prod_{i=1}^r \frac{\log q_i}{L}\right)
+     H\left(\left(\frac{\log q_i}{\log n}\right)_{i=1}^r\right)
+\]
+over all orders of distinct primes have weak limits $f_r\dd\sigma_r$, where $\sigma_r$ is uniform probability on $\Delta_r$. We have $0\le f_r\le4$ almost everywhere. Indeed apply the upper sieve argument of \cite[Section 3]{P} to any nonnegative continuous test supported away from the faces, symmetrizing first. The same box proof applies with $W_r$ replaced by the test times $(r-1)!\,r!\prod_i a_i$. The resulting multiplier $2/(5/8-\min a_i)$ is less than 4. The face estimate in \cite[Section 2]{R} excludes boundary mass and gives
+\[
+ \frac1N\sum_{\substack{n\ {\rm squarefree}\\\omega(n)=r}} W(n)
+ \longrightarrow\int f_r W_r\dd\nu_r.
+\]
+
+Let $k$ be the number of large coordinates $a_i>\delta$, and $m=r-k$. On $k<h$ and $\max a_i<1/2$, the rigidity argument in \cite[Section 2]{S} gives $0\le f_r\le2$, with $f_r$ depending only on the list of large coordinates. To verify the restriction, use the marked identity there with test support away from the faces and the hyperplanes $a_i=\delta$, inside this region, with a distinguished $a_i<\delta$. The product of the other $r-1$ marked primes exceeds $x^{1-\delta}$, each marked prime exceeds $x^\alpha$ for some fixed $\alpha>0$, and the remaining part of the modulus is below $x^\delta$. Thus every modulus in the discrepancy satisfies our restrictions. This yields
+\[
+ f_r(a)+\int_0^1 f_{r+1}(a_{\hat i},va_i,(1-v)a_i)\dd v=2
+\]
+almost everywhere there, where $a_{\hat i}$ omits $a_i$. Positivity gives the bound and every further split of a small coordinate preserves $k$. Consequently the iteration of the merger averages in that proof is unchanged. The argument works for the signed hypothesis in \cite{S} restricted to these same tests as well.
+
+We estimate $\int(f_r-1)W_r\dd\nu_r$ separately for $k<h$ and $k\ge h$, without presuming that the remaining dependence on the large coordinates is small.
+\newpage
+\section{Separating the two frequency ranges}
+Set $s=1.96$, $C=35$ if $h\le65$ and $C=100$ otherwise. For $k<h$ we have $m\ge103-h$, so $m\ge35$ in the former case and $m\ge22$ in the latter. Write
+\[
+ F_z(y)=\int_0^1(1-e^{-2izu})e^{-iyu}\frac{\dd u}u,\qquad
+ B=\frac{z}{\max(1,|y|)},\qquad z>0 .
+\]
+For $y\ge-z$ and $j=m$ or $m-1$ we claim
+\begin{equation}\label{bound}
+ \frac{|F_z(y)|^j}{j!}\le C s^{-j}
+      \frac{\min(z^3,z^s)}{\max(1,|y|)^s}.
+\end{equation}
+If $B<1$ then $|F_z|\le4B$. For $|y|\le1$ use $|1-e^{-2izu}|\le2zu$, and otherwise $y>z$ so one may use $\int_0^{2z}(1-e^{-i(y+t)})\dd t/(y+t)$. This gives \eqref{bound} by $(4s)^j/j!<C$.
+
+For $B\ge1$, the imaginary part has magnitude at most 4, as the integral of $\sin v/v$ starting at zero has magnitude at most 2 by alternation and $\pi-\pi^3/18+\pi^5/600<2$. The absolute real part is the integral of $(1-\cos v)/v$ from $|y|$ to $y+2z\le3z$. Below 1 this costs at most $1/4$. Above 1 the cosine integral on any interval is bounded below by $-4/\pi$, by pairing positive and negative lobes after the first negative one. Thus
+\[
+ |F_z(y)|\le\sqrt{w^2+16},\qquad w=2.63+\log B .
+\]
+Maximize $(s\sqrt{w^2+16})^j e^{-s(w-2.63)}/j!$ for $w\ge2.63$. At the left endpoint the value is at most $(4.8s)^j/j!<C$. Any interior maximum has $w\ge w_0$, where $w_0=16$ for $C=35$ and $8.5$ for $C=100$, since $jw_0>s(w_0^2+16)$ and the derivative has the sign of $jw-s(w^2+16)$. Using $\sqrt{w^2+16}\le w+8/w$ and Stirling bounds that maximum by $e^{s(2.63+8/w_0)}/\sqrt{2\pi j}<C$. This proves \eqref{bound}.
+
+Now take just one of the two reflected halves of the inverse transform,
+\[
+ D_m(z,t)=\frac1{2\pi m!}\int_{-z}^\infty F_z(y)^m e^{iyt}\dd y .
+\]
+On this half $z|\partial_z F_z(y)|\le4$ by differentiating the integral. Therefore
+\[
+ 3|D_m|+z|\partial_zD_m|
+ \le 7.3 C s^{-m}\min(z^3,z^s).
+\]
+Indeed $\int_{\mathbb R}\max(1,|y|)^{-s}\dd y=2s/(s-1)$, and the moving endpoint costs at most one additional unit in the numerator since $z/\max(1,z)^s\le1$. The multiplier is at most $(1+(3+4s)2s/(s-1))/(2\pi)<7.3$. These estimates justify differentiation on compact positive $z$ intervals.
+\newpage
+\section{Using the phase of each branch}
+For $v\ne0$ set $A_m(v,t)=\int_0^\infty D_m(z,t)e^{izv}\dd z/z^2$. Integrating by parts using $(ze^{izv})'=(1+izv)e^{izv}$ gives
+\[
+ |A_m(v,t)|\le 7.3 C s^{-m}\int_0^\infty
+ \min(z^3,z^s)\min(1,1/(z|v|))\frac{\dd z}{z^2}.
+\]
+The boundary terms vanish since $s<2$. The derivative of the denominator $1+izv$ costs at most one extra unit of $|D_m|$ in the numerator.
+
+Fix the $k<h$ large coordinates $x_i\in(\delta,1/2)$ of sum below 1 and put $t=(1-\sum_i x_i)/\delta$. For a subset $J$ of those indices put $v_J=(1-2\sum_{i\in J}x_i)/\delta$. In integrating $W_r$ on the simplex, the small coordinates are in $(0,\delta)$ with sum $\delta t$. After integrating just those coordinates with their reciprocal weights and factor $1/m!$, the result is
+\[
+ -\frac2\pi\Re\sum_{J\subseteq\{1,\ldots,k\}}(-1)^{|J|} A_m(v_J,t).
+\]
+Indeed use the representation from \cite[Section 3]{S},
+\[
+ W_r(a)=-\frac1\pi\Re\int_0^\infty e^{i\rho}
+                \prod_j(1-e^{-2i\rho a_j})\frac{\dd\rho}{\rho^2}.
+\]
+Expand the large factors and put $z=\rho\delta$. The convolution of the small factors including their weights and $1/m!$ is
+$\delta^{-1}(D_m(z,t)+(-1)^m e^{-2izt}\overline{D_m(z,t)})$
+by Fourier inversion and $F_z(-2z-y)=-\overline{F_z(y)}$.
+The second branch gives the conjugate term for the complementary subset since $v_{J^c}=2t-v_J$ and $m+k$ is even. These operations can first be done with a finite frequency cutoff. Its removal on the original side follows from absolute integration of the grouped product for fixed $t>0$. Near infinity eliminate a largest small coordinate of size at least $\delta t/m$ and integrate the others at cost $O_{t,m,\delta}((1+\log\rho)^{m-1})$. At zero the small factors give order $\rho^m$. The separated branches converge by the integration by parts, off the null hyperplanes where a $v_J$ vanishes.
+
+Write $D=\log(1/(2\delta))$. In integrating the bound over $\prod\dd x_i/x_i$, set $R=\sum_{i\in J}x_i$. On $|1-2R|\ge1/2$ the factor $\min(1,1/(z|v_J|))$ costs at most $2D^k\delta/z$. On the other part use $1\le4\sum_{i\in J}x_i$ and integrate the corresponding variable without its denominator. This costs at most
+\[
+ 4|J|D^{k-1}\frac{\delta}{z}(1+\log^+(z/(2\delta))) .
+\]
+Here $\log^+u=\max(\log u,0)$. Both estimates are upper bounds after dropping the total-sum restriction.
+\newpage
+Sum over subsets, using $\sum_J|J|=k2^{k-1}$, and integrate in $z$. Since $\log^+(z/(2\delta))\le D+\log^+z$ we need only
+\[
+ \int_0^\infty \min(z^3,z^s)(1,\log^+z)\frac{\dd z}{z^3}=(26,625).
+\]
+The bias $f_r-1$ has absolute value at most one and is fixed in the small-coordinate integration. Thus the total cost for $k<h$ at $r$ is at most
+\[
+ \frac{2\cdot7.3 C\delta}{\pi s^r}
+ \sum_{k=0}^{h-1}\frac{(2sD)^k}{k!}
+ \left[52+\frac{2k}D(26(1+D)+625)\right].
+\]
+
+\section{An unconditional bound for many large coordinates}
+For $m\ge2$ set
+\[
+ G_b(y)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+                       (y+\textstyle\sum_{i=1}^m\epsilon_i b_i)_+,
+ \qquad \dd\mu_m=\frac1{m!}\prod_{i=1}^m\frac{\dd b_i}{b_i}.
+\]
+We claim that for $a>0$ and $\beta=0.943>\sqrt{8/9}$,
+\[
+ \int_{(0,a)^m}\|G_b\|_2\dd\mu_m\le 7 a^{3/2}\beta^m .
+\]
+By homogeneity take $a=1$. Write $b_*=\min_i b_i$. Marking this minimum gives $\int b_*^{3/2}\dd\mu_m=(2/3)^m$ by the gamma integral. For the other factor in Cauchy--Schwarz, Plancherel after two distributional derivatives gives
+\begin{align*}
+ \|G_b\|_2^2&=\frac1\pi\int_0^\infty\prod_i g(ub_i)\frac{\dd u}{u^4},
+   \qquad g(v)=4\sin^2 v,\\
+ \int\|G_b\|_2^2 b_*^{-3/2}\dd\mu_m
+ &\le\frac{32}{3\pi(m-1)!}\int_0^\infty
+      \left(\int_0^u g(v)\frac{\dd v}{v}\right)^{m-1}\frac{\dd u}{u^{5/2}}.
+\end{align*}
+Indeed $G_b$ is compactly supported by affine cancellation. Mark $b_*$ again, enlarge the other ranges to $(0,1)$ and bound $\int_0^1 g(uy)y^{-5/2}\dd y$ by $(32/3)u^{3/2}$ using $g(v)\le4\min(v^2,1)$. The inner integral is at most $2u^2$ up to one and $4+2\log u$ above one by integration by parts on the cosine. The bound is therefore at most
+\[
+ \frac{32}{3\pi}\left(
+ \frac{2^{m-1}}{(2m-7/2)(m-1)!}
+ +\frac{e^3}2(4/3)^m\right)<49(4/3)^m .
+\]
+Here substitute $\log u+2$ in the upper range and extend the gamma integral. The first term in parentheses divided by $(4/3)^m$ decreases from $9/4$. This proves the claim.
+\newpage
+For $k\ge h$ large and $m=r-k\ge2$ small coordinates, fix $\lambda>0$ and put
+\[
+ E=\int_{\lambda\delta}^\infty e^{-u}\dd u/u,\qquad
+ A=\frac{1.4\lambda}{1-e^{-\lambda/4}},\qquad B_j=\frac{(2E)^j}{j!}.
+\]
+Then the integral of $|W_r|$ against $\nu_r$ on this part is at most
+\[
+ \frac{e^\lambda}{E}B_k\, 7\delta A\beta^m .
+\]
+To prove this, insert a radial variable $w$ with $1\le w\le5/4$, multiplying by $\int_1^{5/4}e^{-\lambda w}\dd w$ on both sides of the simplex integral. By homogeneity the left side becomes the integral of $|W_r|$ in independent coordinates of total $w$ with exponential factor $e^{-\lambda w}$, reciprocal weights and divisor $k!m!$. Enlarge to $k$ variables above $\delta$ and $m$ below $5\delta/4$, dropping the latter exponential factors. Expand the $2^k$ choices of large signs. Each gives a translate or reflection of $G_b$ in the first large variable. Its integral costs at most $\delta^{-1/2}\|G_b\|_2$ by Cauchy--Schwarz. The remaining large variables cost $E^{k-1}$. Use the claim and $(5/4)^{3/2}<1.4$, then divide by the radial integral. For $m=0,1$ use $|W_r|\le2^r\min_i a_i$, eliminating one large coordinate or the sole small one respectively, and insert $e^{\lambda(1-\sum a_i)}=1$. These bounds are $e^\lambda B_k/E$ and $2e^\lambda B_k$.
+
+\section{Final bounds}
+Sum Section 4 over even $r\ge102$, extending the $k$ sum to infinity. For $k\ge h$ use $|f_r-1|\le3$ and sum over all $r\ge102$. At each $k$ with $m\ge2$ the geometric sum costs at most $\beta^{102-k}/(1-\beta)$. Thus the two bounds are
+\begin{align*}
+ &\frac{14.6 C\delta\,e^{2sD}}{\pi s^{102}(1-s^{-2})}
+       [52+4s(26(1+D)+625)],\\
+ &\frac{3 e^\lambda}E\left(\frac{B_{102}}{1-2E/103}+
+   \frac{2E B_{101}}{1-2E/102}+
+   \frac{7\delta A\beta^{102-h} B_h}{(1-\beta)(1-2E/(\beta(h+1)))}\right).
+\end{align*}
+Add $\sum_{r\ge102,\ r\ {\rm even}} |J_r|<10^{-110}$ by $|J_r|\le2\pi^{r-2}/r!$ from \cite{A}. Apply the estimates first to finitely many $r$ and pass to infinity by \cite[Corollary 1]{A}. This gives the asserted limsup by the subsequence principle once the numerical bounds are verified.
+\newpage
+\paragraph{Numerical certificate.}
+The following table gives the values of $\lambda$ and upper bounds for $D$ and $E$ used in the two expressions. Both expressions increase in the corresponding upper bounds. The last two columns give the sizes of the two terms to three significant figures, for orientation.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$1/\delta$&$\lambda$&$D$&$E$&$k<h$&$k\ge h$\\\midrule
+100&28&3.92&0.99&$9.57\cdot10^{-20}$&$1.87\cdot10^{-21}$\\
+1\,000&13&6.22&3.79&$8.50\cdot10^{-17}$&$5.29\cdot10^{-19}$\\
+10\,000&9&8.52&6.45&$7.51\cdot10^{-14}$&$3.93\cdot10^{-16}$\\
+20\,000&8&9.22&7.26&$5.96\cdot10^{-13}$&$5.96\cdot10^{-15}$\\
+100\,000&7&10.82&9&$1.89\cdot10^{-10}$&$6.88\cdot10^{-13}$\\
+1\,000\,000&6&13.13&11.46&$1.72\cdot10^{-7}$&$5.62\cdot10^{-10}$\\
+10\,000\,000&5&15.43&13.94&$1.50\cdot10^{-4}$&$2.67\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $E$ use $E\le-\gamma_{\rm E}-\log(\lambda\delta)+\lambda\delta$ by the exponential integral formula, and $\gamma_{\rm E}>0.57$ for Euler's constant. The program \texttt{seventhshape\_check.py} uses rational arithmetic and $3.14<\pi<22/7$ for the bounds, retaining exact expressions until testing the final inequalities. It encloses $e^v$ for $0\le v\le65$ by the Taylor sum through degree 220 and that sum plus the final term times $v/(221-v)$ by geometric comparison.
+
+\paragraph{One fixed range suffices.}
+For each row there exists a fixed $0<c<\delta$ for which it suffices to have $\sum_d|E_d|\le c N$ along the sequence with $\alpha=\eta=c$, imposing also
+\[
+ q\mid d\Rightarrow q<x^{1/2-c},\qquad \omega(d)\le4\log L .
+\]
+Indeed, otherwise choose witnesses $x_j\to\infty$ with $c=1/j$ and truncation error at least the tabulated bound minus $1/j$. For each fixed compactly supported marked test in Section 2, with fixed endpoint cutoff $\eta>0$, the modulus restrictions other than the count cutoff hold eventually, by the strict inequalities on the support. The discarded moduli of larger count contribute $o(N)$ even in absolute value. By Brun--Titchmarsh for $d\le x^{1-\eta}$ and the Euler product, their cost is
+\[
+ \ll_\eta P\,4^{-4\log L}\sum_{d\le x}\frac{4^{\omega(d)}}{\ph(d)}
+ \ll_\eta P L^{4-4\log4}=o(N).
+\]
+Thus the marked argument and all subsequent estimates apply to the witnesses, contradicting the strict bound. This compactness argument supplies no explicit value of $c$. The required estimate for primes remains open, as does obtaining a positive twin proportion.
+
+\begin{thebibliography}{9}\small
+\bibitem{S}\emph{Splitting only the small prime factors}, previous research draft, \texttt{sixthshape.pdf}.
+\bibitem{R}\emph{Random cuts and the parity of a shifted prime}, previous research draft, \texttt{fifthtwo.pdf}.
+\bibitem{P}\emph{A sharper sieve for many prime factors}, previous research draft, \texttt{fifthswitch.pdf}.
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, previous research draft, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A limit for squares on pairs of composites\\[3pt]
+\large An exact variational bound at gap two}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+One can combine the mixed divisor moments of \cite{M} into a single square on pairs of composites. This keeps the gap equal to two, and the square has a known sign. We solve the optimization problem for the upper estimate obtained by discarding that square, even granting evaluation of both remaining sums over primes for free.
+
+\section{The cost of the method}
+Let $D=\{(u,v):u,v\ge0,\ u+v\le1/2\}$. Take real $h\in L^2(D)$, extended by zero, with $\int_D h=1$. Write $g_1(u)=\int h(u,v)\dd v$ and $g_2(v)=\int h(u,v)\dd u$ for its marginals. The cost before adding the truncation error will be
+\[
+ B(h)=2+\int_D h^2-\int g_1^2-\int g_2^2.
+\]
+All integrals use Lebesgue measure. Signed and asymmetric profiles are allowed.
+
+\begin{theorem}\label{thm}
+For $1/4\le a\le1/2$, impose $g_i(u)=0$ for $u>a$. Then the exact minimum in this class is
+\[
+ \boxed{\displaystyle \min B(h)=1+\left(
+ \frac{1-3a}{3(1-a)}+\frac89\log\frac{1/2+a}{1-a}\right)^{-1}.}
+\]
+The minimum decreases with $a$ and the following values are rounded down.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$a$&Maximum modulus exponent in prime rows&Minimum cost\\\midrule
+$1/4$&$1/2$&$10$ (exact)\\
+$5/16$&$5/8$&$6.59298036$\\
+$2/5$&$4/5$&$5.01119414$\\
+$17/40$&$17/20$&$4.79970173$\\
+$1/2$&$1$&$4.53609922$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The optimization permits $h$ to use the entire triangle, including parts beyond the support of its marginals. Even with the main terms granted through exponent $0.85$, this square argument cannot improve the direct estimate $4.7872$ in \cite{B}. The bounds concern the cost of this method alone. They give no lower bound for the actual composite sum.
+
+\newpage
+\section{Why the square has this cost}
+Write $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, $N=2C_2P/L$ with $C_2$ the twin prime constant. Sum over odd $m\in I$, put $n=m+2$ and let $p_m,p_n$ be their prime indicators. Use
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad W^*(n)=LW(n)/\log n .
+\]
+Then $S_{100}$ sums $p_mW(n)/N$ over squarefree $n$ with $2,4,\ldots,100$ prime factors. By the absolute expansion and the signed composite tail in \cite{A,T},
+\[
+ S_{100}=\frac1N\sum p_m(1-p_n)W^*(n)-\mathcal T_{100}+o(1),
+ \qquad \limsup|\mathcal T_{100}|<0.00190886 .
+\]
+Indeed the odd squarefree composite terms vanish, nonsquarefree terms are negligible and replacing $W$ by $W^*$ costs $o(1)$ in either sum by the absolute estimate.
+
+For the arithmetic take $h$ smooth on the closed quadrant and supported in $u+v\le1/2-\varepsilon$ for a fixed $\varepsilon>0$. Set
+\[
+ F(s,t)=\int_{u\ge s,\,v\ge t}h(u,v)\dd u\dd v,\qquad
+ Z=\sum_{d\mid m,\,e\mid n}\mu(d)\mu(e)F(\log d/L,\log e/L).
+\]
+Both $W^*$ and $Z$ equal one on prime pairs, so pointwise
+\[
+ p_m(1-p_n)W^*
+ =p_m(W^*-Z^2)+Z^2-p_nZ^2-(1-p_m)(1-p_n)Z^2.
+\]
+The last term is nonpositive and involves only pairs of composites. The first term vanishes on prime pairs. The unrestricted $p_mW^*$ sum divided by $N$ is $2+o(1)$ by \cite{A}. Section 3 gives the remaining evaluations
+\[
+ \frac1N\sum Z^2=\int_D h^2+o(1),\qquad
+ \frac1N\sum p_m Z^2=\int g_2^2+o(1),\qquad
+ \frac1N\sum p_n Z^2=\int g_1^2+o(1).
+\]
+The first is unconditional. For the other two we assume the required progression estimates, available classically when $a<1/4$. Thus $S_{100}\le B(h)-\mathcal T_{100}+o(1)$ under those inputs. Theorem~\ref{thm} applies even when the prime evaluations are simply postulated.
+
+\paragraph{Sums of squares.}
+The same optimization bound applies to any finite sum $\sum_j Z_j^2$ in place of $Z^2$, with profiles $h_j$ of masses $c_j$ satisfying $\sum_j c_j^2=1$. This time it suffices to restrict the two marginals of the single profile $\sum_j c_jh_j$, if all main terms are granted. Indeed rotate the profiles by an orthogonal matrix whose first row is $(c_j)_j$. The sum of squares and its three main terms are invariant under the rotation. The first new profile has mass one and satisfies the support restriction. Each other profile $k$ has integral zero and adds at least $\|k\|_2^2/2$ to the cost, by the projection inequality in Section 5. This also handles any positive semidefinite quadratic form by writing it as a sum of squares before normalization.
+
+\newpage
+\section{Evaluating the unrestricted moments}
+Expand $Z^2$ with divisors $d,e$ and $d',e'$. Write $k=[d,d']$, $l=[e,e']$ for the least common multiples. Only odd moduli with $(k,l)=1$ contribute. The Chinese remainder theorem counts $x/(4kl)+O(1)$ odd solutions. The total discretization error is $O(x^{1-2\varepsilon}L^2)=o(N)$ since $de,d'e'\le x^{1/2-\varepsilon}$. In the $p_n$ row both $e,e'$ equal one, and $F(s,0)=\int_s^\infty g_1(u)\dd u$ vanishes above $a$. Replace the progression count by $P/\ph(k)$. We need an $o(N)$ error in this weighted sum. For $a<1/4$ Bombieri--Vinogradov suffices, since $k\le x^{2a}$ and the coefficient is $O_h(\tau(k)^2)$. Cauchy--Schwarz with the crude bound $O(x/\ph(k))$ and fixed divisor moments absorbs this factor. The shift of $I$ changes the prime mass by $O(1)$ at cost $O(L^4)$. The $p_m$ row is identical with opposite residue.
+
+Here are details of the main terms. Insert powers $d^{-s}(d')^{-s'} e^{-t}(e')^{-t'}$ in the unrestricted divisor sum. Its Euler factor at odd $q$ is
+\[
+ 1-\frac{U_q(s,s')+U_q(t,t')}{q},\qquad
+ U_q(s,s')=q^{-s}+q^{-s'}-q^{-s-s'} .
+\]
+For the $p_n$ row it is $1-U_q(s,s')/(q-1)$. Factor out
+\[
+ \mathcal Z(s,s')=\frac{\zeta(1+s+s')}{\zeta(1+s)\zeta(1+s')}
+\]
+and in the unrestricted sum also $\mathcal Z(t,t')$. The remaining factors are $1+O(q^{-2})$ uniformly for nonnegative real parts. At zero the products, with the correction at two, are respectively $4C_2$ for the unrestricted sum and $2C_2$ for the prime row.
+
+To restore the test functions, use ordinary Fourier inversion on a smooth compact extension of $e^{u+v}F(u,v)$, or $e^uF(u,0)$ for the prime row. Each exponent is $s=z/L$, $z=1+i\xi$, up to choice of Fourier sign. Restrict frequencies to $|\xi|\le L^{1/4}$, since the transforms decay rapidly and the absolutely convergent products at real parts $1/L$ cost at most a power of $L$. There
+\[
+ L\mathcal Z(z/L,z'/L)=(1+o(1))\frac{zz'}{z+z'}
+   =(1+o(1))\int_0^\infty zz'e^{-(z+z')u}\dd u .
+\]
+Dominated convergence and inversion give $\int F_{uv}^2$ and $\int F_u(u,0)^2$ respectively after normalization, since $N\sim C_2 x/L^2$. This proves the formulas.
+
+\newpage
+\section{An extremizer with prescribed support}
+Put $b=1/2-a$ and define
+\[
+ w(t)=\frac1{(1-t)(1/2+t)},\quad H(t)=\frac{w(t)}{1/2+t},\qquad
+ I_j=\int_b^a t^j H(t)\dd t\quad (j=0,1).
+\]
+Let $C=(ab\,w(a)+I_1)^{-1}$ and $K=C(2a\,w(a)-I_0)$. Write
+\[
+ g(u)=C\left(b\,w(a)+\int_{\max(u,b)}^a H(t)\dd t\right)
+       \quad (0\le u\le a)
+\]
+and set $g=0$ elsewhere. Then $\int g=C(ab\,w(a)+I_1)=1$ by interchanging the integrals. Our proposed optimizer on $D$ is
+\[
+ h_*(u,v)=\ind_{u,v\le a}\big(K+g(u)+g(v)\big).
+\]
+We verify that both marginals are $g$. On $[b,a]$ one has
+\[
+ K+g(u)+g(1/2-u)=Cw(u).
+\]
+Indeed at $u=a$ this follows from $2a+2b=1$. The derivatives agree because $w'(u)=H(1/2-u)-H(u)$. Consequently
+\[
+ (1/2+u)g'(u)=-K-g(u)-g(1/2-u)\qquad (b<u<a).
+\]
+At the endpoint $g(a)=b(K+g(a)+g(b))$, and $g$ is constant on $[0,b]$. Thus
+\[
+ (1/2+u)g(u)=(1/2-u)K+\int_0^{1/2-u}g(v)\dd v
+\]
+holds at $u=a$ and then throughout $[b,a]$ by the differential equation. This is the desired marginal formula there. On $[0,b]$ both $g$ and the marginal stay constant at the value at $b$, and for $u>a$ both vanish. This also covers $b=a$, when the differential equation is unnecessary. In particular $h_*$ has mass one.
+
+\paragraph{Why signed extensions cannot improve this candidate.}
+Define $f=g$ on $[0,a]$ and $f=-K-g(0)$ on $(a,1/2]$. Then throughout $D$,
+\[
+ h_*(u,v)=K+f(u)+f(v).
+\]
+Indeed if $u>a$ then $v<b$, so $g(v)=g(0)$ and the sum is zero. The other case follows by symmetry. This representation will make the first variation vanish even for perturbations outside the square.
+
+\newpage
+\section{Optimality and exact constants}
+Write $Mh=(g_1,g_2)$ with squared norm the sum of the two squared norms. For an admissible $h$ let $k=h-h_*$. Then $\int k=0$ and its marginals vanish beyond $a$. Integrating the representation of $h_*$ in Section 4 against $h_*$ and against $k$ gives
+\[
+ \|h_*\|^2=K+\|Mh_*\|^2,\qquad
+ \langle h_*,k\rangle=\langle Mh_*,Mk\rangle,
+\]
+since $f=g$ on the allowed marginal support.
+
+Extend $k$ by zero to the square $[0,1/2]^2$. Its orthogonal projections onto functions depending on just the first or just the second variable are twice its marginals. These projections are orthogonal to one another since they have integral zero. Hence $2\|Mk\|^2\le\|k\|^2$ and
+\[
+ B(h)=2+K+\|k\|^2-\|Mk\|^2\ge 2+K+\tfrac12\|k\|^2 .
+\]
+This proves uniqueness. Approximation of $h_*$ by smooth profiles of mass one supported strictly inside $D\cap[0,a]^2$ gives the same infimum in the smooth class.
+
+\paragraph{Evaluation.}
+Put $R=(1/2+a)/(1-a)$ and $\Delta=1/(1-a)-1/(1/2+a)$. Partial fractions give
+\[
+ I_0=\tfrac89\log R+\tfrac23\Delta,\qquad
+ I_1=\tfrac89\log R-\tfrac13\Delta.
+\]
+Thus $K=C-1$ and $C^{-1}=(1-3a)/(3(1-a))+(8/9)\log R$. The reciprocal $C^{-1}$ has derivative $(1-2a)/((1-a)^2(1/2+a))$, proving monotonicity. This completes Theorem~\ref{thm}.
+
+The script \texttt{twpair\_check.py} uses $2\operatorname{arctanh}((R-1)/(R+1))$ through degree 31 with a geometric bound on the remainder. After adding $0.00190886$, the optimized cost first reaches $4.7872$ at an $a$ strictly between $0.427066$ and $0.427067$. The calculation assumes the prime evaluations at that support and discards the entire nonnegative square on pairs of composites. Either a direct positive lower estimate for this square or different weights could change the comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{A} Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{T} Project Gemini, \emph{The 100-factor error with a moving cutoff}, \texttt{ninthmain.pdf}.
+\bibitem{M} Project Gemini, \emph{An exact reduction to pairs of composites}, \texttt{elmom.pdf}.
+\bibitem{B} Project Gemini, \emph{A direct upper bound for the 100-factor sum}, \texttt{elevenmain.pdf}.
+\end{thebibliography}
+\end{document}

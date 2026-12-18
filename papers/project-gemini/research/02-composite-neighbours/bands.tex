@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\var}{\vartheta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{\color{navy}Parity at shifted products of primes\\[3pt]\large A refinement for sparse coefficients and a moving roughness threshold}
+\author{Supplement to \emph{Liouville at a shifted product}}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+This is a proposed extension of the determinant argument in the companion draft \cite{B}. All results here depend on that argument, including the passage to integer points. The parameter dependence is examined below. No independent or formal verification is claimed.
+
+\paragraph{Proposed bounds.}
+Write $L=\log X$, $T=\log L$ and
+\[
+ E(X)=L^{-1/2}\exp(C_0\sqrt T),
+ \qquad R_z(n)=\ind_{\text{no prime }p\le z\text{ divides }n}.
+\]
+Here $C_0$ is a sufficiently large constant. Let $M N=X$, $M,N\ge X^\delta$, $\delta>0$ fixed, and $|\alpha_m|,|\beta_k|\le1$. Write $m\sim M$ for $M<m\le2M$. For every $z\ge2$ we propose
+\begin{align}
+ \abs{\sum_{m\sim M,\ k\sim N}\alpha_m\beta_k
+        \lambda(mk+2)R_z(mk+2)}&\ll_\delta XE(X),\label{full}\\
+ \abs{\sum_{\substack{p\sim M,\ q\sim N\\p,q\ {\rm prime}}}
+       \alpha_p\beta_q\lambda(pq+2)R_z(pq+2)}
+      &\ll_\delta \frac{X}{L^2} E(X),\label{pq}\\
+ \abs{\sum_{p\sim X,\ p\ {\rm prime}}\lambda(p+2)R_z(p+2)}
+      &\ll \frac{X}{L} E(X).\label{p}
+\end{align}
+In particular, \eqref{pq} retains cancellation after restricting both variables to primes with arbitrary bounded weights. The unweighted counts in \eqref{pq} and \eqref{p} without $\lambda$ are of order $X/(L^2\log z)$ and $X/(L\log z)$, respectively, for $\log z\le\sqrt L$. Thus both estimates give a relative saving for
+\[
+ \log z\le\sqrt L\exp\big(-(C_0+1)\sqrt T\big).
+\]
+The exponent of $L$ here approaches $1/2$ with $X$. The fixed-$\eta$ range of \cite[Corollary 10]{H} for the single prime is $\log z\le L^{1/2-2\eta}$.
+
+Two modifications are needed. First, the structured part of a general coefficient will be multiplied by a divisor weight that preserves its low-modulus twisted sums. This avoids discarding integers $m$ with few small factors, which would discard all the primes in \eqref{pq}. Second, we vary the number of primes in the determinant argument by scale, keeping track of the cost of the exceptional sets. We still bound absolutely the terms having no usable factors of $mk+2$.
+
+\section{A collection of bands}
+
+Take contiguous disjoint bands $(e^{w_j},e^{2w_j}]$ of primes, with
+\[
+ w_j=2^j e^{\sqrt T},\quad j\ge0,\qquad 2w_j\le\sqrt L e^{-\sqrt T}.
+\]
+Use only those bands with $w_j\ge\log z$. Throughout the treatment of marked integers we can assume $\log z\le\sqrt L$. For larger $z$ the absolute estimates in Section~\ref{exceptions} suffice. Group the bands by the dyadic condition
+\[
+ r\le \min\big(\log w_j,\ \tfrac12 T-\log(2w_j)\big)<2r,
+ \qquad r=2^i\sqrt T,\quad i\ge0,
+\]
+and by $j$ modulo $4$. Each group has $O(r)$ bands. Within each group consecutive $w_j$ grow by a factor of at least 16, as required for $c=2$ in \cite{B}.
+
+Fix a large constant $H_0$ to be chosen later, independent of $X$. Put
+\[
+ K_r=\left\lceil H_0 T/r\right\rceil .
+\]
+A band is occupied for $n$ when a prime in it divides $n$. A group succeeds for $n$ when at least $K_r$ of its bands are occupied. Let $\mathcal U$ denote the set of successes in at least one group. All these sets depend on $X,z$. Order the groups arbitrarily. Assign each integer in $\mathcal U$ to its first successful group.
+
+Here and below the number of terms from all occupancy choices we need is $\exp(O_{H_0}(\sqrt T))=L^{o(1)}$. To see this, if a group has $b=O(r)$ bands, choosing at most $K_r$ bands and optionally a subset thereof costs
+\[
+ \sum_{j=0}^{\min(b,K_r)}\binom bj 2^j
+ \le \exp\left(O\big(K_r\log(2+b/K_r)\big)\right).
+\]
+This follows from $\binom bj\le(eb/j)^j$ or $3^b$ when $b\le K_r$. The log of the product over all groups is bounded by a constant times
+\[
+ \sum_{i\ge0}\frac{H_0\sqrt T}{2^i}\log(2+O(4^i))
+ \ll_{H_0}\sqrt T.
+\]
+In particular $\ind_{\mathcal U}$ is a signed sum of $L^{o(1)}$ indicators of coprimality with products of band primes. Indeed, take one minus the product of the failure indicators. For a failure choose the exact set of occupied bands of size less than $K_r$. Impose avoidance on the others and expand each occupied indicator as one minus avoidance.
+
+\section{The marked estimate on a rectangle}
+
+For $X/4\le MN\le2X$, $M,N\ge X^\delta$, put
+\[
+ \W(n)=R_z(n)\ind_{n\in\mathcal U}.
+\]
+We claim for arbitrary bounded coefficients as above that
+\begin{equation}\label{marked}
+ \abs{\sum_{m\sim M,\ k\sim N}\alpha_m\beta_k\lambda(mk+2)\W(mk+2)}
+       \ll_\delta X L^{-9}.
+\end{equation}
+Bands use the common scale $X$. For the determinant calculation one may use the actual product $X'=MN$ in lengths and Fourier transforms, keeping $L=\log X$ in all auxiliary parameters. The two logarithms differ by $O(1)$.
+
+\subsection{Uniformity of the comparison}
+
+We record the dependence in Proposition 2 of \cite{B}. For any fixed $C\ge1$ suppose $\sum_m|\alpha_m|^2\le 2M$, $|\alpha_m|\le L^C$, $|\beta_k|\le1$. In a group of parameter $r$ select any $K=K_r$ bands. In that proof take
+\[
+ \kappa=r/(4T),\quad \vartheta=1/2-r/T,\quad
+ J=\lfloor e^{r/4}\rfloor,\qquad R=\lceil\sqrt L e^{-r/2}\rceil.
+\]
+Then $w_j\ge e^r$, $2w_j\le L^\vartheta$, $r\ge\sqrt T$ and $r\le T/4$. We claim the same conclusion
+\[
+ |Q_Y-Q_Y^{\rm maj}|\ll XY L^{-20}
+\]
+for all sufficiently large $X$ and $H_0/4>2(10C+2000)+130$. This does not follow from the fixed-parameter statement alone. Here are the checks in its proof.
+
+\begin{itemize}
+\item We may use $f=\exp(e^{r/4}/2)$ as the prime lower bound. All $V_i$ are bounded above and below absolutely. Powers of fixed constants to exponent $O(K)$ and even $\exp(O(K\log(2K)))$ are $L^{o(1)}$ since $K=O_{H_0}(\sqrt T)$. This covers the normalizations $V^{\pm1}$, the $2^K$ divisor bounds, choices of subsets and sums of Schur estimates. Polynomial factors in $L$ and even $\exp(O_{H_0}(T^{3/2}))$ multiplied by any fixed negative power of $f$ or $Y$ are smaller than $L^{-A}$ for every fixed $A$. The discarded terms in the integer reduction satisfy the same estimates with these losses. The factorials of $J+1$ enter the energy and list probabilities by exact normalization.
+\item In the goodness tests, $K\log(J+1)=O_{H_0}(T)=o(\min_j w_j)$, and the geometric spacing gives $2\sum_{j<j_*}w_j\le 2w_{j_*}/15$ within a group. The first test loses $(J+1)^K=L^{O_{H_0}(1)}$ times a negative power of $Y$. The second test therefore still has negligible exceptional measure. In the clean part, the change of basis and the Fourier bound cost absolute constants apart from the products of $V_i^{\pm1}$, and $\log Y\ll L^\vartheta$ by spacing. In the other parts $B_*=KR$ satisfies $B_*^K\le\exp(O_{H_0}(T^{3/2}))$. In \cite[Lemma 3]{B} the only contributions without a negative power of $f$ or $Y$ to the compressed norm are consequently bounded by
+\[
+ L^{o(1)}
+ \left(L^{\vartheta-100}+ L^{10C+2000}\sqrt{KR/(J+1)^K}\right)
+ \le L^{-50},
+\]
+since $(J+1)^K\ge L^{H_0/4}$. The sum over at most $4^K$ terms is included here.
+\item The integer transfer remains valid. The logarithm of the total absolute path bound, including the normalizing factorials, is
+\[
+ O\big(KR(J+1)L^\vartheta+R\log R+K(J+1)\log(J+1)\big)=o(L),
+\]
+since $RJ L^\vartheta\ll L e^{-5r/4}$. This bounds the log of the product of the distinct path primes as well. The counting of boundary planes in \cite{B} uses only one list at a time, its omission products, subsets, and prime choices from the bands, all with counts and integer multipliers at most $X^{o(1)}$. The root counting error is still a power saving for fixed $\delta$, and $R\log L=o(L)$. Finally the maximal number of states on a slope interval has logarithm
+\[
+ O\big(K(J+1)(L^\vartheta+\log L)+\log L\big)=o(R)
+\]
+because $K e^{-r/4}=o(1)$. The passage from the trace to the pairing therefore costs a bounded factor in the moment root. All sums over the dyadic padding scale use at most $O(L)$ choices.
+\end{itemize}
+
+\subsection{The part with small twisted sums}
+
+Set $D=10000$. Suppose in addition that
+\begin{equation}\label{small}
+ \max_{\substack{q\le L^{100},\,j\bmod q\\ |t|\le 2X^2}}
+ \abs{\sum_{\substack{m\sim M\\m\equiv j\bmod q}}\alpha_m m^{it}}
+ \le M L^{-D}.
+\end{equation}
+The major arc proof in \cite{B} gives $|Q_Y^{\rm maj}|\ll XY L^{-20}$. For clarity, the short polynomial there has coefficients $O(1/Y)$ on products of one prime from each of $K$ bands. In its $a$-th power, $a=\lfloor\log X'/\log(4Y)\rfloor$, the number of ordered representations is at most $(a!)^K$. Since $\log Y\ge e^r/2$, we have $Ka\log L=o(L)$ and $\log Y=o(L)$. Hence the number of exceptional unit intervals where the polynomial exceeds $L^{-(C+D+10)}$ is still $X^{o(1)}$ by the same mean value estimate. Outside those intervals the bound for the squared integral is $O(L^{2C+3+101-2(C+D+10)})$, and on them the Gram bound of \cite{B} gives $O(L^{1-2D})$ by \eqref{small}. Both suffice after the $O(L^{1001})$ loss from arcs, residues and the short Fourier variable. Fourier tails may use arbitrarily many integrations by parts depending on the fixed $C$.
+
+For the first successful group use the marked identity of \cite[Lemma 14]{H} within that group. Explicitly, for $n=mk+2$, choose the first $K$ occupied bands, write $n=dh$ by extracting one prime per chosen band, and compensate for the choices by $\prod_i(1+\omega_i(h))^{-1}$, with $\omega_i(h)$ counting distinct divisors from band $i$. Impose avoidance of the skipped earlier bands in that group on $h$. This is exact off squares of band primes. Prior group failures and $R_z(n)$ are conditions solely on $h$, since the chosen primes are in disjoint bands above $z$. Also $\lambda(n)=(-1)^K\lambda(h)$. For fixed $m$ the number of $k$ with a repeated band prime in $mk+2$ is $O(N\exp(-e^{\sqrt T})+X^{o(1)})$ by counting modulo $p^2$, negligible even with all coefficient factors. Cauchy's inequality in $h$ now costs $O((XQ_Y/Y)^{1/2}V)$ for each dyadic scale and selected set, as in \cite{B}. Since $V=L^{o(1)}$, there are $O(\sqrt L)$ dyadic scales by spacing and at most $L^{o(1)}$ sets and groups, the total is $O(XL^{-9})$.
+
+\subsection{Preserving the twisted sums}
+
+The following device avoids assuming any divisibility of $m$. Take a separate \emph{fixed} number $K'$ of bands for Hughes's estimate \cite[(2.2), Lemma 15]{H} with divisor bound $d_2$, accuracy $D+200$, $c=2$, $\kappa'=1/20$, $\vartheta'=1/4$ and starting point $L^{1/20}/2$. Take its first $K'$ bands. This choice works on the three dyadic scales $X',2X',4X'$. Their primes need not be disjoint from the groups used on $n$. Let $\D$ be all products of one prime in each of the $K'$ bands and define
+\[
+ V'=\sum_{d\in\D}1/d,\qquad
+ b(m)=\frac1{V'}\sum_{\substack{d\in\D\\d\mid m}}1.
+\]
+Here $V'\asymp1$ and $d=X^{o(1)}$ uniformly. We have $b(m)\ll L^{K'}$ and $\sum_{m\sim M} b(m)^2\ll M$. Indeed the double divisor sum uses the density $1/[d,d']$ for the least common multiple. Its sum is bounded by $\prod_i(V_i^2+V_i)$ before normalization, and the total rounding error is $X^{o(1)}$.
+
+For every fixed $A>0$ we have
+\begin{equation}\label{preserve}
+ \sum_{\substack{m\sim M\\m\equiv j\bmod q}} (b(m)-1)m^{it}
+ \ll_{A,\delta} M L^{-A}
+ \qquad(q\le L^{200},\ |t|\le 4X^2).
+\end{equation}
+For $|t|\le X^{\delta/4}$ every $d$ is coprime to $q$ and the simultaneous restrictions select one class modulo $dq$. Replacing its twisted sum by $(dq)^{-1}\int_M^{2M}u^{it}du$ costs $O(1+|t|)$ by partial summation. Sum over $d$ and compare with the single progression. The main terms agree.
+
+For larger $|t|$ each progression has a power saving in its length. Here are details to include the translated progressions. After removing a constant phase we sum $e(F(v))$ over an interval of length comparable to $H=M/(dq)\ge X^{\delta/2}$, where $F(v)=t\log(v+\xi)/(2\pi)$, $0\le\xi<1$, $v+\xi\asymp H$. The case $d=1$ is allowed. Write $a=\log|t|/\log H$ and $s=\max(0,\lfloor a-1/2\rfloor)$. Then $s=O_\delta(1)$ and
+$\min(1/2,\delta/5)\le a-s\le3/2$ for large $X$. Apply van der Corput differencing $s$ times with shift range $1\le h\le H^{1/(8(s+1))}$. The second derivative of the final phase has constant sign and magnitude comparable to
+\[
+ \lambda_* = |t|H^{-2-s}h_1\cdots h_s
+\]
+by integrating $F^{(s+2)}$ over the shift box. Thus $H^{\min(1/2,\delta/5)}\le H^2\lambda_*\le H^{13/8}$. The classical second derivative bound $O_\delta(H\sqrt{\lambda_*}+1/\sqrt{\lambda_*})$ saves a fixed power of $H$. Each reverse differencing step bounds the squared normalized sum by a constant times the reciprocal shift range plus the maximal normalized differenced sum. This retains a power saving since $s$ is bounded. Summing over $d$ proves \eqref{preserve}.
+
+For an atom $a(m)=\ind_{m\equiv j\bmod q}m^{-it}$ with the ranges of \eqref{small}, we claim
+\begin{equation}\label{atom}
+ \abs{\sum_{m\sim M,k\sim N}a(m)b(m)\beta_k\lambda(mk+2)\W(mk+2)}
+ \ll X L^{-D-20}.
+\end{equation}
+Expand $\W$ as a signed sum of $L^{o(1)}$ coprimality indicators as above, including the primes up to $z$. For each product $\Pi$ that occurs, $g(n)=\lambda(n)\ind_{(n,\Pi)=1}$ is a function of M\"obius type in \cite[(2.2)]{H}, since all primes of $\Pi$ are at most $\exp(\sqrt L)$. In the expansion of $b(m)$ put $m=du$, $h=uk$. The condition $M<du\le2M$ separates into powers $(du)^{iv}$ at integrated coefficient cost $O(L)$, by smoothing the log interval at half-integer endpoints with a bump of width $1/(100X')$ as in \cite{B}. Split $d$ by its unit residue $y\bmod q$ and use characters there, at total cost at most $q$. The separated factors are
+\[
+ \chi(d)d^{i(v-t)},\qquad
+ \Gamma(h)=\sum_{\substack{uk=h,\ k\sim N\\u\equiv jy^{-1}\bmod q}}
+       \beta_k u^{i(v-t)},\qquad |\Gamma(h)|\le d_2(h).
+\]
+Before separating insert $X'<n=mk+2\le8X'$. Apply \cite[Lemma 15]{H} to $dh=n-2$ in the three blocks. This proves \eqref{atom}.
+
+Finally use the normalized inner product $M^{-1}\sum_m f(m)\overline{g(m)}$. Starting at $\alpha$, while an atom has correlation greater than $L^{-D-2}$ in absolute value, subtract half its correlation times the atom. Since each squared atom norm is at most two, the squared norm decreases by at least half the squared correlation. Thus $\alpha=f+F$, where $f$ satisfies \eqref{small} with $D+2$ in place of $D$, and $F=\sum c_j a_j$ is a finite combination with $\sum |c_j|\le2L^{D+2}$ and $\norm{F}_2\le 2\sqrt2$ by the triangle inequality. Use the decomposition
+\[
+ \alpha=\underbrace{f+(1-b)F}_{\alpha'}+bF.
+\]
+Equation \eqref{preserve} on products of two atoms, with $A=3D+20$, gives \eqref{small} with room to spare for $\alpha'$. We have $|\alpha'|\le L^{C}$ for $C=K'+D+5$ and $\norm{\alpha'}_2\ll 1$. For the latter bound one needs $\sum_{m\sim M} b(m)^2|F(m)|^2\ll M$. To check it, repeat the proof of \eqref{preserve} with $b^2$ in place of $b$ and with the constant $1$ replaced by
+\[
+ c_b=(V')^{-2}\sum_{d,d'\in\D}1/[d,d']\ll1.
+\]
+Every least common multiple is $X^{o(1)}$, coprime to the small moduli, and there are only $X^{o(1)}$ pairs. Expand $|F|^2$ into products of atoms and use $A=3D+20$ again. This gives $\norm{bF}_2^2=c_b\norm{F}_2^2+o(1)$.
+
+Choose $H_0$ for this fixed $C$. Apply the small-twisted-sum argument after dividing $\alpha'$ by a fixed constant at least one so its squared norm is at most two. Sum \eqref{atom} against the $c_j$ for the other part. This proves \eqref{marked}. There is no parameter cycle. The $K'$ in $C$ comes from a fixed application of \cite{H}, independent of $H_0$.
+
+\section{The unmarked count}\label{exceptions}
+
+For $2\le z\le\exp(\sqrt L)$ and $n$ satisfying $R_z(n)=1$ outside $\mathcal U$, choose the exceptional occupied bands in every group. All other used bands, and all primes at most $z$, are forbidden. Write $\mathcal P$ for the forbidden primes. There are $\exp(O_{H_0}(\sqrt T))$ choices, and uniformly
+\[
+ \sum_{\ell\in\mathcal P}\frac1\ell\ge \tfrac12T-O_{H_0}(\sqrt T).
+\]
+Indeed, the contiguous bands start at log scale $e^{\sqrt T}$ and end at least at $\tfrac12\sqrt L e^{-\sqrt T}$. Mertens' theorem loses $O(\sqrt T)$ from the ends, $O(1)$ for a band straddling $z$, and $O_{H_0}(\sqrt T)$ from the exceptional bands since $\sum_{\rm groups}K_r=O_{H_0}(\sqrt T)$. For larger $z$ simply forbid all primes up to $\exp(\sqrt L)$ and omit the marked calculation.
+
+Fix $m\sim M$. In $n=mk+2$ omit primes dividing $m$, and omit 2. The lost reciprocal sum is $O(\log T)$ by splitting at $L^2$ and using Mertens. Each remaining prime forbids one class for $k$. For $p\sim M$ prime and $k=q\sim N$ prime, take $m=p$ and also forbid $k\equiv0\bmod\ell$ at all primes $\ell\le y=\exp(L/T^2)$, which costs no prime $k$ in the interval. The two classes are different at odd common primes. In the single prime problem put $m=1$ and $k=p\sim X$, again forbidding these zero classes. The reciprocal mass of this extra sieve is $T-O(\log T)$.
+
+For completeness, in a variable interval of length $N_0\gg X^\delta$ the even Bonferroni truncation at $2\lceil 100T\rceil$ gives the upper bound
+\[
+ \ll N_0\prod_\ell(1-\nu(\ell)/\ell)+N_0 L^{-10}+X^{o(1)},
+\]
+where $\nu(\ell)\le2$ counts forbidden classes. The density truncation error is bounded by $(\sum\nu(\ell)/\ell)^j/j!$ at the next odd order $j$, and the rounding error by $(1+2y)^{O(T)}=X^{o(1)}$. Summing over choices gives a bound $O(N_0 E(X))$ in the unrestricted variable, or $O(N_0 E(X)/L)$ if prime. There are $O(M/L)$ prime choices for the first variable in \eqref{pq}. Together with \eqref{marked} these estimates prove \eqref{full} and \eqref{pq}, and give the required exceptional-set bound in \eqref{p}.
+
+\section{The single prime and the unsigned counts}
+
+For \eqref{p} it remains to show
+\[
+ \sum_{X<j\le 2X}\Lambda(j)\lambda(j+2)\W(j+2)\ll X/L.
+\]
+This suffices after partial summation, since the argument works uniformly on subintervals using the same parameters and weights. Higher prime powers cost $O(\sqrt X L^2)$. With $U=X^{1/40}$ use the exact identity
+\[
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le U}*1
+ +(\mu_{> U}*1)*\Lambda_{> U},
+\]
+where $*$ is Dirichlet convolution and subscripts restrict the argument. The first term vanishes.
+
+In the last term, $j=mk$ with $m,k>U$ and coefficients bounded by $\tau(m)$ and $\Lambda(k)$. Discard $m$ with $\tau(m)>L^5$ at a cost
+\[
+ \ll XL^{-5}\sum_{m\le2X}\tau(m)^2/m \ll X/L
+\]
+by Chebyshev's estimate for $\sum_{k\le y}\Lambda(k)$. Decompose into $O(L)$ dyadic rectangles meeting the product interval. Separate the product cutoff at cost $O(L)$ by the same log smoothing as for \eqref{atom}. Apply \eqref{marked}, dividing the coefficients by $L^5$ and $2L$, with a fixed smaller $\delta$ such as $1/50$. This costs $O(XL^{-9}L^{5+1+1+1})=O(X/L)$.
+
+In the middle terms $j=mk$ with $m\le X^{1/20}$, coefficients at $m$ bounded by $2L$ since $\sum_{d\mid m}\Lambda(d)=\log m$, and weight $1$ or $\log k$. Expand $\W$ into $L^{o(1)}$ coprimality indicators as before. For each product $\Pi$ truncate its inclusion-exclusion at $2\lceil100T\rceil$. By the pointwise Bonferroni bounds the error is at most the unsigned next term. Each divisor $d$ of the expansion or error is $X^{o(1)}$ since its primes are at most $\exp(\sqrt L)$. For each $m,d$ with $d\mid mk+2$ we have $(m,d)\mid 2$, hence at most $O(X/(md)+1)$ choices for $k$. The total error for each $\Pi$ is
+\[
+ \ll L^2\left(X L\frac{(\sum_{\ell\mid\Pi,\ \ell\ {\rm prime}}1/\ell)^j}{j!}
+        +X^{1/20+o(1)}\right)\ll XL^{-5}
+\]
+at the next odd order $j$.
+
+We use the standard consequence of Bombieri--Vinogradov for the M\"obius function
+\[
+ \sum_{q\le Y^{1/10}}\max_{(a,q)=1}\max_{u\le Y}
+ \abs{\sum_{\substack{v\le u\\v\equiv a\bmod q}}\lambda(v)}
+ \ll_A Y(\log Y)^{-A}.
+\]
+Indeed expand $\lambda(v)=\sum_{r^2\mid v}\mu(v/r^2)$, use the M\"obius estimate \cite[Lemma 5.4]{L} for $r\le Y^{1/4}$ and $(r,q)=1$, and bound the larger $r$ trivially after summing over $q$.
+
+Write $mk+2=dv$ and $g=(m,d)\mid2$. The allowed $v$ form a class modulo $m/g$ with residue $(2/g)(d/g)^{-1}$. If it is not reduced then $g=1$, $m$ is even and we put $v=2v'$ to obtain a reduced class modulo $m/2$. Complete multiplicativity removes $d$ and any factor 2. For fixed $d$ the resulting moduli have bounded multiplicity in $m$ and lie below $(4X/d)^{1/10}$. Apply the displayed estimate with $Y=4X/d$ and use partial summation for $\log k$, losing at most $O(L^2)$ including the coefficient at $m$. Summing over $d$ costs $\sum 1/d\ll L$, and taking $A=10$ suffices. This proves \eqref{p}.
+
+\paragraph{Relative scale.}
+For $\log z\le\sqrt L$, the unsigned prime counts with $R_z$ follow by the same two adjacent inclusion-exclusion truncations, now applied to the primes up to $z$. Fix $m=1$ or a prime $p\sim M$ and count prime $k$ with $mk+2$ having no prime factor up to $z$. Omit 2 since the variables are odd, and $p>z$ in the second case. Each squarefree divisor $d$ in either truncation is $X^{o(1)}$ and specifies one reduced class for $k$. Bombieri--Vinogradov for primes, with the maximum over classes, sums the errors to $O_A(N_0 L^{-A})$ uniformly in $m$. The main terms give the prime count on the interval multiplied by
+\[
+ \prod_{2<\ell\le z,\ \ell\ {\rm prime}}\left(1-\frac1{\ell-1}\right)
+ \asymp\frac1{\log z},
+\]
+up to a negligible truncation error by the same factorial estimate. This proves the asserted orders by the prime number theorem.
+
+\paragraph{What remains.}
+In the determinant trace the product of the primes prescribed along a path must still be small enough for the root count. Here $RJ L^\vartheta=o(L)$, with a margin that shrinks with $X$. None of the estimates controls parity relatively at $\log z\asymp\sqrt L$, let alone $z$ large enough to force primality. At the latter scale the use of absolute values in Section~\ref{exceptions} still loses the entire desired signal.
+
+\begin{thebibliography}{9}
+\bibitem{B} Companion research draft, \emph{Liouville at a shifted product}, especially Proposition 2 and Lemma 3. The present note uses its proof with varying parameters.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, especially Remarks 41--42.
+\bibitem{L} J. D. Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}.
+\end{thebibliography}
+\end{document}
+

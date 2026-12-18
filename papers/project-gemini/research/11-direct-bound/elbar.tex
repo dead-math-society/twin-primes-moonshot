@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\title{\color{navy}How far can direct divisor bounds go?\\[3pt]
+\large A signed comparison measure for the composite sum at 100 factors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The condition that the number of prime pairs is nonnegative has a measurable effect on upper bounds from divisor data. To isolate that input, allow a signed mass on prime successors while retaining nonnegative masses on all composites. A proof using only specified divisor tests and positivity on composites must remain valid for these signed weights. We construct such weights for which the composite sum itself exceeds $2.5$.
+
+\section{The scope of the obstruction}
+Put $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$, $C_2=\prod_{q>2}(1-1/(q-1)^2)$ with $q$ prime. For weights $w(n)$ on the odd integers of $I+2$ use
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ S_{100}(w)=\frac1N
+ \sum_{\substack{n\in I+2,\ n\ {\rm odd,\ squarefree}\\
+                  \Omega(n)\in\{2,4,\ldots,100\}}} w(n)W(n).
+\]
+Here $\Omega$ counts prime factors with multiplicity. The original weights are $\mathbf1_{\PP}(n-2)$.
+\begin{theorem}\label{main}
+There are real weights $w=w_x$ with $0\le w(n)\le1$ on composites and, for all fixed $A>0$, uniformly in subintervals $J\subset I+2$ and odd $d\le x^{0.504}$,
+\begin{equation}\label{dist}
+ \sum_{\substack{n\in J,\ n\ {\rm odd}\\d\mid n}}w(n)
+   =\frac{1}{\ph(d)}\int_J\frac{\dd t}{\log(t-2)}+O_A\left(\frac{P}{d L^A}\right).
+\end{equation}
+The model satisfies
+\[
+ \boxed{\lim_{x\to\infty} S_{100}(w)>2.57.}
+\]
+For every fixed number $r\ge2$ of distinct prime factors on squarefree integers, the limiting factor density relative to the usual simplex measure is between $0$ and $47/18$.
+\end{theorem}
+We prove this result with an elementary bound for the absolute simplex tail. The more precise tail calculation in volume 6 would raise $2.57$ to $2.60$.
+\newpage
+\paragraph{How to use the theorem.}
+For example, a pointwise majorant of the summand (including the factor-count restriction) on odd composites made of indicators $\mathbf1_{d\mid n}$ for $d\le x^{0.504}$, with zero value on primes, can be summed against the signed measure. For coefficients of size at most a fixed power of $L$, the errors of \eqref{dist} contribute $o(N)$ in total. The same holds with bounded variation of polylogarithmic size on $I+2$. Thus the main term of such a majorant exceeds $2.57N$ for all sufficiently large $x$. This includes majorants that mix all the factor counts. The obstruction also accommodates upper comparisons on compact composite factor boxes with any multiplier at least $47/18$ relative to the simplex measure.
+
+This is a restricted statement. The weights need not be supported on $n-2$ prime. Other residue classes, additional distribution estimates, positivity of prime masses, and further arithmetic structure can supply information outside this test. The theorem gives no lower bound for the actual prime sum. Its conclusion also depends on allowing the comparison weights to vary with $x$.
+
+\section{The polynomial and the signed weights}
+Use the exponent $u_q=\log q/L$ for each prime $q$. Section~\ref{topsection} and Lemma~\ref{lem:elbartail} construct a real function
+\[
+ H=H_{\rm top}+H_{\rm tail},\qquad M=47/11,\qquad D=0.495,
+\]
+on lists of positive exponents with sum at most one. On the list of prime factors of $n$, the top part counts factors of exponent greater than $0.013$ with multiplicity. In the continuum all band pairs are included, with only finitely many occupied on a fixed list. The tail part counts \emph{distinct} primes of smaller or equal exponent. We will use the following properties.
+\begin{enumerate}
+\item $H$ vanishes on an empty list and on a single prime of exponent near one. Also $0\le H\le M$. If $x/2<n\le x$ has odd $\Omega(n)\ge3$, then $H(n)\ge1$ for sufficiently large $x$.
+\item Each part is polynomial in counts in disjoint exponent bands $(a,b]$. For every monomial $\prod_j k_j^{m_j}$ in band counts $k_j$ the sum $\sum_j m_j b_j$ is at most $D$. This applies to the tail after any finite truncation by setting all counts beyond a band to zero. The truncations satisfy the same uniform upper bound and converge on every fixed finite list.
+\item For the relevant bands $b_j\ge\log(3)/L$, the tail polynomial has degree $O(\sqrt L)$ and sum of absolute ordinary coefficients $\exp(O(\sqrt L\log L))$. The top polynomial has fixed degree.
+\end{enumerate}
+
+\newpage
+Take $c=2/(M-1)=11/18$, $\lambda(n)=(-1)^{\Omega(n)}$ and, for odd $n\in I+2$ with $n\le x$, set
+\begin{equation}\label{weight}
+ w(n)=\frac{2 C_2}{\log(n-2)}
+ \left(\prod_{q\mid n}\frac{q-1}{q-2}
+       +\lambda(n)\big(1+c-cH(n)\big)\right).
+\end{equation}
+Give the at most two further endpoints weight zero. On odd composites the factor of $\lambda$ is at most one when $\lambda=-1$, and at least $-1$ when $\lambda=1$. This proves nonnegativity. The product is $O(\log L)$ by Mertens' theorem up to $L$, with the remaining factors bounded by $\exp(O(\Omega(n)/L))$. Hence the weights on composites are at most one for large $x$. At primes the expression in parentheses is $-c+O(1/x)$.
+
+\paragraph{The unsigned part.}
+Expand the product as $\sum_{v\mid n}b(v)$ with $b(v)=\mu^2(v)\prod_{q\mid v}1/(q-2)$ on odd integers. Since $\sum_{v\le x} b(v)\ll L$ by Mertens, counting odd multiples gives
+\[
+ \sum_{\substack{n\in J,\ n\ {\rm odd}\\d\mid n}}
+ \prod_{q\mid n}\frac{q-1}{q-2}
+ =\frac{|J|}{2}\sum_{v\ {\rm odd}}\frac{b(v)}{[d,v]}+O(L)
+ =\frac{|J|}{2 C_2\ph(d)}+O(L),
+\]
+where $[d,v]$ is the least common multiple. Extending beyond $x$ costs $O(L)$ since $[d,v]\ge v$ and partial summation applies. For the Euler product, a prime $q\nmid d$ gives $1+1/(q(q-2))$ for $q>2$. At $q\mid d$ the ratio to this factor is $q/(q-1)$, with the global factor $1/d$ outside.
+
+\paragraph{The signed part.}
+For odd $h\le x^{0.999}$, the Vinogradov--Korobov form of the prime number theorem gives
+\[
+ \sum_{\substack{n\in J,\ n\ {\rm odd}\\ h\mid n}}\lambda(n)
+ \ll\frac{x}{h}\exp(-L^{0.56}).
+\]
+Indeed the classical Mertens estimate \cite{VK}
+\[
+ \sum_{n\le y}\mu(n)\ll y\exp(-c_0(\log y)^{3/5}(\log\log y)^{-1/5})
+\]
+implies the same shape for $\lambda$ by $\lambda(n)=\sum_{k^2\mid n}\mu(n/k^2)$, splitting at $k=y^{1/4}$. Subtract the even integers by complete multiplicativity and use $y\asymp x/h$ at both endpoints. In particular $\log y$ is at least a fixed positive multiple of $L$.
+
+\newpage
+In one ordinary monomial of the tail polynomial expand every count as a sum of divisibility indicators, allowing repeated choices. Each resulting product equals the indicator of multiples of some $v\le x^D$. Thus $h=[d,v]\le x^{0.999}$. For any fixed choice of bands for $k$ positions, including repetitions,
+\[
+ \sum_{q_1,\ldots,q_k}\frac1{[d,q_1,\ldots,q_k]}
+ \le \frac1d\left(\Omega(d)+k+\sum_{q\le x}1/q\right)^k .
+\]
+Indeed a new prime either divides the current least common multiple or contributes a reciprocal. This and the coefficient bound cost $\exp(O(\sqrt L\log L))$, absorbed by the exponential saving in the signed estimate.
+
+For a top monomial there are a bounded number of positions. Expand $\Omega$ in a band as $\sum_{q}\sum_{j\ge1}\mathbf1_{q^j\mid n}$. All $j$ are bounded by $1/0.013$. Insert each $q^j$ in turn into the least common multiple starting at $d$. If every increase is by a factor of at most $q$, we again have $h\le x^{0.999}$, and the reciprocal sum costs only a fixed power of $L$. Otherwise the first increase by at least $q^2$ saves a factor
+\[
+ \ll\sum_{q>x^{0.013}}\frac1{q^2}\ll x^{-0.013}
+\]
+in the reciprocal sum. At all other steps the same polynomial bound applies. In this exceptional case count multiples trivially by $x/h$ on truncating at $x$. This handles every odd $d\le x^{0.504}$, including nonsquarefree $d$.
+
+\paragraph{The main term.}
+Apply the estimates to $J\cap(0,x]$ and insert $2 C_2/\log(n-2)$ by partial summation. Restoring the integral across the at most two endpoints costs a negligible error. This gives \eqref{dist}, with main term $P/\ph(d)$ up to the stated error on the full interval by the prime number theorem.
+
+\paragraph{Role of the negative atom.}
+The model retains the normalization of prime divisibility data at the square root. A weight at $d=1$ that remains positive on prime successors cannot be silently discarded on passing to this model. The next computation evaluates its composite statistic directly on the factor simplices.
+
+\newpage
+\section{Limiting densities and the signed sum}
+Write $\Delta_r$ for the simplex of positive entries of sum one and put
+\[
+ \dd\nu_r(a)=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod a_i},
+ \qquad W_r(a)=\sum_{S\subseteq[1,r]}(-1)^{r-|S|}(2a_S-1)_+,
+ \qquad a_S=\sum_{i\in S}a_i .
+\]
+For fixed $r\ge2$ the factor density of the model relative to $\nu_r$ is
+\[
+ \rho_r(a)=1+(-1)^r(1+c-cH(a)).
+\]
+In other words, test the prime sizes $\log q/\log n$ against any symmetric continuous function supported on a compact subset of $\Delta_r$. The sum with weights $w/N$ on squarefree products of $r$ primes converges to the integral with density $\rho_r$. This density is nonnegative and bounded by $2+c=47/18$ by the polynomial properties.
+
+Indeed away from the faces the product in \eqref{weight} tends uniformly to one. The finite list of band boundaries there has measure zero. Order the factors, fix the first $r-1$ with product $d$, and count the last by the prime number theorem. Away from equalities and interval boundaries this gives $(1+o(1))x/(2dL a_r)$ when feasible. The other factors give $\prod_{i<r}\dd a_i/a_i$ by reciprocal prime summation. To justify boundary removal, the largest factor has size at least $(x/2)^{1/r}$, so use $O_r(x/(dL))$ and then shrink the boundary strips. Ordering gives the factor $1/r!$ upon symmetrization.
+
+For the ramp itself, $W(n)=W_r(a)\log n/L$. Pairing with the least coordinate gives $|W_r(a)|\le 2^r\min a_i$. For fixed $r$ the bracket in \eqref{weight} is bounded on all squarefree products by a constant depending only on $r$. The boundary with minimum below $\eta$ therefore costs $O_r(\eta(1+|\log\eta|)^{r-2})$ for both sums and integrals. To see this in the sum, group the least exponent in $(u/2,u]$ dyadically. Its reciprocal prime sum is $O(1)$ and the other $r-2$ sums excluding the largest are $O(1+|\log u|)$ each. Consequently
+\[
+ \lim S_{100}(w)
+ =\sum_{\substack{2\le r\le100\\r\ {\rm even}}}
+  \int_{\Delta_r} W_r(a)(2+c-cH(a))\dd\nu_r(a).
+\]
+We now prove that the contribution of $H$ vanishes when the cutoff at $100$ is removed from these integrals.
+
+\newpage
+\section{Why all the selected subsets cancel}
+Write $I_r=\int|W_r|\dd\nu_r$ and $J_r=\int W_r\dd\nu_r$. We prove below that $\sum_{r\ge102,\ r\ {\rm even}} I_r<0.03$. Pairing complementary subsets leaves only an affine difference for odd $r$, hence $W_r=0$ for odd $r\ge3$. We claim
+\begin{equation}\label{vanish}
+ \sum_{r\ge2}\int_{\Delta_r} W_r H\,\dd\nu_r=0.
+\end{equation}
+By absolute convergence and bounded convergence it suffices to treat a finite number of bands. Expand the polynomial in binomial coefficients of the counts. Since $H(0)=0$, each term selects $h\ge1$ coordinates in prescribed bands, with total marked size $b\le D<1/2$ by the degree restriction.
+
+Use the following beta identity for piecewise linear $F$ from the single-mark calculation of \cite{M}, with $\nu_1$ the unit atom. For $k\ge1$,
+\[
+ \int_{\Delta_k}\sum_{S\subseteq[1,k]}(-1)^{k-|S|}F(y_S)\dd\nu_k(y)
+ =[z^k]\frac{\sin\pi z}{\pi}\int_0^1(t/(1-t))^z F'(t)\dd t .
+\]
+Indeed for $F(t)=t^m$, $m\ge1$, only monomials involving every coordinate survive. Their simplex integrals sum to $m[u^m](-\log(1-u))^k/k!=m[u^mz^k](1-u)^{-z}$, as on the right by the beta formula. Constants cancel. Approximate $F'$ off its jumps by uniformly bounded polynomials and integrate. The left integrands are bounded by $O_k(\min_i y_i)$, which is integrable by the same face estimate. Use dominated convergence on $|z|=1/2$ on the right.
+
+Fix the selected sizes $v_1,\ldots,v_h$ and put $a=1-b$. Write the $k=r-h\ge1$ unselected sizes as $a y_i$. The integrand for the unselected variables in this identity uses
+\[
+ F(t)=a^{-1}\sum_{R\subseteq[1,h]}(-1)^{h-|R|}(2a t+2v_R-1)_+ .
+\]
+The factor $a^{-1}$ comes from scaling the measure. The options for the selected positions cancel $r!/k!$ up to a constant independent of $k$, and the remaining measure for the selected positions is $\prod_i\dd v_i/v_i$. Now $F'$ vanishes outside a compact subinterval of $(0,1)$ uniform in these sizes, since $b\le D<1/2$ and $h\ge1$. The generating function is entire and zero at $z=0,1$. Its coefficients thus sum to zero, uniformly by Cauchy estimates. Each band is separated from zero, so integration proves \eqref{vanish}.
+\newpage
+\paragraph{The unmarked integral.}
+For even $r\ge2$, the radial change of variables on the simplex and the cosine representation of $|t|$ in \cite{A} give
+\[
+ J_r=\frac{(-1)^{r/2+1}}{\pi r!}\int_0^\infty
+ (2\arctan u)^r\frac{\dd u}{u^2},\qquad
+ \sum_{r\ge2}J_r=1,\qquad \sum_{r\ge102}|J_r|<10^{-20}.
+\]
+Indeed extend $W_r$ homogeneously to the positive orthant and integrate against $\prod_i e^{-a_i}\dd a_i/a_i$ divided by $r!$, which inserts the factor $\Gamma(1)=1$. The affine part cancels, and
+$|t|=(2/\pi)\int_0^\infty(1-\cos ut)\dd u/u^2$ leaves the product of the sine integrals $\int_0^\infty e^{-a}\sin(ua)\dd a/a=\arctan u$. The absolute sine integrals are $O(\min(u,1+\log(1+u)))$, justifying exchange after grouping the signs. Sum the cosine series and use $1-\cos(2\arctan u)=2u^2/(1+u^2)$. The tail follows by $|J_r|\le2\pi^{r-2}J_2/r!$ with $J_2=2\log 2$.
+
+\paragraph{Consequences.}
+Combining \eqref{vanish} with the unmarked identity yields
+\[
+ |\lim S_{100}(w)-(2+c)|\le (1+c/2)\left(10^{-20}+
+                 \sum_{r\ge102,\ r\ {\rm even}}I_r\right).
+\]
+Indeed subtract the constant density $1+c/2$ and use $0\le2+c-cH\le2+c$. The bound $0.03$ below proves Theorem~\ref{main}. Alternatively the estimate $9(8/9)^{50}\cdot0.222705<0.00556$ for this sum from the last section of \cite{V} gives $\lim S_{100}(w)>2.60$.
+
+\section{A short absolute tail estimate}
+We give the details to avoid relying on the finer estimates in volume 6. For even $j=r-2\ge100$ write
+\[
+ G_b(t)=\sum_{\epsilon_i=\pm1}\left(\prod_{i=1}^{j+1}\epsilon_i\right)
+       \left(t+\sum_{i=1}^{j+1}\epsilon_i b_i\right)_+,\qquad
+ \dd\mu_j(b)=\frac1{(j+1)!}\prod_{i=1}^{j+1} e^{-b_i}\frac{\dd b_i}{b_i} .
+\]
+This odd function vanishes off $[-\sum b_i,\sum b_i]$ by affine cancellation. Put $p(b)=(\min b_i)^{3/2}$ and
+\[
+ A_j=(3/2)^j\int p(b)\dd\mu_j(b),\qquad
+ B_j=(3/4)^j\int\|G_b\|_2^2 p(b)^{-1}\dd\mu_j(b).
+\]
+
+\newpage
+Insert $1=\sum a_i$ in the simplex integral for $I_r$ and use symmetry to cancel the first denominator. Set $a_1=t/(1+t)$ and $a_{i+1}=y_i/(1+t)$, $\sum y_i=1$. The inner integral $2\int_0^1|G_y(t)|(1+t)^{-2}\dd t$ is at most $\sqrt{7/12}\|G_y\|_2$ by Cauchy--Schwarz. Replacing $y$ by $b$ in the radial integral inserts $\Gamma(3/2)=\sqrt\pi/2$ since the norm has degree $3/2$. Cauchy--Schwarz therefore gives
+\[
+ I_{j+2}^2\le\frac7{3\pi}(8/9)^j A_j B_j.
+\]
+For $A_j$ mark the smallest coordinate $t$ and put $v=E(t)=\int_t^\infty e^{-z}\dd z/z$. The others contribute $v^j/j!$, giving
+\[
+ A_j=\frac{(3/2)^j}{j!}\int_0^\infty t(v)^{3/2}v^j\dd v<0.283 .
+\]
+Indeed $t\le1/(e^v-1)$ by $e^{-z}\le1/(1+z)$. For $v<1$ use $t\le1/v$. For $v\ge1$ use $E(t)\le-\gamma-\log t+t$ with Euler's constant $\gamma$, so $t^{3/2}\le e^{-3(\gamma+v)/2}(1+4e^{-v})$ by convexity and $t\le e^{-v}/(1-e^{-1})$. The two contributions are bounded by $(3/2)^j/(j!(j-1/2))$ and $\frac23 e^{-3\gamma/2}(1+4(3/5)^{j+1})$.
+
+For $B_j$ put $g(z)=4\sin^2 z$. Plancherel applied via the second derivative of the ramp gives $\|G_b\|_2^2=\pi^{-1}\int_0^\infty u^{-4}\prod g(u b_i)\dd u$. Mark the smallest $t$, drop $e^{-t}$, and extend the other integrals down to zero, giving $\int_0^\infty g(uy)e^{-y}\dd y/y=\log(1+4u^2)$. Setting $z=ut$ gives
+\[
+ B_j\le\frac{(3/4)^j}{\pi j!}
+ \int_0^\infty g(z)z^{-5/2}\dd z\int_0^\infty u^{-5/2}\log^j(1+4u^2)\dd u.
+\]
+The first integral is at most $32/3$ by $g(z)\le4\min(1,z^2)$. In the second set $v=\log(1+4u^2)$ so $u^{-5/2}\dd u=\sqrt2 e^{-3v/4}(1-e^{-v})^{-7/4}\dd v$. Replacing the last power by $(1+1/v)^2$ gives, by gamma integrals,
+\[
+ B_j\le\frac{4\sqrt2}{3\pi}\frac{32}3\left(1+\frac{3/4}{j-1}\right)^2<6.51 .
+\]
+Thus $9(8/9)^{50}\sqrt{7\cdot0.283\cdot6.51/(3\pi)}<0.03$ bounds the required tail.
+
+\newpage
+\input{ellptop}
+\newpage
+\input{elbartail}
+
+\begin{thebibliography}{9}\small
+\bibitem{VK}A. Walfisz, \emph{Weylsche Exponentialsummen in der neueren Zahlentheorie}, Berlin, 1963. The classical bound for sums of the M\"obius function.
+\bibitem{A}Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}, Sections 6--7.
+\bibitem{M}Project Gemini, \emph{The same rough counts with opposite answers}, \texttt{tenthmodel.pdf}, Section 4.
+\bibitem{V}Project Gemini, \emph{Following the Fourier energy in space}, \texttt{sixthmain.pdf}, final section.
+\end{thebibliography}
+\end{document}

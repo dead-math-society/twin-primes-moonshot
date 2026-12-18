@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\ind}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{\color{navy}Partial results on Elliott--Halberstam\\[3pt]
+\large A fixed residue class and a low-height criterion}
+\author{Research draft for \emph{Four conjectures between us and twin primes}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+The first argument takes the bilinear estimate in Hughes's December 2026
+preprint \cite{H} as an input. We have not independently verified that
+estimate or replayed the accompanying formalization. The second argument
+gives a sufficient condition for the full conjecture. The required new
+estimate on zeros remains unproved.
+
+\section{One fixed residue class}
+
+Let $L=\log x$. The maximum over residue classes in Conjecture 1 permits
+choosing a different residue for every modulus. Here we fix a single
+nonzero integer $b$, which may for instance equal $-2$.
+
+\begin{theorem}\label{th:fixed}
+Assume the prime estimate of Hughes \cite[Lemma 15, equation (2.2)]{H}.
+Fix $0<\varepsilon<1$, $0<\eta<1/2$, and $A>0$. For any subset
+$\mathcal D$ of the positive integers $d\le x^{1-\varepsilon}$ with
+$(d,b)=1$,
+\[
+ \sum_{d\in\mathcal D}
+ \left|\pi(x;d,b)-\frac{\pi(x)}{\varphi(d)}\right|
+ \ll_{\varepsilon,\eta,A,b}
+ xL^{-A}+xL^{-3/2+\eta}\sum_{d\in\mathcal D}\frac1{\varphi(d)}.
+\]
+\end{theorem}
+
+The unrestricted sum for this $b$ is $O(xL^{-1/2+\eta})$.
+On any dyadic block $Q<d\le 2Q$ the bound improves to
+$O(xL^{-3/2+\eta})$. The latter bound also holds simultaneously over
+all moduli in the range with no prime factor below $x^\delta$ for any
+fixed $\delta>0$. Indeed $\sum_{d\le y}1/\varphi(d)\ll\log(2y)$ and
+$\sum_{d\sim Q}1/\varphi(d)\ll1$ follow by expanding
+$d/\varphi(d)=\sum_{r\mid d}\mu^2(r)/\varphi(r)$. For rough moduli
+the corresponding Euler product is bounded by Mertens' theorem.
+
+Taking $\mathcal D$ to be the moduli in a block where the relative error
+exceeds $L^{-1/2+\eta}$, and applying the theorem with $\eta/2$ and
+arbitrarily large $A$, gives at most $O_{B,\varepsilon,\eta,b}(QL^{-B})$
+exceptions for each fixed $B>0$. Indeed for large $x$ the second term
+can be absorbed by the lower bound for the exceptional sum, using
+$\pi(x)\sim x/L$ and $\varphi(d)\le 2Q$.
+These conclusions give neither the maximum in Conjecture 1 nor every
+power of logarithmic saving for the aggregate error.
+
+\subsection{The input and the choice of bands}
+
+Work first on $X<n\le 2X$ and put $\ell=\log X$. We allow
+$d\le X^{1-\sigma}$ with fixed $0<\sigma<1$. Choose $c\ge 2$,
+$0<\vartheta<1/2$ and $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$ so that
+\[
+ \gamma=(\vartheta-\kappa)\frac{\log c}{\log(8c)}>1/2-\eta/2.
+\]
+This is possible by taking $\vartheta$ close to $1/2$, then $\kappa$
+small and $c$ large. Use Hughes's standard bands
+\[
+ u_1=\ell^\kappa,\quad u_{i+1}=8cu_i,\quad
+ \mathcal P_i=\{p\text{ prime}: e^{u_i}<p\le e^{cu_i}\},
+ \quad 1\le i\le N,\qquad cu_N\le\ell^\vartheta<cu_{N+1}.
+\]
+For a set $T$ of $K$ indices let $\mathcal A_T$ be the set of products
+of one prime from each of its bands. Write
+\[
+ \Lambda_w(n)=\prod_{p\le w}(1-1/p)^{-1}\ind_{p\nmid n},
+ \qquad E(n)=\Lambda(n)-\Lambda_w(n).
+\]
+Here the product includes both factors for each prime.
+For any fixed $M>0$, Hughes's Lemma 15 with $C=2$, leading coefficient
+$1$, shift $-b$, and prime weights $1$ supplies fixed $K,B_0$ for which
+\begin{equation}\label{eq:input}
+ \left|\sum_{X<n\le 2X}E(n)
+       \sum_{\substack{ah=n-b\\a\in\mathcal A_T}}G(h)\right|
+ \ll X\ell^{-M}
+ \quad\text{if } |G(h)|\le\tau(h),\quad
+ \ell^{B_0}\le w\le\exp(\ell^{1-\kappa}).
+\end{equation}
+The divisor bound is essential when a second factorization is introduced.
+It also follows from Hughes's Theorem 12 by truncating $G$ at
+$\ell^{M+6}$ and invoking that theorem at precision $2M+6$.
+For the tail use $|E(n)|\ll\ell$,
+$\sum_{h\le t}\tau(h)^2\ll t\log^3(2t)$ and
+$\sum_{a\in\mathcal A_T}1/a\ll_{c,K}1$. This costs
+$O(X\ell^{-M-2})$. Choose $w=\ell^B$ with fixed $B\ge\max(B_0,M+5)$.
+
+\subsection{Separating the modulus from the marked factor}
+
+For $n=dk+b$ mark \emph{only the cofactor $k$}. Call a band occupied
+if it contains a prime divisor of $k$, and write $\omega_i(k)$ for
+the number of such distinct primes in band $i$. For $|T|=K$ put
+\[
+ T^-=\{j<\max T:j\notin T\},\qquad
+ \rho_T(r)=\prod_{i\in T}\frac1{1+\omega_i(r)}
+                 \prod_{j\in T^-}\ind_{\omega_j(r)=0}.
+\]
+If no band prime divides $k$ twice, the indicator that $T$ consists
+of the first $K$ occupied bands is
+\[
+ \sum_{\substack{a\mid k\\ a\in\mathcal A_T}}\rho_T(k/a).
+\]
+Indeed the number of choices of $a$ is $\prod_{i\in T}\omega_i(k)$
+when all these bands occur, and the denominators cancel this count.
+The sum is always at most $1$, even in the presence of squares.
+
+Let $\alpha_d$ be arbitrary complex numbers of modulus at most $1$
+supported on $\mathcal D\subset[1,X^{1-\sigma}]$ with $(d,b)=1$. On
+inserting the last formula into the sum of $\alpha_d E(dk+b)$, the
+coefficient in \eqref{eq:input} becomes
+\[
+                 G_T(h)=\sum_{d\mid h}\alpha_d\rho_T(h/d).
+\]
+This is bounded by $\tau(h)$ independently of $\mathcal D$. No
+coprimality between $d$ and $k$ is needed. The pairs with a squared
+band prime in $k$ are at most
+\[
+ \sum_{d\le X^{1-\sigma}}\sum_{p>e^{\ell^\kappa}}
+                \frac{3X}{dp^2}\ll X\ell e^{-\ell^\kappa}.
+\]
+There are $O((\log\ell)^K)$ possible $T$, so this error remains
+negligible after multiplication by the number of sets and by $\ell$.
+Thus all cofactors occupying at least $K$ bands contribute
+$O(X\ell^{-M+1})$ by \eqref{eq:input}.
+
+\subsection{A uniform upper bound for the remaining cofactors}
+
+Fix $d\in\mathcal D$, put $Y=X/d\ge X^\sigma$ and fix a set $S$ of
+fewer than $K$ bands. Let $\mathcal P$ be the union of the bands outside
+$S$. The remaining $k$ avoid all primes of $\mathcal P$ for at least
+one such $S$. Mertens' theorem gives
+\[
+ \prod_{p\in\mathcal P}(1-1/p)\ll_{c,K}c^{-N}
+ \ll_{c,K} \ell^{-\gamma}.
+\]
+In fact the product on each band is $c^{-1}(1+O_c(1/u_i))$ and the
+sum of $1/u_i$ is bounded.
+
+Consider integers $k$ in the interval $X<dk+b\le2X$, of length $Y$.
+Exclude $k=0\bmod p$ for $p\in\mathcal P$. In addition exclude
+$dk+b=0\bmod p$ for $p\le z$ with $p\nmid d$. We take $z=X^{\sigma/100}$
+for actual primes and $z=w$ for the model. For $p\mid d$ the latter
+condition never holds. The two forbidden residues are distinct whenever
+both occur, since band primes exceed $|b|$. Writing $\nu_p$ for the number
+of excluded residues, we obtain
+\[
+ \prod_p(1-\nu_p/p)
+ \le \prod_{p\in\mathcal P}(1-1/p)
+       \prod_{\substack{p\le z\\p\nmid d}}(1-1/p)
+ \ll \ell^{-\gamma}\frac d{\varphi(d)\log z}.
+\]
+The upper-bound sieve gives $O(Y\prod_p(1-\nu_p/p))$ survivors,
+uniformly in $d$. For clarity, take the Selberg sieve with support
+$R=Y^{1/4}$ \cite[Chapter 6]{IK}. For squarefree $r$ the remainder
+in counting excluded classes is at most $\prod_{p\mid r}\nu_p$ by
+the Chinese remainder theorem. Hence the sieve error is
+$O(\sum_{r<R^2}6^{\omega(r)})\ll R^2\log^5(2R)$.
+The normalizing sum is
+\[
+ \sum_{\substack{r<R\\r\ {\rm squarefree}}}
+       \prod_{p\mid r}\frac{\nu_p}{p-\nu_p}
+ \gg\prod_p(1-\nu_p/p)^{-1}.
+\]
+Indeed, after normalizing the full product expansion to probability
+one, $\mathbb E\log r=\sum_p\nu_p\log p/p\le 2\log(X^{\sigma/100})+O(1)$
+by Mertens, since all sieving primes are at most $X^{\sigma/100}$.
+Markov's inequality bounds the discarded probability by less than $1/2$
+for large $X$. The sieve error is negligible because the product of
+local densities is $\gg(\log X)^{-2}$, using $\nu_p\le2$ and $\nu_2\le1$.
+
+Multiply by $O(\ell)$ for primes or by $O(\log w)$ for the model.
+After summing the $O((\log\ell)^K)$ choices of $S$, the resulting
+bound for either weight is $O(X\ell^{-1/2+\eta}/\varphi(d))$.
+Prime powers with exponent at least two over all moduli contribute
+$O(X^{1/2+o(1)})$, since a power $n$ is counted at most $\tau(n-b)$
+times. Consequently
+\begin{equation}\label{eq:all}
+ \sum_{d\in\mathcal D}
+ \left|\sum_{\substack{X<n\le 2X\\n\equiv b\bmod d}} E(n)\right|
+ \ll X\ell^{-M+1}
+          +X\ell^{-1/2+\eta}\sum_{d\in\mathcal D}\frac1{\varphi(d)}.
+\end{equation}
+Here the phases $\alpha_d$ were chosen to realize the absolute values.
+
+\subsection{Evaluating the model and passing to unweighted primes}
+
+For a fixed $d$, the sieve conditions $p\nmid dk+b$ for $p\le w$,
+$p\nmid d$, each remove one residue class. Truncate inclusion--exclusion
+at the two adjacent orders $\lfloor\log\ell\rfloor$ and
+$\lfloor\log\ell\rfloor+1$. The total rounding error including the
+normalizing weight is at most $w^{O(\log\ell)}=X^{o(1)}$.
+At the final order $j$ the relative-to-$Y$ error before normalization
+is at most $(\sum_{p\le w}1/p)^j/j!$, which saves every fixed power
+of $\ell$ by Mertens and Stirling. The model sum is therefore
+\[
+ \frac Xd\prod_{\substack{p\le w\\p\mid d}}(1-1/p)^{-1}
+ +O_M(Y\ell^{-M-2}+X^{o(1)})
+ =\frac X{\varphi(d)}
+ +O_M\left(\frac X{\varphi(d)}\ell^{-M-2}+X^{o(1)}\right).
+\]
+For the second equality the omitted primes dividing $d$ contribute
+$O(\ell/w)$ to the logarithm of the product. Summation and
+\eqref{eq:all} prove the same estimate for the log-weighted prime
+discrepancy on $(X,2X]$ with main term $X/\varphi(d)$.
+
+For all $x^{1-\varepsilon/2}\le t\le x$, decompose $(0,t]$ into
+dyadic intervals down to $X\asymp x^{1-\varepsilon/2}$, taking
+$\sigma=\varepsilon/4$. The original moduli satisfy $d\le X^{1-\sigma}$
+for large $x$ throughout. The discarded initial segment contributes
+$O(x^{1-\varepsilon/2}L^2)$ in aggregate by trivial progression counts.
+Summing the proven estimates geometrically, and using the prime number
+theorem with arbitrary logarithmic saving to replace $t$ by
+$\sum_{p\le t}\log p$, gives the analogous estimate at cutoff $t$.
+Partial summation on $[x^{1-\varepsilon/2},x]$, followed by the same
+trivial estimate below that range, proves Theorem~\ref{th:fixed}
+on choosing $M>A+4$.
+
+\input{signed}
+\section{A sufficient condition for the full maximum}
+
+Assume the generalized Riemann hypothesis (GRH) for primitive Dirichlet
+characters, as claimed in OpenAI's family 384 \cite{O}. The argument
+here is conditional on that statement. Write $1/2+i\gamma_\chi$
+for zeros, counted with multiplicity, of the primitive $L$-function
+inducing $\chi$. Include the zeta zeros for the principal character.
+Following the pair correlation of Kandhil, Languasco and Moree
+\cite[equations (5)--(7)]{K}, put
+\[
+ Z_{q,a}(v)=\sum_{\chi\bmod q}\overline{\chi(a)}
+          \sum_{|\gamma_\chi|\le T} x^{i\gamma_\chi}e^{i\gamma_\chi v},
+ \qquad
+ F_{q,a}(x,T)=\int_{\mathbb R}e^{-2|v|}|Z_{q,a}(v)|^2\,dv.
+\]
+
+\begin{theorem}
+Under GRH the following estimate suffices for Conjecture 1. For every
+fixed $0<\eta<1/6$ and every sufficiently large fixed $B$, at the
+single height $T=L^{B+1}$, suppose
+\begin{equation}\label{eq:target}
+ \sum_{Q<q\le 2Q}\max_{(a,q)=1} F_{q,a}(x,T)
+ \ll_{\eta,B} Q^2x^\eta
+ \qquad (x^{1/3}\le Q\le x^{1-2\eta}).
+\end{equation}
+\end{theorem}
+
+This estimate is an open input here. Theorem 2 of \cite{K} treats
+$T\ge x$ in its stated range, and Conjecture 2 there treats
+$x^\eta\le T<x$ pointwise. Our sufficient condition trades a much
+lower height against an average over moduli. GRH locates the zeros
+but supplies no such cancellation by itself in the argument below.
+
+\begin{proof}
+Set $\delta=L^{-B}$. Let $w(v)$ be the convolution of the indicator
+of $[-\log 2,0]$ with a centered Gaussian density of variance $\delta^2$.
+Its transform is
+\[
+ W(s)=\int_{\mathbb R}w(v)e^{sv}\,dv
+       =\frac{1-2^{-s}}{s}e^{\delta^2s^2/2},
+\]
+with a removable singularity at $s=0$. Replacing the indicator of
+$(x/2,x]$ by $w(\log(n/x))$ in a sum of $\Lambda(n)$ over a progression
+costs $O(L(\delta x/q+1))$. Indeed for a normal shift $u$ the endpoints
+are multiplied by $e^u$. The changed terms number
+$O(x|e^u-1|/q+1)$ and have weights $O(L+|u|)$. Taking expectations
+proves the bound.
+
+By character orthogonality and the smooth explicit formula,
+\begin{align*}
+ \sum_{n\equiv a\bmod q}\Lambda(n)w(\log(n/x))
+ &=\frac{xW(1)}{\varphi(q)}
+ -\frac{\sqrt x}{\varphi(q)}
+       \int_{\mathbb R}w(v)e^{v/2}Z_{q,a}(v)\,dv+O_B(L^2).
+\end{align*}
+For detail, replacing a character by its primitive associate removes
+or adds only prime powers based at primes dividing $q$, of total
+weight $O(L^2)$ up to $x^2$, with negligible Gaussian tail.
+Integrate $-(L'/L)(s,\chi^*)x^sW(s)$ on $\Re s=2$ and shift to
+$\Re s=-1/2$. The pole at $1$ contributes for the principal character,
+the residue at zero is bounded, and the nontrivial zeros give the
+displayed integral. The functional equation and absolute convergence
+at $\Re s=3/2$ bound the shifted integral by
+$O_B(x^{-1/2}L^2)$, using $|W(-1/2+it)|\ll
+e^{-\delta^2t^2/2}/(1+|t|)$. The standard local zero count
+$O(\log(2q(|t|+2)))$ per unit interval and the logarithmic derivative
+bound on horizontal lines chosen away from zeros justify the shift
+\cite[Chapter 5]{IK}. Zeros above $T$ cost
+$O_B(\sqrt{x}\,L^{O_B(1)}e^{-L^2/3})$ before character averaging.
+All assertions are uniform for $q\le x$.
+
+The integral is $O(\sqrt{F_{q,a}})$ by Cauchy--Schwarz, since
+$\int w(v)^2 e^{v+2|v|}\,dv\ll1$ uniformly for $\delta\le1$.
+Also $W(1)=1/2+O(\delta^2)$. Taking maxima, summing over a block
+and using \eqref{eq:target}, the total discrepancy from
+$x/(2\varphi(q))$ is at most
+\[
+ \ll_B \sqrt{xQx^\eta}+QL^2+\delta xL.
+\]
+Here $\sum_{q\sim Q}1/\varphi(q)^2\ll1/Q$ follows by expanding
+$(q/\varphi(q))^2$ into a divisor sum with coefficients supported on
+squarefree integers, multiplicative and $O(1/p)$ at primes.
+
+For any fixed $0<\sigma<1$ take $\eta<\min(\sigma/3,1/6)$.
+The first two terms save a power of $x$ up to $Q\le x^{1-\sigma}$.
+For $q\le 2x^{1/3}$ the ordinary GRH estimate
+$O(\sqrt x L^2)$ per progression suffices. The remaining term saves
+any prescribed logarithmic power after summing the $O(L)$ blocks by
+choosing $B$ sufficiently large. Prime powers contribute negligibly
+even after taking the maxima. For each exponent $j\ge2$, the congruence
+$m^j\equiv a\bmod q$ has at most $j^{\omega(q)+1}$ unit roots by
+the structure of the unit groups of prime powers. For fixed $j$ this
+is $x^{o(1)}$, giving a total
+$O((x^{1/j}+x^{1-\sigma})x^{o(1)})$ including logarithmic factors.
+For $j>2/\sigma$ the trivial count of bases per modulus suffices.
+Passing from dyadic intervals to $\pi$ now proceeds as in the proof
+of Theorem~\ref{th:fixed}, with $\sigma=\varepsilon/4$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Lichtman} J. D. Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}.
+\bibitem{H} S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{\emph{Two-point Chowla and
+multiplicative functions at shifted primes}}, 9 December 2026.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004.
+\bibitem{K} N. Kandhil, A. Languasco and P. Moree,
+\href{https://arxiv.org/abs/2411.19762v2}{\emph{Pair correlation of zeros
+of Dirichlet $L$-functions}}, version 2, 2025.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+11 December 2026. See also the
+\href{https://github.com/openai/math/blob/main/lean/docs/384.md}{formalization scope}.
+\end{thebibliography}
+\end{document}

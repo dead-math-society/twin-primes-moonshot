@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Three marked primes and a sign test}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Volume 13. The computations have reproducible checks. The analytic arguments await review.}
+\titleline{1}{A direct bound below 4.675571}
+Brandon asked for an upper bound on the composite sum $S_{100}$ without using the nonnegativity of the twin prime count $T$. Our new draft gives $\mathbf{4.675571}$, down from $4.6977$. The benchmark of $2.5$ and the stronger inequality needed for twin primes both remain open.
+
+\head{Which sum?}
+Take primes $p\in(x/2,x]$, write $n=p+2$, let $P$ be the number of primes in the interval and put $N=2C_2P/\log x$ for the twin prime constant $C_2$. Sum
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{\log x}\right)_+
+\]
+over squarefree $n$ with $2,4,\ldots,100$ prime factors and divide by $N$. This gives $S_{100}$. The part with exactly two prime factors is $S_2$. Higher factor counts can contribute with either sign.
+
+\boxline{\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Direct estimates for the limit superior & Volume 12 & Volume 13\\\midrule
+Full signed sum $S_{100}$ & $4.6977$ & $\mathbf{4.675571}$\\
+Two factors only, $S_2$ & $4.41131$ & $\mathbf{4.397925}$\\\bottomrule
+\end{tabular}}
+\head{How the gains combine}
+\sk Call a number rough at $a$ if all its prime factors are at least $x^a$. From $W(n)$ subtract $\log n/\log x$ on successors rough at $.276$. This difference vanishes when $n$ is prime. The divisor-one coefficient also cancels in the sieve estimate. Marking up to three prime factors in the lower sieve gives a saving above $.61025264$ against the completed mean of $2$.
+
+Restore the subtraction on rough composites only. Such a product $m$ has two or three prime factors. To test whether $m-2$ is prime, use a polynomial that counts certain divisors with signs. Allowing triples of primes in that polynomial brings the cost below $3.28681347$.
+
+For a negative term with a single marked prime $q\mid m-2$, expose the least prime factor of $(m-2)/q$. At the original sieve level this leaves the estimate unchanged. Raising the level where the extra factor permits saves another $.00289942$. With the volume 9 tail,
+\[
+ \limsup S_{100}<2-.61025264+3.28681347-.00289942+.00190886<4.675571.
+\]
+The semiprime estimate comes from a separate weighted calculation. Both arguments rely on the earlier distribution estimates, including \href{https://arxiv.org/abs/2505.00653v2}{Pascadi's preprint}.
+
+\newpage
+\where{Volume 13. Both tests require new information about signs on the actual integers.}
+\titleline{2}{Two tests for the missing cancellation}
+Let $T$ count primes $p\in I=(x/2,x]$ for which $p+2$ is prime. The volume 9 estimate
+\[
+ \limsup_{x\to\infty}|T/N+S_{100}-2|<.00190886
+\]
+converts a sufficiently large lower bound for $T/N$ on a sequence into an upper bound for $S_{100}$ there. Here are two ways to specify the missing information.
+
+\head{A sign at both ends of a pair}
+Define $f_x$ by complete multiplicativity. On primes $q$ its value is zero below $x^{.22}$, $-1$ from $x^{.22}$ through $\sqrt x$, and $+1$ above $\sqrt x$. We obtain
+\boxline{\centering
+$\displaystyle Z_x=\frac1N\sum_{m\in I\cap\mathbb Z}f_x(m)f_x(m+2)
+ \ \le\ 4T/N-.029572+o(1).$}
+
+\sk Count pairs of rough integers in units of $N$. Let $A$ count pairs with exactly one prime and $D$ pairs of composites. Let $A_+$ count the pairs in $A$ whose composite has positive sign. Counting from each end and applying the new sieves gives, up to vanishing errors,
+\[
+ A\ge 2(1.857056-T/N),\qquad D+A/2\le5.10418,\qquad A_+\le 2(.109354).
+\]
+Substitute in $Z_x\le T/N-A+2A_++D$. Thus $\limsup Z_x>-.029572$ would force infinitely many twin primes. The required lower estimate is open.
+
+\head{A sign on successors of primes}
+Let $R_a$ count primes $p\in I$ whose successor $p+2$ is rough at $a$. Let $Q_a$ weight the same count by $(-1)^{\Omega(p+2)}$, with factors counted with multiplicity. On $J=[.265,.268]$,
+\[
+ 2T+Q_a-.2342R_a\ge(.02636-o(1))N .
+\]
+Indeed $2T+Q_a=R_a-2C_a$, with $C_a$ the count of three-factor successors in $R_a$. A lower estimate for $R_a$ and two successive least-prime decompositions for the upper estimate of $C_a$ give the inequality.
+
+\boxline{If $\displaystyle\liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le.2342$, then $\limsup T/N\ge.01318$ and $\liminf S_{100}<1.98872886$. The sufficient threshold rises from $.2194$ to $.2342$. The required upper bound on the ratio remains open.}
+
+\newpage
+\where{Volume 13. Page ranges refer to the combined report. Each article also has its own pagination.}
+\titleline{3}{What the other estimates buy}
+\head{Allowing a product of two primes}
+Let $B_a$ count prime $p\in I$ with $p+2=qr$, where both primes $q,r$ are at least $x^a$. This count is unweighted. For the following estimates no sign hypothesis is required.
+\boxline{\centering
+$\displaystyle T+B_{.300}\ge(.00359-o(1))N,\qquad T+B_{.3002}\ge(.00041-o(1))N .$}
+Here $T+B_a=R_a-C_a$. Start at a lower cutoff where we already have a lower bound. Remove semiprimes whose smaller factor lies in the additional interval. The residual count permits both kinds of successor. It could consist entirely of semiprimes.
+
+\head{What would suffice for 2.5?}
+For odd squarefree $d$, put $\Delta_d=\#\{p\in I\text{ prime}:d\mid p+2\}-P/\varphi(d)$. Page 36 specifies the moduli $\mathcal H_\theta$ with $x^{.49}<d\le x^\theta$. By marking up to three prime factors, four sieve remainders combine into a single signed error
+\[
+ J_\theta=-\frac1N\sum_{d\in\mathcal H_\theta}\mu(d)\Delta_d .
+\]
+In the version allowing all triples, the upper bounds on $\limsup(S_{100}-J_\theta)$ are $2.499973$ at $\theta=.8703$ and $2.474665$ at $\theta=7/8$. Thus $\limsup J_{7/8}\le.0253$ would suffice for $2.5$. We have no such estimate.
+
+\head{How far one class of squares can go}
+The last article grants full level to mixtures of Selberg squares and charges four times model mass for the remaining positive shortfall. For the semiprime weight, the optimal cost divided by $2\log 2$ is between $2.0046050$ and $2.0046274$. This limits that method alone.
+
+\head{Reading the report}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Article & Pages\\\midrule
+Direct bounds and the least prime of a cofactor & 4--8\\
+Recovering mass in the lower sieve & 9--14\\
+A polynomial with three marked primes & 15--20\\
+Rough triples and the parity test & 21--26\\
+A multiplicative sign at distance two & 27--33\\
+The signed error in arithmetic progressions & 34--39\\
+A limitation of squares for the semiprime weight & 40--43\\\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

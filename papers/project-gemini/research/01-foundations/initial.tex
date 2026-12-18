@@ -1,0 +1,155 @@
+\section{From the quadratic forms to integer vectors}
+
+\subsection{Discarded terms}
+In this section all absolute estimates include the coefficient bound $L^{2C}$
+when it is displayed. Write $\tau_j$ for the $j$-fold divisor function and
+$\tau=\tau_2$. We will use
+\begin{equation}\label{divisor-bound}
+ \sum_{\substack{H'\ll X/Y\\aH'>\nu}}\tau(aH'-\nu)^4
+ \ll (X/Y)L^{15} \qquad(a\in\mathcal A,\ a\asymp Y).
+\end{equation}
+Indeed $\tau^4\le\tau_{16}$ pointwise by the prime power inequalities
+$(j+1)^4\le\binom{j+15}{15}$, which follow by taking successive ratios.
+Deleting a largest factor in each ordered factorization leaves a divisor
+$d\ll X^{15/16}$ with at most $16\tau_{15}(d)$ choices for the remaining
+ordered data. If $d\mid aH'-\nu$, then $(d,a)=1$ since $(a,\nu)=1$.
+Thus the number of $H'$ is $O(X/(Yd)+1)=O(X/(Yd))$ in this range.
+Summing proves \eqref{divisor-bound}. We also use the bounds
+$\sum_{n\ll X}\tau(n)^j\ll XL^{2^j-1}$ for $j=2,4$, by the same
+pointwise comparisons and harmonic summation.
+
+There are $\ll Y^2/f$ pairs $a,b\asymp Y$ sharing a prime from the bands,
+by summing $(4Y/p)^2$ over $p>f$. For a fixed such pair, the raw
+indicator in $Q_Y$ requires $mk=aH'-\nu$, $rs=bH'-\nu$ for a common
+integer $H'\ll X/Y$. The unweighted count is $\ll (X/Y)L^{15}$
+by \eqref{divisor-bound}. For the comparison term put $n=mk$, $n'=rs$.
+On $|bn-an'|\ll Y$ each $n$ has $O(1)$ partners $n'$ and conversely, so
+\[
+ \sum_{n,n'}\tau(n)\tau(n')\ll XL^3,\qquad
+ \sum_{n,n'}\tau(n)^2\tau(n')^2\ll XL^{15}
+\]
+on this support. Since $|H(t;a,b)|\ll L^{3A_0}/Y$, the total contribution
+of pairs sharing a prime in both forms is $XY\,O_{\rm rap}(1)$.
+
+Henceforth $(a,b)=1$. The raw condition is now equivalent to
+$t=\nu(a-b)$ by reducing this equation modulo $a$ and $b$. In
+particular $t\ne0$ there. In the comparison term $t=0$ forces
+$n=a\ell$, $n'=b\ell$ with $\ell\ll X/Y$. The unweighted count for
+each pair is $\ll_K (X/Y)L^3$, by $\tau(a\ell)\le 2^K\tau(\ell)$
+and the analogous bound for $b$. Thus the total $t=0$ contribution
+is $XY\,O_{\rm rap}(1)$.
+
+We next discard $(m,s)>U$ or $(r,k)>U$. We give details for the first
+condition, since interchanging $(m,k,a)$ and $(r,s,b)$ gives the second.
+In the raw count $g=(m,s)$ divides $\nu(a-b)$, and $aH'\equiv\nu\bmod g$.
+As $(a,\nu(a-b))=1$ and $g\ll Y$, the number of possible $H'$ for
+which some such $g>U$ occurs is
+\[
+ \ll \frac{X}{YU}\tau(|\nu(a-b)|).
+\]
+By Cauchy--Schwarz and \eqref{divisor-bound}, the unweighted number of
+quadruples is at most
+\[
+ \ll \frac XY L^{15/2}\left(\frac{\tau(|\nu(a-b)|)}U\right)^{1/2}.
+\]
+Summing over pairs uses $\sum_{a,b\asymp Y,\ a\ne b}\tau(|\nu(a-b)|)
+\ll Y^2\log(2Y)$, even with no restriction to $\mathcal A$.
+
+In the comparison term $g\mid n,n'$ and $0<|bn-an'|\ll Y$.
+For a fixed $g>U$, necessarily $g\ll Y$, there are $O(Y/g)$ possible
+nonzero values of $b(n/g)-a(n'/g)$. For each value there are
+$O(1+X/(Yg))=O(X/(Yg))$ solutions by coprimality of $a,b$.
+Thus $O(X/U)$ pairs $(n,n')$ occur on summing over $g>U$.
+Cauchy--Schwarz with the second moment of $\tau(n)\tau(n')$ above
+gives an unweighted count $\ll XL^{15/2}/\sqrt U$ per $a,b$.
+In particular the combined error from the two content cutoffs in both
+forms, including coefficients, is
+\[
+ \ll XY L^{2C+3A_0+8}/\sqrt U \ll XY L^{-40}.
+\]
+
+We may also impose $(b,s)=(a,k)=1$. In the raw sum a prime dividing
+$b,s$ would divide $\nu a$, an impossibility. In the comparison sum a
+prime $p\mid b,s$ forces $p\mid t$. The $O(Y/p)$ possible nonzero $t$
+give $O(X/p)$ pairs $(n,n')$ by the same linear equation count.
+Cauchy--Schwarz as above, $p>f$ and the at most $K$ choices of $p\mid b$
+give $XY\,O_{\rm rap}(1)$ in total. The other condition is symmetric.
+
+\subsection{Padding and normalization}
+An integer state is a pair $(P,G)$ with
+\[
+ P\in\mathcal W\cap\Z^2,\quad
+ \mathcal W=[d_0YM,16d_0YM]\times[N,2N],\qquad
+ \cont(P):=(P_1,P_2)\le U .
+\]
+Here $d_0$ is dyadic and $G=(G_i)_{i=1}^K$, where $G_i$ is an unordered
+subset of $\mathcal P_i$ of size $J+1$. We also write $G$ for the
+product of all its primes and require $G\mid P_1$. Two lists $G,G'$
+are joined if $|G_i\cap G'_i|=J$ for every $i$. Denote the product
+of common primes by $D$ and write $G=Db$, $G'=Da$. Put
+\[
+ C_*^2=\prod_{i=1}^K\frac{(J+1)!}{V_i^{J+1}},\qquad
+ F(P,G)=\alpha_{P_1/G}\overline{\beta_{P_2}},
+ \qquad \mathcal B(T)=C_*^2\sum_{i,j} F_i T_{ij}\overline{F_j},
+\]
+where $i,j$ in the pairing index states and the original coefficients
+are extended by zero. We have
+\begin{equation}\label{energy}
+ \|F\|_*^2:= C_*^2\sum_{P,G}|F(P,G)|^2\ll d_0 Y X,
+ \qquad \|F\|_\infty\le L^C .
+\end{equation}
+Indeed on its support $G\le16d_0Y$, and for a fixed $G$ the sum over
+$P$ is at most $2M(N+1)$. Use
+$C_*^2\sum_G 1/G\le1$ by expanding the $V_i^{J+1}$.
+
+For any two vectors $P,Q$ put $\Psi(P,Q;D,a,b)=0$ unless
+$D\mid\det(P,Q)$. Otherwise, with $t=\det(P,Q)/D$, let
+\[
+ \Psi(P,Q;D,a,b)=
+ \ind_{d_0\le D<2d_0}\frac{d_0}{D}
+ \psi_0(a/Y)\psi_0(b/Y)
+ \left(\ind_{t=\nu(a-b)}-H(t;a,b)\right).
+\]
+On the raw support $\psi_1(t/Y)=1$. Define $\mathcal K$ on integer
+states to be zero for lists that are not joined and otherwise to have entry
+\[
+ \mathcal K((P,G),(Q,G'))=\frac{\Psi(P,Q;D,a,b)}{V(J+1)^K}.
+\]
+The two terms will be called the raw and comparison kernels.
+For each joined pair contributing to the pairing write
+$P=(Dbm,s)^{\mathsf T}$ and $Q=(Dar,k)^{\mathsf T}$.
+Then $t=bmk-ars$ and $F(P,G)\overline{F(Q,G')}=
+\alpha_m\overline{\alpha_r}\beta_k\overline{\beta_s}$. Conversely,
+the size conditions on the vectors are automatic on the support of
+the coefficients and cutoffs. We claim
+\begin{equation}\label{recover}
+ Q_Y-Q_Y^{\rm maj}=\sum_{d_0}d_0^{-1}\mathcal B(\mathcal K)
+                  +O(XY L^{-40}).
+\end{equation}
+To see the normalization, fix coprime $a,b$ and the four variables.
+The factor $d_0^{-1}$ changes $d_0/D$ into $1/D$, and
+\[
+ \frac{C_*^2}{V(J+1)^K}
+ =\frac1{V^2}\prod_i\frac{J!}{V_i^J}.
+\]
+Thus apart from $V^{-2}$ the sum over padding lists is a probability.
+Draw $J$ independent primes in each band with probabilities $1/(pV_i)$,
+independently across bands. Require distinct draws in each band avoiding
+the primes of $ab$, and impose the content restrictions with $D$ the
+product of the draws. The $J!$ factors account for the orders, and each
+product lies in exactly one dyadic interval.
+
+This probability is at most one, so all discarded terms can also be
+removed from the pairing with the same absolute error. On the remaining
+terms both content conditions hold provided $(D,sk)=1$. The probability
+of a repeated draw or a hit on $absk$ is
+$\ll_{K,c}(J^2+JL)/f$ by a union bound, since $absk$ has $O(L)$
+prime divisors. The preceding absolute bounds on the two forms are
+$O(XY L^{2C+3A_0+15})$ in total, so the probability loss is negligible.
+This proves \eqref{recover}.
+
+There are $O_K(L)$ relevant $d_0$ since $\log D\ll_K JL^\vartheta=o(L)$.
+It remains to show, uniformly in each such block,
+\begin{equation}\label{pairinggoal}
+ |\mathcal B(\mathcal K)|\ll d_0YX L^{-25}.
+\end{equation}

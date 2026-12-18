@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{M\"obius weights across the square root}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\hd}[1]{\par\medskip{\large\color{navy}\bfseries #1}\par}
+\newcommand{\hh}[1]{\par\smallskip{\bfseries #1}\quad}
+\begin{document}
+{\color{navy}\LARGE\bfseries Crossing the square root with M\"obius weights\par}
+\medskip
+An ordinary prime distribution estimate reduces the full M\"obius
+discrepancy just beyond the square root to moduli with \emph{two or four}
+large prime factors and one small cofactor. In particular the part
+with one large prime can be removed even though such moduli need not
+admit a convenient factorization. The argument uses a signed average
+over an unrestricted factor, followed by an absolute-value estimate
+on suitably factored moduli. We give the consequence for the signed
+divisor distribution associated with the sine products separately.
+
+\hd{1. The estimate}
+Write $L=\log x$ and for odd $d$ set
+\[
+ E_d(y)=\pi(y;d,-2)-\frac{\pi(y)}{\ph(d)} .
+\]
+Fix $0<\theta<1/94$. Choose constants $a,b$ satisfying
+\begin{equation}\label{parameters}
+ 2\theta<a,\qquad
+ \max\left(2a,\frac{1/2+\theta}{6}\right)<b<
+ \min\left(\frac1{10}-\frac75\theta,\frac12-19\theta\right).
+\end{equation}
+These choices are possible by strict inequality. For example one can
+take $\theta=1/100$, $a=1/40$ and $b=0.0855$.
+Let $\cC$ consist of odd products
+\[
+ d=s p_1\cdots p_j,\qquad
+ x^{1/2-\theta}<d\le x^{1/2+\theta},\quad
+ s\le x^a,\qquad x^b<p_1<\cdots<p_j,\qquad j\in\{2,4\},
+\]
+where each $p_i$ is prime. The displayed factorization is unique.
+Write $s(d)=s$ on this set.
+
+\textbf{Proposition.} Uniformly for $y\in[x/2,x]$, $1\le Z\le x^{1/2+\theta}$
+and every fixed $A>0$,
+\begin{equation}\label{cross}
+ \boxed{\displaystyle
+ \sum_{\substack{d\le Z\\d\ {\rm odd}}}\mu(d) E_d(y)
+   =2\sum_{\substack{d\le Z\\d\in\cC}}\mu(s(d))E_d(y)
+       +O_{A,\theta,a,b}(xL^{-A}).}
+\end{equation}
+This is a signed identity up to a small error. It does not bound the
+remaining sum by $O(xL^{-A})$. The crossing distance $1/94$ is the
+endpoint for the stated choice of inequalities, since
+$6(1/10-7\theta/5)>1/2+\theta$ precisely when $\theta<1/94$.
+We make no claim that this is an optimal range for other methods.
+
+\newpage
+\hd{2. Removing the unrestricted factor}
+
+We use Bombieri--Friedlander--Iwaniec in the precise formulation of
+Fiorilli \cite[Theorem 1.4, equation (3)]{F}. For a fixed nonzero
+integer $h$, fixed $\lambda<1/10$ and any $B>0$, there is a constant
+$B'$ such that if $R<y^\lambda$ and $QR<y/(\log y)^{B'}$, then
+\begin{equation}\label{bfi}
+ \sum_{\substack{r\le R\\(r,h)=1}}
+ \left|\sum_{\substack{q\le Q\\(q,h)=1}}
+ \left(\psi(y;qr,h)-\Lambda(h)-\frac{y}{\ph(qr)}\right)\right|
+ \ll_{h,\lambda,B} y(\log y)^{-B}.
+\end{equation}
+Here $\psi$ counts with von Mangoldt weights. The correction for a fixed
+$h$ is bounded and will be negligible even if retained as a constant.
+The absolute value in \eqref{bfi} is outside the $q$ sum.
+
+Put $R=x^a$. We need, uniformly for $1\le Q\le x^{1/2+\theta}$,
+\begin{equation}\label{primebfi}
+ \sum_{\substack{r\le R\\r\ {\rm odd}}}
+ \left|\sum_{\substack{q\le Q\\q\ {\rm odd}}}E_{rq}(y)\right|
+ \ll_B xL^{-B}.
+\end{equation}
+Choose $h=-2$ and $\lambda=1/12$. By \eqref{parameters} one has
+$a<1/20$ and $1/2+\theta+a<0.57$, so \eqref{bfi} holds at every
+height $v\in[x^{3/4},x]$ with room for any fixed logarithmic losses.
+The fixed correction costs $O(RQ)$. For each power $p^j\le v$ with $j\ge2$
+there are at most $\tau_3(p^j+2)=x^{o(1)}$ pairs $q,r$ with $qr\mid p^j+2$,
+where $\tau_k$ counts ordered $k$-factorizations. Thus removal of higher
+powers costs $O(x^{1/2+o(1)})$ in aggregate. Replacing $v$ in the main
+term by $\sum_{p\le v}\log p$ is harmless by the prime number theorem
+with arbitrary logarithmic saving and
+\[
+ \sum_{r\le R,\ q\le Q}\frac1{\ph(rq)}
+ \le \sum_{r\le R}\frac1{\ph(r)}
+      \sum_{q\le Q}\frac1{\ph(q)}\ll L^2 .
+\]
+Partial summation on $[x^{3/4},y]$ gives \eqref{primebfi}, since the
+absolute values can be summed inside the integral at a common height.
+Below $x^{3/4}$ trivial progression counts give an aggregate
+$O((x^{3/4}L^2+RQ)L)$ even for logarithmic weights.
+
+Write $c(r)=(\mu*\mu)(r)$ for Dirichlet convolution, and set
+\[
+             v(d)=-\sum_{\substack{r\mid d\\r\le x^a}} c(r).
+\]
+We claim that uniformly in the range of the proposition
+\begin{equation}\label{vanish}
+       \sum_{\substack{d\le Z\\d\ {\rm odd}}} v(d)E_d(y)
+          \ll_A xL^{-A}.
+\end{equation}
+
+\newpage
+In this sum the inner cutoff on $q$ is $Z/r$, and the coefficient on
+$r$ is $-c(r)$. Here is a detailed reduction to \eqref{primebfi}.
+The elementary estimate $|E_d(y)|\ll x/d$ for $d\le x^{0.6}$ follows
+from the trivial progression count, $\pi(y)\ll x/L$ and
+$d/\ph(d)\ll\log L$. Since $|c(r)|\le\tau(r)$, the terms with
+$|c(r)|>L^M$ cost
+\[
+ \ll xL^{1-M}\sum_{r\le R}\frac{\tau(r)^2}{r}\ll xL^{5-M}
+\]
+by $\tau^2\le\tau_4$. Take $M>A+10$. For $r\le Z$ round the cutoff
+$Z/r$ down to a point of a common grid. Include every integer up to
+$2L^J$ and a geometric progression of ratio $1+L^{-J}$ thereafter,
+stopping at $x^{1/2+\theta}$. For a cutoff below $2L^J$ use its integer
+part. At larger cutoffs the reciprocal mass of the discarded $q$ is
+$O(L^{-J})$. The cost of rounding is $\ll xL^{M+1-J}$. Take
+$J>A+M+5$. On each of $O(L^{J+1})$ grid points apply
+\eqref{primebfi} and multiply by $L^M$. A sufficiently large $B$
+proves \eqref{vanish}. All errors are uniform in $Z$.
+
+\hd{3. The factorization of the remaining moduli}
+Subtract \eqref{vanish} from the left side of \eqref{cross}.
+We have $|\mu(d)-v(d)|\le1+\tau_3(d)$. Below $x^{1/2-\theta}$,
+Bombieri--Vinogradov bounds the sum of $|E_d(y)|$ by $O_B(xL^{-B})$
+for every fixed $B$. In the remaining range, the same holds on those
+$d$ having a divisor in $(x^a,x^b]$. Indeed choose $\Delta>\theta$
+sufficiently close to $\theta$ and $\eta>0$ sufficiently small that
+\[
+ \Delta<1/42,\quad \eta<(1-42\Delta)/4,\quad 2\Delta+\eta<a,\quad
+ b<\min(1/10-7\Delta/5-\eta,\,1/2-19\Delta-\eta).
+\]
+Then $d\le y^{1/2+\Delta}$ and the divisor is in the interval of
+Maynard \cite[Corollary 1.2]{M} at height $y$. All inequalities hold
+uniformly for $y\in[x/2,x]$ for large $x$.
+The extra weights cost only fixed logarithmic powers by Cauchy--Schwarz
+and
+\[
+ \sum_{d\le x^{1/2+\theta}}(1+\tau_3(d))^2|E_d(y)|
+ \ll x\sum_{d\le x}\frac{\tau_9(d)}{d}\ll xL^9,
+\]
+using $\tau_3^2\le\tau_9$ by prime powers. Thus all these moduli
+together cost $O_A(xL^{-A})$.
+
+\newpage
+For every surviving $d$ let $s$ be its part composed of primes at most
+$x^a$, with multiplicity. Then $s\le x^a$. Otherwise a partial product
+of these prime factors would first exceed $x^a$ while still at most
+$x^{2a}<x^b$, contradicting survival. All prime factors of $m=d/s$
+exceed $x^b$. Conversely, every $d=sm$ with $s\le x^a$ and all prime
+factors of $m$ greater than $x^b$ has no divisor in $(x^a,x^b]$.
+The weight therefore simplifies to
+\[
+ v(d)=-\sum_{r\mid s}(\mu*\mu)(r)=-\mu(s),\qquad
+ \mu(d)-v(d)=\mu(s)(1+\mu(m)).
+\]
+Terms where $m$ has a square factor can be discarded. Indeed, their
+reciprocal sum is at most
+$\sum_{p>x^b}p^{-2}\sum_{j\le x}1/j\ll Lx^{-b}$, and the coefficient
+above has modulus at most two. For squarefree $m$ the coefficient is
+zero if the number of its prime factors is odd. Also $m>1$ since
+$d>x^{1/2-\theta}$, and $m$ has at most five prime factors since
+$6b>1/2+\theta$. The two remaining cases give exactly the right side
+of \eqref{cross}.
+
+\hd{4. Consequence for the signed divisor distribution}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, and
+$C_2=\prod_{p>2}(1-1/(p-1)^2)$.
+For $f\in C_c^\infty((-2\theta,\infty))$ put
+\[
+ t_d(n)=\frac{\log(n/d^2)}{L},\qquad
+ \cD_x(f)=\frac LP\sum_{p\in I}\sum_{d\mid p+2}\mu(d)f(t_d(p+2)).
+\]
+Let $\cD_x^{\rm sf}(f)$ denote the same expression with
+$\mu^2(p+2)$ inserted. The smooth test is fixed and can have support
+on both sides of zero. Define
+\[
+ \mathcal B_x(f)=\frac{2L}{P}\sum_{d\in\cC}\mu(s(d))
+              \int_I f(t_d(v+2))\,dE_d(v),
+\]
+where the Stieltjes integral is a finite weighted prime sum minus its
+progression main term.
+
+\textbf{Corollary.} For both $\mathcal U_x=\cD_x$ and
+$\mathcal U_x=\cD_x^{\rm sf}$ one has
+\begin{equation}\label{distribution}
+            \mathcal U_x(f)=4C_2 f'(1)+\mathcal B_x(f)+o_f(1).
+\end{equation}
+In particular, if $f$ is supported near zero then the first term
+vanishes. The identity isolates an unknown distribution supported on
+the negative side in any subsequential limit, since the residual term
+tends to zero for tests supported strictly in $(0,\infty)$ by
+Bombieri--Vinogradov. We do not prove that this distribution vanishes.
+
+\newpage
+\hh{Proof for the full M\"obius sum.}
+For fixed $v\in[x/2,x]$ the test vanishes when $d>x^{1/2+\theta}$,
+by the strict support assumption and $v+2\le x+2$. The estimate
+\eqref{cross} applies also after inserting $f(t_d(v+2))$ by partial
+summation in $d$, since the total variation is uniformly bounded.
+The same holds with $f'$ in place of $f$. Now integrate by parts in
+$v$ against $dE_d(v)$. The derivative of the test is
+$f'(t_d(v+2))/(L(v+2))$, so the total discrepancy in replacing the
+original errors by those in $\mathcal B_x$ is $O_{f,A}(xL^{-A})$
+before normalization, for any fixed $A$.
+
+It remains to evaluate
+\[
+ L\sum_{d\ {\rm odd}}\frac{\mu(d)}{\ph(d)} f(t_d(n)),
+ \qquad x/2\le n\le x+2.
+\]
+Writing $u_p=p^{-1-z}$, for $\Re z>0$ we have
+\[
+ \sum_{d\ {\rm odd}}\frac{\mu(d)}{\ph(d)d^z}
+ =\frac{G(z)}{\zeta(1+z)},\qquad
+ G(z)=\frac1{1-u_2}
+      \prod_{p>2}\left(1-\frac{u_p}{(p-1)(1-u_p)}\right).
+\]
+The product for $G$ has absolutely summable coefficients with a
+positive power moment, for example at $z=-1/4$, and $G(0)=2C_2$.
+By the classical prime number theorem and partial summation,
+$\sum_{j\le t}\mu(j)/j\ll_B(\log(2t))^{-B}$ for every fixed $B$.
+Convolving with the coefficients of $G$ gives the same estimate for
+$A(t)=\sum_{d\le t,\ d\ {\rm odd}}\mu(d)/\ph(d)$, by splitting the
+convolution at $\sqrt t$. Hence
+\[
+ \int_1^\infty A(t)\frac{dt}{t}
+     =\left.\frac{d}{dz}\frac{G(z)}{\zeta(1+z)}\right|_{z=0}
+     =2C_2.
+\]
+For the first equality use
+$G(z)/\zeta(1+z)=z\int_1^\infty A(t)t^{-z-1}\,dt$ for $z>0$
+and dominated convergence. Partial summation now gives
+\[
+ L\sum_{d\ {\rm odd}}\frac{\mu(d)}{\ph(d)} f(t_d(n))
+ = 2\int_1^\infty A(t)
+    f'\left(\frac{\log n-2\log t}{L}\right)\frac{dt}{t}
+ =4C_2 f'(1)+O_f(L^{-1})
+\]
+uniformly in $n$, using $\int_1^\infty |A(t)|\log(2t)\,dt/t<\infty$.
+Averaging over $n=p+2$ proves \eqref{distribution} for $\cD_x$.
+
+\newpage
+\hh{Removing nonsquarefree integers.}
+For real $u$, with $\operatorname{rad}(n)=\prod_{\ell\mid n}\ell$ the
+product over distinct prime factors,
+\[
+ \sum_{d\mid n}\mu(d)e^{iu t_d(n)}
+ =e^{iu\log(n/\operatorname{rad}(n))/L}
+    \prod_{\ell\mid n}2i\sin(u\log\ell/L).
+\]
+Thus on squarefree $n$ the real part is exactly the sine product.
+We show that insertion of $\mu^2(n)$ changes the smooth test by $o(1)$.
+
+First exclude the integers divisible by $\ell^2$ for a prime
+$\ell>L^6$. Their unnormalized total for a bounded test is at most
+\[
+ \ll_f\sum_{\ell>L^6}\sum_{m\le(x+2)/\ell^2} 3\tau(m)
+ \ll_f xL^{-5},
+\]
+which suffices. Every other nonsquarefree integer has a prime factor
+at most $L^6$. We can even bound the absolute value of the divisor
+sum averaged over all integers $p+2$ having such a factor.
+
+We use Pollack \cite[Theorem 1.1]{P}. If $g$ is nonnegative and
+multiplicative with $g(\ell^j)\le 2$ for all primes and $j\ge1$, then
+\[
+ \frac LP\sum_{p\in I}g(p+2)
+ \ll \exp\left(\sum_{\ell\le x+2}\frac{g(\ell)}{\ell}\right).
+\]
+Indeed $g\le\tau$, and the excluded nonzero residue $2$ at each
+odd prime up to $x/2$ gives the extra factor $O(1/L)$ in Pollack's
+bound by Mertens' theorem. For $|u|\le L^{1/3}$ take $g(\ell^j)$ to be
+$\log\ell/(6\log L)$ for $\ell\le L^6$ and $2|\sin(u\log\ell/L)|$
+otherwise. For any $n$ with at least one such small prime factor, the
+absolute value of the displayed Fourier product is at most
+$(12|u|\log L/L)g(n)$, since this prefactor is below one.
+The small primes contribute $O(1)$ to the exponent. So do the remaining
+primes up to $\exp(L/(1+|u|))$ by $|\sin v|\le |v|$, and the rest
+contribute at most $2\log(1+|u|)+O(1)$ by Mertens. For $|u|>L^{1/3}$
+the constant prime-power bound $2$ gives $O(L^2)$.
+Fourier inversion against the rapidly decaying transform of $f$
+therefore costs $O_f((\log L)/L)$ after normalization. This proves
+\eqref{distribution} also for $\cD_x^{\rm sf}$.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{navy}References}
+\begin{thebibliography}{3}\setlength{\itemsep}{2pt}
+\bibitem{F} D. Fiorilli.
+\href{https://arxiv.org/abs/1108.0439v1}{On a theorem of Bombieri, Friedlander and Iwaniec},
+Theorem 1.4, equation (3), p. 2. The cited result is attributed to
+\href{https://doi.org/10.1007/BF02399204}{E. Bombieri, J. B. Friedlander and H. Iwaniec (1986)}.
+\bibitem{M} J. Maynard.
+\href{https://arxiv.org/abs/2006.06572v2}{Primes in arithmetic progressions to large moduli I.
+Fixed residue classes}, Corollary 1.2.
+\bibitem{P} P. Pollack.
+\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Nonnegative multiplicative functions on sifted sets, and the square roots of $-1$ modulo shifted primes}, Theorem 1.1.
+\end{thebibliography}
+\endgroup
+\end{document}

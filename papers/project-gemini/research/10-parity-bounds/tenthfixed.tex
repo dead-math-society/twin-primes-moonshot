@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}A one-sided parity bound at gap two\\[3pt]
+\large Three or four prime factors on the first side}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+We keep the gap equal to two and extend the sum on its first side from primes to two precisely specified sets of almost primes. In both cases we can prove the original numerical bias target on the extended set. In the second case we can even force a negative bias. This gives a sufficient lower bound involving only composite first entries. That lower bound remains unproved.
+
+\section{The fixed-gap estimates}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, $N=2C_2P/L$, $C_2$ the twin prime constant. Write $P^-(n)$ for the smallest prime factor, $\Omega(n)$ for the number of prime factors with multiplicity and $\lambda(n)=(-1)^{\Omega(n)}$. For $a\in J=[0.265,0.268]$ define
+\[
+ \mathcal D_{h,k}(a)=
+ \{m\in I\cap\mathbb Z:P^-(m)\ge x^{1/h},\ \Omega(m)\le k,\
+                      P^-(m+2)\ge x^a\}.
+\]
+Let $E,O$ count respectively the even and odd values of $\Omega(m+2)$ on this set. Denote the parity bias by $B=(E-O)/(E+O)$.
+\begin{theorem}\label{main}
+The following bounds hold for all sufficiently large $x$, uniformly in $a\in J$.
+\[
+\begin{array}{cc|rrr}
+ h&k &B\text{ below}&d_{0.16}&d_{0.1855}\\\hline
+ 7&3&0.1313&0.2174&0.4099\\
+ 8&4&-0.0019&1.5190&1.7582
+\end{array}
+\]
+In each row $O>3N$, and for either displayed $c$ one has
+\[
+ \boxed{\displaystyle \sum_{m\in\mathcal D_{h,k}(a)}
+            (\lambda(m+2)-c)<-d_cN.}
+\]
+\end{theorem}
+We use the classical large sieve, Bombieri--Vinogradov, Siegel--Walfisz and the dimension-one linear sieve. No distribution result beyond level $1/2$ is needed for this theorem.
+
+\newpage
+\section{The remaining test on composite first entries}
+Write $R_a,Q_a$ for the count and signed sum restricted to prime $m$. These are precisely the original rough-prime quantities since every prime in $I$ exceeds $x^{1/h}$ for large $x$. Define
+\[
+ D_{h,k,c}(x,a)=\frac1N
+ \sum_{\substack{m\in\mathcal D_{h,k}(a)\\2\le\Omega(m)\le k}}
+          (\lambda(m+2)-c).
+\]
+Theorem~\ref{main} gives
+\[
+ \frac{Q_a-cR_a}{N}<-d_c-D_{h,k,c}(x,a).
+\]
+Thus any of the following four open conditions would suffice to prove the corresponding inequality $\liminf_{x\to\infty}\inf_{a\in J} Q_a/R_a\le c$.
+\[
+ \limsup_{x\to\infty}\sup_{a\in J}D_{h,k,c}(x,a)\ge -d_c .
+\]
+Indeed $R_a\gg N$ by the lower estimate in \cite{A}, so an $o(N)$ error in the signed sum is harmless. For example, at $h=8,k=4,c=0.16$, a lower bound $-1.5190$ is enough. All first entries in this test are products of two, three or four primes. The second entries can still be prime. We have no proof that the composites satisfy the required bound. A sufficiently negative contribution from those terms could account for the entire saving.
+
+\paragraph{Consequence for the finite sum.}
+With $T$ the number of prime pairs in the original test, \cite{A} gives $2T+Q_a-0.16R_a\ge(0.02664-o(1))N$. For $c=0.1855$, the new estimate of \cite{S} gives $2T+Q_a-cR_a\ge(0.02636-o(1))N$. The original finite sum is
+\[
+ S_{100}=\frac1N \sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\
+             \Omega(n)\in\{2,4,\dots,100\}}}
+ \sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+ .
+\]
+The truncation bound in \cite{M} gives $\liminf S_{100}<2.00190886-\limsup T/N$. Therefore the first pair of conditions, one for each $(h,k)$ at $c=0.16$, would each imply $\liminf S_{100}<1.98858886$. The second pair would each imply $\liminf S_{100}<1.98872886$.
+
+\paragraph{Interpretation.}
+This reduction retains the original shift and permits an error in a specific direction on the composite terms. It gives no direct upper estimate on $Q_a/R_a$ when the first entry is prime. The rest of the proof concerns only the enlarged sets.
+
+\newpage
+\section{Sieve bounds for products of primes}
+For fixed $j$ and $t>0$ let $\mathcal P_j(t)$ consist of the products of $j$ primes at least $x^t$ in $I$ or $I+2$, using the interval indicated by the application. For $jt<1$ write
+\[
+ H_j(t)=\frac1{j!}\int_{\substack{u_i\ge t\\ \sum u_i=1}}
+ \frac{\dd u_1\cdots\dd u_{j-1}}{u_1\cdots u_j}.
+\]
+Thus $H_1=1$, $H_2(t)=\log((1-t)/t)$, and
+\[
+ H_3(t)=\int_t^{1/3}\frac{\log((1-2u)/u)}{u(1-u)}\dd u .
+\]
+For the latter formula, order the factors and integrate the middle exponent from $u$ to $(1-u)/2$. By the prime number theorem and partial summation,
+$|\mathcal P_j(t)|=(H_j(t)+o(1))P$.
+Indeed, after ordering, fix the first $j-1$ primes of product $d$. On boxes separated from equality of the two largest exponents the count for the last prime is asymptotic to $x/(2dL u_j)$ when feasible. Mertens' theorem gives the remaining logarithmic measures. Near a boundary use the upper bound $O_t(x/(dL))$ and shrink the strip. Equal primes and the shift of the interval by two have negligible cost. For $jt\ge1$ the count is $O(1)$.
+
+\paragraph{The sieve estimate.}
+For a sign $\pm$ and fixed $2\le s=1/(2v)\le4$ we have
+\begin{equation}\label{linear}
+ 4\log(s-1) H_j(t)-o(1)
+ \le\frac{\#\{n\in\mathcal P_j(t):P^-(n\pm2)\ge x^v\}}N
+ \le4(1+K((s-3)_+))H_j(t)+o(1),
+\end{equation}
+where $K(y)=\int_0^y\log(1+z)/(2+z)\dd z$. For odd primes $\ell$ the dimension-one density is $1/(\ell-1)$ and the complement product to $x^v$ is asymptotic to $2C_2 e^{-\gamma}/(vL)$. All the products here are odd. The formulas follow from the linear sieve \cite{FI} with level tending to $1/2$ from below in exponent notation. In fact $e^{-\gamma}f(s)=2\log(s-1)/s$ on $[2,4]$, and $e^{-\gamma}F(s)=2(1+K((s-3)_+))/s$ on that range. We detail the remainder estimate to specify the input for fixed products.
+
+\newpage
+\paragraph{Distribution at level $1/2$.}
+For $j=1$ use Bombieri--Vinogradov. For $j\ge2$ split the prime variables into intervals of ratios $1+L^{-D}$, with $D$ a sufficiently large fixed constant, respecting the cutoff. Use labeled tuples and divide by $j!$. Repeated prime factors can be omitted at cost $O_t(x^{1-t})$ in counts with or without the final sifting condition. Boxes meeting an endpoint of the product interval cost $O_j(xL^{-D}+1)$ in these counts by unique factorization. Hence it suffices to apply the sieve on the remaining boxes, using the following argument also for tuples with multiplicity inside a box.
+
+In each box write the product as $uv$, where $u$ is the first prime, $v$ is the product of the others, and their coefficients are $\alpha_u,\beta_v$ bounded by $1,(j-1)!$ respectively. Let the two scales be $U,V$, so $UV\asymp x$ and $\min(U,V)\gg x^t$. Use squarefree odd moduli $d\le x^{1/2-\eta}$ for fixed $\eta>0$. Replacing the coprime main term by the unrestricted one costs in total
+\[
+ \ll_j x\max_{n\asymp x,\ P^-(n)\ge x^t}
+ \sum_{\ell\mid n,\ \ell\ {\rm prime}}\ \sum_{\substack{d\le x\\\ell\mid d}}\frac1{\ph(d)}
+ \ll_{j,t} x^{1-t} L .
+\]
+For the nonprincipal characters write $d=lr$, with $r>1$ the conductor. Restrict both variables to integers coprime to $l$. The contribution for $r\le L^A$ saves arbitrary logarithms by Siegel--Walfisz on the prime variable for fixed $A$. Indeed the restriction there removes at most $O(L)$ primes, and the sums over $r,l$ with character multiplicities and weights $1/\ph(d)$ cost at most a fixed power of $L$.
+
+For $r\asymp R>L^A$ apply Cauchy--Schwarz and the multiplicative large sieve to the two restricted sequences for each $l$. The error summed in absolute value over moduli on this block is
+\[
+ \ll_j \sum_{l\le x^{1/2-\eta}/R}\frac1{\ph(l)}
+ \frac{\sqrt{UV(U+R^2)(V+R^2)}}{R}
+ \ll_j L\left(\frac{x}R+\frac{x}{\sqrt{\min(U,V)}}+\sqrt{x}R\right).
+\]
+Here the first inequality uses $1/\ph(r)\ll R^{-1}r/\ph(r)$ and sums over primitive characters. Taking $A$ large absorbs all logarithmic losses from boxes and dyadic subdivisions. Letting $\eta$ tend to zero gives \eqref{linear}. This argument works at either fixed residue $\mp2$.
+
+\newpage
+\section{Removing higher factor counts}
+Set $b=1/h$ and $s=h/2$. Put
+\[
+ l_h=4\log(s-1),\qquad u_h=4(1+K(s-3)),\qquad
+ Y_{h,k}=4\sum_{j=k+1}^{h-1}H_j(b).
+\]
+Since $4a>1$, an even number of prime factors on the second side means exactly two for large $x$. By \eqref{linear} with $n=m+2$ and $v=b$, dropping the first-side factor count restriction gives
+\[
+ E/N\le u_hH_2(a)+o(1).
+\]
+For $O$, first include all rough $m$ and use the same sieve from below with $j=1,3$. We must then remove the terms with $\Omega(m)>k$. Bound their total by sifting $m+2$ for each possible $\Omega(m)=j$ on $\mathcal P_j(b)$, this time starting with $m$. Since $a>1/4$, we may weaken the sifting condition to $P^-(m+2)\ge x^{1/4}$. The upper constant at $1/4$ is exactly four in the limit. Therefore
+\[
+ O/N\ge l_h(1+H_3(a))-Y_{h,k}-o(1).
+\]
+This subtraction is taken just once for the union of the prime and triple cases.
+
+For an interval $[a_0,a_1]$, use $a_0$ in the upper bound and $a_1$ in the lower bound, by monotonicity. Denote the resulting upper and lower constants by $e,o$. For $o>0$ the bounds for the ratio and the negative of the signed sum divided by $N$ are respectively
+\[
+ (e-o)/(e+o)+o(1)\quad\text{from above},\qquad
+ (1+c)o-(1-c)e-o(1)\quad\text{from below}.
+\]
+In this display $o$ without an argument is a number. Three intervals $[i/1000,(i+1)/1000]$ for $i=265,266,267$ suffice. The computation gives the following outward bounds.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$h$&$i$&$e$ below&$o$ above& ratio below &margin at $c=0.16$ above\\\midrule
+7&265&4.27087&3.28013&0.13121&0.21743\\
+7&266&4.24940&3.26962&0.13031&0.22327\\
+7&267&4.22798&3.25928&0.12938&0.22926\\
+8&265&4.68166&4.69966&$-0.00191$&1.51901\\
+8&266&4.65813&4.68705&$-0.00309$&1.52416\\
+8&267&4.63465&4.67466&$-0.00429$&1.52950\\\bottomrule
+\end{tabular}
+\end{center}
+The last columns are calculated before rounding the first ones.
+
+\newpage
+\section{An integer certificate for the tail}
+We explain the upper sums in \texttt{tenthfixed\_check.py}. For $j>k$, $j<h$, set $M=512$, $\delta=(1-jb)/M$. Write each coordinate as $b+\delta(i_\nu+z_\nu)$ with $i_\nu$ a nonnegative integer and $0\le z_\nu<1$. The sum of the $z_\nu$ is the integer $r=M-\sum i_\nu$. Only $1\le r\le j-1$ contributes positive volume. In coordinates $z_1,\ldots,z_{j-1}$ the section of the unit cube at sum $r$ has volume
+\[
+ V_{j,r}=\frac1{(j-1)!}\sum_{t=0}^{r-1}(-1)^t{j\choose t}(r-t)^{j-1}.
+\]
+Indeed inclusion-exclusion for the volume below the section gives the same formula with exponent $j$ and denominator $j!$, which we differentiate. Define
+\[
+ Z=10^{12},\qquad
+ A(z)=\sum_{i=0}^{M-1}\left\lceil Z/(b+i\delta)\right\rceil z^i .
+\]
+On each box use the reciprocal at the lower end for each factor. Then
+\[
+ H_j(b)\le
+ \frac{\delta^{j-1}}{j!Z^j}
+ \sum_{r=1}^{j-1} V_{j,r}\,[z^{M-r}]A(z)^j.
+\]
+Repeated integer convolution truncated below degree $M$ gives these coefficients without enumerating the boxes. In particular $Y_{7,3}<0.73161$ and $Y_{8,4}<0.11032$.
+
+For the other integrals use
+\[
+ 0\le\log x-2\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}
+ \le \frac{2z^{2m+1}}{(2m+1)(1-z^2)},\qquad
+ z=\frac{x-1}{x+1},\quad x\ge1 .
+\]
+Use $m=30$ for individual logarithms. For $K$ use 2000 intervals, an upper bound on the numerator at the right endpoint with $m=10$, and the denominator at the left endpoint. The $H_3$ integrand decreases, so use 3000 right rectangles with the lower logarithm bound at $m=4$. Each summand is rounded outwards to a multiple of $1/Z$. The resulting rational comparisons give the strict inequalities needed in Theorem~\ref{main}.\hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{FI}J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010. The linear sieve and large sieve.
+\bibitem{A}A parity test with a variable cutoff, \texttt{ninthadaptive.pdf}.
+\bibitem{S}Choosing the switched prime for each sieve remainder, \texttt{tenthswitch.pdf}.
+\bibitem{M}The 100-factor error with a moving cutoff, \texttt{ninthmain.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Complementary signs on the prime factors of $p+2$\\[3pt]
+\large A one-sided inequality for a completely multiplicative test}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+Write $I=(x/2,x]$, $P=\#(I\cap\pr)$, $L=\log x$, $N=2C_2P/L$, where
+$C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Let $T$ count primes $p\in I$ with $p+2$ prime. For a complex function $g$ put
+\[
+ Z(g)=\sum_{p\in I\cap\pr}g(p+2),\qquad
+ M(g)=\frac{2C_2}{L}\sum_{n\in I+2}g(n),\qquad E(g)=Z(g)-M(g).
+\]
+We give four unconditional inequalities. Each yields an open sufficient condition involving $E(g)$ along a sequence. The last three use a sign change at complementary exponents $d$ and $1-d$. This preserves the weights of semiprimes, while reducing the set of triple products that must be bounded by an upper sieve.
+
+\section{The tests and what they give}
+Put $a=1/9$, $u=\log q/L$ for a prime $q$. Each $g=g_x$ is completely multiplicative, zero for $u<a$, and specified as follows on the remaining primes.
+\begin{itemize}
+\item In row A set $b=16/45$, $c=1+8i/15$. Take $g(q)=-(25+15i)/34$ for $a\le u<b$ and $g(q)=-1$ for $u\ge b$.
+\item In rows B--D set $b=8/27$, $c=1$, $z=(1+i)/2$, with $d$ from the table. Take
+\[
+ g(q)=\begin{cases}
+ -z&a\le u<d,\\
+ z&d\le u<b,\\
+ 1&b\le u\le 1-d,\\
+ -1&u>1-d.
+ \end{cases}
+\]
+\end{itemize}
+In all rows $|g|\le1$. The value $-1$ taken on primes in $I+2$ also occurs on a whole range of possible prime factors of composite numbers in that interval.
+
+For reference, the sum to which we apply the tests is
+\[
+ S_{100}=\frac1N\sum_{\substack{p\in I\cap\pr,\ n=p+2\ {\rm squarefree}\\
+ \omega(n)\in\{2,4,\ldots,100\}}}\sum_{k\mid n}\mu(k)\left(\frac{\log(n/k^2)}{L}\right)_+,
+\]
+where $\omega$ counts distinct prime divisors and $y_+=\max(y,0)$.
+
+\newpage
+\begin{theorem}\label{th}
+For each row, unconditionally,
+\[
+ \boxed{2T+\re(cZ(g))\ge (K-o(1))N,\qquad \re(cM(g))\le(H+o(1))N.}
+\]
+\begin{center}
+\begin{tabular}{cccccc}\toprule
+ Row & $d$ & $K$ & $H$ & $K-H$ & $\delta$\\\midrule
+ A & --- & 0.2556 & 0.0486 & 0.2070 & 0.157\\
+ B & $2/9$ & 0.5819 & 0.3325 & 0.2494 & 0.221\\
+ C & $1/6$ & 1.2243 & 0.5286 & 0.6957 & 0.667\\
+ D & $5/36$ & 1.6691 & 0.6440 & 1.0251 & 0.996\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+Each row gives $2T/N\ge K-H-\re(cE(g))/N-o(1)$. In particular, if
+$|E(g)|\le\delta N$ along any unbounded sequence, then $T/N>0.014$ eventually on it, since $|c|=17/15$ in row A and $1$ otherwise. The weaker one-sided condition $\re(cE(g))\le |c|\delta N$ suffices. With the 100-factor sum of \cite[Theorem 1]{M} one has
+\[
+ S_{100}\le 2.00259588-\tfrac12(K-H)+\frac{\re(cE(g))}{2N}+o(1).
+\]
+Thus any of these open conditions would imply $\liminf S_{100}<1.9886$. For comparison, the earlier complex test in \cite{C} used a tolerance $0.01N$ for a smaller conclusion about $T$. The functions differ, so a larger tolerance need not be easier to prove. In particular, the last row agrees with the prime sign on a shorter range of large prime factors than row B. We have no proof that the discrepancies meet the thresholds.
+
+Conversely, if $\liminf S_{100}\ge1.989$, then row D forces
+$\liminf\re E(g_x)/N\ge 1.0251-2(2.00259588-1.989)=0.99790824$.
+This lower bound concerns all sufficiently large scales up to a vanishing error.
+
+\section{A pointwise comparison}
+For $n=p+2$ define $m$ as the number of prime factors in $[x^a,x^b)$ and set $U(n)=\ind_{P^-(n)\ge x^a}(1-m/2)$, where $P^-$ is the least prime factor. We may restrict to squarefree rough $n\le x$, losing $O(x^{1-a}+1)=o(N)$ by summing over square divisors. Let $C$ count the products
+\[
+ n=qrs,\quad x^a\le q<x^e,\quad x^b\le r<s,\qquad q,r,s\in\pr,
+\]
+with $p=n-2\in I\cap\pr$. Here $e=b$ in row A and $e=d$ in rows B--D. We claim
+\begin{equation}\label{ub}
+ \sum_{p\in I\cap\pr}U(p+2)\le 2T+\re(cZ(g))+C+o(N).
+\end{equation}
+
+\newpage
+For row A let $w_j=\re(c((25+15i)/34)^j)$. Direct multiplication gives $w_0=1$, $w_1=1/2$, $w_2=0$ and $|w_j|\le j/2-1$ for $3\le j\le9$. Thus $\re(cg(n))=(-1)^{\Omega(n)}w_m$ dominates $U$ whenever $m\ge2$. With $m=0$, a composite has precisely two factors since $3b>1$. With $m=1$ the other factors number one or two, so the only deficit on composites is one per triple in $C$. A prime contributes a deficit of two.
+
+For rows B--D two band factors give real part zero since $z^2=i/2$. With three or more, $|g(n)|\le |z|^3<1/2$. If $m=0$, every factor of a composite lies below $x^{1-d}$ because $b>d$. Such composites have value $1$, and primes have value $-1$. If $m=1$, the number of other prime factors is one or two since $a+3b=1$, apart from the negligible endpoint. For $n=q r$ with $x^a\le q<x^b$, both factors change sign together at the complementary thresholds. Hence $g(n)=z$ unless $x^d/2\le q\le x^d$. This thin interval contributes $o(N)$ by the upper sieve below, first enlarging it to $x^{d-\eps}\le q\le x^d$, then taking $\eps\downarrow0$. For $n=qrs$ the other two factors are both below $x^{1-d}$, since $a+b>d$. This gives $\re g(n)=1/2$ for $q\ge x^d$ and $-1/2$ otherwise. This proves \eqref{ub}.
+
+\section{Sieve inputs and the resulting integrals}
+Use the linear sieve functions $f_0,F_0$ in the normalization of \cite{C}. Thus $sf_0(s)=0$ up to $2$, $sF_0(s)=2$ up to $3$, with subsequent derivatives $F_0(s-1)$ and $f_0(s-1)$ respectively. Put $\theta=4/7$, $\rho(u)=\theta$ for $u<2/7$ and $\rho(u)=1/2$ otherwise. The lower estimate is
+\[
+ \sum_{p\in I\cap\pr} U(p+2)\ge (A_b-o(1))N,\quad
+ A_b=\frac{f_0(\theta/a)}a-\frac1{2a}\int_a^b F_0\left(\frac{\rho(u)-u}a\right)\frac{\dd u}u.
+\]
+Indeed apply the well-factorable lower sieve at limiting level $\theta$ to the roughness condition and the upper sieve separately to terms with one marked prime $q$. The local densities are $1/(r-1)$ at odd primes, giving the complement product $\sim 2C_2 e^{-\gamma_{\rm E}}/(aL)$.
+
+\newpage
+For completeness, \cite{C} proves this estimate by the well-factorable sieve and Bombieri--Friedlander--Iwaniec as stated in \cite[Theorems 2.10 and 2.2]{L}. With a marked prime in a fixed cell ending at exponent $v<2/7$, use level $x^{\tau-v}$ with $2v<\tau<\theta$. Convolving the weights with the prime indicator preserves well-factorability at level $x^\tau$. In each split of this level adjoin the prime to the larger part, decreasing its prior level by $x^v$. The marked prime is recovered uniquely since the other primes are below $x^a$. In cells above the break use Bombieri--Vinogradov with level $x^{1/2-v-\eps}$. The construction in \cite{C} applies unchanged as $1/2-b>a$ in both cases. Sending the losses and mesh to zero gives the integral by Mertens' theorem. The same upper estimate on any fixed subinterval gives the thin-interval claim.
+
+For the triple count define
+\[
+ h(v)=\min(e,1-2v),\quad \Gamma(v)=\min(1-v,(2+3v)/5).
+\]
+The switched upper sieve gives
+\begin{align*}
+ C/N&\le B_{b,e}+o(1),\\
+ B_{b,e}&=\int_b^{(1-a)/2}\frac{2}{v(1-v)\Gamma(v)}
+ \log\frac{h(v)(1-v-a)}{a(1-v-h(v))}\dd v.
+\end{align*}
+Indeed, take $u=\log q/L$, $v=\log r/L$. Before sieving $qrs-2$, the prime number theorem and Mertens' theorem give the measure $\dd u\dd v/(uv(1-u-v))$ in units of $x/(2L)$, on $b\le v\le(1-a)/2$, $a\le u\le h(v)$. Integrating first in $u$ yields the logarithm. The multiplier $2/\Gamma(v)$ follows as in \cite[Section 7]{S}. We record why the slightly different ranges are allowed.
+
+Split into prime boxes of ratio $1+L^{-10}$ with disjoint prime intervals, cutting at each threshold. Product endpoints cost $O(xL^{-10}+1)$ by uniqueness. For neighboring variables differing by a relative $O(L^{-10})$, fix the third factor $t$ and sum $O(r L^{-10}+1)$ over the smaller variable $r\ll\sqrt{x/t}$. Summing over $t\le x^{1-2a}$ costs $O(xL^{-9}+x^{1-a})$. These errors are negligible even for integers.
+
+\newpage
+Use the middle prime as the shorter variable in \cite[Proposition 4.4]{P}, with $v$ now its box upper exponent. The other coefficient, on products of two primes in disjoint intervals, is bounded by one. The middle prime satisfies rough support and Siegel--Walfisz by the prime number theorem in progressions to logarithmic moduli. Use modulus exponents
+\[
+ v-2\eps,\qquad \min(1-2v,(2-2v)/5)-20\eps,\qquad 0.
+\]
+Since $8/27\le v\le4/9+o(1)$ the first two are positive for small fixed $\eps$. The first is below the middle prime exponent by fixed slack. Adding twice $v$ to the second exponent or to five times that exponent gives values at most $1-20\eps$ or $2-100\eps$, respectively. This is the factorization in \cite[Section 7]{S}, which uses the squarefree projection and removal of noncoprime principal terms in \cite[Lemma 1, proof]{F}. Those projection steps only require fixed positive lower bounds on all prime exponents, bounded coefficients, and a fixed number of factors. Apply the well-factorable upper linear sieve to $qrs-2$ at this combined level, with cutoff $x^{1/4}$ so the initial upper formula applies. The errors admit arbitrary logarithmic savings before summation over boxes. Taking $\eps\downarrow0$ gives the stated multiplier. Thus \eqref{ub} gives the first bound of Theorem~\ref{th} provided $A_b-B_{b,e}>K$.
+
+\section{The model from a delay equation}
+Let $w(t)$ be the step function giving $g(q)$ at $t=\log q/L$, extended by zero for $t<a$. Write $w(t)=\sum_k c_k\ind_{t\ge t_k}$ with complex jumps $c_k$ at $t_k$, ignoring endpoint conventions at internal jumps. Define
+\[
+ H_0(v)=0\ (v<0),\qquad H_0(v)=1+\int_0^v B(s)\frac{\dd s}s\ (v\ge0),
+ \qquad B(v)=\sum_k c_k H_0(v-t_k).
+\]
+This determines $B$ successively on intervals of length $a$. We claim $M(g)/N=B(1)+o(1)$. For total size $v$ use the finite sum of simplex densities
+\[
+ D(v)=\sum_{j\ge1}\frac1{j!}\int_{\sum t_i=v,\ t_i\ge a}
+ \left(\prod_{i=1}^j\frac{w(t_i)}{t_i}\right)\dd t_1\cdots\dd t_{j-1},
+\]
+where the one-factor term is $w(v)/v$ for $v\ge a$. Multiplying by $v=\sum t_i$ and canceling one denominator by symmetry gives
+$ vD(v)=w(v)+\int_0^v w(v-s)D(s)\dd s$.
+
+\newpage
+Consequently $vD(v)=B(v)$. The prime number theorem in the last factor and Mertens' theorem in the others give $M(g)/N=D(1)+o(1)$ as in \cite{C}. Repetitions are negligible and the internal boundaries have zero simplex measure. This proves the claim.
+
+\paragraph{Integer certificate.}
+Run \texttt{python3 ninthdual\_check.py} with assertions enabled. The mesh denominator is $D=151200$ and the scale is $10^{13}$. All relevant breakpoints are mesh points. For the sieve use $s=i/(aD)$, bounding the increasing numerators $sF_0(s),sf_0(s)$ and each denominator separately by endpoint values. For each cell $[i/D,(i+1)/D]$ of the triple integral, use the left endpoint for $v$ and the right endpoint for $1-v$ when taking lower bounds. Bound $h$ by its left value from above, and bound $\Gamma$ by the smaller of the lower bounds of its two arguments. For $\log r$ use the first 60 odd powers of $z=(r-1)/(r+1)$ in $2\operatorname{arctanh}z$ with upward rounding. The remaining tail is at most $2z^{121}/(121(1-z^2))$, below one scale unit since $0\le z\le3/4$.
+
+For the model, store enclosures of the real and imaginary parts of $H_0$ over each whole mesh cell. All delays are positive integer numbers of cells. Compute a rectangle for $B$ by summing the delayed rectangles times the exact jumps. Integrate the resulting enclosure of $B(s)/s$ using endpoint extrema of $1/s$, updating the enclosure at the next node. For the interior allow any fraction from zero to one of these integrated bounds. At $v=1$ the enclosure on the cell starting there suffices. The code checks $A_b-B_{b,e}>K$ and $\re(c B(1))<H$ for every row, completing the proof.
+
+\section{A fixed function on an unbounded sequence}
+There is a way to retain all four tests, separately, with a single fixed completely multiplicative function per row. Scale the local factors by a power of the prime so the product receives essentially the same damping for every factor count. This also makes the total harmonic contribution of earlier scales small.
+
+Take $x_j=\exp(\exp(j^{10}))$, $\eta_j=\gamma j^{-10}$ with $0<\gamma<1$, and start at a sufficiently large fixed $j$. On primes in $[x_j^a,x_j]$ set
+\[
+ f(q)=\eta_j^{\log q/\log x_j}g_{x_j}(q).
+\]
+The intervals are disjoint. Set $f(q)=0$ elsewhere and extend completely multiplicatively. Then $|f|\le1$ and $\sum_q |f(q)|/q\ll\sum_j\eta_j^a\ll\gamma^a$ by Mertens' theorem.
+
+\newpage
+\begin{theorem}
+For each row take $\gamma$ sufficiently small. At $x=x_j$ for all large $j$ one has
+\[
+ \boxed{\displaystyle \frac{2T}{N}+\frac{\re(cE(f))}{\eta_j N}\ge K-H-0.001.}
+\]
+In particular $\liminf_{j\to\infty}(\log\log x_j)\re(c E(f))/N\le0$ would imply $\limsup T/N\ge (K-H-0.001)/2$.
+\end{theorem}
+\begin{proof}
+Write $x=x_j$ and $u=u(n)$ for the full part of $n$ supported on primes $\le x_{j-1}$. We can discard $n>x$ at cost $O(1/\eta_j)=o(N)$. When $u=1$,
+\[
+ f(n)/\eta_j=\eta_j^{\log n/L-1}g_x(n)=(1+o(1))g_x(n)
+\]
+uniformly. The counts on the support of $g_x$ in $Z$ and $M$, including the factor $2C_2/L$ in $M$, are $O(N)$ by the upper linear sieve and the prime number theorem for rough products, respectively.
+
+For $u>x^{1/j}$ put $\sigma=1/\log x_{j-1}$. Counting multiples gives an upper bound for the exceptional count of
+\[
+ x\exp(-\sigma L/j)\prod_{q\le x_{j-1}}(1-q^{-1+\sigma})^{-1}=o(\eta_j N).
+\]
+Indeed the logarithm of the product is $O(\log\log x_{j-1})=O(j^{10})$ by Mertens since $q^\sigma\le e$, while $\sigma L/j=\exp(j^{10}-(j-1)^{10})/j$. Thus even division by $\eta_j$ is harmless.
+
+For $1<u\le x^{1/j}$, $g_x(n)=0$ and $|f(n)|/\eta_j\le 2|f(u)|$ for large $j$ because $\eta_j^{-1/j-\log 2/L}\to1$. Nonzero terms require $n/u$ free of primes below $x^a$. In $Z$ the number for fixed odd $u$ is
+\[
+ \ll \frac{x}{u L^2}J(u)+x^{1/2}L,\qquad J(u)=\prod_{q\mid u,\ q>2}(1-2/q)^{-1}.
+\]
+Indeed sieve $m=n/u$ and $um-2$ by odd primes below $x^{1/100}$ not dividing $u$. There are two excluded residues, so the dimension-two upper sieve at level $x^{1/2}$ gives the bound, with remainder $O(\sum_{d\le\sqrt x}2^{\omega(d)})$. For $M$ the one-dimensional upper sieve on $m$ gives $\ll x/(uL)+x^{1/2}$ before multiplication by $2C_2/L$.
+
+The remainders sum to $o(N)$. The main terms cost $O(\gamma^a N)$ since
+\[
+ \sum_{u>1}\frac{|f(u)|J(u)}u
+ =\prod_{q>2}\left(1+\frac{J(q)|f(q)|}{q-|f(q)|}\right)-1\ll \gamma^a.
+\]
+Here $f(2)=0$. Consequently $E(f)/\eta_j=E(g_x)+O(\gamma^a N)+o(N)$ with an absolute implied constant in the first error. Choose $\gamma$ small enough and apply Theorem~\ref{th}. The last implication uses $\eta_j=\gamma/\log\log x_j$.
+\end{proof}
+
+This fixed-function construction leaves a discrepancy on the scale $N/\log\log x_j$. An estimate $o(P)$ would be too large. Even the sign condition in the theorem remains open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{C} \emph{One parity estimate sufficient for twins}, earlier draft, \texttt{fourthcross.pdf}.
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}{\emph{A modification of the linear sieve, and the count of twin primes}}, Theorems 2.2 and 2.10.
+\bibitem{P} A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}, Proposition 4.4.
+\bibitem{F} \emph{A sharper sieve for many prime factors}, earlier draft, \texttt{fifthswitch.pdf}.
+\bibitem{S} \emph{A sign test for one multiplicative correlation}, earlier draft, \texttt{sixthscale.pdf}.
+\bibitem{M} \emph{Cancellation across the 100-factor cutoff}, earlier draft, \texttt{eighthmain.pdf}.
+\end{thebibliography}
+\end{document}

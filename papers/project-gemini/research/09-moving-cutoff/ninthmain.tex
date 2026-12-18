@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\AAa}{\mathcal A}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}The 100-factor error with a moving cutoff\\[3pt]
+\large A joint bound for position and factor counts}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Two changes to the signed method of \cite{O} reduce its error. First we can stop the sieve once we know the smallest 89 factors, except at a very small scale. Second, a factor chosen with probability proportional to its size plays two roles. Its size determines the threshold for counting the other large factors, and also where the signed sum can be nonzero. We keep these roles linked during a Fourier estimate.
+\section{Result}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$,
+$T=\#\{p\in I:p,p+2\text{ prime}\}$,
+$N=2C_2P/L$, with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. Define
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\
+ \omega(n)\in\{2,4,\ldots,K\}}}W(n).
+\]
+Here $\mu$ is the M\"obius function, $\omega$ counts distinct prime factors and $t_+=\max(t,0)$.
+\begin{theorem}\label{th}
+For the original 100-factor sum,
+\[
+ \boxed{\displaystyle \limsup_{x\to\infty}|T/N+S_{100}-2|< 0.00190886 .}
+\]
+\end{theorem}
+Consequently $S_{100}< 2.00190886$ for all sufficiently large $x$. A bound $S_{100}\le 1.99809114$ along an unbounded sequence would imply infinitely many twin primes. Indeed the strict inequality leaves a positive fixed margin in $T/N$ on that sequence. We have not obtained this bound on $S_{100}$.
+
+For $\tau^*=\limsup T/N$, the theorem gives
+\[
+ 2-\tau^*-0.00190886\le\liminf S_{100}\le 2-\tau^*+0.00190886 .
+\]
+In particular $S_{100}\le1.989$ on an unbounded sequence would force $\tau^*> 0.00909114$, and $\tau^*\ge 0.01290886$ would suffice for $\liminf S_{100}<1.989$. Finiteness of $\tau^*$ follows from the upper sieve.
+
+\newpage
+\section{Where to keep the signs}
+On $\Delta_r=\{a_i>0:\sum a_i=1\}$ use
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(\sum_i\epsilon_i a_i)_+,\qquad
+ \dd\sigma_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+Put $I_r=\int |W_r|\dd\sigma_r$, $J_r=\int W_r\dd\sigma_r$, $\beta=\sqrt{8/9}$.
+Along any sequence tending to infinity take a subsequence giving limiting symmetric densities $f_r$ for squarefree successors of primes, as in \cite[Section 1]{C}. The absolute expansion of \cite{A} and the local upper sieve in \cite{P} give
+\begin{align*}
+ 2-T/N-S_{100}&\longrightarrow \sum_{r>100}\int f_r W_r\dd\sigma_r,\\
+ |f_r-8/5|&\le8/5+6\min_i a_i\qquad(r\ge76).
+\end{align*}
+Here and below $W_r=0$ for odd $r\ge3$. The convergence follows first for finitely many counts by the face estimates and then for the full tail by absolute convergence. For even $r\ge76$, \cite[Section 4]{P} gives
+$\int \min_i a_i\,|W_r|\dd\sigma_r\le2(8/21)^{(r-2)/2}$.
+
+Take $\delta=1/2250$ and $J=89$. Call a coordinate small if $a_i<\delta$ and write $j_s$ for their count. Subtract the model density $8/5$ everywhere. The identity
+\[
+ \ind_{r>100}=\ind_{j_s\ge J}
+       +\ind_{r>100,\ j_s<J}-\ind_{r\le100,\ j_s\ge J}
+\]
+is the reason for using a signed estimate that extends below the cutoff. Define
+\[
+ U_r=\int_{j_s<J}|W_r|\dd\sigma_r,\qquad
+ V_r=\int_{j_s\ge J}|W_r|\dd\sigma_r .
+\]
+By the small-factor cancellation theorem \cite{Z} the limsup in Theorem~\ref{th} is bounded by
+\begin{equation}\label{master}
+ E_{\rm signed}+\frac85\left(\sum_{r>100} U_r+\sum_{J\le r\le100} V_r\right)+10^{-14},
+\end{equation}
+where $E_{\rm signed}$ bounds the centered sum over $j_s\ge J$ with no upper or lower cutoff on the number of large primes. The final allowance covers $(8/5)\sum_{r>100}|J_r|$ by \cite{A} and the geometric sum of the minimum-coordinate terms from $r\ge J$. We justify the numerical choices in the final section. All subsequent estimates hold uniformly on every such subsequence.
+
+\newpage
+\section{Counting large coordinates by deletions}
+Fix even $r\ge89$ and put $j=r-2$. For a vector $b$ of $j+1$ positive numbers use
+\[
+ w=\sum_i b_i,\quad G_b(y)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+       (y+\textstyle\sum_i\epsilon_i b_i)_+,\qquad
+ \dd\nu_j(b)=\frac1{(j+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Let $s<t$ be its two smallest entries and $p(b)=s\sqrt t/(1+s/(5t))$. Ties have measure zero. Put $h(z)=(1+|z|)^{-2}$.
+
+Choose one marked coordinate on the simplex with probability equal to its size. By symmetry take this to be the first coordinate and cancel its denominator. The radial formula of \cite[Section 2]{M} is
+\begin{equation}\label{rad}
+ \Gamma(3/2) I_r=\int w^{-1/2}\int_{\mathbb R}|G_b(y)|h(y/w)\dd y\,\dd\nu_j(b).
+\end{equation}
+In fact $G_b$ is odd, supported on $[-w,w]$, and $W_r(|y|,b)=2G_b(|y|)$. Set $z=|y|/w$. The marked coordinate is $z/(1+z)$ and the other coordinates are $(b_i/w)/(1+z)$. These substitutions give the factor $h(z)$, and the homogeneous integral over $w$ gives $\Gamma(3/2)$. Restrictions on the coordinates may therefore be carried inside the right side.
+
+Perform $m=64$ deletions in order, choosing among remaining entries with probability proportional to size. Use $v_i$ for the ratio of remaining to previous mass and set
+\[
+ w_0=1,\quad w_i=\prod_{u=1}^i v_u,\quad d_i=w_{i-1}-w_i,\qquad
+ D=\min_{0\le i\le m}2^i w_i .
+\]
+The deleted entries of $b/w$ are $d_i$. Use only the first $n=36$ of these to count large factors. Set $H=32$ and use the following decreasing families of events, $1\le i\le H$.
+\begin{align*}
+ E_i^+&=\{\#\{k\le n:d_k\ge\delta(1+(i-1)/H)\}\ge r-J\}
+                \ \cup\ \{w_n\ge\delta\},\\
+ E_i^-&=\{\#\{k\le n:d_k\ge\delta(2-(i-1)/H)\}\le r-J-1\}.
+\end{align*}
+Use $+$ for $U_r$ and $-$ for $V_r$. Let $K$ be the largest index passed, zero if none. In $U_r$ at least $r-J$ large factors remain after marking. If $(i-1)/H\le z\le i/H$, each such factor requires an entry of $b/w$ at least $\delta(1+(i-1)/H)$. Either all are counted or $w_n\ge\delta$. Thus $E_i^+$ holds and $z\le K/H$.
+
+In $V_r$ the mark is large with probability at least $1-r\delta$. When it is large, at most $r-J-1$ others can be large. If $(i-1)/H\le1-z\le i/H$, each counted gap supplies a large factor, so $E_i^-$ holds and $z\ge1-K/H$. We only use this for $r\le100$.
+
+\newpage
+\section{An estimate retaining the position}
+Use $\E_b$ for the deletion average at fixed $b$. Set $\psi_0=0$. For $K>0$ multiply $h$ by a cutoff which equals one on the required range $|z|\le K/H$ for $+$ or $|z|\ge1-K/H$ for $-$, then decreases linearly to zero over distance $\eta=1/8192$ outside that range. Call this product $\psi_K$. It is bounded by one and Lipschitz with constant $8194$. Let $I_r^\pm$ denote the right side of \eqref{rad} with $h$ replaced by $\E_b\psi_K$, divided by $\Gamma(3/2)$. We proved
+\[
+ U_r\le I_r^+ \quad(r>100),\qquad
+ (1-r\delta)V_r\le I_r^-\quad(90\le r\le100).
+\]
+On $[-1,1]$, bound $\psi_K$ for $K>0$ by $h_y$, equal to $h$ on the expanded range and zero elsewhere. Use $|z|\le y=\min(1,K/H+\eta)$ or $|z|\ge y=\max(0,1-K/H-\eta)$, with closed endpoints. Define
+\begin{align*}
+ T_l(z)&=\sum_{k\le l}\epsilon_k d_k+w_lz,\qquad
+ \mathcal S_l=\bigcup_{\epsilon_k=\pm1}T_l([-1,1]),\\
+ H_{2,y}&=\sup_{|z|\le1}\E_\epsilon h_y(T_2(z)),\qquad
+ A_l(y)=\tfrac12\int_{-1}^1\E_\epsilon h_y(T_l(z))\dd z\quad(l=0,1).
+\end{align*}
+Use independent fair signs. For $v=v_1$, $q=w_2$, define
+\[
+ A=\max\{H_{2,y},\ \ind_{\{2v\ge1,\,4q\ge1\}}A_0(y),\
+ \ind_{\{2v\le1,\,2q\ge v\}}A_1(y)\},\quad c_K=\tfrac12(A+H_{2,y}).
+\]
+Set $c_0=0$. These $c_K$ increase weakly with $K$ and lie in $[0,1]$. Let $\E_*$ denote expectation under independent ratios, each with density $\tfrac32\sqrt v$ on $(0,1)$, independently of signs. This auxiliary law arises from homogeneity. It makes no assumption about primes.
+
+\begin{lemma}\label{rest}
+Put $a=0.384977$, $b_0=1.976833$ and $M=j-m=r-66\ge24$. Then
+\[
+ I_r^\pm\le \beta^{r-2}\sqrt{8ab_0/\pi}
+ \left(\E_*[\sqrt D\,c_K]+\frac{R_M}{2b_0}\right),
+\]
+where, with $u_l=M+64-l$,
+\[
+ R_M=\sum_{l=0}^{63}\left[
+ \tfrac43\cdot1.2\cdot6.53\cdot0.6^{u_l}
+ +3.1\cdot0.655^{u_l-1}(2.5+96\ind_{\{l<36\}}+16388\cdot0.6^l)\right].
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}
+Use the positive functionals of \cite{M} with the weight $p$ from \cite{R},
+\begin{align*}
+ \AAa_j(F)&=(3/2)^j\int p(b)\E_b F(v_1,\ldots,v_m)\dd\nu_j(b),\\
+ \BB_j(F)&=(3/4)^j\int\frac{\dd\nu_j(b)}{p(b)}
+ \int_{\mathbb R}G_b(y)^2\E_b F(v_1,\ldots,v_m,y/w)\dd y .
+\end{align*}
+For smaller indices we use the corresponding shorter ratio list. Since $G_b(wz)$ vanishes off $\mathcal S_m$ by affine cancellation, Cauchy--Schwarz in \eqref{rad} gives
+\[
+ (I_r^\pm)^2\le \frac8\pi\beta^{2j}
+ \AAa_j\left(\frac1{2\sqrt D}\int_{\mathcal S_m}\psi_K\right)
+ \BB_j(\sqrt D\,\psi_K).
+\]
+The two factors split $\psi_K$ equally and $2/\Gamma(3/2)^2=8/\pi$.
+
+\paragraph{Support.}
+For every nonnegative test $F$ of the ratios, $\AAa_j(F)\le a\E_* F$ by \cite[Section 4]{R}. Indeed deleting an entry never decreases $p$. On replacing $p$ by its value on the remaining list, integration over the removed entry and radial scaling give exactly the density $\tfrac32\sqrt v$. Iterate, leaving $\AAa_M(1)<a$.
+
+Let $l$ realize $D=2^lw_l$. Use $\mathcal S_m\subseteq\mathcal S_l$ and count the intervals of $\mathcal S_l$ with multiplicity. Then
+\[
+ (2D)^{-1}\int_{\mathcal S_m}\psi_K\le
+ \tfrac12\int_{-1}^1\E_\epsilon h_y(T_l(z))\dd z\le A
+ \quad(K>0).
+\]
+For $l\ge2$ condition on the signs after the first two. For $l=0$ it is necessary that $1\le2v,4q$. For $l=1$ we must have $2v\le1,4q$. This gives the claimed maximum. Thus the support functional is at most $a\E_*[\sqrt D\,A]$ with $A=H_{2,y}=0$ understood at $K=0$.
+
+\paragraph{Energy.}
+Define
+\[
+ f_l(v_{l+1},\ldots,v_m,z)=\E_{*,1:l}[\sqrt D\,\psi_K(T_l(z))],
+\]
+averaging only the first $l$ ratios and signs. Write $B_u=\BB_u(1)$ and $\mathcal T_u,\mathcal V_u$ for the corresponding Fourier masses with insertions $t$ (second smallest entry) and the inverse squared frequency. By \cite[Section 3]{M} and \cite[Section 2]{E}, for $u\ge24$,
+\[
+ B_u\le b_0,\qquad\mathcal T_u\le1.2\cdot6.53(3/5)^u,\qquad
+ \mathcal V_u\le1.2\cdot16.14(3/7)^u.
+\]
+Indeed $B_u\le1.976832+\tfrac14\sum_{k\ge24}1.2\cdot16.14(3/7)^k<b_0$.
+
+\newpage
+\paragraph{The step from $l$ to $l+1$.}
+Put $u=j-l$. We bound $\BB_u(f_l)-\BB_{u-1}(f_{l+1})$ above by the $l$th summand of $R_M$. We give details because $K$ is discontinuous.
+
+The probability of deleting either of the smallest two entries is at most $2t/w$ before deletion, costing at most $\frac43\mathcal T_u$. This uses radial homogeneity, since insertion of $1/w$ after $t$ multiplies the mass by the mean reciprocal of a gamma variable of shape $5/2$, namely $2/3$.
+
+For other deletions $p$ stays unchanged. Use $x$ for the deleted entry and $b,w$ for the remaining list and total. Extend the positive integral to $x>0$, keeping $p(b)$ in the denominator. By symmetry and the deletion probability the new measure is $e^{-x}\dd x/(w+x)$ times $\dd\nu_{u-1}(b)$. Expand the square of $G_b(z+x)-G_b(z-x)$. For each diagonal square shift $z$ to center that square, put $v=w/(w+x)$, and scale the radial variable. Since $\|G_b\|_2^2/p(b)$ has degree $3/2$, the density from the two squares is $2(3/4)\sqrt v$. The new normalized position is $\pm(1-v)+vz'$ for the centered input $z'$. This gives exactly $\BB_{u-1}(f_{l+1})$.
+
+For the cross term fix the earlier and later ratios and earlier signs. Put $y=z-x$, and use the primitive $\frac12 J_b^0(y+2x)$ of $G_b(y+2x)$ in $x$, where $J_b^0$ is the compactly supported primitive of $G_b$. It exists by cancellation on quadratics. The kernel multiplying the two translates is
+\[
+ \mathcal K(x,y)=\frac{e^{-x}}{w+x}\sqrt D\,\psi_K(T_l((y+x)/(w+x))).
+\]
+For $|y|\le w$, the absolute derivative away from jumps is bounded almost everywhere by
+\[
+ -\left(\frac{e^{-x}}{w+x}\right)'
+ +\left(\tfrac12+16388 w_l\right)\frac{e^{-x}}{(w+x)^2}.
+\]
+Indeed the minimum is piecewise constant or proportional to $v$, and the input of $\psi_K$ has derivative bounded by $2w_l/(w+x)$. Between jumps the kernel is absolutely continuous. For each band the current gap decreases as $v$ increases, later gaps and $w_n$ increase if $l<n$, and earlier gaps stay fixed. On either side of the current gap threshold the count test is monotone, including the union with $w_n\ge\delta$ for the upper test. This gives at most three jumps per band when $l<n$ and none when $l\ge n$, all at locations independent of $y$.
+
+The kernel at zero and its variation thus cost at most $C_l/w$, where
+\[
+ C_l=2.5+3H\ind_{\{l<n\}}+16388w_l .
+\]
+Integrate by parts, cancel the factor two and apply Cauchy--Schwarz in $y$ for each fixed $x$ using the common majorants just proved. This costs $C_l\|G_b\|_2\|J_b^0\|_2/w$. Homogeneity again gives $2/3$ on removing $1/w$ since the product divided by $p(b)$ has degree $5/2$. Plancherel gives the inverse squared frequency for the squared primitive. Including the prefactor $3/4$, averaging $w_l$ over earlier ratios, and applying Cauchy--Schwarz to the remaining list, the cross term is bounded by
+\[
+ \tfrac12\,\E_* C_l\sqrt{B_{u-1}\mathcal V_{u-1}}
+ \le3.1(2.5+96\ind_{\{l<36\}}+16388\cdot0.6^l)\,0.655^{u-1}.
+\]
+This proves the step. At $l=m$ average the first two signs last to obtain the bound $b_0\E_*[\sqrt D\,H_{2,y}]$ for the terminal energy. Sum the errors, divide support and energy by $a,b_0$ respectively and bound the geometric mean by the arithmetic mean. This gives the lemma.
+\end{proof}
+
+\newpage
+\section{An integer calculation with two stopping rules}
+Here we give the algorithm of \texttt{ninthcount.cpp}. With $M_0=2048$, $a_0=1-1/M_0$ and $Q=a_0^3$ define
+\[
+ t_i=\left\lfloor\frac{\log v_i}{2\log a_0}\right\rfloor,\qquad
+ s_i=\sum_{k=1}^i t_k,\qquad
+ a_0^{2(s_i+i)}\le w_i\le a_0^{2s_i}.
+\]
+Under $\E_*$ these $t_i$ are independent with probabilities $(1-Q)Q^t$ for integers $t\ge0$. First discard $s_2>8M_0$. This implies $-\log w_2>16$, of probability $25e^{-24}<10^{-9}$ by the gamma law with shape two and rate $3/2$. This bounds the cost per expectation.
+
+\paragraph{Position weights.}
+For $s=s_2$ each choice of $0\le t_1\le s$ has mass $(1-Q)^2Q^s$. Group consecutive $t_1$ into blocks $[b,e]$ using the same partition for every band. For $s\le4M_0$ use
+\[
+ v\in[a_0^{2e+2},a_0^{2b}],\qquad q\in[a_0^{2s+4},a_0^{2s}],
+\]
+keeping the width for $v$ within $1/256$. For $s>4M_0$ simply use $1$ for each $c_i$ with $i>0$.
+
+To bound $H_{2,y}$ write $A'=1-q$ and $B'=|1-2v+q|$. The sign average uses the four arguments $A'\pm t,B'\pm t$ where $0\le t\le q$. It is convex between all corners and upper semicontinuous at the jumps, so test
+\[
+ 0,q,A',B',|A'-y|,|B'-y|,A'+y,B'+y
+\]
+clamped to $[0,q]$. Enclose each candidate in an interval and evaluate each summand using the lowest absolute argument in the enclosure intersected with the allowed range. A disjoint enclosure contributes zero.
+
+For $+$, $A_0=y/(1+y)$, while for $-$ take $1/2-y/(1+y)$. Where $v\le1/2$, $A_1$ averages $h_y$ on $[1-2v,1]$. For $+$ this is increasing in $v$, with value
+\[
+ \frac{(y-1+2v)_+}{2v(1+y)(2-2v)}.
+\]
+For $-$ use $1/(4(1-v))$ up to $v=(1-y)/2$ and $(1/2-y/(1+y))/(2v)$ thereafter. Include each $A_l$ whenever the interval tests allow its use. Take the running maximum of the resulting upper bounds for $c_i$ to get $\widehat c_i$. The exact differences $\widehat c_i-\widehat c_{i-1}$ are nonnegative. Multiplying each difference by the corresponding test $\ind_{E_i^\pm}$ and summing bounds $c_K$ by telescoping, even if we subsequently enlarge each test separately.
+
+\newpage
+\paragraph{Stopping the count.}
+Let $S$ be the first index with the upper enclosure of $a_0^{2S}$ below $\delta$. At step $k$, state $s=s_{k-1}$, compare to the threshold of band $i$ from Section 3. For $+$ count an upper enclosure of $a_0^{2s}(1-a_0^{2(t_k+1)})$ at least that threshold. For $-$ count a lower enclosure of $a_0^{2(s+k-1)}(1-a_0^{2t_k})$ at least the threshold. This enlarges the respective events. Each success test has form $t_k\ge T_k^*(s)$ with threshold nondecreasing in $s$. Search up to $8M_0$. If no success occurs, force success there and beyond for $+$, and omit it entirely for $-$. At $s\ge S$ no later gap needs counting, so always omit later successes there.
+
+If $s_n<S$ set the final count to 37 for $+$, which covers $w_n\ge\delta$. Otherwise retain the accumulated count. Accept counts at least $\min(37,r-J)$ for $+$, or at most $r-J-1$ for $-$. For the initial pair, at fixed $s_2$, success on the first step increases with $t_1$ and success on the second decreases. Split each position block at these two thresholds to count the relevant indices exactly.
+
+\paragraph{Layers for the minimum.}
+Take $L_0=192$, $G=6M_0/L_0=64$. Write $B$ for the first positive integer with the upper bound on $2a_0^{2B}$ below one. Then
+\[
+ \sqrt D\le a_0^{L_0G}+
+ \sum_{l=1}^{L_0}(a_0^{(l-1)G}-a_0^{lG})\,
+ \ind_{\{s_k\le kB+lG\ \forall\,1\le k\le m\}} .
+\]
+Indeed $\sqrt D\ge a_0^{lG}$ implies each displayed constraint by the upper bound on $w_k$. The first summand is a free layer with no constraints. Multiply the position increments by the respective layer weights. In each initial block count only indices passing both initial barriers.
+
+\paragraph{Evolution below $S$.}
+At steps $k=3,\ldots,n$ track masses at cumulative index $s<S$ and count $j'$. From a mass $X$ deposit $(1-Q)X$ at $(s,j')$. At index $s+T_k^*(s)$ subtract $(1-Q)Q^{T_k^*(s)}X$ from count $j'$ and add it at count $j'+1$. In each count column pass along indices in increasing order adding $Q$ times the previous entry to the current one. Discard indices beyond $kB+lG$ in a constrained layer and handle those at or above $S$ separately. This implements the nonnegative geometric transition by summing a geometric progression.
+
+\newpage
+\paragraph{Finishing after the count stops.}
+Once the count is fixed we still need the distribution of the minimum. Define the probability of $k$ further steps staying below their barriers, from initial slack $h$, by
+\[
+ P_k(h)=\Pr(s_i\le h+iB\text{ for }1\le i\le k).
+\]
+For $k=0$ use one at nonnegative slack. For $k\ge1$ the first barrier has slack $h+B$ before the increment, so the zero boundary is $h<-B$. For every $h\ge-B$ condition on whether the first increment vanishes to obtain
+\[
+ P_k(h)=(1-Q)P_{k-1}(h+B)+QP_k(h-1).
+\]
+In particular $P_1(0)=1-Q^{B+1}$. For an independent check at $h=0$, count nonnegative increment prefixes satisfying all barriers. If $A_i$ counts these prefixes of length $i$ with $A_0=1$, splitting by first failure gives
+\[
+ P_k(0)=1-\sum_{i=1}^k A_{i-1}(1-Q)^{i-1}Q^{iB+1}.
+\]
+The past factor $Q^{s_{i-1}}$ cancels against the overshoot probability's dependence on $s_{i-1}$. The checker counts the prefixes by cumulative sums and verifies the enclosure for every $k\le64$.
+
+At $k=2$ with $s_2\ge S$, or at $k=n$ with $s_n<S$, multiply by $P_{m-k}(kB+lG-s_k)$.
+
+For entry into $[S,\infty)$ at $3\le k\le n$ write $s=s_{k-1}$, $u=S-s$. Set
+\[
+ G_k(h)=(1-Q)P_{m-k}(h)+QG_k(h-1)\quad(h\ge0)
+\]
+and zero below. For $t_k\ge u$, the total probability passing all remaining barriers including this one is
+\[
+ Q^u G_k(kB+lG-s-u),
+\]
+by summing in $t_k-u$. For successes replace $u$ by $\max(u,T_k^*(s))$. Failures use the difference. On the free layer replace the survival factors by one. Infinite thresholds always give zero success probability.
+
+\paragraph{Integer enclosures.}
+Use scale $2^{57}$ and signed 128-bit products. The power tables apply the exact rational multiplier repeatedly with both rounding directions. Likewise compute upper and lower tables for $P_k,G_k$. Positive deposits and propagations round up. Amounts subtracted use lower bounds on their magnitude for the same input mass. In particular the split in the forward calculation can use an upper input mass for both deposits since the exact transition is nonnegative. The subtracted part is rounded down relative to that input. The code checks nonnegativity after propagation and is compiled with signed overflow checks.
+
+The array entry for a given count sums over bands, layers and first-pair blocks with their weights already included. No independence of the count, position and minimum is needed. The checker regenerates both arrays and compares them to the archived integers unless invoked with \texttt{--reuse}.
+
+\newpage
+\section{Summation}
+Theorem 1 of \cite{Z}, at $J=89$, $d=2000$, $\delta=1/2250$ and weight one, gives
+\[
+ E_{\rm signed}\le(1.052\delta+3.1\cdot10^{-7})
+       \frac{\beta^{89}}{1-\beta}+200\beta^{562500}.
+\]
+The allowance in \eqref{master} follows from $12(8/21)^{44}/(1-8/21)+10^{-20}<10^{-14}$.
+
+Let $h_i,l_i$ denote the integers in \texttt{ninthhigh.raw} and \texttt{ninthlow.raw} divided by $2^{57}$. For even $r\ge90$ put
+\[
+ t_r=\begin{cases}
+ \sum_{i=0}^{r-90}l_i & r\le100,\\
+ \sum_{i=\min(37,r-89)}^{37}h_i & r\ge102,
+ \end{cases}
+ \qquad
+ q_r=1.392108\left(t_r+10^{-9}+\frac{R_{r-66}}{2b_0}\right).
+\]
+Lemma~\ref{rest} gives $U_r\le\beta^{r-2} q_r$ for $r\ge102$ and $V_r\le\beta^{r-2}q_r/(1-r\delta)$ for $90\le r\le100$. For $r\ge126$ the value $t_r$ is constant and $R_{r-66}$ decreases, so the remaining even sum costs at most nine times the bound for $r=126$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Contribution in \eqref{master} & Upper bound\\\midrule
+All complementary counts, $j_s\ge89$ & $0.0000433019$\\
+Correction $(8/5)\sum_{90\le r\le100} V_r$ & $0.0008754778$\\
+First omitted count $(8/5)U_{102}$ & $0.0006447615$\\
+Remaining $(8/5)\sum_{r\ge104} U_r$ & $0.0003453161$\\
+Model and minimum-coordinate terms & $10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum is strictly below $0.00190886$, proving Theorem~\ref{th}. See \texttt{ninthmain\_check.py}. The alternative in \cite{Z} using Maynard alone permits replacing $1.052$ by $1.517$, giving a total below $0.00192799$.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{A}An absolutely summable expansion for twin primes, \texttt{absolute.pdf}.
+\bibitem{P}A sharper sieve for many prime factors, \texttt{fifthswitch.pdf}.
+\bibitem{M}Following the Fourier energy in space, \texttt{sixthmain.pdf}.
+\bibitem{R}Earlier rank argument, \texttt{seventhmain.pdf}.
+\bibitem{C}Cancellation after fixing the small prime factors, \texttt{eighthalt.pdf}.
+\bibitem{E}Cancellation in the spatial Fourier comparison, \texttt{eighthenergy.pdf}.
+\bibitem{O}Cancellation across the 100-factor cutoff, \texttt{eighthmain.pdf}.
+\bibitem{Z}Stopping at the last prescribed small factor, \texttt{ninthsieve.pdf}.
+\end{thebibliography}
+\end{document}

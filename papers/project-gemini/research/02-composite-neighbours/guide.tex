@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Four conjectures $\cdot$ Further research}}
+\fancyhead[R]{\small\color{navy}17 December 2026 \qquad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\color{accent}\large\bfseries #1}\par}
+\newcommand{\entry}[3]{\par\vspace{4pt}{\bfseries #1}\hfill{\color{accent}PDF pages #2}\par\nobreak #3\par}
+\newcommand{\hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\begin{document}
+{\color{navy}\LARGE\bfseries Composite neighbours of primes\par}
+{\color{accent}\large Further work on the four conjectures and the twin-prime problem\par}
+\medskip
+The main open question here is how much of a sifted count can come from composites. The first note gives a numerical target involving only two and three prime factors. The next two notes use a different method, expressing the twin count through a sequence of polynomial tests that vanish on twins. Neither argument proves infinitude.
+
+\hd{A single upper bound that would suffice}
+Take $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, and put
+\[
+ C_2=\prod_{\ell>2\ {\rm prime}}(1-(\ell-1)^{-2}),\qquad
+ N=2C_2 P/L .
+\]
+Let $T$ count primes $p\in I$ for which $p+2$ is prime. For $B$, take $p\in I$ prime and $n=p+2$ squarefree, with exactly two or three prime factors, all at least $x^{1/9}$. Sum the weights
+\[
+ \left(1-\sum_{q\mid n,\ q\ {\rm prime}}
+      \left(1-3\frac{\log q}{L}\right)_+\right)_+
+ \qquad\text{where }t_+=\max(t,0).
+\]
+The proposed sieve calculation using established results gives
+\[
+ \boxed{\quad (2.617-o(1))N\le T+B\le (3.972+o(1))N. \quad}
+\]
+The local-density prediction for $B/N$ is below $2.080$. Thus even an upper bound $B\le 2.600N$ along an unbounded sequence would give $T\ge(0.017-o(1))N$ there. \textbf{This upper bound on $B$ is missing.} The upper bound in the box is too large to supply it.
+
+\hd{A result on nearby integers}
+A separate proposal, extending the determinant method of \hughes, gives for fixed $0<\beta<1/19$
+\[
+ \#\left\{x<p\le2x:\ p\text{ prime},\ \Omega(p+2)=9,\
+ \frac{p+2}{P^+(p+2)}\le e^{L^\beta}\right\}
+ \sim\frac{2C_2x}{L^2}\frac{(\beta\log L)^8}{8!}.
+\]
+Here $P^+$ denotes the largest prime factor. The argument uses eight smaller prime factors to obtain cancellation. For twins $p+2$ has just one factor. The determinant proof and the sieve calculation have different inputs, and the former does not establish the required estimate for $B$.
+
+\newpage
+{\color{navy}\LARGE\bfseries A guide to the proofs\par}
+\begingroup\fontsize{9.7}{11.6}\selectfont\setlength{\parskip}{1.2pt}The page ranges below link to the notes. Each has its own local notation, numbering and references. Notes using only established inputs are still research drafts.
+
+\hd{Twin primes and distribution in progressions}
+\entry{Two and three prime factors}{4--8}{Two linear-sieve levels and a quadratic upper bound give the numerical interval on page 1. The last section explains the integer certificate.}
+\entry{A compact frequency test}{9--13}{Maynard's distribution estimate and Pollack's upper bound let us remove a temporary roughness condition from a product of sines.}
+\entry{Positive moments of composite shifts}{14--19}{An expansion with error $O(M^{-1/16})$ in the limiting normalized count uses at most $2M$ factors. A sparse sequence of moment estimates would suffice.}
+\entry{Two rough factors}{20--26}{A different reduction retains one signed sum over composite shifts. Its smaller factor can stay a fixed power below the square root.}
+\entry{Crossing the square root with M\"obius weights}{27--32}{For $d\le x^{1/2+\theta}$, $\theta<1/94$, only two or four large prime factors and a small cofactor remain in the signed error.}
+\entry{Signed progression errors}{33--36}{With Hughes's prime estimate, multiplicative weights save an additional half power of the logarithm. A separate application of Li's preprint narrows the preceding residual sum to two large primes.}
+
+\hd{Fixed and growing numbers of factors}
+\entry{Eight small prime factors and a prime cofactor}{37--42}{A revised count of determinant paths and a weighted sum of the list norms give the first proposal for $\Omega(p+2)=9$, with $\beta\le1/25$.}
+\entry{Explicit bounds at fixed factor counts}{43--46}{Varying the parameters gives $\beta<1/19$ and an exact recurrence for how much of the predicted count is reached for each fixed $k\ge9$.}
+\entry{Prime pairs with a small multiplier}{47--51}{A different application of Hughes's Theorem 36 gives a mean asymptotic for almost all large prime moduli with a sufficiently large fixed number of multiplier factors.}
+\entry{Almost-prime neighbours of primes}{52--55}{A harmonic counting argument gives the predicted asymptotic for arbitrarily slowly growing $k=o(\log\log x)$, using Hughes's marked-factor estimates.}
+
+\hd{Bilinear sums and local frequencies}
+\entry{Parity at shifted products of primes}{56--63}{A supplement to the first collection's proposed proof of Conjecture 3 treats sparse prime coefficients and a moving least-factor threshold.}
+\entry{Growing families of moving frequencies}{64--72}{A proposed extension of the determinant method treats $o(H)$ prescribed frequencies and their $O(1/H)$ neighbourhoods for $H\le(\log X)^B$.}
+\entry{A limitation of bilinear and two-point tests}{73--75}{A random construction explains why further information on multiplicativity is needed for a general implication to local Fourier uniformity.}
+
+\newpage
+\endgroup{\color{navy}\LARGE\bfseries What the arguments establish\par}
+\hd{The four statements in the supplied PDF}
+\textbf{1. Elliott--Halberstam remains open here.} On intervals of moduli in $(Q,2Q]$ with $x^\delta\le Q$ and $2Q\le x^{1-\delta}$, the proposed signed estimate for fixed $b\ne0$ is
+\[
+ \left|\sum_{\substack{d\in I\\(d,b)=1}}g(d)
+ \left(\pi(x;d,b)-\frac{\pi(x)}{\varphi(d)}\right)\right|
+ \ll_{\delta,\eta,b}x(\log x)^{-2+\eta}
+\]
+for multiplicative $|g|\le1$. The conjecture asks for unrestricted signs, a varying residue and arbitrary powers of logarithmic saving.
+
+\textbf{2. Ordinary shift-two Chowla follows from recent preprints.} In
+\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI 007}, Theorem 1.1, the forms $n,n+2$ have determinant $2$. The resulting power of logarithmic saving implies $o(x)$. See also \hughes, Corollaries 9 and 10, for both the ordinary estimate and $\sum_{p\le x}\lambda(p+2)=o(\pi(x))$. A single unweighted parity estimate gives no bound here on the parity error conditioned on divisibility.
+
+\textbf{3. The general bilinear estimate has a proposed proof in the first collection.} The new supplement proposes, with $X=MN$, $M,N\ge X^\delta$, $L=\log X$, $p,q$ prime, $|\alpha_p|,|\beta_q|\le1$, and any $z\ge2$,
+\[
+ \left|\sum_{\substack{M<p\le2M,\ N<q\le2N\\P^-(pq+2)>z}}
+  \alpha_p\beta_q\lambda(pq+2)\right|
+ \ll_\delta \frac X{L^2}\,L^{-1/2}e^{C\sqrt{\log L}} .
+\]
+The essential dependency is the change of lattice coordinates and treatment of nonprimitive vectors in the first collection. The prime-pair calculation on pages 37--46 uses the primitive case directly.
+
+\textbf{4. The full local supremum remains open here.} A family of $J$ moving frequencies in the specified class gives a proposed normalized bound $\ll\sqrt{J/H}+(\log X)^{-3/100}$. Taking $J$ of order $H$ to cover the circle loses the saving. The construction at the end lacks full multiplicativity and is no counterexample to the conjecture.
+
+\hd{Sources and checks}
+The \href{https://github.com/openai/math/blob/main/CONTENTS.md}{OpenAI collection}, particularly
+\href{https://github.com/openai/math/blob/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf}{family 011}, motivated the determinant arguments. We use the numbering of \hughes{} v1 and, for the last part of the progression estimate only, \href{https://arxiv.org/abs/2611.29075v2}{Li v2}. Neither GRH nor a claim of its proof is used here. The arithmetic checks in \texttt{loworder\_check.py} and \texttt{mass\_check.py} cover the numerical inequalities. The arguments have had internal review only. No formalization was replayed and no claim of priority is made.
+\end{document}

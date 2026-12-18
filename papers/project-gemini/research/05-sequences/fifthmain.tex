@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Following the support through successive prime factors\\[2pt]
+\large A tighter bound for the original $S_{100}$}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\newcommand{\AAA}{\mathcal A}\newcommand{\BB}{\mathcal B}\newcommand{\E}{\mathbb E}\newtheorem{lemma}{Lemma}
+A sequence of deletions chosen in proportion to factor size localizes the support of a signed sum. Its squared Fourier norm gives a different measure. We prove that the deletion process under this second measure is also close to independent beta ratios for the observables needed here. This allows us to use the small support on both sides of Cauchy--Schwarz. An upper bound for the retained sum strong enough to force twin primes remains open.
+
+\section{Statement and arithmetic inputs}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and
+$N=2C_2P/L$, where $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes.
+Write $T$ for the number of primes $p\in I$ with $p+2$ prime. Define
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\quad
+ Z_r(x)=\frac1N\sum_{\substack{p\in I,\ p\ \mathrm{prime}\\\omega(p+2)=r}}
+          \mu^2(p+2)W(p+2),\quad
+ S_K(x)=\sum_{\substack{2\le r\le K\\ r\ \mathrm{even}}}Z_r(x).
+\]
+Here $\omega$ counts distinct prime factors and $t_+=\max(t,0)$.
+\begin{theorem}\label{main}
+For fixed even $K\ge100$,
+\[
+ \limsup_{x\to\infty}|T/N+S_K-2|
+ \le 3.873888(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.
+\]
+In particular the limiting absolute error at $K=100$ is below $0.01073$.
+\end{theorem}
+
+For even $r$ put $j=r-2$. Define
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)\big(\sum_i\epsilon_i a_i\big)_+,\qquad
+ I_r=\int_{\sum a_i=1,\ a_i>0}|W_r(a)|\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i},
+\]
+and let $J_r$ be the corresponding signed integral. We use the following inputs.
+\begin{enumerate}
+\item The absolute expansion \cite[Corollary 1, Section 7]{A} gives
+$\lim_{M\to\infty}\limsup_{x\to\infty}|T/N+S_M-2|=0$ and $2\sum_{r\ge102,\ r\ {\rm even}} |J_r|<10^{-20}$.
+\item The companion sieve calculation \cite[Theorem 1]{S}, using Pascadi's convolution estimate, gives
+\[
+ \limsup_{x\to\infty}|Z_r|\le(8/5)(I_r+|J_r|)+12(8/21)^{j/2}
+\]
+for $r\ge102$. One may instead use the older estimate $2(I_r+|J_r|)$ from \cite{A} without this input.
+\item The computation in \cite[Sections 4--5]{R} gives an upper bound for the unweighted Fourier integral. We also use the independent random variable calculation in \cite{T,U}.
+\end{enumerate}
+
+\section{Covering the support at a stopping index}
+Here $j\ge100$. Write the last $j+1$ coordinates as $b$ and set
+\[
+ G_b(t)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(t+\sum_i\epsilon_i b_i)_+,\qquad
+ \dd \nu_j(b)=\frac1{(j+1)!}\prod_{i=1}^{j+1} e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+For even $j$, $G_b$ is odd, $W_r(t,b)=2G_b(t)$ and the support is inside $[-\sum b_i,\sum b_i]$, by cancellation of affine parts. For $y=b/\sum b_i$ let
+\[
+ R(y)=\frac{24}{7}\int_0^1 \ind_{G_y(t)\ne0}(1+t)^{-4}\dd t .
+\]
+The radial calculation of \cite[Section 2]{R} gives
+\begin{equation}\label{rad}
+ I_r\le\sqrt{7/(3\pi)}\int \sqrt{R(y)}\,\|G_b\|_2\,\dd\nu_j(b).
+\end{equation}
+Indeed insert $\sum a_i=1$ on the simplex and use symmetry to cancel the first denominator. Put $a_1=t/(1+t)$ and the other coordinates $y_i/(1+t)$. The inner integral, $2\int_0^1|G_y(t)|(1+t)^{-2}\dd t$, is at most $\sqrt{7R(y)/12}\|G_y\|_2$ by Cauchy--Schwarz. The integral over $b$ inserts the radial factor $\Gamma(3/2)$, since $\|G_b\|_2$ has degree $3/2$. This proves \eqref{rad}.
+
+
+Given $y$, delete one coordinate at a time with probability equal to its size divided by the sum of those remaining. Take $k\le j-24$ steps. Let $v_i$ be the fraction of mass remaining at step $i$ relative to the previous step, and set
+\[
+ w_0=1,\qquad w_i=\prod_{h=1}^i v_h,\qquad
+ a_i'=w_{i-1}-w_i,\qquad D=\min_{0\le i\le k}2^i w_i.
+\]
+Let $\mathcal S_k$ be the union of the intervals of radius $w_k$ centered at $\sum_{i\le k}\epsilon_i a_i'$ for all choices of signs. The remaining differences vanish outside these intervals, since at least two coordinates remain. The union is symmetric and is contained in the corresponding union after any smaller number of steps. Thus $|\mathcal S_k|/2\le D$ and
+\[
+ R(y)\le \sqrt D\,F_k,\qquad F_k=\frac1{2\sqrt D}\int_{\mathcal S_k}\frac{24}{7}(1+|t|)^{-4}\dd t.
+\]
+In particular $0\le F_k\le (24/7)\sqrt D$.
+
+Write $s<t$ for the two smallest coordinates of $b$, $p(b)=s\sqrt t$, and $\E_b$ for expectation over the deletions starting at $b$. For bounded functions on the path let
+\[
+ \AAA_j(f)=(3/2)^j\int p(b)\E_b f\,\dd\nu_j(b),\qquad
+ \BB_j(f)=(3/4)^j\int\frac{\|G_b\|_2^2}{p(b)}\E_b f\,\dd\nu_j(b).
+\]
+Both definitions also apply for odd $j$. By \eqref{rad}, replacing $R$ by the pathwise bound and applying Cauchy--Schwarz on the joint space gives
+\begin{equation}\label{cs}
+ I_{j+2}^2\le\frac7{3\pi}(8/9)^j
+       \AAA_j(F_k)\,\BB_j(\sqrt D).
+\end{equation}
+Splitting the support bound between the two integrals is important. Estimating the Fourier factor by $\BB_j(1)$ would lose much of the support saving.
+
+
+\section{Two comparisons with independent ratios}
+Let $\beta(\dd v)=(3/2)v^{1/2}\dd v$ on $(0,1)$ and let $\E_*$ denote expectation for independent ratios with this law. Write
+$(Pf)(v_2,\ldots,v_k)=\int f(v_1,v_2,\ldots,v_k)\,\beta(\dd v_1)$.
+\begin{lemma}\label{Amain}
+For $k\le j-24$ and $f\ge0$ bounded measurable,
+$\AAA_j(f)\le0.421\,\E_* f$.
+\end{lemma}
+\begin{proof}
+In the first deletion let $a$ be the selected coordinate and $b$ the remaining vector, with $w=\sum b_i$. The $j+1$ choices change the factorial to $j!$. The choice probability replaces $\dd a/a$ by $\dd a/(a+w)$. Bound $p(a,b)\le p(b)$ and set $a=xw$. For fixed $x$, scaling $b$ by $1+x$ absorbs the factor $e^{-xw}$. Homogeneity of $p$ and invariance of all subsequent ratios leave $(1+x)^{-3/2}$, so the measure on $x$ is $(3/2)(1+x)^{-5/2}\dd x$, which gives $\beta$ under $v=1/(1+x)$. Hence $\AAA_j(f)\le\AAA_{j-1}(Pf)$.
+
+For the terminal bound let $m\ge24$ and $E(t)=\int_t^\infty e^{-z}\dd z/z$. Marking the two smallest coordinates and integrating the smallest gives
+\[
+ \AAA_m(1)=\frac{(3/2)^m}{(m-1)!}
+ \int_0^\infty t^{3/2}\frac{1-e^{-t}}t E(t)^{m-1}e^{-t}\frac{\dd t}t.
+\]
+Substitute $v=E(t)$. For $v<1$, use $t\le1/(e^v-1)\le1/v$ by $e^{-z}\le1/(1+z)$. This part costs at most $(3/2)^m/((m-1)!(m-3/2))$. For $v\ge1$, use
+\[
+ t\le e^{-v-\gamma_{\rm E}+t},\qquad
+ t\le e^{-v}/(1-e^{-1}),\qquad
+ e^{3t/2}\le1+4e^{-v}.
+\]
+The first inequality follows from the exponential integral formula in \cite[Section 3]{R}, and the last by convexity on $0\le e^{-v}\le e^{-1}$. Integrating the two gamma integrals over $v\ge0$ gives the bound $e^{-3\gamma_{\rm E}/2}(1+4(3/5)^m)$ for this part. Since $\gamma_{\rm E}>0.57721$, the total is below $0.421$.
+\end{proof}
+
+\begin{lemma}\label{Bmain}
+For $j\ge100$, $k\le j-24$ and any measurable $f$ increasing in each argument with $0\le f\le1$,
+\[
+ \BB_j(f)\le 1.823\,\E_* f+0.0012 .
+\]
+\end{lemma}
+\begin{proof}
+We first give the transfer argument and then prove two auxiliary bounds. Plancherel gives, with $h(u)=4\sin^2u$,
+\[
+ \|G_b\|_2^2=\frac1\pi\int_0^\infty u^{-4}\prod_i h(ub_i)\dd u .
+\]
+Indeed $G_b$ has compact support and its distributional second derivative is a signed sum of point masses. This formula holds for either parity. Introduce the positive measure
+\[
+ \dd M_j=(3/4)^j\,\frac{\prod_i h(ub_i)}{\pi p(b)u^4}\,\dd u\,\dd\nu_j(b)
+\]
+of total mass $\BB_j(1)$. Use $w=\sum b_i$, and put
+\[
+ T_j=\int t\dd M_j,\qquad U_j=\int u^{-1}\dd M_j.
+\]
+We will show
+\begin{equation}\label{sm}
+ \max(T_j,U_j)\le24(3/5)^j\qquad(j\ge24).
+\end{equation}
+Both insertions have homogeneity one when $b$ is dilated and $u$ inversely dilated. Under $M_j$, the radial variable $w$ has measure proportional to $w^{1/2}e^{-w}\dd w$ independently of $b/w$ and $uw$. Hence
+\[
+ \int \frac{t}w\dd M_j=\tfrac23 T_j,\qquad
+ \int \frac{\dd M_j}{uw}=\tfrac23 U_j.
+\]
+
+In the first deletion, the part where $a$ is among the two smallest costs at most $(4/3)T_j$, by the probability $(s+t)/w$. On all other choices the weight $p$ is unchanged on deletion. Fixing the remaining coordinates $b$, use $s,t,w$ now for their two smallest coordinates and their sum. The contribution of these choices is exactly
+\[
+ \frac34\int\dd M_{j-1}(b,u)
+ \int_{a\ge t}\frac{e^{-a}\dd a}{a+w}\,
+ h(ua)\E_b f\left(\frac{w}{a+w},v_2,\ldots,v_k\right).
+\]
+Extending the inner integral down to zero adds at most $3\int(t/w)\dd M_{j-1}=2T_{j-1}$. Replace $h(ua)$ by $2$. At fixed $b,u$ the remaining kernel is decreasing in $a$ and starts at most at $1/w$. The integral against $\cos(2ua)$ is therefore bounded in modulus by $1/(2uw)$ by Stieltjes integration by parts. Including the factors $2$ and $3/4$, the total cost is at most $U_{j-1}/2$.
+
+
+The kernel with $h$ replaced by $2$ gives exactly $\BB_{j-1}(Pf)$, by the change $a=xw$ as in Lemma~\ref{Amain}. The homogeneity after integrating $u$ is again $3/2$. The relation
+\[
+ |\BB_j(f)-\BB_{j-1}(Pf)|
+ \le \tfrac43 T_j+2T_{j-1}+\tfrac12 U_{j-1}
+\]
+also holds for $f=1$. In fact the first error is positive and the second negative before taking the absolute value. Iterating for $f$ gives an upper bound using only the first and third errors. Iterating for $1$ gives a lower bound using only the second and third. Since $P$ preserves monotonicity in remaining coordinates, subtraction yields
+\[
+ \BB_j(f)\le\BB_j(1)\E_* f+
+ 24\left(\tfrac43\cdot\tfrac35+2+1\right)
+ \frac{(3/5)^{24}}{1-3/5}
+ <\BB_j(1)\E_* f+0.0012 .
+\]
+Finally for $j\ge100$, \cite[Sections 4--5]{R} gives
+\[
+ \BB_j(1)\le10^{-4}+\frac{1.000001\sqrt2}\pi\,4.049<1.823.
+\]
+It remains to check the auxiliary bound.
+
+
+\paragraph{An extra power in the integral.}
+Set $H_0(z)=\int_0^z h(y)\,\dd y/y^2$, $Q(z)=h(z)z^{-3/2}H_0(z)$ and
+$F(u,z)=\int_z^\infty h(y)e^{-y/u}\dd y/y$. Mark the two smallest coordinates $s<t$. Insert Plancherel as in \cite[Section 4]{R}, put $z=ut$, and bound $e^{-s}\le1$. Integration of $0<s<t$ gives $uH_0(z)$ and the other $j-1$ coordinates each give $F(u,z)$. With $\alpha=5/2$, either moment in \eqref{sm} is at most
+\[
+ \frac{(3/4)^j}{\pi(j-1)!}\int_0^\infty Q(z)z^d
+ \int_0^\infty u^{-1-\alpha}e^{-z/u} F(u,z)^{j-1}\dd u\dd z ,
+\]
+with $d=1$ for $T_j$ and $d=0$ for $U_j$.
+
+On $z\le1$, $\int_0^1 Q(z)\dd z\le6.4$ by $h(z)\le4z^2$. Use $F(u,z)\le F(u,0)=\log(1+4u^2)$, by differentiation. Put $v=\log(1+4u^2)$, giving
+\[
+ u^{-1-\alpha}\dd u
+ =2^{\alpha-1}e^{-\alpha v/2}(1-e^{-v})^{-1-\alpha/2}\dd v.
+\]
+Bound the last factor by $(1+1/v)^3$. Integration of the four gamma integrals, followed by division by $(3/5)^j$, gives at most
+\[
+ \frac{6.4\cdot2^{3/2}}\pi
+ \left(1+\frac{5}{4(j-3)}\right)^3 < 6.9.
+\]
+For $z>1$ set $y=z/u$ in the inner integral. We have $\int_1^\infty Q(z)z^{d-\alpha}\dd z\le4\pi$, since $H_0\le2\pi$ by the squared sinc integral. When $y\ge1$, $F\le4e^{-y}/y$ and we may use $F\le4$. When $y\le1$, integrate the cosine in $h$ by parts to get
+\[
+ F(u,z)\le 2E(y)+2e^{-y}/z.
+\]
+
+In fact $\int_z^\infty\cos(2t)e^{-t/u}\dd t/t$ has modulus at most $e^{-y}/z$. Moreover $E(y)+e^{-y}+\log y$ is increasing, since $(1+y)e^{-y}\le1$. At $y=1$ it is bounded by $2/e<0.8$. Thus $F(u,z)\le2(\log(1/y)+0.8)$ on $0<y\le1$. The change of variables introduces $z^{-\alpha}y^{\alpha-1}\dd y$. For the small $y$ part translate $\log(1/y)$ by $0.8$ and extend the gamma integral. The total from $z>1$, divided by $(3/5)^j$, is at most
+\[
+ 4\left(\frac{e^2}2+\frac{\Gamma(5/2)\,4^{j-1}(5/4)^j}{(j-1)!}\right)<15
+ \qquad (j\ge24).
+\]
+This proves \eqref{sm} and the lemma. All unweighted masses encountered here are finite, by the same integral bounds with $\alpha=3/2,d=0$.
+\end{proof}
+
+
+\section{Averaging over the omitted counts}
+Set $j=K+2i$ and choose $k=\min(160,76+2i)\le j-24$. Let a bar denote the average over $i\ge0$ with weights $(8/9)^i/9$. The calculations in \cite{T,U} give
+\[
+ \overline{\E_*\sqrt D}<0.38564,\qquad
+ \overline{\E_*F_k}<0.32865.
+\]
+For the first estimate use the minimum of the walk with increments $\log(2v_i)$. Counting intervals at the minimizing index with multiplicity gives a bound of $0.36075$ for the second average by \cite{T}. To save a further $0.03210$, \cite{U} integrates the overlap of two translates at each stage against the distribution of the new ratio. The finite estimates use interval arithmetic.
+
+Since $\sqrt D$ is increasing in each ratio, Lemmas~\ref{Amain} and~\ref{Bmain} apply in \eqref{cs}. Cauchy--Schwarz over $i$ now shows
+\[
+ \frac{\sum_{i\ge0} I_{K+2i+2}}{9(8/9)^{K/2}}
+ \le \sqrt{\frac7{3\pi}\,0.421\cdot0.32865
+         (1.823\cdot0.38564+0.0012)} < 0.26902 .
+\]
+Apply the arithmetic bounds in Section 1 first to finitely many even counts $r>K$, then send the upper limit to infinity. The main coefficient is at most $(8/5)9\cdot0.26902=3.873888$. This proves Theorem~\ref{main}. With the original sieve multiplier the same calculation gives the fallback bound $4.84236(8/9)^{K/2}+10^{-20}$, below $0.01342$ at $K=100$.
+
+
+\paragraph{What this says about a subsequence.}
+Set $t^*=\limsup T/N$. The bound gives
+\[
+ 2-t^*-0.01073\ \le\ \liminf S_{100}\ \le\ 2-t^*+0.01073 .
+\]
+The upper bound follows by selecting scales on which $T/N$ approaches its upper limit. In particular $S_{100}\le1.989$ on an unbounded sequence would imply $T/N\ge0.00027-o(1)$ there. Conversely, $T/N\ge0.022$ on such a sequence would give $S_{100}<1.989$ there eventually. Our proof does not establish either hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, previous research draft, \texttt{absolute.pdf}.
+\bibitem{R}\emph{Sharpening the linear ramp test for twin primes}, previous research draft, \texttt{fourthlinear.pdf}.
+\bibitem{S}\emph{A sharper sieve for many prime factors}, companion draft, \texttt{fifthswitch.pdf}.
+\bibitem{T}\emph{The minimum of a random product and a signed sum}, companion draft, \texttt{fifthtail.pdf}.
+\bibitem{U}\emph{Recovering the loss from overlapping intervals}, companion draft, \texttt{fifthunion.pdf}.
+\end{thebibliography}
+\end{document}

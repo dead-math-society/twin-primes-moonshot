@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\medskip{\color{navy}\large\bfseries #1}\par}
+\newcommand{\hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\oai}{\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI 007}}
+\newcommand{\lam}{\lambda}
+\begin{document}
+\pagestyle{empty}
+{\color{navy}\small\bfseries RESEARCH NOTES \quad / \quad 17 DECEMBER 2026}
+\par\medskip
+{\color{navy}\LARGE\bfseries Four conjectures and the gap to twin primes}
+\par\smallskip
+The strongest proposed result here concerns the bilinear sum in the question. Conjecture 2 already follows from recent preprints. Conjectures 1 and 4 remain incomplete in these notes, as does the twin prime problem. Write $L=\log x$ and $\lambda(n)=(-1)^{\Omega(n)}$.
+
+\hd{Conjecture 2 \quad Ordinary Chowla at shift two}
+Take the forms $n$ and $n+2$ in \oai, Theorem 1.1. Their determinant is $2\ne0$. We get $|\sum_{n\le x}\lambda(n)\lambda(n+2)|\ll xL^{-c}$ with $c>0$, and $L^{-c}\to0$. The next page gives a second deduction using a marked-factor estimate. \hughes, Corollaries 9 and 10, states for each fixed $0<\eta<1/2$ that
+\[
+ \sum_{n\le x}\lambda(n)\lambda(n+2)\ll_\eta x L^{-1+\eta},
+ \qquad \sum_{p\le x}\lambda(p+2)\ll_\eta\pi(x)L^{-1/2+\eta}.
+\]
+The second estimate is the prime average in the question's closing remark.
+
+\hd{Conjecture 3 \quad Proposed proof \hfill\small PDF pages 3--16}
+For every $\delta,\eta>0$ the first paper proposes the bound $O_{\delta,\eta}(x L^{-1/2+\eta})$ uniformly for every pair of coefficient sequences in the question. The key additional step is a comparison of determinant counts allowing integer vectors with a common divisor. See Proposition 2 and Lemma 3. The argument uses Hughes's Lemmas 15, 33 and 35. It has had internal mathematical review only. The extension is a candidate for independent checking.
+
+\hd{Conjecture 1 \quad Fixed residue classes \hfill\small PDF pages 17--22}
+For each fixed $b\ne0$ we obtain from Hughes an aggregate error $\ll xL^{-3/2+\eta}$ on any dyadic block up to $x^{1-\varepsilon}$. We obtain a corresponding signed estimate for primes $p$ with $d\mid p+2$. The full maximum and arbitrary logarithmic savings are missing. The second paper also gives a sufficient condition involving zeros at logarithmic heights.
+
+\hd{Conjecture 4 \quad Moving frequencies \hfill\small PDF pages 23--27}
+Ordinary two-point cancellation gives the requested result for every compact set of frequencies of measure zero, however slowly $H$ grows. On the full circle it gives a normalized upper bound $2/\pi+o(1)$. A sign sequence shows why two-point information alone stops there.
+
+\hd{Twin primes \quad The remaining term \hfill\small PDF pages 28--31}
+The closing paper isolates the correlation of $\lambda(p+2)$ with a weighted sum over divisors of $p+2$. Cancellation of the prime average above does not estimate this term by itself. Its required bound is stated explicitly.
+
+\newpage
+{\color{navy}\LARGE\bfseries A second proof of the shift-two deduction}
+
+This argument shows why the same input can handle the prime-factor parity of ordinary integers and the structured coefficients in the first paper. The proof takes \hughes, Theorem 12, as its main input. Work on $X<n\le 2X$, write $L=\log X$ and fix $0<\eta<1/2$.
+
+Choose $c\ge2$, $0<\vartheta<1/2$, $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$ so that $\gamma=(\vartheta-\kappa)\log c/\log(8c)>1/2-\eta/2$. Let $w_1=L^\kappa$, $w_{i+1}=8cw_i$ and take all bands $\mathcal P_i=(e^{w_i},e^{cw_i}]$ of primes with $cw_i\le L^\vartheta$. Call a band occupied for $N$ if a prime from it divides $N$. For an index set $T$ let $\mathcal A_T$ contain products of one prime from each selected band. With $\omega_i(h)$ the number of distinct band-$i$ primes dividing $h$, put
+\[
+ \rho_T(h)=\prod_{i\in T}(1+\omega_i(h))^{-1}
+ \prod_{\substack{j<\max T\\j\notin T}}\mathbf1_{\omega_j(h)=0}.
+\]
+For the fixed $K$ supplied by Theorem 12 with saving $L^{-3}$ and shift $2$, we have
+\[
+ \mathbf1_{N\ \mathrm{occupies\ at\ least}\ K\ \mathrm{bands}}
+ = \sum_{|T|=K}\sum_{\substack{a\mid N\\a\in\mathcal A_T}}\rho_T(N/a)
+\]
+unless a band prime divides $N$ twice. Indeed $T$ must be the first $K$ occupied bands, and the weight divides by the number of choices. The right side is still at most 1 on the exceptional integers, which number $O(Xe^{-L^\kappa})$ up to $2X+2$ by summing $O(X/p^2)$.
+
+Apply this to $N=n+2$. On the occupied part $\lambda(N)=(-1)^K\lambda(h)$ for $h=N/a$. Each $T$ costs at most
+\[
+ \sum_h\left|\sum_{\substack{a\in\mathcal A_T\\X<ah-2\le2X}}\lambda(ah-2)\right|
+ \ll X L^{-3}
+\]
+by Theorem 12 with $g=\lambda$ and all prime weights one, since $|\rho_T(h)\lambda(h)|\le1$. There are $O_K((\log L)^K)$ choices. The other integers avoid all primes outside at most $K-1$ exceptional bands within the family. Their number is $\ll X L^{-\gamma}(\log L)^K$ by Mertens and even-order inclusion-exclusion truncated at $2\lceil 10\log L\rceil$ (the counting argument is given in the first paper). Thus the sum on the interval is $O_\eta(X L^{-1/2+\eta})$. Sum dyadically for Conjecture 2. Hughes obtains the stronger exponent on page one by marking the other form as well.
+
+\hd{Sources and scope of verification}
+We consulted the \href{https://github.com/openai/math/blob/main/CONTENTS.md}{OpenAI manuscript index}, especially families 007 and 011, and checked the statement in the \href{https://github.com/openai/math/blob/main/lean/docs/007.md}{Lean documentation for 007}. The determinant method develops through family 011, \href{https://arxiv.org/abs/2610.20242v1}{L\"u--Wang--Wu}, \href{https://arxiv.org/abs/2611.28392v1}{Lichtman} and \hughes. These are recent preprints. The \href{https://github.com/scottdhughes/chowla-shifted-primes-lean}{Hughes formalization} states external analytic hypotheses. We did not replay either formalization. No formal verification is claimed for the new arguments. Family 384 is used only in discussion of results conditional on GRH.
+\end{document}

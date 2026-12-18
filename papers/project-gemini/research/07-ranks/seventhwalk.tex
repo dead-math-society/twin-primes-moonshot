@@ -1,0 +1,40 @@
+\paragraph{The loss from one further ratio.}
+For the independent ratios $V_i$ of density $\tfrac32\sqrt v$ put
+$D_n=\min_{0\le j\le n}2^j\prod_{i\le j}V_i$ and
+$f_n=\mathbb E\sqrt{D_n}$. We use
+\[
+ 0\le f_l-f_{l+1}<0.00134\qquad(76\le l\le160).
+\]
+Here are details of a short finite verification. Write
+$S_i=\sum_{j=1}^i\log(2V_j)$ and
+$g_i=\mathbb E\exp(\tfrac12\min(S_i,0))$. Spitzer's identity gives
+\[
+ f_0=1,\qquad n f_n=\sum_{i=1}^n g_i f_{n-i}.
+\]
+Indeed, condition on the labelled increments. Almost surely no two
+distinct nonempty subsets have the same average. In each cycle of a
+permutation rotate the increments to start at the minimum of the
+partial sums centered by their cycle average, counting the endpoints
+only once. Concatenate these words by increasing cycle average.
+This is a bijection to linear orders, since the chords of the words
+are exactly the faces of the lower convex hull of the walk. The
+minimum is the sum of the negative cycle totals. Unconditioning gives
+independent factors with means $g_i$ at cycle length $i$. The cycle
+of the first label has uniform length in $\{1,\ldots,n\}$, leaving
+a uniform permutation on the remaining labels, proving the recursion.
+
+Now $i\log2-S_i$ has gamma law of shape $i$ and rate $3/2$.
+Splitting its integral at $i\log2$ gives, with
+$E_i(z)=\sum_{j=0}^{i-1}z^j/j!$ and $r=2^{-3/2}$,
+\[
+ g_i=1-r^i E_i(3i\log2/2)+(3r/4)^i E_i(2i\log2).
+\]
+The script \texttt{seventhwalk.py} uses integer arithmetic at scale
+$10^{30}$. Enclose $r$ by integer square root and $\log2$ by the
+first 40 terms of $2\operatorname{arctanh}(1/3)$, rounding each down
+and allowing 41 units in total since the tail is below $3\cdot3^{-81}$.
+Round the positive Taylor terms and the moments outwards, keeping
+the powers of the endpoints for $r$ exact until multiplication by
+the Taylor sums. The resulting intervals certify decreasing differences
+for $76\le l\le160$, with $f_{76}-f_{77}<0.00133959$ and
+$f_{84}-f_{85}<0.00117022$.

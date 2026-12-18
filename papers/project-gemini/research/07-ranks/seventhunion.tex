@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}An overlap penalty for the weighted union\\[2pt]
+\large A positive kernel retaining the position of each intersection}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\section{The probability estimate}
+Let $V_i$ be independent with density $\tfrac32\sqrt v$ on $(0,1)$, $w_0=1$, $w_i=\prod_{j\le i}V_j$. Put
+\[
+ D_n=\min_{0\le i\le n}2^i w_i,\quad
+ S_n=\bigcup_{\epsilon_i=\pm1}
+ \left(\sum_{i=1}^n\epsilon_i(w_{i-1}-w_i)+[-w_n,w_n]\right),
+ \quad \phi(t)=(1+|t|)^{-2}.
+\]
+Write $S_n^+, S_n^-$ for the two subunions with $\epsilon_1=+1,-1$ respectively. Let $d$ be $D_{n-1}$ calculated from $(V_2,\ldots,V_n)$, with $D_0=1$. For $n\ge1$ and $0\le\alpha=\alpha(d)\le1$ put
+\[
+ F_n=\frac1{2\sqrt{D_n}}\left(\int_{S_n}\phi(t)\dd t
+       -\alpha\int_{S_n^+\cap S_n^-}\phi(t)\dd t\right),\quad
+ A(k)=\frac19\sum_{i\ge0}(8/9)^i\E F_{\min(160,k+2i)}.
+\]
+\begin{theorem}
+For $i=\lceil 20d\rceil$ take $1000\alpha(d)$ to equal entry $i$ of the list
+\[
+ \begin{array}{rrrrrrrrrr}
+ 911&848&800&763&732&707&685&667&650&636\\
+ 578&527&481&440&425&418&412&406&405&405 .
+ \end{array}
+\]
+The following numbers bound $A(k)$ from above.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\quad}rr@{\quad}rr@{\quad}rr@{\quad}rr@{}}
+\toprule
+$k$&$A(k)$&$k$&$A(k)$&$k$&$A(k)$&$k$&$A(k)$&$k$&$A(k)$\\
+\midrule
+76&.12667942&81&.12481573&86&.12309795&91&.12150985&96&.12003783\\
+77&.12629412&82&.12446104&87&.12277047&92&.12120647&97&.11975649\\
+78&.12591522&83&.12411212&88&.12244794&93&.12090779&98&.11947909\\
+79&.12554267&84&.12376865&89&.12213047&94&.12061341&99&.11920597\\
+80&.12517618&85&.12343070&90&.12181773&95&.12032356&100&.11893661\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\alpha=0$ the same calculation gives $A(90)\le0.13317748$.
+\end{theorem}
+
+\paragraph{Updating the state.}
+Prepending a fresh ratio $v$ to a list with $(D_n,S_n)=(d,S)$ gives
+\[
+ d'=\min(1,2dv),\qquad S'=(1-v+vS)\cup(-1+v+vS).
+\]
+We call $2dv\ge1$ a reset. Put $u=|S|/2$, $X=u/d$ and likewise $u',X'$. Then $0<X\le1$ follows by induction from $u'\le\min(1,2vu)$ and $u=d=1$ initially. Write
+\[
+ Hf(d)=\frac{3\sqrt2}{8d^2}\int_0^{\min(1,2d)}z f(z)\dd z,\quad
+ r(d)=\frac{(1-(2d)^{-3/2})_+}{\sqrt d},\quad Mf=Hf+r f(1).
+\]
+By substitution $Mf=\E_v[\sqrt{d'/d}\,f(d')]$, where $H$ represents the contribution outside resets.
+
+\newpage
+\section{Keeping the full weight at the last union}
+For $s\ge1$, let $U_s(d,S)$ be the expected final value after prepending $s$ more independent ratios to $(d,S)$, divided by $\sqrt d$. Deduct the overlap penalty on the last operation only, using the state just before it. For the symmetric measure $\nu(\dd x)=\mathbf1_{x\in S}\dd x/2$ write
+\[
+ A=\frac{3\sqrt2}8,\quad L_d(v)=\sqrt{\max(1,2dv)},\qquad
+ J_d(x)=2A\int_0^1 vL_d(v)\sum_{\pm}\phi(1-v\pm vx)\dd v .
+\]
+We claim the exact formula
+\[
+ U_1(d,S)=\frac1d\bigg(\int J_d\dd\nu-(1+\alpha)A I_d(\nu)\bigg),
+\quad I_d(\nu)=\iint k_d(x,y)\dd\nu(x)\dd\nu(y),
+\]
+\[
+ k_d(x,y)=\frac{vL_d(v)}{(1+\max(|x|,|y|))^2},
+ \qquad v=(1+|x-y|/2)^{-1}.
+\]
+Indeed adding the two image integrals gives the first term by $\sqrt{d'/d}=\sqrt{2v}/L_d(v)$. One must then subtract their intersection with multiplier $1+\alpha$. In an overlap, $1-v+vx=-1+v+vy$, hence $y-x=2(1-v)/v$ and the new coordinate is $v(x+y)/2$. Changing $v$ to $y$ gives Jacobian $v^2/2$, and
+\[
+ 1+v|x+y|/2=v(1+\max(|x|,|y|)).
+\]
+Including the ratio density and symmetrizing the resulting integral over $x<y$ yields the stated second term.
+
+The kernel $k_d$ is positive semidefinite. Its numerator as a function of $r=|x-y|$ is the maximum of the two decreasing convex functions $(1+r/2)^{-1}$ and $\sqrt{2d}(1+r/2)^{-3/2}$. Piecewise linear interpolation and the triangular kernels of Section~4 give positive semidefiniteness of this factor. The other factor is a positive mixture of products $\mathbf1_{|x|\le a}\mathbf1_{|y|\le a}$, by integrating $2(1+a)^{-3}$ over $a>0$. Each such product simply restricts the numerator kernel to the interval $[-a,a]$.
+
+Choose $0\le q\le1$ and a probability measure $\sigma$ on $[-1,1]$. Taking $I_d(\nu-dq\sigma)\ge0$ gives the starting inequality
+\[
+ U_1(d,S)\le (1+\alpha)Ad q^2 I_d(\sigma)+\frac1d\int B_d(x)\dd\nu(x),
+\quad
+ B_d(x)=J_d(x)-2(1+\alpha)Adq\int k_d(x,y)\dd\sigma(y).
+\]
+Here the linear term still retains the full dependence on position. The measures used below are fixed independently of $S$.
+
+
+\newpage
+\section{A recursion retaining the position}
+For $s\ge1$ the penalty is already included in $U_s$. We propagate bounds
+\begin{equation}\label{bound}
+ U_s(d,S)\le R_s(d)-C_s(d)(1-X)+\frac1{2d}\int_S h_s(d,t)\dd t
+\end{equation}
+with $C_s\ge0$ nonincreasing in $d$ and $h_s\ge0$ even in $t$. Start at $s=1$ as in Section~5. Suppress the index $s$. Write $\delta=2(1-v)/v$, $O(\delta)=|S\cap(S+\delta)|/2$. On a nonreset with $v\ge1/2$ let $\eta=\inf_{|t|\le 2v-1}h(d',t)$, and elsewhere set $\eta=0$. Take $g,c$ satisfying
+\begin{equation}\label{gc}
+ \E_v[\sqrt{d'/d}\,(C(d')(1-X')+\eta v O(\delta)/d')]\ \ge\ g+(HC+c)(1-X).
+\end{equation}
+On a reset use the whole interval to bound the integral of $h$ in \eqref{bound}. Otherwise count both images of $S$ with multiplicity. Any overlap lies in $|t|\le2v-1$ and its length is $2vO(\delta)$, so we may subtract at least $\eta v O(\delta)/d'$ before scaling. After multiplication by $\sqrt{d'/d}$ and integration in $v$, the upper bound before this subtraction is
+\[
+ r(d)m+\frac1{2d}\int_S Jh(d,t)\dd t,\quad m=\int_0^1 h(1,t)\dd t,
+\]
+\[
+ Jh(d,t)=\frac{3\sqrt2}{4}\int_0^{\min(1,1/(2d))}v
+   \sum_{\pm} h(2dv,|1-v(1\pm t)|)\dd v.
+\]
+Choose $b(d),h_{s+1}(d,t)\ge0$ with $Jh(d,t)\le b(d)+h_{s+1}(d,t)$. Since the constant contributes $bX$, valid updates are
+\[
+ R_{s+1}=MR+rm-g+b,\qquad C_{s+1}=HC+c+b.
+\]
+Any increases in $R_{s+1}$ and decreases in $C_{s+1}$ are allowed. Through step six take an interval upper bound for $Jh$ and separate off its minimum over $t$ as $b$. At step seven take the maximum as $b$ and set $h_7=0$. All subsequent $b,h,m$ vanish. Thus $\E F_n\le R_n(1)$ for $n\ge7$.
+
+\paragraph{Overlap formula.}
+We have $u'=2vu-vO(\delta)$. The left side of \eqref{gc} equals
+\begin{align}
+ HC(1-X)+[r-e+e(1-X)]C(1)
+ +\frac{3\sqrt2}{8d}\int_0^2 K(\delta)O(\delta)\dd\delta,\label{overlap}\\[-5pt]
+ e(d)=\frac65\sqrt d\,(1-(2d)^{-5/2})_+,\quad
+ K(\delta)=v^3\sqrt{\max(1,2dv)}\,(C(d')+\eta),\qquad v=\frac2{2+\delta}.\notag
+\end{align}
+Here $e$ integrates $2vd/\sqrt d$ on resets, and $|\dd v/\dd\delta|=v^2/2$ gives the last term. 
+
+\newpage
+\section{Two lower bounds for the deficit}
+\paragraph{A positive definite kernel.}
+Choose a decreasing, convex, nonnegative piecewise linear function $f$ with $f(x)\le K(2x)$ on $[0,1]$. The kernel $k(x,y)=f(|x-y|)$ is positive definite. Indeed $f$ is a nonnegative combination of a constant and functions $(a-x)_+$, by taking the jumps in slope and extending constantly past 1. Each kernel $(a-|x-y|)_+$ is the inner product of the indicators of $[x,x+a]$ and $[y,y+a]$.
+
+Let $\mu$ be Lebesgue measure restricted to $(1+S)/2\subset[0,1]$, of mass $u$. Denote the quadratic energy by $I(\mu)=\iint k\dd\mu\dd\mu$. Under $2|x-y|$ the pushforward of $\mu\otimes\mu$ has density $O(\delta)$, since integrating the two original points in $S$ at separation $\delta$ gives $2|S\cap(S+\delta)|/4$. Thus
+\[
+ \int_0^2K(\delta)O(\delta)\dd\delta\ge I(\mu).
+\]
+Choose any probability $\nu$ on $[0,1]$, with potential $P(x)=\int k(x,y)\dd\nu(y)$. Use bounds $E\ge I(\nu)$ and $B\ge\int_0^1(L-P(x))_+\dd x$ for a chosen $L\ge0$. Because $\mu$ has density at most one,
+$\int P\dd\mu\ge Lu-B$. Expanding $I(\mu-qd\nu)\ge0$ for $q\ge0$ gives
+\[
+ I(\mu)\ge qd\,(2LdX-2B-qdE).
+\]
+Thus a valid choice in \eqref{gc} is, with $T=3\sqrt2 q/8$,
+\[
+ g=(r-e)C(1)+T(2Ld-2B-qdE),\qquad c=eC(1)-2TLd.
+\]
+A bound on the density is useful when $u$ is large. It allows a positive $B$ in return for a larger $L$.
+
+\paragraph{Uncovered points on reset.}
+Alternatively, outside resets drop all overlap savings. On a reset a point $y$ of $[-1,1]\setminus S$ has an uncovered positive-branch image whenever $\delta>1-y$, since then its image lies beyond the entire negative branch. The analogous negative-branch condition is $\delta>1+y$. These two outer regions are disjoint. For each branch integrate $3v^{3/2}/(2\sqrt d)$ over $1/(2d)\le v< 2/(3\pm y)$. The sum gives a factor
+\[
+ \frac3{5\sqrt d}\sum_{\pm}\left[\left(\frac2{3\pm y}\right)^{5/2}-(2d)^{-5/2}\right]_+
+ \ \ge\ W(d)=\frac6{5\sqrt d}\left[(2/3)^{5/2}-(2d)^{-5/2}\right]_+
+\]
+by convexity. Hence the reset contribution to \eqref{gc} is at least $W(d)(1-u)C(1)$, giving $g=W(d)(1-d)C(1)$, $c=W(d)dC(1)$.
+
+\newpage
+\section{Certifying the initial bound}
+Use \texttt{seventhunion\_pos.cpp} with $n=600$. Use cells $i/n<d\le(i+1)/n$, $0\le i<n$. The measure $\sigma$ gives equal probability to each of the $n+1$ magnitudes $j/n$ with fair signs. Put $q=0.65+b(i/n)^2$ with $b=0.15$ for the displayed profile and $b=0.20$ for $\alpha=0$, rounded down at scale $10^8$. The penalty is constant on each such cell. Use the rounded $q$ throughout.
+
+\paragraph{Evaluation on the grid.}
+At $x=j/n$ evaluate $J$ at $d=(i+1)/n$ by the midpoint rule with $n$ equal intervals in $v$. The true answer is at most this estimate plus $5/n^2$. Indeed $f(v)=vL_d(v)$ has upper bounds $\sqrt2$, $3\sqrt2/2$, $3$ on its value, first derivative and second derivative away from $v=1/(2d)$. The upward slope jump at the latter point is $1/2$. The sum of the two $\phi$ terms has bounds $2,8,48$ on its value, absolute slope and second derivative away from corners, and all its slope jumps are downward. Thus the product has second derivative at most $108$ apart from a possible upward slope jump of size at most one. Subtracting the corresponding positive-part function makes the upper curvature bound valid in the distributional sense. Its midpoint error is at most $108/(24n^2)$ by subtracting a quadratic and using concavity. Restoring the positive part costs at most $1/(8n^2)$ by direct integration. Multiplication by $2A$ gives the claimed error.
+
+Use the lower endpoint of $d$ for the subtracted potential in $B_d$ and the upper one for the constant involving $I_d$. All three endpoint choices are justified by monotonicity of the contributing terms.
+
+\paragraph{Extending in position.}
+The function bounding $B_d$ formed by the endpoint choices, before discretizing its integrals, has a second derivative in $x$ at least $-40$ on each open cell. Indeed the negative part from the slope jumps of $\phi$ in $J$ is bounded by $2A\cdot4\sqrt2=6$. Only one sign can give an interior root $v=1/(1+x)$ and the derivative in $v$ has magnitude at least one. In $k_d$ every change at $x=\pm y$, $|x|=|y|$ or $|x-y|=4d-2$ lies on the grid. Between knots the numerator and its first two derivatives in absolute value are bounded by $\sqrt2$ times $1,3/4,15/16$, and the remaining factor has bounds $1,2,6$. Thus the second derivative of the kernel is at most $15$, and $6+2A(1+\alpha)15<40$ for $0\le\alpha\le1$. By convexity after adding a quadratic, the chord error from above is at most $40/(8n^2)$.
+
+Combine the two errors by adding $10/n^2$ to the greater endpoint estimate on each position cell. Take $C_1$ equal to the minimum of these bounds over position, $h_1$ equal to the nonnegative residual and $R_1$ equal to $C_1$ plus the constant from Section~2. On converting to the finer $d$ grid, take the maximum $R_1$ and minimum $C_1$ over intersecting cells and reduce $C_1$ to its running minimum.
+
+The program uses integer arithmetic at scale $10^8$. It rounds the two $\phi$ terms and the prefactor upwards for $J$. In $k_d$ it uses the floor and the floor plus one for the reciprocal square, and rounds $vL_d(v)$ down or up as required. It rounds each combined potential after summing the products. Square roots are enclosed by integer bisection.
+
+
+\newpage
+\section{Certifying the later steps}
+\small
+Run \texttt{python3 seventhunion\_check.py} in the source directory. It uses integer arithmetic and compiles the two C++ programs with signed overflow checks. The following details describe how to audit the certificates.
+
+\paragraph{Positional integral.}
+\texttt{seventhunion\_pos.cpp} uses scale $10^8$ and 600 equal cells per coordinate of $(d,|t|)$. Take $v=aw$, $a=\min(1,1/(2d))$, and split $0\le w\le1$ into the same cells. Use right-closed cells and include zero in the first. Use all possible cells of $2daw$ and $|1-aw(1\pm t)|$, taking maxima. Isolated endpoint equalities in the integral have measure zero. On $d\ge1/2$ the former coordinate is exactly $w$. Integrate the factor $w$ exactly on each cell and use the largest $a^2$ in the prefactor. All bounds are rounded up. The step functions after subtracting $b$ are the new nonnegative residuals.
+
+\paragraph{One-dimensional updates.}
+\texttt{seventhunion\_check.cpp} uses scale $10^9$, $N=49152$ and right endpoints
+$d_i=(1+(i\bmod N)/N)2^{\lfloor i/N\rfloor-24}$, $0\le i\le24N$, starting at $0^+$. For $HC$ evaluate at the right endpoint since $C$ is nonincreasing and nonnegative. For $MR$ below $1/2$ use both endpoints, since on each cell $HR$ is affine in $d^{-2}$ by grid alignment. For the initial cell use $3\sqrt2/4$ times the maximum $R$ up to $2d_0$. Above $1/2$ use the left endpoint for $HR$ and the right for $rR(1)$. When the upper bound $J$ for $\int_0^1 2zR(z)\dd z$ is at least $R(1)$, the combined upper function $3\sqrt2 J/(16d^2)+r(d)R(1)$ decreases by differentiation, so both terms can be evaluated at the left endpoint. Prefix integrals of $2zf(z)$ use units of the squared current grid spacing with directed rounding at each doubling.
+
+\paragraph{Kernel construction.}
+Group 24 consecutive $d$ cells, starting after $i=12N$. Divide $x=\delta/2$ into $m=192$ equal cells. On each cell take a lower bound for $K(2x)/v^3$ using $v=1/(1+x)$. Use the smallest $2dv$ for the square root and the largest for $C$, rounding the argument of $C$ up. Include $\eta$ only for cells fully outside resets. For $1\le s\le6$ use minima of the actual step function $h_s$ over all possible $d'$ and $|t|\le2v_{\rm max}-1$.
+
+At each node take the smaller adjacent bound, multiply by $(1-3/m^2)(1+x)^{-3}$ and round down. Linear interpolation stays below $K(2x)$, since the chord excess for $(1+x)^{-3}$ on $[a,a+1/m]$ is at most $12(1+a)^{-5}/(8m^2)$, less than $3/m^2$ times the minimum on that cell. Take running minima and then the lower convex hull to get $f$. The stack in the code removes the middle node of any triple with nonincreasing consecutive slopes, replacing the two segments by a lower chord.
+
+\paragraph{Trial measures.}
+Take $q=(65+\lfloor14d_{\rm low}\rfloor)/100$ at the rounded lower group endpoint. Mix the uniform law on $j/m$, $0\le j\le m$, with the uniform law on the outermost $k$ nodes at each end. The code tries ten mixing weights with $k$ depending on $qd_{\rm low}$. Grid values of $f$ are rounded down for the potential calculation only. Averaging by prefix sums and flooring gives potentials low by at most two units. For $E$ average the rounded potentials under the trial law, floor and add three units. Use a quantile of the rounded values for $L$. Since $P$ is affine between grid points, the trapezoidal sum of $(L-P)_+$ using rounded potentials bounds $B$ above by convexity.
+
+\paragraph{Selection.}
+Bound the increasing $r,e$ at endpoints and take lower bounds for the positive factors in $W$. Use extrema over intersected positional cells for $b$. Select a group pair by maximizing $g+(1-q)c$, including $(0,0)$ as a candidate. On each cell compare with the uncovered-point bound using the local $q$, requiring that the next $C$ be nonnegative. Use the latter bound alone at $i\le12N$ and $i=24N$. Reduce each new $C$ to its running minimum. Finally start with $R_{160}(1)$ and update downwards using the weights $1/9$ at $k$ and $8/9$ at $\min(160,k+2)$. Round up for the table.
+\end{document}

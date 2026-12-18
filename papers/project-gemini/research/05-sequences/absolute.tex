@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ph}{\varphi}
+\allowdisplaybreaks
+\title{\color{navy}An absolutely summable expansion for twin primes\\[3pt]\large An exponential tail in the number of prime factors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\begin{abstract}
+We estimate the absolute value of a M\"obius divisor sum after grouping all divisors of a shifted prime. A weighted second moment uses one prime factor to average translations and another to impose primality of the shift. This gives an exponential truncation bound by exact factor count. Estimating the composite part separately remains open.
+\end{abstract}
+
+\section{Results}
+Put $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and
+$C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes. Set
+\[
+ \E F=\frac L P\sum_{p\in I,\ p\ {\rm prime}} F(p+2),\quad
+ t_d(n)=\frac{\log(n/d^2)}L,\]\[
+ D_f(n)=\sum_{d\mid n}\mu(d)f(t_d(n)),\quad
+ W(n)=D_{t_+}(n),\quad t_+=\max(t,0).
+\]
+Write $r=\omega(n)$ for the number of distinct prime factors, $P^-(n)$ for the least one, $V(n)=L/\log P^-(n)$, and
+\[
+ b(R)=\tfrac32-\sqrt2 R,\qquad R_*=\frac3{2\sqrt2}=1.06066\ldots .
+\]
+\begin{theorem}\label{main}
+For $1\le R<R_*$ and $0\le\gamma<b(R)$,
+\begin{equation}\label{A}
+ \boxed{\displaystyle \E\big[R^{\omega(n)} V(n)^\gamma |W(n)|\big]\ll_{R,\gamma}1.}
+\end{equation}
+For $1/L\le h\le1/10$, suppose $f_h$ is supported in $[-h,h]$, continuous and piecewise smooth with $\|f_h\|_\infty\le Ch$, $\|f_h'\|_\infty+\operatorname{Var}(f_h')\le C$. Then
+\begin{equation}\label{B}
+ \E\big[R^{\omega(n)} |D_{f_h}(n)|\big]\ll_{R,\gamma,C} h^\gamma.
+\end{equation}
+Also, for $0<\gamma<3/2-\sqrt2$,
+\begin{equation}\label{C}
+ \E W = 4 C_2+O_\gamma(L^{-\gamma}).
+\end{equation}
+\end{theorem}
+In particular, the contribution to the absolute sum from $P^-(n)\le x^\delta$ is $O_\gamma(\delta^\gamma)$ for $0<\gamma<3/2-\sqrt2$. The earlier bound on the complementary rough portion grew like $\log(1/\delta)$.
+
+Let $T$ count primes $p\in I$ with $p+2$ prime. For even $r\ge2$ put
+\[
+ B_r(x)=\E\big[\ind_{\omega(n)=r}\mu^2(n)W(n)\big].
+\]
+\begin{corollary}\label{con}
+For any $1<R<R_*$, $0<\gamma<3/2-\sqrt2$ and all integers $K\ge2$,
+\[
+ \boxed{\displaystyle
+ \frac{LT}{P}=4C_2-\sum_{\substack{2\le r\le K\\r\ {\rm even}}}B_r(x)
+          +O_{R,\gamma}(R^{-K}+L^{-\gamma}).}
+\]
+The tail bound holds with absolute values even inside the prime sums. The two error terms may use different choices of $R$ in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+For squarefree $n$ with odd $r$, pairing $d,n/d$ gives
+$W(n)=\frac12\sum_{d\mid n}\mu(d)t_d(n)=\Lambda(n)/L$.
+For primes this is $1+O(1/L)$, and $T\ll P/L$ by the two-class upper sieve. The absolute contribution of $r>K$ follows from \eqref{A} with $\gamma=0$. For nonsquarefree $n$, a prime factor $\le L^{10}$ costs $O((10\log L/L)^{\gamma'})$ by \eqref{A} with $R=1$ and $\gamma<\gamma'<3/2-\sqrt2$. A square of a larger prime costs
+$\ll (L/P)\sum_{q>L^{10}}\sum_{m\le (x+2)/q^2}3\tau(m)\ll L^{-7}$.
+Now use \eqref{C}.
+\end{proof}
+For $n=ab$ a product of two primes $a<b$, $W(n)=2\log a/L$. The next coefficients need not be positive. The expansion does not give their asymptotics.
+
+\section{The translation estimate}
+Write $a_p=\log p/L$. For $1\le U\le 2L$, let $\mathcal M_U$ consist of all positive integers composed of primes $p\le x+2$ with $a_p\ge1/(2U)$, including $1$. A star means that there is also at least one prime factor with $a_p\le1/U$. Let $g$ have support in $[-3,3]$, be continuous and piecewise smooth, and satisfy
+\[
+ |\widehat g(u)|\ll\min(h^2,(1+|u|)^{-2}),\qquad 1/L\le h\le1,
+ \qquad \widehat g(u)=\int g(t)e^{-iut}\dd t .
+\]
+We use this for $f_h$ or its reflection, and for a smooth cutoff times a ramp with $h=1$. Define
+\[
+ G_m(y)=\sum_{d\mid m}\mu(d)\,g(y+2\log d/L),\qquad
+ N_m^2=\|G_m\|_2^2+L^{-2}\|G'_m\|_2^2.
+\]
+\begin{lemma}\label{trans}
+For $1/2<z<1$ and every $\eps>0$,
+\begin{align}
+ \sum_{m\in\mathcal M_U}\frac{z^{\omega(m)}}{\ph(m)}N_m^2
+   &\ll_{z,\eps} U^{2z-3+\eps}\qquad (h=1/U, U\le L),\label{small}\\
+ \sideset{}{^*}\sum_{m\in\mathcal M_U}\frac{z^{\omega(m)}}{\ph(m)}N_m^2
+   &\ll_{z,\eps} U^{2z-3+\eps}\qquad (1/L\le h\le 1).\label{large}
+\end{align}
+Constants include the implied Fourier constant. The estimates are unchanged by a separate translation of each $G_m$.
+\end{lemma}
+\begin{proof}
+By Plancherel the integrand up to a constant is $(1+u^2/L^2)|\widehat g(u)|^2$ times the Euler product
+\[
+ \prod_{p}\left(1+z\frac p{(p-1)^2}|1-e^{2iua_p}|^2\right),
+\]
+where the primes are those allowed in $\mathcal M_U$. Indeed $\sum_{k\ge1}1/\ph(p^k)=p/(p-1)^2$. For the starred sum we may multiply this upper bound by $O(\min(1,u^2/U^2))$ by marking a prime in the given band, using Mertens' bound for the reciprocal sum in that band.
+
+The product is $\ll_z U^{4z}$ at every frequency, and for $|u|\le U^{10}$ is
+\begin{equation}\label{prod}
+ \ll_{\eps,z} U^\eps\min(U,1+|u|)^{2z}.
+\end{equation}
+To see this, primes with $a_p\le1/(1+|u|)$ contribute $O(1)$ to the logarithm by the square bound for the sine and partial summation. On the rest, the constant term $2$ in $2-2\cos(2ua_p)$ gives the stated power by Mertens. The cosine sum is bounded in absolute value by $O(1+\log\log(3U))$. Indeed, discard primes below $\exp((C_0\log(3U))^2)$ at this cost. Above it, partial summation using the classical prime number theorem with relative error $O(e^{-c\sqrt{\log t}})$ replaces the sum by the corresponding integral with error $O(1)$ for sufficiently large $C_0$, since the derivative costs at most $O((1+U^{10})/t^2)$ for the weight. The integral of $\cos(2uv)/v$ starts at $v\ge 1/(1+|u|)$ and is bounded, also for $|u|<1$ since $v\le2$. The change from $1/p$ to $p/(p-1)^2$ costs $O(1)$.
+
+Above $U^{10}$ the cost is $\ll U^{4z}(U^{-30}+L^{-2}U^{-10})$. Between $U$ and $U^{10}$ it is $\ll U^{2z+\eps}(U^{-3}+L^{-2}U^{-1})$. Below $U$ the first claim uses $|\widehat g|^2\ll U^{-4}$, and the second costs
+\[
+ \ll U^{-2+\eps}\int_0^U(1+u)^{2z-2}\dd u
+ \ll_z U^{2z-3+\eps}.
+\]
+Here the lower restriction $z>1/2$ enters.
+\end{proof}
+
+\section{A prime factor to sample the translation}
+We may discard, at cost $O(L^{-5})$ in either absolute estimate, integers with $r>100\log L$, or $n/\rad(n)>\exp(\sqrt L)$, where $\rad(n)=\prod_{p\mid n}p$. Indeed, $|D_f|\ll 2^r$, $V^\gamma\ll L$, and
+\[
+ \sum_{n\le x+2} 5^{\omega(n)}(n/\rad(n))^{1/2}\ll x L^5
+\]
+by bounding $1$ by $(x+2)/n$ and expanding the Euler product. The ratio $(2R/5)^r$ handles the large $r$ tail. Henceforth $c(n)=\log(n/\rad(n))/L\le L^{-1/2}$. Every prime above $e^{\sqrt L}$ occurs simply.
+
+For $r\ge3$, let $q$ be the largest prime factor. Separate divisors not containing $q$ from the others, replacing those containing $q$ by their complements in $\rad(n)$. For $W$ the first part may use $(-t)_+$ instead of $t_+$ since the affine function $t_d$ sums to zero with the M\"obius weights over the other $r-1\ge2$ primes. The second part, including the sign $(-1)^r$, uses $(2c(n)-t)_+$. For $D_{f_h}$ use $f_h(t)$ and $(-1)^r f_h(2c(n)-t)$ in the two parts. In each resulting sum, a contributing divisor $d$ of $\rad(n)/q$ has $\log d/L>0.35$ for large $x$.
+
+Group these divisors by their largest prime $\ell$. We have
+\[
+ n=m\ell Bq,\qquad
+ p\mid m\ \Longrightarrow\ p<\ell,\qquad
+ p\mid B\ \Longrightarrow\ \ell<p<q,\qquad
+ q>\ell\ge x^{0.35/r}.
+\]
+In particular $\ell,q$ and all factors in $B$ are simple, and $c(n)=c(m)$. For fixed $\ell$ sum over \emph{all} divisors of $m$ after taking out $\ell$. Up to sign each resulting expression has the form
+\begin{equation}\label{sample}
+ G_m\left(2\log\ell/L-1+c'+v\right),
+ \quad c'\in\{0,2c(m)\},\qquad v=1-\log n/L,\quad |v|\le 2/L.
+\end{equation}
+For the ramps, take $g(t)=t_+$ times a smooth cutoff equal to one on $[-2,2]$ and supported in $[-3,3]$. For the localized tests take $g(t)=f_h(\pm t)$. Two integrations by parts, the second in the measure sense, give the Fourier bounds.
+For fixed $m,\ell,B$ put $Y=x/(m\ell B)$. The number of $q$ in range with $q$ and $m\ell Bq-2$ prime is
+\[
+ \ll \frac{Y}{(\log Y)^2}\frac{m\ell B}{\ph(m\ell B)}
+ \ll \frac{x r^2}{L^2\ph(m)\ell B}.
+\]
+Indeed $Y\gg x^{0.35/r}$ on nonempty ranges. Sieve the interval $[Y/2,2Y]$ to $Y^{1/20}$ using the Selberg upper sieve \cite[Ch.~6]{IK}. There are two excluded classes except at $2$ and primes dividing $m\ell B$, where there is one. The local correction at odd divisors of the coefficient is $(p-1)/(p-2)$, bounded in product by a constant times the displayed correction. Also $B/\ph(B)\ll1$ by the size and number of its factors.
+
+Next for fixed $m,B$ sum the supremum of the absolute value in \eqref{sample} over $\ell$, weighted by $1/\ell$. This is $\ll r N_m$. Indeed divide the $2\log\ell/L$ axis into intervals of length $1/L$. By the elementary prime upper bound each interval has reciprocal mass $\ll r/L$, and there are $O(L)$ intervals. On each interval $J$ shifted by $-1+c'$ take the enlargement $J^+$ by $2/L$ on each side. The fundamental theorem of calculus and Cauchy--Schwarz give
+\[
+ \sup_{J^+}|G_m|^2\ll L\int_{J^+}|G_m|^2 + L^{-1}\int_{J^+}|G'_m|^2 .
+\]
+Summing and using bounded overlap proves the claim by Cauchy--Schwarz. This step permits the small variation of $\log n$ left by the prime sieve.
+
+\section{Combining the estimates}
+Fix $R<R_1<R_*$ and set $z=R_1/\sqrt2$, $w=R_1^2/z$. For $r\ge3$ write $R^r$ by $(R/R_1)^r R_1^{2+\omega(m)+\omega(B)}$. Sum over $B$ without the ordering constraints except that its primes lie in $[x^{0.35/r},x+2]$. The sum of $R_1^{\omega(B)}/B$ for these squarefree $B$ is $O(r^{R_1})$ by Mertens. Thus for any restriction on $m$ retained in a set $\mathcal M$, our normalized bound, before including $V^\gamma$, is
+\begin{equation}\label{cs}
+ \ll r^{3+R_1}(R/R_1)^r
+ \left(\sum_{m\in\mathcal M}\frac{w^{\omega(m)}}{\ph(m)}\right)^{1/2}
+ \left(\sum_{m\in\mathcal M}\frac{z^{\omega(m)}}{\ph(m)}N_m^2\right)^{1/2}.
+\end{equation}
+Here we dropped the factor count condition after fixing $r$ in the ranges and constants. All enlargements are on nonnegative sums.
+
+For $m>1$ the least prime lies in $m$. Split $V$ into dyadic ranges $U\le V<2U$, $U\ge1$, using the starred set. The first sum in \eqref{cs} is $O(U^w)$ by Mertens and the second satisfies \eqref{large}. Thus apart from the summable factor in $r$ the bound is
+\[
+ \ll_\eps U^{(w+2z-3)/2+\eps}=U^{-b(R_1)+\eps}.
+\]
+Choosing $R_1$ sufficiently near $R$ and $\eps$ small proves \eqref{A} for these terms. For \eqref{B} use the same argument on $V>1/h$ with dyadic ranges starting at $1/h$. For $V\le 1/h$ use the unstarred set with $U=1/h$ and \eqref{small} just once. This last estimate includes $m=1$ without any restriction on $V$. For \eqref{A} with $m=1$ use $N_1\ll1$ and $V\ll r$.
+
+For $r=1$ only primes remain after the initial discard. The two-class upper sieve bounds their contribution by $O(1)$, and the localized test vanishes. For $r=2$ write $n=s^j q$, $s<q$ prime, with $q$ simple and $\log q\gg L$. Pairing divisors differing by $s$ gives $|W|\ll\log s/L$. Sieving $q$ as above bounds its total weighted contribution by
+\[
+ \ll\sum_{s\le x+2,\ s\ {\rm prime}}\sum_{j\ge1}
+        \frac{(\log s/L)^{1-\gamma}}{\ph(s^j)}\ll_\gamma1.
+\]
+For $D_{f_h}$ a term requires $\log s\gg L$, since $c(n)\le L^{-1/2}$, so the same sieve and $|D_{f_h}|\ll h$ give $O(h)$. This completes the two absolute estimates.
+\section{Evaluation at the square root}
+Take $h=C_1\log L/L$. Split $t_+=f_h(t)+F(t)$ with $f_h(t)=t_+\chi(t/h)$ where $\chi$ is smooth, equal to one on $[-1/2,1/2]$ and supported on $[-1,1]$. Equation \eqref{B} costs $O_\gamma(L^{-\gamma})$ by using a slightly larger exponent. For $F$ the moduli are at most $\sqrt{x+2}\exp(-hL/4)$. Take $C_1$ large enough for Bombieri--Vinogradov \cite[Ch.~17]{IK} with error $O(x/L^5)$. Partial summation in $p$ is uniform since $F(t_d(p+2))$ has bounded size and variation on $I$. Thus
+\[
+ \E D_F=\frac1P\sum_{p\in I,\ p\ {\rm prime}}
+ L\sum_{d\ {\rm odd}}\frac{\mu(d)}{\ph(d)}F(t_d(p+2))+O(L^{-3}).
+\]
+For $A(t)=\sum_{d\le t,\ d\ {\rm odd}}\mu(d)/\ph(d)$ we have
+$A(t)\ll_D(\log(2t))^{-D}$ for every $D$, and $\int_1^\infty A(t)\dd t/t=2C_2$.
+Indeed the Dirichlet series is $G(s)/\zeta(1+s)$ with
+\[
+ G(s)=(1-2^{-1-s})^{-1}
+ \prod_{p>2}\left(1-\frac{p^{-1-s}}{(p-1)(1-p^{-1-s})}\right).
+\]
+The coefficients of $G$ are absolutely summable with a $1/4$ power moment. Convolution with the classical prime number theorem bound on $\sum_{j\le y}\mu(j)/j$, splitting at $\sqrt t$, gives the asserted decay. Differentiation at $s=0$ gives the integral since $G(0)=2C_2$. Partial summation now gives the inner expression including $L$ as
+\[
+ 2\int_1^\infty A(t)F'\big(\log(n/t^2)/L\big)\frac{\dd t}t
+ =4C_2+O(L^{-3}),
+\]
+since $F'=1$ up to $t=x^{1/4}$ in this integral. This proves \eqref{C} without a distribution theorem beyond the square root.
+\section{Explicit comparison constants for each factor count}
+For even $r\ge2$ define
+\[
+ J_r=\frac{(-1)^{r/2+1}}{\pi r!}\int_0^\infty
+                 \frac{(2\arctan u)^r}{u^2}\dd u.
+\]
+Then $J_2=2\log 2$, $J_4<0$, and $\sum_{r\ge2,\ r\ {\rm even}}J_r=1$. In particular the estimates
+\begin{equation}\label{tests}
+ \limsup_{x\to\infty} B_r(x)\le 2C_2 J_r+\eta_r
+ \quad(r\ge2\ {\rm even}),\qquad \eta_r\ge0,\qquad
+ \sum_{r\ {\rm even}}\eta_r<2C_2
+\end{equation}
+would imply a positive lower bound for $LT/P$. Equality in the model, $B_r(x)\to2C_2J_r$ for each even $r$, would give the dyadic twin asymptotic. This follows by fixing $K$ first in Corollary~\ref{con}, then sending $K$ to infinity. No uniformity of the assumed estimates in $r$ is needed.
+
+Write
+\[
+ W_r(a)=\sum_{S\subseteq\{1,\ldots,r\}}(-1)^{|S|}
+               \Big(\sum_i a_i-2\sum_{i\in S}a_i\Big)_+.
+\]
+For squarefree $n$ with prime sizes $a_i$ this equals $W(n)$. On the simplex $\sum a_i=1$ integrate it against $\dd a_1\cdots\dd a_{r-1}/(r!\prod a_i)$. This measure comes from replacing the primality of $n-2$ by density $2C_2/L$ and extracting $2C_2$ in our normalization. Indeed on $a_i\ge\delta$ sum over the largest prime by the prime number theorem and the others by Mertens, ordering to avoid repetitions. The last prime ranges between $(x/2+2)/m$ and $(x+2)/m$ for the product $m$ of the others, with logarithmic size $1-\log m/L+O(1/L)$. The ordering boundaries have measure zero. Replacing the ordered region by the full simplex supplies $1/r!$. Then let $\delta\downarrow0$. The integral converges absolutely by $|W_r(a)|\le 2^r\min_i a_i$ from pairing, bounding the largest coordinate away from zero and the minimum of the others by their geometric mean.
+By homogeneity the integral equals
+\[
+ \frac1{r!}\int_{(0,\infty)^r} W_r(a)e^{-\sum a_i}
+                    \prod_i\frac{\dd a_i}{a_i},
+\]
+since the radial integral is $\int_0^\infty e^{-v}\dd v=1$. The affine part cancels. Using $|t|=(2/\pi)\int_0^\infty(1-\cos(ut))\dd u/u^2$ leaves $-\Re\prod_i(2i\sin(ua_i))$ under the frequency integral with factor $1/\pi$. This is absolutely integrable after grouping, since $\int_0^\infty e^{-a}|\sin(ua)|\dd a/a\ll\min(u,1+\log(1+u))$. Each signed integral gives $\arctan u$ by differentiation. This proves the formula for $J_r$. Direct integration on the two-factor simplex gives $J_2$, and absolute convergence permits summing the cosine series to get
+\[
+ \sum_{r\ge2,\ r\ {\rm even}}J_r
+ =\frac1\pi\int_0^\infty\frac{1-\cos(2\arctan u)}{u^2}\dd u=1.
+\]
+These model calculations supply no bound on the actual prime sums in \eqref{tests}.
+
+\section{A numerical error for a finite test}
+The unspecified constant in Corollary~\ref{con} can be eliminated in the limit. Define $N=2C_2P/L$ and
+\[
+ S_K(x)=\frac1{2C_2}\sum_{\substack{2\le r\le K\\r\ {\rm even}}} B_r(x).
+\]
+\begin{theorem}\label{explicit}
+For every fixed even $K\ge 60$,
+\[
+ \boxed{\displaystyle\limsup_{x\to\infty}\left|\frac{T}{N}+S_K(x)-2\right|
+ \ \le\ 39.6\left(\frac89\right)^{K/2}+10^{-20}.}
+\]
+In particular the error is below $0.110$ at $K=100$ and below $0.009$ at $K=144$. If $S_{100}\le1.88$ on an unbounded sequence, then $T/N\ge0.010-o(1)$ there. This sufficient bound is open.
+\end{theorem}
+\begin{proof}
+Write $I_r$ for the same simplex integral as $J_r$ with $W_r$ replaced by $|W_r|$. For each fixed even $r$,
+\begin{equation}\label{sieved}
+ \limsup_{x\to\infty}\frac{|B_r(x)|}{2C_2}\le 2(I_r+|J_r|).
+\end{equation}
+Indeed the positive and negative parts are separately bounded by four times their model masses $(I_r\pm J_r)/2$. First restrict all primes to be $\ge x^\delta$ for fixed $\delta>0$. We give the upper sieve details as in the companion note \emph{A twin-prime test with two large factors}. Partition the prime ranges into intervals of ratio $1+L^{-10}$ and enlarge to full boxes meeting the product condition, weighting by the supremum of the nonnegative part in question. The endpoint excess is $O_r(xL^{-10}+1)$ by bounded multiplicity, and the weight oscillation is $O_r(L^{-11})$. Use all orders with factor $1/r!$. Repeated primes cost $O_r(x^{1-\delta})$ in the unsifted mass.
+
+Separate one prime from the rest. The sequences in a box have bounded coefficients at scales $M_1,M_2\gg x^\delta$, $M_1M_2\asymp x$. Character orthogonality for residue $2$ gives the principal term with loss $O_{r,\delta}(x^{1-\delta}/\ph(d))$ for odd modulus $d\le x^{1/2-\eps}$ by discarding products sharing a prime with $d$. For conductor $k>1$ write $d=kf$ and require both sequences coprime to $f$. For $k\le L^A$ Siegel--Walfisz on the prime variable gives arbitrary savings despite the $O_\delta(1)$ removed primes. For $k\asymp D>L^A/2$, the primitive large sieve on both sequences and Cauchy--Schwarz give a total at fixed $f$ at most
+\[
+ \ll_r \frac{\sqrt x}{D\ph(f)}
+       \sqrt{(M_1+D^2)(M_2+D^2)}
+ \ll_r \frac{x/D+x^{1-\delta/2}+\sqrt x D}{\ph(f)} .
+\]
+Here $\ph(kf)\ge\ph(k)\ph(f)$. Sum over $D,f$ and the polynomially many boxes, choosing $A$ sufficiently large. The upper linear sieve on $n-2$ with densities $1/(p-1)$ at odd primes and cutoff $x^{1/5}$ has coefficient $2/(1/2-\eps)$ relative to density $2C_2/L$ for small $\eps>0$ (the upper sieve function is $2e^{\gamma_{\rm E}}/s$ for $1\le s\le3$). Send $\eps$ and then $\delta$ to zero, using \eqref{A} for removed terms. This proves \eqref{sieved}.
+
+\paragraph{A continuous second moment with explicit constants.}
+Take $r\ge4$ even and $j=r-2$. In the exponential integral for $I_r$ insert the factor $\sum_i a_i$. This does not change the value since $\int_0^\infty ve^{-v}\dd v=1$. By symmetry one may then remove the denominator of the first variable $a$ and replace $r!$ by $(r-1)!$. With the remaining variables $b=(b_1,\ldots,b_{r-1})$, put
+\[
+ G(a)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+                       \left(a+\sum_i\epsilon_i b_i\right)_+.
+\]
+The affine sum vanishes. Consequently $G$ is compactly supported and odd, and $W_r(a,b)=G(a)-G(-a)=2G(a)$. Cauchy--Schwarz on the positive half-line and Plancherel on the whole line yield
+\[
+ \int_0^\infty e^{-a}|W_r(a,b)|\dd a\le \|G\|_2,\qquad
+ \|G\|_2^2=\frac1\pi\int_0^\infty
+             \prod_i(4\sin^2(ub_i))\,\frac{\dd u}{u^4}.
+\]
+The Fourier formula follows by differentiating twice in distributions. Choose $s=\min_i b_i$, producing another factor $r-1$. Apply Cauchy--Schwarz with weights $s^{3/2}$ and $s^{-3/2}$ in the remaining exponential measures. With $E(s)=\int_s^\infty e^{-t}\dd t/t$, this gives $I_r^2\le A_j B'_j$, where
+\begin{align*}
+ A_j&=\frac1{j!}\int_0^\infty e^{-s}s^{3/2} E(s)^j\frac{\dd s}{s},\\
+ B'_j&=\frac1{\pi j!}\int_0^\infty\frac{\dd u}{u^4}
+       \int_0^\infty\frac{4\sin^2(us)e^{-s}}{s^{5/2}}
+       \left(\int_s^\infty 4\sin^2(ut)e^{-t}\frac{\dd t}{t}\right)^j\dd s .
+\end{align*}
+Use $E(s)\le\log(1+1/s)$ by $e^{-t}\le1/(1+t)$, then substitute $v=E(s)$. We have $s\le e^{-v}(1+1/v)$. For $B'_j$ extend the $t$ integral to zero to obtain $\log(1+4u^2)$, by differentiating in $u$. Drop $e^{-s}$ and split at $1/u$ to bound the $s$ integral of $4\sin^2(us)s^{-5/2}$ by $(32/3)u^{3/2}$. Now put $v=\log(1+4u^2)$, so $u^{-5/2}\dd u=\sqrt2 e^{-3v/4}(1-e^{-v})^{-7/4}\dd v$. In both integrations use $(1+1/v)^2$ to dominate the correction. With
+\[
+ D_j(c)=1+\frac{2c}{j}+\frac{c^2}{j(j-1)}
+\]
+integration of the three gamma integrals gives
+\[
+ A_j\le(3/2)^{-j-1}D_j(3/2),\qquad
+ B'_j\le\frac{32\sqrt2}{3\pi}(3/4)^{-j-1}D_j(3/4).
+\]
+Thus $I_{j+2}\le 2.2(8/9)^{j/2}$ for $j\ge60$. The signed model terms satisfy $|J_r|\le 2\pi^{r-2}/r!$ for even $r\ge4$. Indeed put $t=\arctan u$ and use $\sin t\ge2t/\pi$ to get
+\[
+ |J_r|=\frac{1}{\pi r!}\int_0^{\pi/2}\frac{(2t)^r}{\sin^2 t}\dd t
+ \le\frac{\pi^r}{2(r-1)r!}\le\frac{2\pi^{r-2}}{r!}.
+\] In particular $2\sum_{r\ge62}|J_r|<10^{-20}$. These rational comparisons are reproduced in \texttt{tailcheck.py}.
+
+Apply \eqref{sieved} first to $K<r\le M$, then let $M$ tend to infinity using Corollary~\ref{con}. The geometric sum starts at $j=K$ and has ratio $8/9$ because only even $r$ enter. This gives the claimed constant $2\cdot2.2\cdot9$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004. We use standard upper-bound sieve and Bombieri--Vinogradov estimates, along with the classical prime number theorem, Mertens estimates and Plancherel's theorem.
+\end{thebibliography}
+\end{document}

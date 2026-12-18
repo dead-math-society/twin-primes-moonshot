@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Sharper direct bounds with two marked primes\\[3pt]
+\large Separate sieve levels for each pair of factors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, with $C_2$ the twin prime constant. Write $n=p+2$ for primes $p\in I$ and put
+\[
+ \ell(n)=\log n/L,\qquad W(n)=\sum_{d\mid n}\mu(d)(\ell(n)-2\log d/L)_+ .
+\]
+For $j=2,100$ define
+\[
+ S_j=\frac1N\sum_{\substack{p\in I\cap\PP,\ n\ {\rm squarefree}\\
+              \Omega(n)\in\{2,4,\ldots,j\}}}W(n),
+\]
+where $\Omega$ counts prime factors with multiplicity. In particular $S_2$ uses weight $2\log q/L$ at $n=qr$ with primes $q<r$.
+
+\begin{theorem}
+Using the analytic inputs of volumes 9--11, including Pascadi's preprint \cite{P}, we obtain the following direct estimates without using nonnegativity of the twin count.
+\[
+ \boxed{\displaystyle\limsup_{x\to\infty}S_{100}<4.6977,\qquad
+          \limsup_{x\to\infty}S_2<4.41131.}
+\]
+\end{theorem}
+The corresponding bounds in \cite{A} were $4.7872$ and $4.54555$. The second estimate here is a separate calculation. Adding upper bounds for the individual factor counts would lose the cancellation used for the first estimate.
+
+\paragraph{Strategy.}
+We first recover terms lost in a lower sieve on $n$. Then, starting from a composite product $m$, we sieve $m-2$ using a signed expression in its individual prime factors and their pairs. For each pair we may vary the level according to \emph{both} sizes. Even when the product $m$ consists of two large primes we can certify higher levels by verifying the modulus constraints simultaneously for every intermediate variable in the decomposition. This lowers the cost on the entire product range.
+
+The estimate remains above $2.5$. The additional progression estimate considered in \texttt{twlev.pdf} would suffice to pass that benchmark. It is open.
+
+\newpage
+\section{The signed contribution of the successors}
+Set $a=.276$, $R(n)=\ind_{P^-(n)\ge x^a}$, where $P^-$ is least prime factor. Put
+\[
+ E(a)=\frac1N\sum_p(W(n)-\ell(n)R(n)),\qquad
+ C(a)=\frac1N\sum_{p,\ n\ {\rm composite}}R(n).
+\]
+Here and below the sum over $p$ is on $I$. By \cite[Sections 1--2]{A},
+\[
+ S_{100}=E(a)+C(a)-\mathcal T_{100}+o(1),\qquad
+ \limsup|\mathcal T_{100}|<.00190886 .
+\]
+Indeed $W-\ell R$ vanishes on primes, and pairing complementary divisors gives $W=0$ on squarefree composites with odd factor count. The cited argument discards nonsquarefree composites and replaces $\ell$ by one only in the restoration of the rough composites, where $C(a)=O(1)$. The signed tail $\mathcal T_{100}$ contains only squarefree composites with more than 100 factors. Its bound is the part of volume 9 dealing with these strata.
+
+\paragraph{Where nonnegativity is avoided.}
+The starting lower sieve $\mathcal L$ for $R$ has coefficient one at divisor one. Every subsequent change to it has a marked divisor. Thus in $W-\ell\mathcal L$ the empty-divisor terms cancel pointwise. Evaluation by the progression estimates of \cite{A} uses just the remaining divisors, all strictly between $1$ and $x/2$. The same holds when an upper estimate of a correction switches to sieving the predecessor of a composite.
+
+For the improved lower estimate see \texttt{twlow.pdf} and \texttt{twlowplus.pdf} in this volume. In the subtraction for a least prime $q$, an upper bound can also charge $q$ when there is a smaller prime $r$. The first paper restores part of that loss using $r$ as a second mark, gaining $.03139$. The second raises the level for $q$ and pays for the change of sifting limit by a further restoration on a disjoint interval, gaining $.00398$. Together these estimates give
+\[
+ E(a)\le2-L_*(a)+o(1),\qquad
+ L_*(a)=1.17611-2\log\frac{3a}{2-5a}>.597522 .
+\]
+For the restoration in $C(a)$ the products have two or three prime factors. The unrestricted number of such products in $I+2$, without primality of the predecessor, divided by $P$, tends to
+\[
+ M(a)=\log\frac{1-a}{a}+
+ \int_a^{1/3}\log\frac{1-2v}{v}\frac{\dd v}{v(1-v)}<1.032414
+\]
+by \cite[Sections 2--3]{A}. Repeated factors cost $O(x^{1-a})=o(N)$.
+
+\newpage
+\section{A separate level for each pair}
+Consider the products $m$ from $C(a)$, before imposing primality of $l=m-2$. For the separate estimate of $S_2$, use products of two primes with smaller exponent $v\ge\epsilon$ and weight $2v$. Here an exponent always means the logarithm divided by $L$. The omitted part of $S_2$ costs $O(\epsilon)$ by \cite{W}. Keep $\epsilon>0$ fixed throughout the distribution argument.
+
+Use exactly the coefficients $w_b,c_i,b_{ij}$ of \cite[Section 2]{B}. Mark every prime dividing $l$ in exponent bands $[i/100,(i+1)/100)$ for $11\le i\le27$. Write $R_b'=\ind_{P^-(l)\ge x^{b/100}}$ and
+\[
+ H(l)=\sum_{b=11}^{15} w_bR_b'
+       -R_{11}'\sum_{\rm marks} c_i
+       +R_{11}'\sum_{\rm pairs} b_{ij},\qquad
+ G(l)=(-H(l))_+ .
+\]
+The pairs are unordered and distinct. Since $H=304$ on primes,
+$\ind_{l\in\PP}\le(H+G)/304$. The correction $G$ vanishes for at most two marks, by the choice of $b_{ij}$. Its total cost will be bounded once, independently of the levels chosen for $H$.
+
+\paragraph{Main cost.}
+Take the upper sieve on the first sum, the lower sieve on each single marked cofactor and the upper sieve on each doubly marked cofactor. The limiting multiplier for $H/304$ per unit of unrestricted mass is bounded by equation (1) of \cite{B}, allowing different levels in each term. In that formula replace $v(t)$ by $D-t$ for a single mark $t$ and $v(t)-s$ by $D-t-s$ for a pair $t\ge s$. Here $D$ always includes the cost of the marks. The initial level is $.6$ and the marked levels start at
+\[
+ \rho(t)=
+ \begin{cases}
+ .6 & t\le .2,\\
+ \min((1+t)/2,1-3t/2)& t>.2 .
+ \end{cases}
+\]
+Use the larger of this level and the available entries of \texttt{twbal.raw} for each marked cell of width $.002$ per coordinate. We can additionally take the maximum with the levels in \cite{C,W}, including their initial levels. At equal cell indices with positive pair coefficient both marks are below $.2$, so the level is symmetric and the integral uses half the square. All choices are made on the original products and marked divisors before estimating the corresponding remainder.
+
+\newpage
+\section{A certificate for every intermediate variable}
+Use the support of \cite[Section 2]{C}. For an improved marked level $.601\le D\le.624$ write $a_1\ge\cdots\ge a_k$ for the exponents of the large prime slots in the modulus, starting with the one or two marks. The remaining slots are at most $.110$ in the limiting calculation. We have
+\[
+ \sum_{i<j}a_i+2a_j\le D\quad(\text{all }j),\qquad
+ \sum_{i<j}a_i+3a_j\le D\quad(j\ge3\text{ odd}).
+\]
+Indeed the lower sieve has even cubic support before prepending one mark, and the upper sieve has odd cubic support before prepending two. The first square constraints follow from $2t\le\rho(t)$ and, for positive pair coefficients, $t+2s\le\rho(t)$.
+
+For a variable of exponent $\nu$ seek three groups of loads $X,Y,Z$ satisfying
+\[
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2.
+\]
+Put $L_0=2D-1$, $U=(2-2D)/3$, $h=U-L_0>0$. For $\nu\le1-D$ start with capacities $(\nu,U,1-D-\nu)$. At the first crossing of $Y\ge L_0$ set $y=Y$, or at the first crossing of $Z\ge D-U-\nu$ set $y=D-\nu-Z$. Include an immediate crossing at zero. In either case $L_0\le y\le U$. The loads fit $(\nu,y,D-\nu-y)$, which imply the required inequalities. Close the group just filled. The other two suffice by the square constraints, since their free sum is at least twice each incoming size. Before a crossing every slot of size at most $h$ fits in the second group. At the end without a crossing take $y=L_0$.
+
+\paragraph{Interval verification.}
+For $\nu\in[n_0,m_0]$ use smaller capacities $(n_0,U,1-D-m_0)$ and require $m_0\le1-D$. The routine \texttt{rec} in \texttt{twbal\_check.cpp} places a prefix by upper sizes, testing crossings by lower loads against $L_0,D-U-n_0$. An earlier actual crossing also suffices. A placed prefix covers an absent next slot and all suffixes starting at or below $h$. Thus \texttt{solve} need only append a slot above $h$ after a placement. It intersects intervals open on the left with order and support constraints, rounding caps up in units of $1/120000$. Otherwise it bisects a widest interval. Each successful return covers its entire box. Exhaustion of a resource limit rejects the entry.
+
+\newpage
+\section{From the certificate to distribution}
+Each row of \texttt{twbal.raw} starts with $i,j$ for $1000t\in(j,j+2]$ and, if $i>0$, $1000s\in(i,i+2]$. The string has 81 letters. A gives no improvement, and B through Y denote $.601$ through $.624$. The first column is verified on all of $[0,1/3]$ by intervals of width $.002$ clipped at the right. The next 80 columns are for $\nu\in[k,k+5]/1000$ with $k=0,5,\ldots,395$. The checker verifies 1458 uniform and 142953 fixed-interval entries. Missing entries retain the earlier estimates.
+
+\paragraph{Choice of argument.}
+Use \cite[Section 4]{A} with the same product boxes, removal of repetitions and residue $2$. In a fixed column use the corresponding prime of $m$ as the Siegel--Walfisz variable in \cite[Proposition 4.4]{P}. For the uniform column use the smallest prime if its exponent is at most $1/3$ up to vanishing errors. This covers all triples. For balanced semiprimes expand both prime weights by the Heath--Brown identity as in \cite{A}. Every intermediate variable of exponent $2\delta\le\nu\le1/3+\delta$ admits the required groups by the first column with the losses below. When there is no such variable, the two long variables are covered by \cite[Proposition 5.2 and Section 7]{Y} as in \cite{A}, since $D<5/8$. Thus each selected level has a proof for the whole remainder. The main density is unchanged.
+
+\paragraph{Margins.}
+Fix small strips about the marked cell endpoints and keep the original estimates on them. Elsewhere work below level $(1-2\eta)D$ with $\eta$ sufficiently small compared with the strips. Sift marked cofactors to exponent $(1-2\eta)\cdot.110$. For the positive pair term this relaxation suffices. For the negative single term subtract an upper bound for a second prime in the omitted band. For two marked primes of product $d$, the two-dimensional sieve on $l/d$ and $l+2$ in \cite[Section 3]{B} gives $O_\epsilon(x/(dL^2))$. Reciprocal prime summation costs $O_\epsilon(\eta N)$ in total.
+
+With sufficiently fine sieve cells, divide slot exponents by $1-\eta$ before the interval test. They stay inside the marked cells and satisfy the supports and the $.110$ cap. In the uniform case use $\nu'=\nu-\delta$. After rescaling, the first margin is at least $\delta$ and the other two at least $\eta/3-2\delta$. Choose $\delta\ll\eta$ sufficiently small. For a fixed prime use $\nu$ itself with margins at least $\eta\min(\nu,1-2\nu)$. Use finer meshes, a smaller small-prime component and still smaller losses in \cite{P} as in \cite{A}. Send losses and strip widths to zero before $\epsilon$.
+
+\newpage
+\section{Summation and rounding}
+Use the outward bounds of \cite[Section 6]{B} on a mesh of $1/3000$, which resolves all level changes within each marked cell. In particular use the lower chord and midpoint tangent for the negative term and product trapezoids for pairs. Let $\kappa$ be the resulting rational upper cost for the uniform column and $\mathcal K$ that for all available columns on a product cell. We use the smaller of these costs. Consequently $(\kappa-\mathcal K)_+$ can be deducted from the common upper estimate per unit of mass.
+
+For semiprimes on $[k,k+5]/1000$, $k=0,5,\ldots,395$, the weighted mass is at least $10/(1000-k)$ by integrating $2/(1-v)$. For the unweighted case take $k\ge275$, $l=\max(k,276)$ and $r=k+5$. Integrating $1/(v(1-v))$ gives at least $1000(r-l)/(r(1000-r))$. Use only the uniform estimate above $.400$.
+
+For triples take ordered left indices $i,j,k\ge276$ on the mesh $1/1000$, of sum 998 or 999. Each coordinate below $.400$ supplies its own fixed column. Maximize the level over these choices separately for each term. The mass per cell is at least
+$500/((i+1)(j+1)(k+1)e)$, where $e$ is the product of factorials of index multiplicities, by the triangle areas in \cite[Section 4]{C}. Round each saving down at scale $10^{14}$.
+
+The rational checks in \texttt{twbal\_check.py} give $\kappa<3.075930$ and savings above $.012070$ and $.002091$ on the unweighted semiprimes and triples, and above $.020873$ on the weighted semiprimes. Adding the correction of \cite[Section 5]{C} once gives
+\begin{align*}
+ \limsup C(a)&<3.075930\cdot1.032414-.012070-.002091+.131840,\\
+ \limsup S_{100}&\le 2-.597522+\limsup C(a)+.00190886<4.6977 .
+\end{align*}
+For the weighted row use instead the composite correction of \cite[Section 2]{W}, including the residual sifted to exponent $5/24$. This gives
+\[
+ \limsup S_2<3.075930\cdot2\log2-.020873
+ +.3\cdot.1349306\cdot3.46723+.21\cdot.131840<4.41131 .
+\]
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{A direct upper bound for the 100-factor sum}, volume 11.
+\bibitem{B}Project Gemini, \emph{Five sifting limits and two marked prime factors}, this volume.
+\bibitem{C}Project Gemini, \emph{Choosing the modulus groups at each marked prime}, this volume.
+\bibitem{W}Project Gemini, \emph{Two marks with a weighted semiprime successor}, this volume.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\bibitem{Y}J. Maynard, \href{https://arxiv.org/abs/2006.07088v1}{Primes in arithmetic progressions to large moduli II}.
+\end{thebibliography}
+\end{document}

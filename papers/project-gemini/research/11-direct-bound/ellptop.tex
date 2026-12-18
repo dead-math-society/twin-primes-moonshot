@@ -1,0 +1,47 @@
+\section{The polynomial for the larger marks}\label{topsection}
+Consider a list of positive exponents with sum in $(1999/2000,1]$.
+Let the decreasing band endpoints be
+\[
+ (e_0,e_1,e_2,e_3,e_4,e_5)=(990,495,330,165,90,26)/2000 .
+\]
+Let $m_i$ count coordinates in $(e_i,e_{i-1}]$ for $1\le i\le5$.
+The counts include repetitions. Define
+\[
+ H_{\rm top}=10^{-24}\sum_{k} c_k\prod_{i=1}^5\binom{m_i}{k_i},
+\]
+where \texttt{ellptop.raw} lists the five components of each $k$ followed by the signed integer $c_k$. All omitted coefficients are zero.
+The use of binomial coefficients means that each monomial selects
+distinct positions in the list, with $k_i$ selections from band $i$.
+The certificate checks $0<\sum_i k_i e_{i-1}\le0.495$ for every term.
+Thus every selection is nonempty, has total exponent at most $0.495$
+and avoids all coordinates of size at most $0.013$.
+
+\begin{lemma}
+One has $0\le H_{\rm top}\le M_{\rm top}=3$.
+For a list of odd length at least three with all entries greater than
+$0.013$, one has $H_{\rm top}\ge1$.
+A single entry gives $H_{\rm top}=0$.
+\end{lemma}
+\begin{proof}
+Put $l=2000\sum_i m_i e_i$ and $h=2000\sum_i m_i e_{i-1}$.
+The possible count vectors have $l<2000$. For the second assertion
+let $j$ count the coordinates greater than $e_0$, so $j\le2$.
+In this case $r=j+\sum_i m_i$ is odd and at least three. Necessarily
+\[
+ l+990j<2000,\qquad h+2000j\ge2000.
+\]
+The scaled sum exceeds $1999$, so integrality gives the last inequality.
+
+The program \texttt{ellptop\_check.py} enumerates
+the $13\,606$ nonnegative count vectors with $l<2000$ by limiting each
+successive coordinate to the remaining budget. It evaluates the
+polynomial with integers and checks the first assertion on every vector,
+then the second on all $6\,940$ qualifying pairs $(m,j)$.
+The largest numerator divided by $10^{24}$ is below $2.999$.
+For a single entry all band counts vanish.
+\end{proof}
+
+The coefficients were found by minimizing the largest value on these
+vectors under the displayed constraints by linear programming, followed
+by rounding and a small increase in the linear terms. Only the exact
+finite inequalities enter the proof.

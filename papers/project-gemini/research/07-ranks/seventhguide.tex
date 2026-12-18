@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Twin primes, ranks and short averages}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{Research draft. The checks cover finite inequalities. The analytic arguments await peer review.}
+\titleline{1}{A smaller error in the 100-factor test}
+The new upper bound is \textbf{2.0083167} for all sufficiently large $x$, down from $2.008882$. We reduced the error by another $6.35\%$. We have not proved $S_{100}\le1.989$ on an unbounded sequence. Even \textbf{1.991683} on such a sequence would now imply infinitely many twin primes.
+
+\head{What is being estimated}
+Write $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$, and let $T$ count primes $p\in I$ for which $n=p+2$ is prime. Set $N=2C_2P/L$ with $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes. This is the leading term predicted for $T$. Put
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{L}\right)_+,\quad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}} W(n).
+\]
+Here $\mu$ is the M\"obius function, $\omega$ counts distinct prime factors, and $a_+=\max(a,0)$. For $n=qr$ with primes $q<r$ the weight is $2\log q/L$. Other weights can be negative.
+
+\boxline{\centering For each fixed even $K\ge100$ the main draft gives\par\smallskip
+$\displaystyle\limsup_{x\to\infty}|T/N+S_K-2|\le3.003150816(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.$\par\smallskip
+At $K=100$ the right side is below $0.0083167$.}
+\head{The new step in the proof}
+\sk The earlier expansion leaves a tail starting at 102 prime factors. On the simplex of their relative logarithms, two coordinates let us write the integrand using a difference $f(u)-f(v)$ of the same real function at two points. The old estimate applied Cauchy--Schwarz using only the support and squared magnitude of this difference.
+
+The comparisons of three values of $f$ must be consistent. For example, if $f(u)>f(v)>f(w)$ then $f(u)>f(w)$. We use the ranks of the values to quantify the resulting loss in Cauchy--Schwarz. We keep the variable weight inside the square and cancel only unweighted differences. This saves at least $40.5\%$ on the part where the two supports overlap. Where the weight is constant we save at least $63.6\%$ by counting more points where $f$ vanishes. A positive kernel and a recursion give the resulting bound for the support integral. A separate choice of weight uses the two smallest prime factors more efficiently.
+
+\head{The remaining gap}
+For $\tau^*=\limsup T/N$ we have
+\[
+ 2-\tau^*-0.0083167\ \le\ \liminf S_{100}\ \le\ 2-\tau^*+0.0083167.
+\]
+The target would force $\tau^*\ge0.0026833$. Conversely $\tau^*>0.0193167$ would force the target. Making the error arbitrarily small would still leave the possibility $\tau^*=0$.
+\newpage
+\where{The shift average uses a different normalization from the single shift. The inference at shift two is conditional.}
+\titleline{2}{How close can the shifts be?}
+We have a new test for the missing prime contribution. It has a positive average over shifts up to $0.53\log x$, about half the mean spacing between primes. The sign at the single shift $2$ remains open.
+
+\head{A correlation with a prime contribution}
+Take $\eta=10^{-6}$ and $b=0.012$ or $0.13$. Define a real completely multiplicative function by prescribing its values at primes $q$,
+\[
+ f_x(q)=
+ \begin{cases}
+ 0&q<x^{1/10},\\
+ \eta/2&x^{1/10}\le q<x^{1/3},\\
+ \eta&x^{1/3}\le q\le x^{9/10},\\
+ -\eta^2/b&q>x^{9/10}.
+ \end{cases}
+ \qquad A(n)=-b f_x(n)/\eta^2 .
+\]
+For $n\in I$, primes have weight $1$. Products of two primes with both factors at least $x^{1/10}$ have weight $-b$ or $-b/2$ according to the smaller factor, apart from the negligible case of squares. Products with more factors have small weights. With $m$ the number of integers in $I$, set
+\[
+ R_2=\frac1N\sum_{n\in I}A(n)A(n+2),\qquad
+ D_H=\frac{2L^2}{mH^2}\sum_{h=1}^{H-1}(H-h)\sum_{n\in I} A(n)A(n+h).
+\]
+For $H=\lfloor c L\rfloor$ and $\tau=T/N$, the estimates are as follows.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$b$&$c$&Upper bound on $R_2$&$\liminf D_H$&If $\limsup R_2\ge0$\\
+\midrule
+$0.012$&$0.53$&$1.024144\,\tau-0.020863+o(1)$&$>0.00219$&$\tau^*>0.02037$\\
+$0.13$&$1$&$1.2769\,\tau-0.133207+o(1)$&$>0.03406$&$\tau^*>0.10432$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sk For shift two, expand the product. A weighted form of Chen's theorem bounds the magnitude of the negative prime--semiprime term from below when twins are rare. An upper sieve controls the positive composite contribution. For the average, a sliding sum of $A$ has a second moment containing exactly the desired pairs, plus the diagonal and a negligible endpoint error. Project it onto a truncated Ramanujan sum. The resulting variance lower bound is strong enough to leave a positive remainder after subtracting the diagonal.
+
+\boxline{\textbf{Consequence.} For the first row, $\limsup R_2\ge0$ would imply $\liminf S_{100}<1.987947$. For the second row even $\limsup R_2\ge-0.10854$ would suffice for $1.989$, since $(0.133207-0.10854)/1.2769>0.0193178$. Neither fixed-shift bound is proved.}
+
+The positive average gives a positive proportion of even shifts with positive correlation. With $b=0.01135$ the range shrinks to $0.5272\log x$. The successful shifts may change with $x$. The article also constructs a single fixed completely multiplicative function with the same bounds on a sparse sequence of scales.
+\newpage
+\where{Printed page ranges refer to the combined report. Assumptions for the final article appear on its first page.}
+\titleline{3}{Which signed prime sums matter?}
+Set $\ell=\log L$, $z=\exp(L/\ell^4)$, $t=\sum_{2<q\le z}1/(q-1)\sim\ell$ over primes and $\lambda(n)=(-1)^{\Omega(n)}$, counting prime factors with multiplicity. For odd squarefree $d$ use
+\[
+ Q_d=\sum_{\substack{p\in I,\ p\ {\rm prime}\\d\mid p+2}}\lambda(p+2).
+\]
+The question is how few factors of $d$ suffice for a test that recovers the twin prime ratio.
+
+\head{A transition on the cube-root scale}
+There are explicit real coefficients $b_d$ with $d\le x^{1/2-1/(8\ell)}$ for which
+\boxline{\centering For each sufficiently large fixed $C$, one can impose $\omega(d)\le 2t+Ct^{1/3}$ and obtain\par\smallskip
+$\displaystyle\limsup_{x\to\infty}\left|2-2T/N-\frac1N\sum_d b_d Q_d\right|\ll \exp(-2C^{3/2}/3).$}
+The implicit constant is independent of $C$. The draft also gives error $o(1)$ with allowance $2t+t^{1/3}g(t)$ for any $g(t)\to\infty$. In that version an upper bound of $1.95$ for the normalized signed sum along an unbounded sequence would give $T/N\ge0.025-o(1)$ and hence $\limsup S_{100}\le1.9833167$ there. This cancellation is open.
+
+\sk Approximate the indicator of zero prime factors in a band by a polynomial in the count. The error is controlled by a weighted sum with weights $\tau^n/n!$, where $\tau=t+O(1)$. A smooth cutoff in a Laurent series makes two oscillating phases cancel. Two Bessel functions of different orders give a matching lower bound for this approximation problem.
+
+\textbf{A limitation of the tests.} Fixed sets of integers can mimic the tested prime progressions while missing a proportion of the expected prime successors of order at least $\exp(-2C^{3/2}/3)$. This explains the error rate for fixed $C$. The construction makes no claim that actual primes realize it.
+
+\head{Other estimates and the complete proofs}
+A new Selberg sieve lowers the joint bound involving the two-factor term from $3.4809$ to $3.47339$. A separate argument would reduce the truncation error below $10^{-19}$ under an additional distribution estimate for certain moduli above $x^{0.99}$. The estimate on page one does not need this assumption.
+
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\toprule
+\textbf{Article}&\textbf{Pages}&\textbf{Article}&\textbf{Pages}\\
+\midrule
+Main bound and variable penalty&4--11&Signed tests and the cube-root scale&38--46\\
+Geometric rank inequality&12--16&Exponential accuracy&47--51\\
+Weighted union and overlap&17--22&Local sieve improvement&52--59\\
+Three signs in a Fourier estimate&23--27&Semiprime bound&60--64\\
+Averages on logarithmic intervals&28--37&Conditional distribution result&65--71\\
+\bottomrule
+\end{tabular*}
+\end{document}
+

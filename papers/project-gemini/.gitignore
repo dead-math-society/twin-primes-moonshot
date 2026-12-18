@@ -1,0 +1,15 @@
+/build/
+**/scratch/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.zip
+/research/**/*.pdf
+.venv/
+.DS_Store

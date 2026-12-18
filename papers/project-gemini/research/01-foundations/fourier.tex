@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164F63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Li}{\lambda}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{\color{ink}\bfseries How far do two-point estimates go toward\\ local Fourier uniformity?}
+\author{Research note on Conjecture 4}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+Write $m$ for normalized Lebesgue measure on $\T=\mathbb R/\mathbb Z$ and
+$e(t)=\exp(2\pi i t)$. For a sign sequence $u$, a nonempty compact set
+$E\subseteq\T$, and $H=H(X)\to\infty$, put
+\[
+ F_E(X,H;u)=\frac1{HX}\int_X^{2X}\max_{\alpha\in E}
+ \abs{\sum_{x<n\le x+H}u(n)e(\alpha n)}\dd x .
+\]
+Conjecture 4 asks whether $F_{\T}(X,H;\Li)\to0$ for the Liouville function.
+This note proves cancellation for every compact null set of frequencies.
+For the full circle it gives the upper bound $2/\pi+o(1)$, describes
+the local statistics forced by equality, and constructs examples showing a
+limitation of the argument. \textbf{The step from $2/\pi$ to zero remains open here.}
+
+\paragraph{Inputs and range.}
+We use only the conclusion
+\begin{equation}\label{pair}
+ \sum_{n\le Y}u(n)u(n+h)=o_h(Y)\qquad(h=1,2,\ldots\text{ fixed}).
+\end{equation}
+For $u=\Li$, this is a consequence of OpenAI \cite[Theorem 1.1]{oai}, with
+$(a_1,b_1,a_2,b_2)=(1,0,1,h)$, or Hughes \cite[Corollary 9]{hughes}.
+We use these recent preprints as cited inputs. No uniformity in $h$ enters.
+For comparison, Pilatte \cite[Theorem 1.2]{pilatte} proves full cancellation
+for $H\ge\exp((\log X)^{2/5+\eps})$ with fixed $\eps>0$. Under GRH,
+Walsh's result \cite{walsh}, in the quantitative form of
+\cite[Corollary A.7]{pilatte}, covers
+$H=(\log X)^{\psi(X)}$ with $\psi(X)\to\infty$ and
+$\psi(X)\le(\log X)^{1-c}$ for some fixed $c>0$.
+The latter range would also follow by accepting the extended Riemann
+hypothesis preprint \cite{erh}. Neither of these bounds reaches every
+fixed power of $\log X$. The estimates below allow any $H\to\infty$,
+including $H>X$.
+
+\section{A bound for frequencies chosen separately in each interval}
+Set $L=\lfloor H\rfloor$ and $b=\lfloor x\rfloor$. Write
+$\E_x=X^{-1}\int_X^{2X}$ for the average in $x$, and put
+\[
+ S_x(t)=\sum_{r=1}^L u(b+r)e(rt),\qquad
+ A_x=L^{-1}|S_x(\alpha_x)|
+\]
+for any measurable choice $\alpha_x\in\T$. Maximizing over $E$
+gives $\E_x A_x=F_E+O(H^{-1})$ since at most one term changes.
+A maximizer may be chosen separately for each integer $b$.
+\begin{theorem}\label{dom}
+Assume \eqref{pair}. Every weak limit, along $X\to\infty$, of
+\[
+ \nu_X=\E_x A_x^2(\delta_{\alpha_x}+\delta_{-\alpha_x})
+\]
+is dominated by $m$. Consequently
+\begin{equation}\label{compact}
+ \limsup_{X\to\infty}F_E(X,H;u)\le
+ \sqrt{m(E\cup(-E))/2}.
+\end{equation}
+The same estimate holds if each allowed frequency lies within
+$o(1)$ of $E$, uniformly in $x$.
+\end{theorem}
+
+\begin{proof}
+The probability measures $\rho_x(\dd t)=L^{-1}|S_x(t)|^2\dd t$
+satisfy $\E_x\rho_x\Rightarrow m$. Indeed the Fourier coefficient at
+any fixed positive $h<L$ is
+\[
+ \E_x\frac1L\sum_{r=1}^{L-h}u(b+r)u(b+r+h)=o(1).
+\]
+To see this even for $L\gg X$, the multiplicity
+$w(n)=\int_X^{2X}\mathbf 1_{x<n\le x+L-h}\dd x$ is a trapezoid
+sampled at the integers. It has variation $\le2\min(X,L)$.
+Partial summation bounds the absolute coefficient by
+\[
+ \frac{2\min(X,L)}{XL}
+ \max_{Y\le 2X+L}\abs{\sum_{n\le Y}u(n)u(n+h)}
+ =\frac{\min(X,L)}{XL}\,o(X+L)=o(1).
+\]
+Negative coefficients follow by conjugation, so trigonometric
+approximation gives the weak convergence.
+
+For $0<\eta<1/4$, let $B(t,\eta)$ be the arc of radius $\eta$ about $t$.
+The kernel $D_L(t)=\sum_{r=1}^L e(rt)$ has squared $L^2$ norm $L$
+and satisfies $|D_L(t)|\le1/(2\|t\|_{\T})$ away from zero.
+Use $S_x(\alpha)=\int_{\T}S_x(t)D_L(\alpha-t)\dd t$ and apply
+Cauchy--Schwarz inside and outside the arc to get
+\begin{equation}\label{local}
+ \frac{|S_x(\alpha)|}{L}\le
+ \rho_x(B(\alpha,\eta))^{1/2}+O((L\eta)^{-1/2}).
+\end{equation}
+For a continuous nonnegative $f$ with modulus of continuity $\omega_f$,
+squaring, multiplying by $f(\alpha_x)$, and averaging gives
+\[
+ \E_x f(\alpha_x)A_x^2\le
+ \int f\dd(\E_x\rho_x)+\omega_f(\eta)
+ +O_f((L\eta)^{-1/2})
+\]
+when $L\eta\ge1$. The same holds for $-\alpha_x$ because $u$ is real.
+Let $X\to\infty$ and then $\eta\downarrow0$. Thus any weak limit
+of $\nu_X$ is bounded by $2m$, in particular it has no atoms.
+
+If $f$ vanishes near $0,1/2$, the arcs about $\alpha_x$ and $-\alpha_x$
+are disjoint for sufficiently small $\eta$ whenever either value of
+$f$ is nonzero. We can then sum the two localized estimates before
+integrating. Each $t$ contributes at most once, giving the same right
+side with at most twice the error terms. Hence the limiting measure is
+bounded by $m$ away from $0,1/2$. Absence of atoms proves the claim
+everywhere. For maximizing choices, each limit is supported on the
+closed set $E\cup(-E)$, also for shrinking neighborhoods.
+Now $2(\E_x A_x)^2\le\nu_X(\T)$, and weak subsequential compactness
+gives \eqref{compact}.
+\end{proof}
+
+\section{The upper bound on the full circle and its equality case}
+
+\begin{theorem}\label{sharp}
+Under \eqref{pair},
+\[
+ \limsup_{X\to\infty}F_{\T}(X,H;u)\le\frac2\pi .
+\]
+If $F_{\T}\to2/\pi$ along a subsequence, then on that subsequence,
+for every fixed $d\ge1$ and $G\colon\{-1,1\}^d\to\mathbb R$,
+\begin{align}\label{words}
+ &\E_x\frac1L\sum_{r=1}^{L-d+1}
+ G\big((u(b+r+i))_{0\le i<d}\big)\nonumber\\
+ &\hspace{2em}\longrightarrow
+ \int_{\T^2}G\big((s(t+i\alpha))_{0\le i<d}\big)\dd t\dd\alpha,
+ \qquad s(t)=\sg\cos(2\pi t),
+\end{align}
+where $s=1$ at the zeros of the cosine. For $H=o(X)$ the left
+side may be replaced by the ordinary word average over $X<n\le2X$.
+\end{theorem}
+\begin{proof}
+Choose maximizing $\alpha_x$ and $\phi_x$ such that
+\[
+ A_x=\frac1L\sum_{r=1}^L u(b+r)\cos(2\pi(r\alpha_x+\phi_x))
+ \le B_x:=\frac1L\sum_{r=1}^L|\cos(2\pi(r\alpha_x+\phi_x))|.
+\]
+Write $c_0=\int_{\T}|\cos(2\pi t)|\dd t=2/\pi$.
+Approximate the absolute cosine uniformly within $\eps$ by a trigonometric
+polynomial of degree $M$. Outside the compact set
+\[
+ E_{M,\eta}=\bigcup_{k=1}^M\{\alpha:\|k\alpha\|_{\T}\le\eta\}
+\]
+the geometric sum estimate gives $|B_x-c_0|\le 2\eps+O_M(1/(L\eta))$.
+The contribution to $\E_x A_x$ from $\alpha_x\in E_{M,\eta}$
+is bounded by $F_{E_{M,\eta}}+O(1/H)$.
+Since $m(E_{M,\eta})\le2M\eta$, Theorem~\ref{dom} implies
+$\E_x(A_x-c_0)_+\to0$ by taking $X\to\infty$, then $\eta\downarrow0$,
+then $\eps\downarrow0$. This proves the bound.
+
+Suppose equality holds in the limit. Then $A_x\to c_0$ in $L^1$
+and $L^2$ of the interval averages. The symmetric probability measures
+$\mu_X=\E_x(\delta_{\alpha_x}+\delta_{-\alpha_x})/2$ have subsequential
+limits $\mu$ satisfying $2c_0^2\mu\le m$ by Theorem~\ref{dom}.
+Randomly replace $(\alpha_x,\phi_x)$ by its negative with probability
+$1/2$ so the marginal of the resulting slope is $\mu_X$. This leaves
+every cosine unchanged. Let $r$ be uniform in $\{1,\ldots,L\}$,
+independent of the previous choices. Along the subsequence defining $\mu$,
+the pair
+\[
+ (\alpha_x,\phi_x+r\alpha_x)
+ \quad\text{converges in law to}\quad \mu\otimes m .
+\]
+For a character with second index $k\ne0$ we bound the expectation by
+\[\int\min(1,(2L\|k\alpha\|_{\T})^{-1})\dd\mu_X(\alpha),\]
+which tends to zero by excluding small closed neighborhoods of the
+finitely many resonances and using that $\mu$ has no atoms.
+For second index zero this is the definition of weak convergence.
+
+It follows that $\E_x B_x\to c_0$. The difference $B_x-A_x$ is twice
+the average absolute cosine on the sites at which the sign is wrong.
+For every $a>0$ the probability of a wrong sign is at most
+\[
+ \frac{\E_x(B_x-A_x)}{2a}
+ +\Pr\{|\cos(2\pi(\phi_x+r\alpha_x))|\le a\}.
+\]
+Taking limits and then $a\downarrow0$ gives zero. A union bound over
+$d$ adjacent sites costs only a further $O(d/L)$ for the boundary.
+Since the sign discontinuities have $\mu\otimes m$ measure zero,
+we get \eqref{words} with $\dd\mu(\alpha)$ temporarily in place of
+$\dd\alpha$.
+
+It remains to identify $\mu$. Apply this conclusion to the product of
+the first and last coordinates with $d=h+1$. The left side tends to
+zero by \eqref{pair} and the trapezoid calculation. Thus for every $h\ge1$,
+\[
+ 0=\int R(h\alpha)\dd\mu(\alpha),\qquad
+ R(v)=\int_{\T}s(t)s(t+v)\dd t=1-4\|v\|_{\T}
+ =\frac8{\pi^2}\sum_{k\ge1\text{ odd}}\frac{\cos(2\pi kv)}{k^2}.
+\]
+The middle identity counts the symmetric difference of two half circles,
+and the Fourier series follows by integration on the two linear pieces.
+By symmetry of $\mu$, $D=\sup_{h\ge1}|\widehat\mu(h)|$ therefore satisfies
+$D\le(\pi^2/8-1)D$. This forces $D=0$ and $\mu=m$.
+Every subsequential limit agrees, proving \eqref{words}.
+When $H=o(X)$, replacing the weighted average by the ordinary one
+changes it by $O_G(H/X+d/L+1/X)$ by translation.
+\end{proof}
+
+\section{Two models showing the limitation of two-point information}
+
+The first example is a single sequence. The second builds in exact
+Liouville dilation identities for increasingly many primes at the cost
+of varying the sequence with the scale. Neither example is a
+counterexample for $\Li$.
+
+\begin{proposition}\label{models}
+There is a sign sequence $u$ satisfying \eqref{pair} for which
+$F_{\T}(X,H;u)\to2/\pi$ whenever $H\to\infty$ and $H=o(X^{1/4})$.
+Moreover, there exist integers $X_j\to\infty$ and sign sequences
+$v_j$ such that
+\begin{enumerate}
+\item $v_j(pn)=-v_j(n)$ for every prime $p\le j$ and every $n\ge1$,
+\item for any fixed nonproportional affine forms $L_i(n)=a_i n+b_i$
+with $a_i\ge1$ and integer coefficients, and every fixed $C>0$,
+\[
+ \sup_{Y\le C X_j}\abs{\sum_{n\le Y}v_j(L_1(n))v_j(L_2(n))}=o(X_j),
+\]
+where the finitely many nonpositive arguments are omitted,
+\item $F_{\T}(X_j,H_j;v_j)\to2/\pi$ if $H_j\to\infty$ and
+$H_j=o(X_j^{1/4})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First consider $w_T(n)=s(T\log n)$, with $T\asymp N^{3/2}$ on a
+fixed compact subinterval of $(0,\infty)$ rescaled by $N$.
+The pair $(T\log L_1(n),T\log L_2(n))$ is equidistributed modulo
+one there. Indeed, for fixed integers $k,\ell$ not both zero put
+$z_i=b_i/a_i$. The second derivative of the character phase is
+\[
+ -T\left(\frac{k}{(n+z_1)^2}+\frac{\ell}{(n+z_2)^2}\right).
+\]
+Its absolute value is $\asymp N^{-1/2}$ when $k+\ell\ne0$ and
+$\asymp N^{-3/2}$ otherwise, since $z_1\ne z_2$.
+For either size $D$, the van der Corput second derivative estimate
+\cite[Ch.~8]{ik} gives $O(N\sqrt D+D^{-1/2})=O(N^{3/4})$
+for the exponential sum on every subinterval. Weyl's criterion
+and approximation by continuous functions off the sign boundaries
+give $o(N)$ for the product of signs. The estimate is uniform over
+subintervals, for example by first using finitely many endpoints on
+a mesh of step $\eps N$ and then sending $\eps$ to zero.
+The one-dimensional marginal is uniform as well.
+
+On a block of length $H=o(N^{1/4})$ within that scale, Taylor's theorem
+gives
+\[
+ T\log n=T\log x+(T/x)(n-x)+O(H^2N^{-1/2})\qquad(x<n\le x+H).
+\]
+Choose $\alpha_x=T/x$ and rotate by the constant phase.
+The real part of the resulting normalized sum for $w_T$ is
+\[
+ \frac1H\sum_{x<n\le x+H}|\cos(2\pi T\log n)|+o(1).
+\]
+Averaging over starting points in any interval of length comparable
+to $N$ gives $2/\pi+o(1)$ by the marginal equidistribution and
+$O(H/N)$ endpoint losses. The upper bound follows from the proof of
+Theorem~\ref{sharp}, which uses only cancellation for each fixed shift
+in the averaged blocks.
+
+For a single sequence, use $u(n)=w_{2^{3q/2}}(n)$ on
+$2^q\le n<2^{q+1}$. At fixed shift $h$, at most $h$ pairs cross
+each boundary. Summing the uniform $o(2^q)$ estimates over dyadic
+pieces gives \eqref{pair}. On $[X,2X]$, discard the $O(H)$ starting
+points within $H$ of a boundary. On the remaining pieces the preceding
+lower bound applies with the corresponding $T$, with total error
+$o(X)$ before division by $X$ by uniformity over subintervals.
+This proves the first assertion.
+
+For the dilation assertion, choose arbitrarily large $T_j$ such that
+\[
+ \|T_j\log p-1/2\|_{\T}<j^{-4}\qquad(p\le j).
+\]
+This follows from Kronecker's theorem for a continuous parameter,
+since the logarithms of the finitely many primes are linearly
+independent over $\mathbb Q$ by unique factorization. Take
+$X_j=\lfloor T_j^{2/3}\rfloor$ increasing. For
+$q_j(n)=\prod_{p\le j}p^{\operatorname{ord}_p(n)}$ set
+\[
+ v_j(n)=\Li(q_j(n))\,w_{T_j}(n/q_j(n)).
+\]
+This gives the dilation identities identically. On $n\le C X_j$,
+the sum of $\Omega(q_j(n))$ is at most
+$C X_j\sum_{p\le j}(p-1)^{-1}\ll_C X_j\log(2j)$ by counting prime
+powers. Thus $\Omega(q_j(n))\le j^2$ except at $o(X_j)$ sites.
+Elsewhere
+\[
+ \left\|T_j\log q_j(n)-\tfrac12\Omega(q_j(n))\right\|_{\T}\le j^{-2}.
+\]
+Hence $v_j(n)=w_{T_j}(n)$ unless the phase $T_j\log n$ lies
+within $j^{-2}$ of $1/4$ or $3/4$ modulo one.
+This exceptional set has size $o(X_j)$ by the marginal
+equidistribution, first using fixed neighborhoods on
+$[\eps X_j,C X_j]$ and then shrinking them and sending $\eps$ to zero.
+The sign at a zero is immaterial within this exceptional set.
+
+Substitution into fixed injective affine forms preserves an $o(X_j)$
+exceptional set, proving the second assertion by the pair estimate
+on $[\eps X_j,C X_j]$ and the trivial bound below $\eps X_j$.
+In the block average, changing $o(X_j)$ signs costs $o(1)$ because
+each sign occurs for a set of $x$ of length at most $H_j$.
+The upper bound follows as before from the pair estimate at these scales.
+\end{proof}
+
+\paragraph{The remaining issue.}
+Theorem~\ref{dom} bounds the mass of peaks confined to small sets of
+frequencies. It permits a positive density of peaks that move around
+the whole circle. Proposition~\ref{models} shows that this possibility
+survives exact dilation by any prescribed finite set of primes in a
+scale-dependent model. A proof for $\Li$ must rule out such moving
+peaks using further arithmetic information.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oai} OpenAI, \emph{Ordinary two-point correlations of multiplicative
+functions}, September 24, 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI math, result 007}.
+\bibitem{hughes} S. D. Hughes, \emph{Two-point Chowla and multiplicative
+functions at shifted primes}, December 2026,
+\href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{pilatte} C. Pilatte, \emph{Improved bounds for the Fourier uniformity
+conjecture}, April 2026, \href{https://arxiv.org/abs/2604.26564v1}{arXiv:2604.26564v1}.
+\bibitem{walsh} M. N. Walsh, \emph{Stability under scaling in the local phases
+of multiplicative functions}, Invent. Math. \textbf{241} (2025), 325--362,
+\href{https://arxiv.org/abs/2310.07873}{arXiv:2310.07873}.
+\bibitem{erh} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta
+functions}, December 2026, \href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{OpenAI math, result 384}.
+\bibitem{ik} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications \textbf{53}, 2004.
+\end{thebibliography}
+\end{document}

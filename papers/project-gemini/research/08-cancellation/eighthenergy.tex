@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Cancellation in the spatial Fourier comparison\\[2pt]
+\large Charging a deletion only when the minimum can change}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+The weighted energy in \cite{R} is approximated by the position of a signed random sum. We improve the approximation by subtracting a different constant at each step of the comparison. This cancels most of the cosine integral and makes the remaining errors depend on the small probability of changing a running minimum.
+
+\section{Statement and inputs}
+For $m+1$ positive coordinates $b_i$ of sum $w$ and two smallest entries $s<t$ set
+\[
+ p(b)=\frac{s\sqrt{t}}{1+s/(5t)},\qquad
+ G_b(z)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(z+\sum_i\epsilon_i b_i)_+,\quad
+ \dd\nu_m(b)=\frac1{(m+1)!}\prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Choose successive deletions with probability proportional to current size, writing $v_i$ for the remaining mass ratio and $\E_b$ for this average. Put
+\[
+ w_i=\prod_{u=1}^i v_u,\quad w_0=1,\quad
+ D_l=\min_{0\le i\le l}2^i w_i,\quad T_l(x)=\sum_{i=1}^l\epsilon_i(w_{i-1}-w_i)+w_lx.
+\]
+Write $\E_*$ for independent ratios with density $\tfrac32\sqrt v$ on $(0,1)$ and independent fair signs, and $h(x)=(1+|x|)^{-2}$. Define
+\begin{align*}
+ F(k)&=\sup_{|x|\le1}\E_*\sqrt{D_k}\,h(T_k(x)),\\
+ \BB_m(f)&=(3/4)^m\int\frac{\dd\nu_m(b)}{p(b)}
+    \int_{\mathbb R}G_b(z)^2 \E_b f(v,z/w)\dd z,\qquad B_m=\BB_m(1).
+\end{align*}
+\begin{theorem}
+For $j\ge100$ and $90\le k\le\min(160,j-10)$,
+\[
+ \boxed{\displaystyle\BB_j(\sqrt{D_k}\,h)<1.976832\,F(k)+0.000117.}
+\]
+For $j=K+2i$, $k=\min(160,90+2i)$, $K\ge100$ the mean with weights $(8/9)^i/9$ is below $0.363258$, using $\overline{F(k)}\le0.18369827$ from \cite{S}.
+\end{theorem}
+The denominator $p'$ after the first deletion in \cite{R} is at least $p(b)$, so these upper estimates apply to that expression as well.
+
+\newpage
+\section{The mass before the position is inserted}
+Write $g(y)=4\sin^2 y$. For observables independent of position, Plancherel rewrites $\BB_m$ as integration over the deletion choices and
+\[
+ \dd M_m=(3/4)^m\frac{\prod_i g(ub_i)}{\pi p(b)u^4}\dd u\dd\nu_m(b),\qquad u>0.
+\]
+Write $V_m=\int u^{-2}\dd M_m$. We use from \cite[Sections 3--4]{M} the bounds
+\[
+ V_m\le1.2\cdot16.14(3/7)^m\quad(m\ge10),\qquad
+ B_m\le 12\quad(m\ge64).
+\]
+The $1.2$ factor accounts for the change of $p$, as in \cite{R}. In the measure $u^{-2}\dd M_m$, the variable $w$ is independent of $(uw,b/w)$, with gamma law of shape $7/2$ and rate one by homogeneity.
+
+Set
+\[
+ U(z)=(\sin z/z)^2,\quad H(z)=4\int_0^z U,\quad J(z)=4\int_0^z yU(y)\dd y ,
+\]
+\[
+ \mathfrak b=\frac{\sqrt2}{\pi}\int_0^\infty 4\sqrt z\,U(z)
+       \left(H(z)+\frac{J(z)}{5z}\right)e^{-3J(z)/4}\dd z.
+\]
+We show for $m\ge10$ that
+\begin{equation}\label{mass}
+ \mathfrak b(1-2(3/5)^m)\le B_m\le\mathfrak b+\tfrac14\sum_{r\ge m} V_r,
+ \qquad \mathfrak b<1.976832.
+\end{equation}
+For the lower bound mark $s<t$, substitute $y=us$, $z=ut$, and integrate the remaining coordinates. This gives
+\[
+ B_m=\frac{(3/4)^m}{\pi(m-1)!}
+ \int_0^\infty 4\sqrt z\,U(z)\int_0^z 4U(y)\left(1+\frac{y}{5z}\right)
+ \int_0^\infty \frac{e^{-(z+y)/u}}{u^{5/2}}R(u,z)^{m-1}\dd u\dd y\dd z,
+\]
+where $R(u,z)=\int_z^\infty g(x)e^{-x/u}\dd x/x$. Since $R(u,0)=\log(1+4u^2)$ by differentiation, $R(u,z)\ge v=\log(4u^2)-J(z)$. Restrict to $v>0$. Here
+\[
+ u^{-5/2}\dd u=\sqrt2\,e^{-3(v+J(z))/4}\dd v,\qquad
+ e^{-(z+y)/u}\ge1-4ze^{-J(z)/2}e^{-v/2}\ge1-2e^{-v/2}.
+\]
+Indeed $J(z)\ge2\log(2z)$. The difference has derivative $-2\cos(2z)/z$. On $[0,3]$ its minimum is at $\pi/4$, where $J(z)\ge2z^2-z^4/3>2\log(2z)$ by Taylor expansion. For $z\ge3$ use
+$J(z)=2(\log(2z)+\gamma_{\rm E}-\mathrm{Ci}(2z))$ and $|\mathrm{Ci}(2z)|\le1/z$ by integration by parts. The two gamma integrals in $v$ now give the lower bound.
+
+\newpage
+For the upper bound, first $\limsup B_m\le\mathfrak b$. To see this, split at $u=L$ as in \cite[Section 4]{M}. For $u\le L$ change to $v=\log(1+4u^2)$, using $R\le v$. The resulting bound is a constant times a gamma expectation of $(1+1/v)^2\ind_{v\le\log(1+4L^2)}$, at shape $m$, rate $3/4$, tending to zero. The outer kernel $4\sqrt z\,U(z)(H+J/(5z))$ is integrable. For $u\ge L$ one has
+$R\le v-e^{-1/\sqrt L}J(\min(z,\sqrt L))$. Shift $v$ by the subtracted term, extend the translated gamma integral to the full positive axis and drop $e^{-(z+y)/u}$. This gives the integral for $\mathfrak b$ with $J$ in the exponential replaced by $e^{-1/\sqrt L}J(\min(z,\sqrt L))$, times $(1+1/(4L^2))^2$ from the Jacobian. Let $L\to\infty$ by dominated convergence.
+
+To compare nearby masses, designate the first deleted entry $a$, using $b,w$ now for the remaining list and its sum. The measure on the enlarged list, including the random choice, contributes $e^{-a}\dd a/(w+a)$ times the remaining measure by symmetry. Replace $1/p(a,b)$ by $1/p(b)$, a decrease. In $g(ua)=2-2\cos(2ua)$ the constant part gives $B_{m-1}$ by radial scaling. For the cosine use
+\[
+ K_0(a)=\frac{e^{-a}}{w+a}=\int_0^\infty e^{-tw-(1+t)a}\dd t,\qquad
+ 0\le\int_0^\infty K_0(a)\cos(2ua)\dd a
+ \le\frac{w^{-1}+w^{-2}}{4u^2}.
+\]
+With the prefactor $3/2$ and inverse gamma moments $2/5,4/15$ under $u^{-2}\dd M_{m-1}$, this costs at most $V_{m-1}/4$. Thus $B_{m-1}\le B_m+V_{m-1}/4$, giving the upper inequality of \eqref{mass}. Its numerical assertion is proved in Section~\ref{check}.
+
+\section{The changing constant}
+We use the spatial transfer for the first 36 steps of \cite[Section 3]{M}, as adapted in \cite{R}. For $36\le l\le k$ let
+\[
+ H_l=\sqrt{D_l}\,h(T_{36}(0)),\quad b_l=\E_*H_l,\quad
+ a_l(v_{l+1},\ldots,v_k)=\E_{*,1:l}H_k ,
+\]
+where the last expectation fixes the later ratios. Thus $a_l\le b_l$, $a_k=b_k$, and $b_k\le F(k)+2(3/5)^{36}$. The cited transfer gives
+\[
+ \BB_j(\sqrt{D_k}h)\ \le\ \BB_{j-36}(a_{36})+\text{early errors}.
+\]
+Including also the cost of replacing $b_k$ by $F(k)$ against $\mathfrak b$, the errors are at most
+\[
+ 1.2\left[\sum_{n\ge64}\left(\tfrac43\,6.53(3/5)^{n+1}
+  +65(3/7)^{n/2}\right)+40(3/5)^{36}\right]<0.0000005.
+\]
+
+\newpage
+Take $36\le l<k$ and put $m=j-l-1\ge10$. Define
+\[
+ d=D_{k-l-1}\ \text{on the suffix after step }l+1,\quad
+ R_l=2^l w_l/D_l,\quad C=2R_l d,\qquad
+ \delta_l=\E_*[\sqrt{D_l}-\sqrt{D_{l+1}}].
+\]
+The random choices for $d$ under $\E_b$ use $b$ of length $m+1$. Then
+\begin{equation}\label{com}
+ \BB_{m+1}(a_l)\le\BB_m(a_{l+1})+b_l(B_{m+1}-B_m)+E_l ,
+\end{equation}
+where
+\begin{equation}\label{err}
+ E_l=0.6\min\left(V_m,4\delta_l\int \E_b d^{-3/2} u^{-2}\dd M_m\right).
+\end{equation}
+Indeed $a_l-b_l\le0$. Designate the next deletion $a$, replace $1/p(a,b)$ by $1/p(b)$ for an upper bound on this signed expression and put $v=w/(w+a)$. In $g(ua)$ the constant term $2$ gives $\BB_m(a_{l+1}-b_l)$ since the radial integral has degree $3/2$ and hence the normalized density is $\tfrac32\sqrt v$. For fixed previous draws, the deficit in the observable is
+\[
+ H_l(1-\sqrt{Cv})_+ .
+\]
+The cosine contribution to bound above is thus $3/2$ times the integral against $\dd M_m$ and all draws of $H_l$ times
+\[
+ \int_0^\infty f(a)\cos(2ua)\dd a,\qquad
+ f(a)=K_0(a)(1-\sqrt{Cw/(w+a)})_+ .
+\]
+
+If $C\le1$, discarding the second term in the cosine integral is valid because $e^{-a}(w+a)^{-3/2}$ is a positive Laplace mixture. Thus the old $K_0$ estimate costs $0.25$ per unit $u^{-2}\dd M_m$ after integrating $w$ and including $3/2$.
+If $C>1$ the function vanishes up to $a_0=w(C-1)$. At $a_0$ its derivative jumps up by $e^{-a_0}/(2(wC)^2)$, and thereafter $f''\le K_0''$ by convexity of the subtracted term. Twice integrating by parts gives
+\[
+ \int_0^\infty f(a)\cos(2ua)\dd a
+ =\frac1{4u^2}\int_0^\infty(1-\cos(2ua))\dd f'(a)
+ \le\frac{e^{-a_0}}{2u^2}\left(\frac1{wC}+\frac{3}{2(wC)^2}\right).
+\]
+Indeed $\int_{a_0}^\infty K_0''=-K_0'(a_0)$. Under the gamma law, changing from $w$ to $wC$ now gives cost $(3/4)(2/5+(3/2)4/15)C^{-7/2}=0.6 C^{-7/2}$.
+In both cases the cost is at most $0.6\min(1,C^{-3/2})$. Finally
+\[
+ \E_* H_l(2R_l)^{-3/2}\le4\delta_l
+\]
+by conditioning on the first $l$ steps and integrating $(1-\sqrt{2R_l v})_+$ with density $\tfrac32\sqrt v$. This proves \eqref{com}--\eqref{err}.
+
+\newpage
+\section{Protecting two coordinates}
+The inverse moment in \eqref{err} is much smaller than an estimate ignoring the dependence between the Fourier density and the suffix choices. We claim
+\begin{equation}\label{protect}
+ \int \E_b d^{-3/2}u^{-2}\dd M_m
+ \le \sum_{i=0}^{m-10}\left(\frac{3}{2^{5/2}}\right)^i
+       \frac{m(m+1)}{(m-i)(m-i+1)} V_{m-i}.
+\end{equation}
+Indeed the suffix length is at most $m-10$, so the maximum in $d^{-3/2}$ is bounded by the sum of $2^{-3i/2}w_i^{-3/2}$ through that length, where $w_i$ now uses the suffix. Draw the deletion order by sorting independent exponential clocks of rates $b_i$, using memorylessness. Ignore the clocks of the smallest two coordinates $s,t$. The first $i$ deletions in this restricted order have total size at least that of the first $i$ original deletions, since replacements for either protected coordinate are larger. Thus $w_i^{-3/2}$ is bounded above by the restricted value, retaining $s,t$ in the mass at every step.
+
+On a current list of $n+1$ entries the restricted probability of deleting $a\ne s,t$ is at most $(n+1)/(n-1)$ times the ordinary probability, since the two smallest entries comprise at most $2/(n+1)$ of the mass. Keep the condition $a\ne s,t$ when applying this bound. The denominator $p$ is then unchanged and the remaining order is the restricted one for the remaining coordinates. Designate $a$ by symmetry, use $g(ua)\le4$ and extend the $a$ integral to all $a>0$ with $p$ of the remaining list, preserving positivity. The radial exponent $7/2$ of the remaining measure with $u^{-2}$ gives, for $v=w/(w+a)$, the factor
+\[
+ (3/4)\cdot4\int_0^1 v^{7/2}v^{-3/2}\frac{\dd v}{v}=\frac32 .
+\]
+The other factors of $w_i^{-3/2}$ depend only on the remaining ratios. Iteration yields \eqref{protect}.
+
+\paragraph{Summing the comparison.}
+Telescope \eqref{com}, using $a_k=b_k$, to get
+\[
+ \BB_{j-36}(a_{36})\le b_{36}B_{j-36}-
+   \sum_{l=36}^{k-1}(b_l-b_{l+1})B_{j-l-1}+\sum_{l=36}^{k-1}E_l .
+\]
+Since $0\le b_l-b_{l+1}\le\delta_l$ and $j-36\ge64$, \eqref{mass} bounds this by
+\[
+ b_k\mathfrak b+10^{-20}
+   +2\mathfrak b\sum_{l=36}^{k-1}\delta_l(3/5)^{j-l-1}
+   +\sum_{l=36}^{k-1}E_l .
+\]
+The two sums including their prefactors cost below $0.0000663$ and $0.0000501$ respectively, as checked below. Adding the early errors proves the theorem.
+
+\newpage
+\section{Numerical certification}\label{check}
+\small
+Run \texttt{python3 eighthenergy\_check.py} with \texttt{seventhwalk.py} in the same directory. For $m=j-l-1$ between $10$ and $63$, use $\delta_{\max(36,99-m)}$ to bound $\delta_l$ since $j\ge100$. The code checks monotonicity through $l=160$ by the two-sided Spitzer recurrence in \cite{M}. Use \eqref{protect} with $3/2^{5/2}<0.53034$ and the stated bounds on $V_m$. For $m\ge64$ use $\delta_l\le1$, $E_l\le0.6 V_m$ and sum the geometric tails.
+
+\paragraph{Midpoint estimate for the limiting mass.}
+Write
+\[
+ Q(z)=4\sqrt z\,U(z)B(z)E(z),\qquad B=H+J/(5z),\qquad E=e^{-3J/4}.
+\]
+For $z\ge64$ use $J/z\le2(\log(2z)+0.58+1/z)/z<0.18$, $H\le2\pi$ and $E\le0.154 z^{-3/2}$ from the cosine integral expression. Integration by parts once gives $\int_{64}^\infty 4\sin^2 z\,z^{-3}\dd z\le(33/32)64^{-2}$. Thus the tail of $Q$ is at most $6.33\cdot0.154\cdot(33/32)64^{-2}$.
+
+Use midpoints on $[0,64]$ with spacing $1/N$, $N=8192$. Bound the first cell directly by $8N^{-5/2}$ after integration using $B\le4.4z$. We give curvature details for the other cells. For $z>0$,
+\[
+ |U|\le\min(1,z^{-2}),\quad |U'|\le\min(1,3z^{-2}),\quad
+ |U''|\le\min(2,12z^{-2}).
+\]
+The constant bounds follow by writing $U$ as the characteristic function of a sum of two uniforms on $[-1,1]$ and using their moments. Differentiate directly for $z\ge1$. Thus $|H''|\le4$, $|J'|\le4$, $|J''|\le16$, $|E'|\le3$, $|E''|\le21$. On $z\le1$ use $J/z=4z\int_0^1 t U(tz)\dd t$ to get $|B|\le4.4z$, $|B'|,|B''|\le5$. On $z\ge1$ use $J/z\le H\le2\pi$ to get bounds $8,7,12$ on $B$ and its first two derivatives. The product rule gives
+\[
+ |Q''(z)|\le900z^{-1/2}\quad(0<z\le1),\qquad
+ |Q''(z)|\le2244 z^{-3/2}\quad(z\ge1).
+\]
+Indeed the bounds for the three orders of $UBE$ are $5z,25,190$ on the first range and $(8,55,504)z^{-2}$ on the second. Summing the cell supremum times the cell width gives at most $7000$ by comparison with integrals. Thus the composite midpoint error on these cells is at most $7000/(24N^2)$.
+
+\paragraph{Rounding.}
+At each midpoint obtain $H,J$ by midpoint sums on earlier full cells and the current midpoint value of the derivative times half a cell. The errors are at most $12/N^2$ and $44/N^2$ by the second derivative bounds for $H,J$ on the half cell and bounds for the second derivatives of $H',J'$ on full cells.
+Indeed $H'''=4U''$ has modulus at most $8$ on $[0,1]$ and $48z^{-2}$ later. For $J'''=8U'+4zU''$ use $16$ and $24z^{-2}+48z^{-1}$ respectively. The sums of cell suprema times widths on $[0,64]$ are below $60,250$ respectively by integration of these decreasing majorants. The last half cell adds at most $4/(8N^2)$ and $16/(8N^2)$.
+
+Use the four-term Taylor and rotation method of \cite[Section 4]{M} with scale $10^{26}$, each sine or cosine at midpoint $i$ having error at most $4+16i$ scaled units starting at $i=0$. The initial vector and rotation have component errors at most two units because $N^8>10^{26}$. Each step adds at most 16 units in Euclidean norm by exact rotation being an isometry, using the stored component bound of two in ordinary units. Other operations have outward rounding at scale $10^{22}$. Use integer square roots for $\sqrt z$, and $e^{-x}\le(1+x/2^{30})^{-2^{30}}$ for $x\ge0$. This yields $\mathfrak b<1.976832$.
+
+\begin{thebibliography}{9}\small
+\bibitem{M}\emph{Following the Fourier energy in space}, earlier draft, \texttt{sixthmain.pdf}.
+\bibitem{R}\emph{A sharper absolute tail for the 100-factor test}, earlier draft, \texttt{seventhmain.pdf}.
+\bibitem{S}\emph{The signed position after every deletion}, earlier draft, \texttt{sixthoptimal.pdf}.
+\end{thebibliography}
+\end{document}

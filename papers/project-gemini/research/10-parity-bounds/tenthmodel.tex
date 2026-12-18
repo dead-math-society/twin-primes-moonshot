@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\rap}{O_{\rm rap}}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}The same rough counts with opposite answers\\[2pt]
+\large Matching a continuum of cutoffs while preserving divisibility tests}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Knowing the unsigned count at every cutoff in the adaptive test \cite{A} would still leave a parity problem. We exhibit two fixed sets of integers of prime density. They pass strong progression tests and agree throughout the interval of cutoffs. In one set the signed count exceeds $97\%$ of the unsigned one. In the other it is negative. The construction uses a linear integral equation for a weight on individual prime factors. An exact generating function shows that the effect of this weight on the 100-factor statistic is below $10^{-90}$.
+
+\section{Statement}
+Write $I_x=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, $\ell=\log L$,
+$N=2C_2 P/L$ where $C_2=\prod_{q>2}(1-1/(q-1)^2)$ over primes.
+For a set $\mathcal D$ and $j\in I_x\cap\mathcal D$ put $n=j+2$. Let $T$ count prime $n$, let $R_a$ count $n$ with least prime factor at least $x^a$, and let $Q_a$ sum $\lambda(n)=(-1)^{\Omega(n)}$ on the same rough set, counting factors with multiplicity. Define
+\[
+ S_{100}=\frac1N\sum_{\substack{j\in I_x\cap\mathcal D,\ n=j+2\ {\rm squarefree}\\
+                  \Omega(n)\in\{2,4,\ldots,100\}}}
+    \sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+.
+\]
+\begin{theorem}
+There exist fixed sets $\A,\B$ of odd positive integers with the following properties. Uniformly for $0.260\le a\le0.272$, as $x\to\infty$,
+\[
+ R_a(\A)/N=r(a)+o(1)=R_a(\B)/N+o(1),\qquad r(a)>1.92,
+\]
+where $r$ is continuous. For all sufficiently large $x$ throughout this interval,
+\[
+ Q_a(\A)>0.97R_a(\A),\qquad Q_a(\B)<0 .
+\]
+Every $j+2$ with $j\in\A$ is composite, whereas $T(\B)/N\to0.9$. Both limits of $S_{100}$ exist and
+\[
+ |\lim S_{100}(\A)-2|<10^{-90},\qquad |\lim S_{100}(\B)-1.1|<10^{-90}.
+\]
+The two sets satisfy all the tests on the next page.
+\end{theorem}
+
+\newpage
+\paragraph{Progression tests.}
+For either set write $A_{d,b}$ for the number of $j\in I_x\cap\mathcal D$ in class $b\bmod d$, and $Z_{d,b}$ for the corresponding sum of $\lambda(j+2)$. Let
+\[
+ z(x)=\exp(L/\ell^4),\quad \mathcal P=\{q\in\PP:2<q\le z(x)\},\quad
+ t=\sum_{q\in\mathcal P}1/(q-1),\quad m=2t-7\sqrt{t\log t}.
+\]
+Let $\omega_{\mathcal P}$ count distinct prime divisors in that band. For every fixed $H>0$ and $0<\delta<1/2$, uniformly for odd $d\le x^{0.635}$,
+\[
+ A_{d,-2}=P/\ph(d)+O_H(P/(dL^H)),\qquad
+ Z_{d,-2}=O_H(P/(dL^H))\quad\text{if }\omega_{\mathcal P}(d)\le m.
+\]
+Also
+\[
+ \sum_{d\le x^{1/2-\delta}}\left(
+ \max_{(b,d)=1}|A_{d,b}-P/\ph(d)|
+ +\max_{\substack{(b,d)=1\\\omega_{\mathcal P}((b+2,d))\le m}} |Z_{d,b}|\right)
+ \ll_{H,\delta} P L^{-H}.
+\]
+The obstruction concerns deductions from these data. The sets are artificial and make no assertion about the arithmetic of actual primes.
+
+\section{Designing the profiles}
+Put $A=0.26$, $B=0.272$, $C=0.36$. On the simplex $\Delta_k$ of positive prime exponents $u_i$ summing to one, write $\dd\nu_k=\dd u_1\cdots\dd u_{k-1}/(k!\prod_i u_i)$, with $\nu_1$ the unit atom at one. We first design the factor densities and then realize them by fixed sets. Relative to $\nu_k$, take densities
+\[
+ 1+(-1)^k U_{\mathcal D},\quad
+ U_{\A}=1-0.9\sum_{i:\,A\le u_i\le B}g(u_i),\qquad
+ U_{\B}=0.1-0.9c\sum_{i:\,B<u_i\le C}1 .
+\]
+We will have $0\le g\le0.74$ and $0.39<c<0.40$. Thus each $|U|\le1$ since at most three terms occur. The atom at one has mass zero for $\A$ and $0.9$ for $\B$.
+
+On $\min u_i\ge a$ only $k=1,2,3$ occur. In the unperturbed density one, the three masses are
+\[
+ 1,\quad E(a)=\log((1-a)/a),\quad
+ J(a)=\int_a^{1/3}\frac{\log((1-2v)/v)}{v(1-v)}\dd v .
+\]
+For the last formula fix the least coordinate and integrate the middle one from $v$ to $(1-v)/2$. Write $D(a)=1-E(a)+J(a)$.
+
+\newpage
+Marking a single prime of exponent $v\in[a,C]$, summing over all such marks, gives respective differential masses for two and three factors
+\[
+ \frac{\dd v}{v(1-v)},\qquad
+ \log\frac{1-v-a}{a}\,\frac{\dd v}{v(1-v)}.
+\]
+In the second integral the other two coordinates both exceed $a$ and their ordering supplies a factor $1/2$. Thus with
+\[
+ K(v,a)=1-\log\frac{1-v-a}a,\qquad
+ f(v)=\begin{cases}-g(v),& A\le v\le B,\\ c,& B<v\le C,\end{cases}
+\]
+the difference of the two unsigned profiles divided by $0.9$ vanishes exactly when
+\begin{equation}\label{match}
+ D(a)=\int_a^C f(v)K(v,a)\frac{\dd v}{v(1-v)}.
+\end{equation}
+Set $c$ by this equation at $a=B$. Since $D'(a)=K(a,a)/(a(1-a))$, differentiating gives the fixed point equation on $[A,B]$
+\[
+ f(a)=-1+\frac{1-a}{K(a,a)}\int_a^C \frac{f(v)\dd v}{v(1-v-a)} .
+\]
+Conversely any continuous solution on $[A,B]$ extended by $c$ satisfies \eqref{match}, by integration from $B$.
+
+\paragraph{Existence with bounded amplitudes.}
+The rational calculations below give
+\[
+ 0.065<D(a)<0.094,\qquad 0.386<K(a,a)<0.484,\qquad 0.39<c<0.40 .
+\]
+On continuous functions taking values in $[-0.74,0]$ the operator on the right preserves this interval. Indeed the integral is between
+\[
+ \frac{0.39(C-B)}{C(1-A-C)}-\frac{0.74(B-A)}{A(1-A-B)}
+ \quad\text{and}\quad \frac{0.40(C-B)}{B(1-2B)}.
+\]
+After multiplication by $(1-a)/K(a,a)$ these bounds are strictly between $0.26$ and $1$. The Lipschitz constant in the supremum norm is at most
+$(1-A)(B-A)/(0.386 A(1-A-B))<0.2$. The contraction principle gives a unique solution. It has bounded derivative by the equation. We use $g=-f$ on the closed interval.
+
+\paragraph{Checking the arithmetic.}
+Run \texttt{python3 tenthmodel\_check.py}. The script uses monotonicity to enclose each integral on 2000 cells and $\log t=2\sum_{i\ge0}y^{2i+1}/(2i+1)$ with $y=(t-1)/(t+1)\in[0,1/2]$. It sums through degree 61 with a geometric upper estimate for the remainder. For $D$ and $K(a,a)$ only endpoints are required by monotonicity. All inequalities use rationals.
+
+\newpage
+\paragraph{The signed profiles.}
+For $\A$, the two-factor mass alone is bounded below by
+\[
+ 2E(B)-\frac{0.9\cdot0.74(B-A)}{A(1-A)}>1.92.
+\]
+The three-factor mass is at most $0.9\cdot0.74(B-A)\log((1-2A)/A)/(A(1-A))<0.026$. Hence its signed-to-unsigned ratio is above $0.97$. For $\B$ the signed profile equals
+\[
+ -D(a)+0.1(2E(a)+D(a))
+ -0.9c\int_B^C\left(1+\log\frac{1-v-a}{a}\right)\frac{\dd v}{v(1-v)} .
+\]
+It is at most $-0.065+0.22-0.9\cdot0.39\cdot1.30(C-B)/(C(1-C))<0$.
+These are uniform strict inequalities.
+
+\section{Realization by sets}
+Use dyadic blocks $I_X$, $X=2^j$, with $L_X=\log X$, $\ell_X=\log L_X$ and $w=\exp(\ell_X^2)$. For integer $j'$ in a sufficiently large block let $n=j'+2$. Independently select $j'$ with probability
+\[
+ \frac{C_w(j')}{\log j'}(1+\lambda(n) G(n) U_{\mathcal D}(n)),\qquad
+ C_w(j')=\ind_{P^-(j')>w}\prod_{q\le w}(1-1/q)^{-1}.
+\]
+Here $U$ uses all prime factors with multiplicity and exponent $\log q/L_X$. Since $4A>1$, the three-mark bound still holds. We use the first model of \cite[Sections 3--5]{T} with
+\[
+ G(n)=\ind_{P^-(n)>w}g_0(\omega_{\mathcal P'}(n)),\qquad
+ \mathcal P'=\{q\in\PP:w<q\le z(X/2)\}.
+\]
+Specifically, with $\tau=\sum_{\mathcal P'}1/q$, take $g_0$ of \cite[Lemma 1]{T}, so $|g_0|\le1$, $g_0(0)=1$ and $\mathbb E g_0(i+\mathrm{Pois}(\tau))=0$ for each integer $0\le i<2\tau-6\sqrt{\tau\log\tau}-1$. Probabilities are valid by Mertens' theorem. If $n$ is prime the probability for $\A$ vanishes.
+
+We give the distribution details since $U$ sees much larger primes than $G$. Say that an error at scale $Y$ is rapid if it is $O_H(Y L_X^{-H})$ for every fixed $H>0$. Work on arbitrary subintervals of $I_X$. The transfers in \cite[Sections 4--5]{T} are uniform on such intervals by endpoint maxima for signed sums, bounded rounding errors for multiples and domination on the full block for discarded errors. Partial summation inserts $1/\log j'$. When $I_x$ meets this block, $\mathcal P'\subseteq\mathcal P$ and $\tau=t+O(1+\log\ell)$, so the required forced counts are within the vanishing range.
+
+\newpage
+\paragraph{Individual moduli at shift two.}
+Without marks the two transfers of \cite[Section 4]{T} apply unchanged. For a mark with coefficient $h$, either $g\ind_{[A,B]}$ or $c\ind_{(B,C]}$, expand
+\[
+ M_h(n)=\sum_{q^k\mid n,\ k\ge1}h(\log q/L_X).
+\]
+For $k=1$ apply the same transfers to $[d,q]$ (least common multiple). This is at most $2X^{0.995}$, and the forced count in $\mathcal P'$ does not change. The unsigned perturbation with $\lambda G$ is rapidly small. In the signed count the perturbation with $G$ alone is rapidly small by Poisson cancellation. The costs sum by $\sum_q1/[d,q]\ll1/d$ over these marks.
+
+For repeated powers already dividing $d$, the original transfers apply. For powers $q^k\nmid d$ with $k\ge2$, count multiples of $[d,q^k]$ trivially. For $q\mid d$ this costs $O((X/d)X^{-A}+1)$ per prime and exponent. For $q\nmid d$ the reciprocal terms summed cost $O((X/d)X^{-A})$, and the rounding errors total $O(X^C)$, rapidly small since $X/d\gg X^{0.365}$. This proves the individual estimates in expectation.
+
+\paragraph{A distribution estimate for the marks.}
+Let $X^{0.49}\le Y\le 3X$ and $Q\le Y^{1/2-\eta}$ for fixed $\eta>0$. For $i=0,1$ the following error, summed over $q\le Q$ with weight the divisor function $\tau_2(q)$, maximized over reduced classes $b$ and subintervals $J\subseteq [Y/4,2Y]$, is rapid at scale $Y$:
+\[
+ \sum_{m\in J,\ m\equiv b\bmod q}\lambda(m)^i M_h(m)
+ -\ind_{i=0}\frac{|J|}{q}\,H_X,\qquad
+ H_X=\sum_{p\in\PP}\frac{h(\log p/L_X)}p.
+\]
+Repeated powers above the first cost $O(Y X^{-A}/q+\sqrt{Y})$ per modulus by counting multiples. For the first powers write $m=ps$ with $p$ the mark. In the principal character term for $i=0$, counting $s$ coprime to $q$ gives the stated main term up to $O(YX^{-A}/q+X^C\tau_2(q)/\ph(q))$. For $i=1$ use cancellation in $s$ by the prime number theorem for $\lambda$, with coprimality removed by inclusion-exclusion. Explicitly for $V\asymp Y/p\gg X^{0.13}$, the coprime sum is $\ll_H \tau_2(q)V L_X^{-H}$, splitting divisors of $q$ at $\sqrt V$. These errors sum to rapid bounds.
+
+\newpage
+For nonprincipal characters separate $p,s$ by boxes of ratio $1+L_X^{-K}$ with $K$ large in terms of the required saving. The boxes at product endpoints are negligible by counting integers in intervals of length $O(YL_X^{-K})$ in a class and in the principal term, using bounded multiplicity. On each of the polynomially many boxes let $V_1,V_2$ be the scales, $V_1V_2\asymp Y$. For conductors at most $L_X^D$ use Siegel--Walfisz on $p$ and bounded variation of $h$. Omitting the primes dividing $q$ costs $O(1)$ in that sum. The $O(L_X^{2D})$ possible primitive characters are absorbed by increasing the saving.
+
+For larger conductor in $[R,2R)$ write the modulus as conductor times $f$ and impose coprimality to $f$ in both variables. Orthogonality, Cauchy--Schwarz and the primitive character large sieve, as in \cite[Section 4]{F}, give per $f$ before the divisor weight
+\[
+ \ll\frac{\sqrt Y}{R\ph(f)}\sqrt{(V_1+R^2)(V_2+R^2)}
+ \ll\frac{Y/R+Y X^{-0.06}+\sqrt Y R}{\ph(f)}.
+\]
+Sum over $f$ and dyadic $R$ taking $D$ sufficiently large. Insert $\tau_2(q)$ by Cauchy--Schwarz between the rapid bound and the trivial $O(Y/q)$ for the full error, since $\sum_{q\le Q}\tau_2(q)^2/q\ll (1+\log Q)^4$. This proves the asserted estimate.
+
+\paragraph{All reduced classes on average.}
+For a class $j'\equiv b\bmod d$ put $e=(b+2,d)$, $D=d/e$, and write $n=e y$ so $y$ lies in a reduced class modulo $D$. The term $M_h(e)$ is constant and the transfer in \cite[Section 5]{T} applies. To include $M_h(y)$ in that transfer, freeze the divisibility indicators at primes dividing $d$. Expand $G$ in the remaining indicators as in the stopped expansion there, stopping when the product $r$ chosen exceeds $X^{\delta/10}$. The omitted branches and the sieve truncation for $C_w$ cost rapid errors unchanged because the mark is bounded. Indeed a stopped branch has coefficient at most $2^{\omega(r)}$ and $r\le X^{\delta/10} z(X)$, so counting the class with $r\mid n$ costs $O(X/(dr))$. The tail of $\sum 2^{\omega(r)}/r$ on these smooth products is rapidly small by Rankin's bound in \cite[Section 4]{T}. Truncating inclusion-exclusion for $C_w$ after $O_H(\ell_X)$ factors costs the factorial error there, with moduli $u=X^{o(1)}$ coprime to $dr$.
+
+\newpage
+For a completed term write $y=r m$. All primes of $r$ lie below the marks, so $M_h(y)=M_h(m)$. The class of $m$ modulo $Du$ is reduced at odd primes. If the sieve divisor $u$ includes two then $d$ is odd, and we impose $m=2m'$ and use the reduced class modulo $Du/2$, with the same marks and a possible sign from $\lambda(2)$. In all cases use the estimate just proved at $Y=X/(er)$ or $X/(2er)$. Indeed $er\le 2X^{1/2-0.9\delta}$, $Du\le Y^{1/2-\delta/2}$ for large $X$. At fixed $e,r$ the modulus occurs with multiplicity $O(\tau_2)$, and we may sum over $e$ in place of maximizing over possible gcds. Since $\sum_e1/e\ll L_X$ and $\sum_r2^{\omega(r)}/r\ll L_X^2$ over the permitted squarefree $r$, all errors remain rapid at scale $X$.
+
+In the unsigned perturbation the main term is zero. In the signed perturbation it is the same local average of $C_wG$ as in \cite[Section 5]{T} multiplied by $H_X$. Under the local law the forced count is $\omega_{\mathcal P'}(e)$, and remaining hits in $\mathcal P'$ are independent with probabilities $1/p$ omitting primes dividing $d$. The Poisson comparison costs $O(\sum_{p>w}1/p^2+\omega(d)/w)$, rapidly small. This proves the stated progression bounds in expectation.
+
+\paragraph{Factor densities and fixing the sets.}
+On each fixed number $k$ of distinct factors with exponents at least $\alpha>0$ we have $G=1$ for large $X$. The calculation in \cite[Section 6]{T} yields exactly the claimed limiting measure $(1+(-1)^k U_{\mathcal D})\dd\nu_k$, in units $2C_2|J|/L_X^2$ on a subinterval $J$ of the block, with error $o(X/L_X^2)$. Indeed fix the smaller $k-1$ primes, use Bombieri--Vinogradov on the largest to average $C_w$ to $2C_2+o(1)$, and use partial summation for the piecewise smooth weights. Endpoints in the exponent variables have zero measure for $k\ge2$ and the case $k=1$ just uses the prime count with the same sieve. Repeated factors above $X^\alpha$ contribute negligibly by summing over squares. For the statistic $S_{100}$ the cost of a smaller factor is $O_k(\alpha(1+|\log\alpha|)^{k-2})$ in normalized units by the absolute estimate there, since the multiplier is bounded by two. This permits $\alpha\downarrow0$.
+
+\newpage
+Uniformity on subintervals follows by a finite proportional mesh and positive majorants on boundary intervals. Similarly monotonicity of the unsigned counts of each parity and continuity of their limiting profiles give uniformity in $a$. For each block fix a realization with all progression counts, signed counts, rough counts of each parity, prime counts and numerators of $S_{100}$ within $(X/d)^{2/3}$ of expectation, taking $d=1$ off progressions. Use every integer subinterval, all cutoffs on the least factor and moduli $d\le X^{0.7}$. These are polynomially many requirements and the weights are bounded by $2^{101}$. Hoeffding's inequality and a union bound suffice. Unite the blocks. Each $I_x$ meets at most two blocks, $\log x/L_X=1+O(1/L_X)$, and the prime number theorem replaces the logarithmic integral by $P$ with rapid error. This gives the asserted profiles and tests. To finish, we calculate $S_{100}$.
+
+\section{An identity for a single marked factor}
+For $k\ge1$ and a piecewise linear $H$ on $[0,1]$, write $b_S=\sum_{i\in S}b_i$. We have the exact identity
+\begin{equation}\label{mark}
+ \int_{\Delta_k}\sum_{S\subseteq[1,k]}(-1)^{k-|S|}H(b_S)\dd\nu_k(b)
+ =[z^k]\frac{\sin\pi z}{\pi}\int_0^1\left(\frac{t}{1-t}\right)^z H'(t)\dd t .
+\end{equation}
+For $H(t)=t^m$, $m\ge1$, the difference retains exactly the monomials involving every coordinate. Their simplex integrals by the beta formula sum to
+\[
+ \frac{m}{k!}[u^m]\left(\sum_{i\ge1}u^i/i\right)^k
+ =m[z^k][u^m](1-u)^{-z}.
+\]
+This is the right side of \eqref{mark} by the beta integral and reflection formula, first for $0<\Re z<1$. Constants cancel. For the extension approximate $H'$ by uniformly bounded polynomials converging pointwise off the finitely many jumps, for example by Bernstein polynomials, and integrate to approximate $H$. The left integrands are bounded in absolute value by a constant times $2^k\min b_i$ by pairing subsets, integrable by bounding the minimum by the geometric mean. On the right use dominated convergence on $|z|=1/2$.
+
+Take a marked exponent $v\in[A,C]$, put $s=v/(1-v)$ and write the remaining exponents as $(1-v)b_i$. Let $W_{k+1}$ denote the signed ramp
+$\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)(\sum_i\epsilon_i u_i)_+$.
+On the simplex the statistic uses this ramp, since for even dimension the subset signs agree. Summing over the sign of the marked coordinate gives $1-v$ times the difference on the left of \eqref{mark} before integration, with
+\[
+ H(t)=(2t-1+s)_+-(2t-1-s)_+.
+\]
+
+\newpage
+The factor $1-v$ cancels the scaling of the remaining simplex measure. The $k+1$ choices of marked coordinate cancel the extra factorial. Thus for either mark function $h$ above
+\[
+ \int_{\Delta_{k+1}} W_{k+1}(u)\sum_i h(u_i)\dd\nu_{k+1}(u)
+ =\int_A^C h(v)[z^k]F_v(z)\frac{\dd v}v,
+\]
+where
+\[
+ F_v(z)=\frac{2\sin\pi z}{\pi}
+ \int_{(1-s)/2}^{(1+s)/2}\left(\frac{t}{1-t}\right)^z\dd t .
+\]
+This function is entire, odd by the substitution $t\mapsto1-t$, and zero at $z=1$. In particular the sum over all odd $k$ vanishes for every $v$. Furthermore the logarithm of the ratio in the integrand has absolute value at most $-\log(1-2C)<1.30$. Expanding both exponentials in the sine formula gives
+\[
+ |[z^k]F_v|\le(2/\pi)\,(\pi+1.30)^k/k!<4.5^k/k!.
+\]
+Since $\int_A^C\dd v/v<1$, the entire marked contribution through factor count 100 is bounded in absolute value by $2\cdot4.5^{101}/101!$, using the omitted odd $k\ge101$. The unmarked signed ramp masses $J_r^*$ satisfy
+\[
+ \sum_{r\ge2,\ r\ {\rm even}}J_r^*=1,\qquad
+ |J_r^*|\le2\pi^{r-2}/r!\quad (r\ge4)
+\]
+by \cite[Sections 6--7]{W}. In the two densities their multipliers for even $r$ are respectively $2$ and $1.1$, before the marked contribution. The combined errors in either limit are less than $8\cdot 4.5^{101}/101!<10^{-90}$. This proves the theorem.\hfill$\square$
+
+\newpage
+\section{Sharp decay without a restriction on the mark}
+The preceding identity gives a more general bound. For any bounded measurable $h$ on $(0,1)$ put
+\[
+ L_k(h)=\int_{\Delta_{k+1}} W_{k+1}(u)\sum_i h(u_i)\dd\nu_{k+1}(u).
+\]
+For odd $k\ge3$, marks with $v\ge1/2$ contribute zero, since the largest sign determines the positive part and summation over the remaining signs kills the affine function. We show that, as $k\to\infty$ through odd integers,
+\[
+ \boxed{\displaystyle \sup_{|h|\le1}|L_k(h)|\asymp\frac{2^{-k}}{\sqrt k}.}
+\]
+The supremum can use real marks. This describes cancellation for additive functions of the factor sizes. General densities may depend jointly on many coordinates.
+
+\paragraph{Uniform upper bound.}
+By the identity for $F_v$, changing variables to $y=|\log(t/(1-t))|$ and then integrating the mark,
+\[
+ L_k(h)=[z^k]\frac{2\sin\pi z}{\pi}\int_0^\infty
+ (e^{zy}+e^{-zy})\frac{e^{-y}}{(1+e^{-y})^2}
+ \left(\int_{(1-e^{-y})/2}^{1/2}h(v)\frac{\dd v}v\right)\dd y .
+\]
+Indeed $|2t-1|\le v/(1-v)$ is equivalent to $2v\ge1-e^{-y}$. The inner integral has absolute value at most $-\log(1-e^{-y})$, giving absolute convergence on compact subsets of $|\Re z|<2$. For $k$ odd the two exponentials give equal coefficients after multiplying by the sine. Expanding the logarithmic majorant,
+\[
+ \int_0^\infty \frac{y^n}{n!}e^{-y}[-\log(1-e^{-y})]\dd y
+ =\sum_{m\ge1}\frac{1}{m(m+1)^{n+1}}\le 2^{-n}.
+\]
+Thus $|L_k|\le (4/\pi)\sinh(2\pi)2^{-k}<350\cdot2^{-k}$. In particular every additive mark bounded by one costs less than $2\cdot10^{-28}$ on summing the absolute values of its signed integrals over even counts above 100.
+
+To gain the square root, write $\sin\pi z=(z-2)H(z)$ with $H$ entire. For $n\ge2$ the coefficient of $(z-2)e^{zy}$ is $(n/y-2)y^n/n!$. In the last integral with this extra absolute factor, the term $m=1$ is at most $2^{-n}/\sqrt{n-1}$ by Cauchy--Schwarz. Indeed $n/Y$ has mean two and variance $4/(n-1)$ for $Y$ gamma of shape $n+1$ and rate two. The terms $m\ge2$ cost $O(3^{-n})$ by the triangle inequality. The first two indices have finite integrals as well. Convolving with the coefficients of $H$, which are $O(4^{-j})$ by Cauchy's estimate, proves the upper bound by splitting at $j=k/2$.
+
+\newpage
+\paragraph{Matching lower bound.}
+For $0<\xi\le1/2$ take $h(v)=v(1-2v)^{\mathrm i\xi}$ on $0<v<1/2$ and zero elsewhere. The inner integral now equals $e^{-(1+\mathrm i\xi)y}/(2(1+\mathrm i\xi))$. Write $a=2+\mathrm i\xi$. The generating expression is
+\[
+ \frac{\sin\pi z}{\pi(1+\mathrm i\xi)}
+ \left(\frac1{a-z}+\frac1{a+z}\right)+E_\xi(z),
+\]
+where $E_\xi$ is analytic and uniformly bounded on $|z|\le 5/2$. In fact the error integral contains the factor $(1+e^{-y})^{-2}-1=O(e^{-y})$. In the two fractions replace the sine numerator by its value at the corresponding pole. The differences have removable singularities and remain uniformly bounded on the same disk. Therefore
+\[
+ L_k(h)=\frac{2\sin(\pi a)}{\pi(1+\mathrm i\xi)a^{k+1}}+O((5/2)^{-k})
+ \qquad(k\text{ odd}).
+\]
+For $\xi=k^{-1/2}$ we have $|a|^{k+1}\ll 2^k$ and $|\sin(\pi a)|=\sinh(\pi\xi)\ge\pi\xi$. This proves the lower bound, taking the real part after a constant phase rotation. The marks furnishing the lower bound may depend on the count.
+
+\begin{thebibliography}{9}\small
+\bibitem{A} Project Gemini, \emph{A parity test with a variable cutoff}, \texttt{ninthadaptive.pdf}.
+\bibitem{T} Project Gemini, \emph{How many prime divisors must a parity test see?}, \texttt{threshold.pdf}.
+\bibitem{F} Project Gemini, \emph{Can divisor tests force a saving even on a subsequence?}, \texttt{fifthmodel.pdf}.
+\bibitem{W} Project Gemini, \emph{An absolutely summable expansion for twin primes}, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}

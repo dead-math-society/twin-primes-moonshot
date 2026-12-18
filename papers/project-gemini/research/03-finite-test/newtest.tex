@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{155F64}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Twin primes $\cdot$ A restriction on the middle factor}}
+\fancyhead[R]{\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\hd}[1]{\par\medskip{\large\color{accent}\bfseries #1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\color{accent}\LARGE\bfseries A twin-prime test with two large factors\par}
+\smallskip
+A three-prime product $p+2=qrs$ need only be tested
+when \textbf{exactly one} factor lies below $x^{2/7}$. Given an upper
+bound at the predicted scale on a weighted semiprime count,
+the triple count can exceed its prediction by a factor of $2.07$.
+The lower bounds below use the classical linear sieve and
+Bombieri--Friedlander--Iwaniec. The upper bounds needed to deduce twins remain open.
+
+\hd{1. Two lower bounds}
+Let $I=(x/2,x]$, $P=\pi(x)-\pi(x/2)$, $L=\log x$, $a=1/9$, $b=2/7$,
+$u_q=\log q/L$, $C_2=\prod_{\ell>2,\ \ell\in\pr}(1-(\ell-1)^{-2})$
+and $N=2C_2 P/L$. The counts below are over primes $p\in I$.
+Write $n=p+2$ and let $T$ count prime $n$. In all products the factors
+$q,r,s,t$ are primes in strictly increasing order. Define
+\begin{align*}
+ B&=\sum_{n=qr,\ q\ge x^a}\big(1-\tfrac12\one_{q<x^b}\big),\\
+ V&=\tfrac12\#\{n=qrs:\ x^a\le q<x^b\le r\},\qquad
+ W=\#\{n=qrs:\ x^b\le q\}.
+\end{align*}
+\textbf{Proposition.} As $x\to\infty$,
+\[
+ \boxed{\begin{aligned}
+ T+B+V+W &\ge (2.4144-o(1))N,\\
+ T+B+V   &\ge (2.2279-o(1))N .
+ \end{aligned}}
+\]
+The benchmark for a product replaces primality of
+$n-2$ by density $2C_2/L$. In units of $N$, the corresponding constants are
+\begin{align*}
+ M&=\tfrac12\log 20<1.49787,\\
+ V_0&=\frac12\int_a^b \log\frac{1-u-b}{b}\,\frac{du}{u(1-u)}<0.35252,\\
+ W_0&=\int_b^{1/3}\log\frac{1-2u}{u}\,\frac{du}{u(1-u)}<0.04663 .
+\end{align*}
+For instance $B\le (M+o(1))N$ and $V\le (2.07V_0+o(1))N$ on the
+same unbounded sequence imply $T\ge(0.0003-o(1))N$ there. Alternatively
+one may use $V+W\le(2.29(V_0+W_0)+o(1))N$ with the same semiprime
+hypothesis. Even $B+V+W\le(1.27(M+V_0+W_0)+o(1))N$ suffices.
+The previous varying-weight test used $1.25$ and allowed triples with two
+small factors. The two tests weight semiprimes differently,
+so these inequalities are separate sufficient criteria.
+
+\hd{Proof strategy}
+Count how many prime divisors lie in $[x^a,x^b)$. Subtract half
+their total from the sifted count. This removes every triple with two
+such divisors. Among the remaining triples we can pay for those with zero
+such divisors by sieving the product minus two. The same switch bounds
+the small surviving region of four-factor products.
+
+\newpage
+\hd{2. A consequence for individual prime multipliers}
+For $x^a\le q<x^b$ define
+\[
+ R_q=\#\{r<s:\ r,s\in\pr,\ r\ge x^b,\ qrs-2\in I\cap\pr\},
+ \qquad H_q=\frac{N}{q(1-u_q)}\log\frac{1-u_q-b}{b}.
+\]
+\textbf{Corollary.} Suppose $B\le (M+o(1))N$ and $T=o(N)$ along an
+unbounded sequence. Then along that sequence
+\[
+ \liminf\ \sum_{\substack{x^a\le q<x^b,\ q\in\pr\\R_q>2.07H_q}}\frac1q>0.
+\]
+Thus, given the semiprime estimate, an upper bound $2.07H_q$ outside a
+set of prime multipliers of vanishing reciprocal sum would imply infinitely
+many twins. The exceptional set may depend on $x$.
+
+\textit{Proof.} Mertens' theorem gives $\frac12\sum H_q\sim V_0N$.
+Uniformly $R_q\ll N/q$. Indeed for fixed $q,r$, with
+$r\le \sqrt{(x+2)/q}$, put $Y=x/(qr)\gg x^{(1-b)/2}$.
+Sieve $s$ and $qrs-2$ for primes up to $Y^{1/100}$. The two excluded
+residues are distinct for odd primes, and $q,r$ exceed the cutoff.
+The ordinary upper-bound sieve of dimension two gives $O(Y/L^2)$
+choices. The sum of $1/r$ in this range is bounded. Now $\sum R_q=2V$,
+and the second lower bound forces $\sum(R_q-2.07H_q)\gg N$, proving
+the claim.
+
+\hd{3. Counting the small factors}
+Let $S_d$ count $p\in I$ prime with $d\mid n$ and $P^-(n)\ge x^a$,
+where $P^-$ denotes the least prime factor. The weight
+\[
+ S_1-\tfrac12\sum_{x^a\le q<x^b} S_q
+\]
+assigns $1-m/2$ to each sifted product with $m$ distinct prime factors
+below $x^b$. Products with $m\ge2$ contribute nonpositively. Discarding
+$n>x$ costs $O(1)$, and the nonsquarefree sifted products cost
+$O(x^{1-a})$ by summing over square divisors. Among the remaining products
+with $m\le1$, at most three factors can be $\ge x^b$, since $4b>1$.
+Consequently
+\[
+ T+B+V+W+\tfrac12 E\ \ge\ S_1-\tfrac12\sum_{x^a\le q<x^b} S_q-o(N),
+ \qquad E=\#\{n=qrst:\ x^a\le q<x^b\le r\}.
+\]
+The key is that $E$ fits in a tiny simplex. In Section 5 we bound it by
+$E\le(4E_0+o(1))N$, where
+\[
+ E_0=\frac{(1-a-3b)^3}{36ab^3}<0.000343.
+\]
+The same argument gives $W\le (4W_0+o(1))N$.
+\newpage
+\hd{4. Both sieve estimates at level four sevenths}
+Put $\theta=4/7$. Let $f_0,F_0$ be the lower and upper linear sieve
+functions multiplied by $e^{-\gamma}$. Their equations are
+\[
+ sf_0(s)=0\ (s\le2),\quad sF_0(s)=2\ (s\le3),\quad
+ (sf_0(s))'=F_0(s-1),\quad (sF_0(s))'=f_0(s-1)
+\]
+with derivatives beyond the respective initial intervals. We use
+\[
+ \frac1N\left(S_1-\tfrac12\sum_{x^a\le q<x^b}S_q\right)
+ \ge A-o(1),\quad
+ A=\frac{f_0(\theta/a)}a-
+ \frac1{2a}\int_a^b F_0\!\left(\frac{\theta-u}{a}\right)\frac{du}{u}.
+\]
+The larger level applies to $S_1$ as well as to the terms with
+one specified prime. For the well-factorable
+linear sieve and Bombieri--Friedlander--Iwaniec see
+\href{https://arxiv.org/abs/2109.02851v2}{Lichtman, Theorems 2.10 and 2.2}.
+We include the level argument since the factor $2.07$ is sensitive to it.
+
+The local densities for odd sieving primes $r<x^a$ are $1/(r-1)$.
+Mertens' theorem gives condition (2.3) of Lichtman and complement product $\sim 2C_2e^{-\gamma}/(aL)$. The model mass is $P$
+for $S_1$. For $S_q$ sum over a cell of primes $q$ with $u_q\le v<b$,
+using the multiset of $(p+2)/q$ for $q\mid p+2$. To use a set version
+of the sieve, make elements distinct by adding suitable multiples of the
+product of all sieving primes. This leaves every divisor count unchanged.
+The model mass
+$\sum_q P/(q-1)$ follows from Bombieri--Vinogradov, with arbitrary
+logarithmic savings. Choose $2v<\tau<\theta$. The linear sieve gives
+a bounded number (for fixed sieve loss) of well-factorable remainders at level $x^\tau$ for $S_1$ and $x^{\tau-v}$
+for the cell, up to arbitrarily small fixed losses in the sieve functions.
+Replacing actual mass by model mass in the remainders costs at most a
+logarithmic factor in the mass error.
+
+Restrict each sieve sequence to numbers composed of odd primes below
+$x^a$. This preserves every convolution factorization by imposing the same
+restriction on both factors. Its convolution with the cell prime indicator
+is well-factorable at level $x^\tau$. Indeed given $A'B'=x^\tau$ with
+$A'\ge B'$, factor the sequence at levels $A'/x^v,B'$ and adjoin the cell
+prime to the first factor. The result is 1-bounded by uniqueness of that
+prime. Thus the remainders, with residue $-2$, have arbitrary logarithmic
+saving by Bombieri--Friedlander--Iwaniec at $x$ and $x/2$.
+
+If squarefreeness of the sieve variable $m$ must be imposed separately,
+expand $\mu^2(m)=\sum_{h^2\mid m}\mu(h)$. For $h\le L^5$ the condition
+is a mixture of completely multiplicative phases of variation at most
+$3^{\omega(h)}$, by removing valuations 0 and 1 at each prime dividing
+squarefree $h$ via Fourier inversion. Such twists preserve factorizations.
+Larger $h$ cost $\ll PL\log L/L^5$ by Brun--Titchmarsh and
+$\sum_{h^2\mid m,\ m\le x}1/\ph(m)\ll L/\ph(h^2)$.
+A strip of width $\epsilon$ at $b$ costs $O(\epsilon N)+o(N)$ by the
+ordinary upper sieve with level $x^{1/2-\epsilon-b}$ and
+Bombieri--Vinogradov. Let the mesh, sieve losses, $\theta-\tau$ and finally
+the strip width tend to zero, using Mertens' theorem.
+
+\newpage
+\hd{5. Switching to products of primes}
+For $E$ or $W$, first count eligible products $n$ before imposing primality
+of $n-2$. The number is asymptotic to $x/(2L)$ times the integral of
+$du_1\cdots du_{k-1}/(u_1\cdots u_k)$ over the ordered region of the
+$k$ logarithmic sizes with $\sum u_i=1$. This follows from the prime
+number theorem on the last factor and Mertens' theorem on the others.
+Ordering boundaries have measure zero. The formula also gives the
+benchmarks on page 1, by integrating in the middle variable of each
+triple first. Indeed at smallest size $u$, the middle size $v$
+runs from $c$ to $(1-u)/2$ with $c=b$ or $c=u$, and
+\[
+ \int_c^{(1-u)/2}\frac{dv}{v(1-u-v)}
+ =\frac1{1-u}\log\frac{1-u-c}{c}.
+\]
+For $E$ bound the density by $1/(ab^3)$ and remove the
+ordering of the last three coordinates by dividing the volume of the
+full simplex $(1-a-3b)^3/3!$ by $3!$.
+
+The product sequence has level $x^{1/2-\epsilon}$ for residue 2
+in the following upper estimate. Subdivide prime ranges into intervals
+of ratio $1+L^{-10}$, including the power thresholds as endpoints.
+Keep boxes meeting the constraints and enlarge to full boxes.
+The extra products at either end of $I+2$ cost $O(xL^{-10}+1)$, as
+multiplicities are bounded. Handle ordering by symmetry within the three
+large factors in either count, dividing by $3!$ and allowing repetitions.
+The repetitions are negligible in the model mass. There are only polynomially
+many boxes in $L$.
+
+On each box separate one prime from the other factors, giving two
+character sums $A(\chi),B(\chi)$ of bounded coefficients, supported
+on sizes $M_1,M_2\gg x^a$, $M_1M_2\asymp x$. For an odd modulus
+$d\le x^{1/2-\epsilon}$ the principal character gives the box mass
+divided by $\ph(d)$ up to $O(x^{1-a}/\ph(d))$, by removing products
+sharing a prime with $d$. For the nonprincipal characters take absolute
+values after character orthogonality. Write $d=fh$ where $h$ is the
+conductor, restricting both sums to arguments coprime to $f$.
+If $1<h\le L^K$, Siegel--Walfisz on the single prime gives any logarithmic
+saving, since only $O_a(1)$ primes are removed. The sum over $f$ costs
+$O(L)$ and over these conductors at most $L^K$.
+
+For $h\asymp R>L^K/2$ use $\ph(fh)\ge\ph(f)\ph(h)$.
+In the sum over conductors, each restricted coefficient sequence $a_m$
+of length $O(M_i)$ satisfies
+\[
+ \sum_{h\asymp R}\frac h{\ph(h)}\sum_{\chi\bmod h}^{*}
+ \Big|\sum_m a_m\chi(m)\Big|^2
+ \ll (R^2+M_i)M_i ,
+\]
+where the star indicates primitive characters. Hence the large sieve for primitive
+characters and Cauchy--Schwarz bound the contribution at fixed $f$ by
+\[
+ \ll \frac{\sqrt{x}}{R\ph(f)}
+ \sqrt{(M_1+R^2)(M_2+R^2)}
+ \ll \frac{x/R+x^{1-a/2}+x^{1/2}R}{\ph(f)} .
+\]
+Sum over $f$ and dyadic $R$, choosing $K$ sufficiently large
+to obtain any fixed logarithmic saving. Thus the upper linear sieve for $n-2$
+with local densities $1/(r-1)$ at odd primes and cutoff $x^{1/5}$ gives
+at most $(2/(1/2-\epsilon)+o(1))\,2C_2/L$ times the model count, plus negligible
+errors. Letting $\epsilon\to0$ proves both bounds of Section 3.
+\newpage
+\hd{6. Numerical certificate}
+The companion script \texttt{newtest.py} uses integer interval bounds.
+For the arguments needed here, write
+\[
+ J(s)=\int_2^{\max(2,s-1)}\frac{\log(v-1)}{v}\,dv,\qquad s_0=36/7.
+\]
+The sieve equations give $F_0(s)=2(1+J(s))/s$ for $1\le s\le5$.
+Consequently
+\[
+ A=\frac72\left(\log(s_0-1)+\int_3^{s_0-1}J(s)\frac{ds}{s}\right)
+ -\int_a^b\frac{1+J(9(\theta-u))}{u(\theta-u)}\,du.
+\]
+The grid has spacing $1/63000$. For $J$ we bound the numerator
+and denominator separately at cell endpoints. The same rule supplies a
+lower bound on the integral of $J(s)/s$. The last integrand in $A$
+is decreasing on $[a,b]$ because $u(\theta-u)$ increases up to $b$.
+The integrands defining $V_0,W_0$ are decreasing as well. We use left
+sums for all three of these upper estimates.
+
+For $1\le t\le5$ put $v=(t-1)/(t+1)\le2/3$. In
+$\log t=2\sum_{j\ge1,\ j\ {\rm odd}}v^j/j$
+truncate at $j=79$. At scale $10^{12}$ the geometric tail costs less
+than one unit, and rounding down each term costs at most 40 units in all.
+All subsequent rounding is outward. The result is
+\[
+\begin{aligned}
+ A&\ge 2.415097939957, & M&\le 1.497866136807, \\
+ V_0&\le0.352515572395, & W_0&\le0.046626063368,\\
+ E_0&\le0.000342935529 .
+\end{aligned}
+\]
+In particular $A-2E_0\ge2.4144$ and $A-2E_0-4W_0\ge2.2279$.
+These are the claimed constants. The certificate checks only the
+numerical inequalities, independently of the analytic inputs.
+
+\hd{7. Scope of the test}
+The first bound charges all triples with second factor at least $x^{2/7}$.
+The second charges only the subfamily with least factor below $x^{2/7}$.
+In particular, there is no need for a conjectural estimate on products
+of three primes all near $x^{1/3}$. The multiplier corollary isolates
+where a failure of the density prediction would have to occur if
+the weighted semiprime bound held and twins were sparse. Neither
+Bombieri--Vinogradov for the products nor the lower sieve for the shifted
+primes controls that failure here.
+\end{document}

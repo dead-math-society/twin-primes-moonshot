@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\allowdisplaybreaks
+\title{\color{navy}A sharper sieve for many prime factors\\[3pt]
+\large Using a small prime in Pascadi's convolution estimate}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+The elementary switching estimate in the absolute expansion costs a factor
+of $4$ on the positive and negative parts separately. Using a small prime
+factor as one input in a distribution theorem reduces this factor to
+$3.2$ plus a correction that decays very quickly after integration. We
+give the details, including how to enforce squarefreeness of the sieve
+modulus. The estimate does not settle the retained composite sum.
+
+\section{Statement}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and
+$N=2C_2P/L$ where $C_2=\prod_{p>2}(1-1/(p-1)^2)$ over primes. For
+$p\in I$ prime set $n=p+2$. Let $T$ count prime $n$, and set
+\[
+ W(n)=\sum_{d\mid n}\mu(d)(\log(n/d^2)/L)_+,\qquad
+ Z_r(x)=\frac1N\sum_{\substack{p\in I\ {\rm prime}\\
+                  n=p+2\ {\rm squarefree}\\ \omega(n)=r}}W(n),
+ \qquad S_K=\sum_{\substack{2\le r\le K\\r\ {\rm even}}}Z_r(x).
+\]
+Here $\omega$ counts distinct prime factors, $\mu$ is the M\"obius function
+and $u_+=\max(u,0)$. On the simplex $\sum a_i=1$, $a_i>0$, put
+\[
+ W_r(a)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+                  \left(\sum_i\epsilon_i a_i\right)_+,
+ \qquad \dd\sigma_r=\frac{\dd a_1\cdots\dd a_{r-1}}{r!\prod_i a_i}.
+\]
+Write $I_r=\int|W_r|\dd\sigma_r$ and $J_r=\int W_r\dd\sigma_r$.
+
+\begin{theorem}\label{result}
+For fixed even $r\ge62$ and $j=r-2$ we have
+\[
+ \boxed{\displaystyle
+ \limsup_{x\to\infty}|Z_r(x)|\le\frac85(I_r+|J_r|)
+                      +12(8/21)^{j/2}.}
+\]
+With the integral bounds of \cite{R}, for fixed even $K\ge60$ this yields
+\[
+ \limsup_{x\to\infty}\left|T/N+S_K-2\right|
+ \le 8.6616(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.
+\]
+In particular this is below $0.023987$ at $K=100$. These statements
+use the absolute convergence and full-sum identity from \cite{A}.
+\end{theorem}
+
+\section{A distribution estimate with two modulus factors}
+We use \href{https://arxiv.org/abs/2505.00653v2}{Pascadi, Proposition 4.4}
+\cite{P}. The first modulus factor in that result is allowed to be $1$.
+This is useful when only two freely chosen factors of the modulus are
+available. A small loss in the level then suffices if the shorter input
+is very short.
+
+\begin{lemma}\label{conv}
+Suppose $r\ge 8$ is fixed, $0<\delta<1/r$ and
+$\delta\le u\le 1/8$. Consider a box of $r$ disjoint prime intervals
+inside $[x^\delta,2x]$, each of ratio at most $1+L^{-10}$, with
+products of size $\asymp x$. Assume that the first interval has upper
+endpoint at most $x^u$. Write $\mathcal B$ for its set of products,
+and define
+\[
+ E(d)=\#\{b\in\mathcal B:b\equiv2\bmod d\}
+          -\frac{|\mathcal B|}{\ph(d)} .
+\]
+Let $0<\eps<\min(\delta/10,10^{-4})$, put
+\[
+ D_2=x^{1/4},\qquad D_3=x^{3/8-u-25\eps},\qquad D=D_2D_3.
+\]
+For any Dirichlet convolution $\lambda=\lambda_2*\lambda_3$ of
+$1$-bounded sequences supported up to $D_2,D_3$ respectively, any
+$z\ge2$ and any fixed $A>0$ we have
+\[
+ \sum_{d\mid\prod_{2<q<z,\ q\ {\rm prime}}q}\lambda(d) E(d)
+       \ll_{r,\delta,\eps,A} xL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+First omit squarefreeness. Requiring all prime factors of the modulus
+to be odd and below $z$ is a completely multiplicative projection.
+Take the first prime in the box as variable $v$ with indicator
+$\alpha_v$, and take the product of the others as $m$ with indicator
+$\beta_m$. The factorization is unique. Both variables fit into
+dyadic intervals $v\sim V,m\sim M$ with $VM\asymp x$,
+$x^\delta/2\le V\le x^u$ and $t\sim U$ meaning $U<t\le2U$.
+
+The sequence $\alpha_v$ is supported on numbers with all prime
+factors above $x^{1/(\log\log x)^3}$. It satisfies the Siegel--Walfisz
+condition of \cite[Definition 4.3]{P} uniformly in the interval.
+Indeed for moduli at most any fixed power of $\log V$, subtract the
+classical estimates at the two endpoints. For larger moduli use the
+trivial bound on a class and $\ph(q)\gg\sqrt q$ with a sufficiently
+large fixed power as the threshold. An auxiliary restriction $(v,h)=1$
+can remove at most $\omega(h)$ primes, absorbed by the allowed divisor
+factor in that condition.
+
+After splitting the two modulus factors into dyadic ranges, take
+$Q_1=1/2$ with coefficient one at $q_1=1$, and $Q_i\le D_i$ for
+$i=2,3$. For the parameters of \cite[Proposition 4.4]{P} we have
+\[
+ Q_1\le Vx^{-\eps},\qquad
+ V^2Q_2 Q_3^2\le x^{1-50\eps},\qquad
+ V^2Q_2^5Q_3^2\le x^{2-50\eps}.
+\]
+These give (4.15) there, with $N$ of that proposition equal to $V$.
+Both modulus sequences are supported on odd numbers, as required for
+the fixed residue $2$. This proves the desired estimate with the
+principal count $\#\{b\in\mathcal B:(b,d)=1\}/\ph(d)$. For any $d\le D$,
+the adjustment to the principal count is $O_{r,\delta}(x^{1-\delta}/\ph(d))$
+since at most $O_\delta(1)$ primes in the box divide $d$. The cost is
+negligible on summing, by $|\lambda|\le\tau_2$ and
+$\sum_{d\le x}\tau_2(d)/\ph(d)\ll (1+\log x)^2$ from the Euler product.
+Here $\tau_2$ counts divisors. All dyadic losses are absorbed by
+increasing $A$.
+
+It remains to impose squarefreeness, since a product of two squarefree
+integers need not be squarefree. Insert $\mu^2(d)=\sum_{h^2\mid d}\mu(h)$.
+For squarefree $h\le L^B$, the indicator of $h^2\mid d$ is a mixture
+of completely multiplicative twists of total variation at most
+$3^{\omega(h)}$. Indeed for $q\mid h$ subtract the indicators of
+$q$-adic valuations zero and one from one, and express each valuation
+test by orthogonality of the powers of a variable on the unit circle.
+Such twists preserve the required convolution. Their total cost is
+polynomial in $L$ for fixed $B$, so is harmless.
+For $h>L^B$, use $|E(d)|\ll x/\ph(d)$ from counting integers in
+a class. The loss is bounded by
+\[
+ \ll x(1+\log x)^2 \sum_{h>L^B}\frac{\tau_2(h^2)}{\ph(h^2)}
+       \ll x(1+\log x)^2 L^{-B/2},
+\]
+using submultiplicativity of $\tau_2$, $\ph(ab)\ge\ph(a)\ph(b)$,
+and elementary divisor estimates. Take $B>2A+6$.
+\end{proof}
+
+\section{Application of the linear sieve}
+Let $s(a)=\min_i a_i$. For every fixed even $r\ge 10$ we claim
+\begin{equation}\label{local}
+ \limsup_{x\to\infty}(\pm Z_r(x))\le
+  \int\frac{2}{5/8-s(a)}(\pm W_r(a))_+\,\dd\sigma_r(a).
+\end{equation}
+We include the details of passing from prime boxes to this integral.
+
+Fix $\delta>0$ sufficiently small and require all prime factors of
+$n$ to be above $x^\delta$. Partition the range into intervals of
+ratio $1+L^{-10}$. We need only boxes with disjoint intervals.
+Indeed, for two prime factors in a common interval, their ratio
+is $1+O(L^{-10})$. Sum over all integer pairs $a,b$ with
+$x^\delta\le a\le b\le a(1+L^{-10})$, using $O(x/(ab))$
+for the count of multiples of $ab$ up to $x+2$. This costs
+$O(xL^{-9}+x^{1-\delta})=o(N)$. Sort the remaining prime factors and
+keep whole boxes meeting the product interval $I+2$. The excess at
+its endpoints costs $O_r(xL^{-10}+1)$ products by unique
+factorization. For each sign use the supremum of $(\pm W_r)_+$
+over the box in logarithmic coordinates $a_i=\log q_i/L$.
+Its oscillation is $O_r(L^{-11})$, by the Lipschitz bound.
+
+Apply the upper linear sieve with well-factorable remainder to
+$\{b-2:b\in\mathcal B\}$, in the form of
+\cite[Theorem 2.10]{L}. For odd sieving primes $q$ the density is
+$1/(q-1)$ and by Mertens' theorem
+\[
+ V(z)=\prod_{2<q<z}\left(1-\frac1{q-1}\right)
+    =\frac{2C_2 e^{-\gamma_{\rm E}}}{\log z}
+     (1+O(1/\log z)).
+\]
+In particular the ratio condition (2.3) there holds. Use $u$ equal
+to the logarithm of the upper endpoint of the smallest interval
+divided by $L$, so $u\le 1/r+o(1)<1/8$. Use $D$ of
+Lemma~\ref{conv} and $z=\sqrt D$. Every prime $b-2$ under consideration exceeds $z$. For fixed small $\eta>0$ the sieve gives
+\[
+ \#\{b\in\mathcal B:b-2\ {\rm prime}\}\le
+ |\mathcal B|V(z)(F(2)+O(\eta))+O_{A,\eta,r,\eps,\delta}(xL^{-A}),
+ \qquad F(2)=e^{\gamma_{\rm E}},
+\]
+since the remainder is a sum of $O_\eta(1)$ sequences each admitting
+the factorization of Lemma~\ref{conv}. Hence the multiplier relative
+to $2C_2/L$ is at most
+\[
+ \frac{2}{5/8-u-25\eps}(1+O(\eta)+o(1)).
+\]
+
+
+The number of boxes is $O_r(L^{11r})$, absorbed by choosing $A$ large.
+Summing the main terms gives the simplex integral on $a_i\ge\delta$
+with the indicated multiplier. To see this, fix the smaller $r-1$
+primes with product $m$. The last prime ranges over an interval
+at scale $x/m\gg x^{1/r}$, contributing by the prime number
+theorem a density $(L(1-\log m/L))^{-1}(1+o(1))$.
+The ordering boundaries and cutoff hyperplanes have measure zero.
+Mertens' theorem on the remaining variables supplies the reciprocal
+prime measures $\dd a_i/a_i$, and symmetry over the full simplex
+gives the factor $1/r!$. The replacement of $u$ by $s(a)$ costs
+$o(1)$ after normalization. Send $x\to\infty$, then $\eta,\eps$
+to zero. Finally send $\delta$ to zero, using the absolute estimate
+of \cite[Theorem 1]{A} to dispose of the shifts having a prime factor
+$\le x^\delta$. This proves \eqref{local}.
+
+\section{The cost of the smallest factor}
+Write $K_r=\int s(a)|W_r(a)|\dd\sigma_r(a)$. For $r\ge62$,
+\[
+ \frac{2}{5/8-s(a)}\le\frac{16}5+6s(a),\qquad
+ \limsup_{x\to\infty}|Z_r(x)|\le\frac85(I_r+|J_r|)+6K_r.
+\]
+To see the fast decay of $K_r$, use the radial coordinates of
+\cite[Section 2]{R}. For $j=r-2$ and the $r-1$ coordinates $b_i$
+after removal of the first one, set
+\[
+ G_b(t)=\sum_{\epsilon_i=\pm1}\left(\prod_i\epsilon_i\right)
+             \left(t+\sum_i\epsilon_i b_i\right)_+.
+\]
+This function is odd, supported in $|t|\le\sum b_i$, with
+$W_r(t,b)=2G_b(t)$. With $y$ on the $(r-1)$-coordinate simplex,
+the same radial change of variables gives
+\[
+ K_r=\frac2{(r-1)!}\int\frac{\dd y_1\cdots\dd y_{r-2}}{\prod y_i}
+ \int_0^1\frac{|G_y(t)|}{(1+t)^2}
+            \frac{\min(t,\min_i y_i)}{1+t}\dd t .
+\]
+Indeed insert $\sum a_i=1$ into the original simplex integral
+and use symmetry to cancel the first denominator. The first
+coordinate becomes $t/(1+t)$ and the rest $y_i/(1+t)$.
+Use the upper bound $\min_i y_i$ for the extra factor.
+Cauchy--Schwarz and oddness give
+$2\int_0^1|G_y(t)|(1+t)^{-2}\dd t\le\sqrt{7/12}\|G_y\|_2$.
+On returning to $b=vy$ the function
+$(\min_i b_i)\|G_b\|_2$ has degree $5/2$. The radial integral
+is $\Gamma(5/2)>\sqrt{7/12}$. Thus
+\[
+ K_r\le\frac1{(r-1)!}\int(\min_i b_i)\|G_b\|_2
+                    \prod_i e^{-b_i}\frac{\dd b_i}{b_i}.
+\]
+Take $s<t$ the two smallest of the $b_i$. Fix their positions
+and use the resulting measure $\dd\mu=\prod_i(e^{-b_i}\dd b_i/b_i)/(j-1)!$
+on this region, accounting for all choices by symmetry. We obtain
+\[
+ K_r^2\le \left(\int s^3\sqrt t\,\dd\mu\right) B_j,
+ \qquad B_j=\int\frac{\|G_b\|_2^2}{s\sqrt t}\dd\mu
+ \le 2(3/4)^{-j}.
+\]
+The bound on $B_j$ is from \cite[Sections 4--5]{R}. For the first
+factor let $E(t)=\int_t^\infty e^{-v}\dd v/v$. Integration over
+$s$ gives
+\[
+ \int s^3\sqrt t\,\dd\mu
+ \le \frac1{3(j-1)!}\int_0^\infty t^{7/2}e^{-t}E(t)^{j-1}\frac{\dd t}{t}
+ \le (7/2)^{-j}.
+\]
+For the last inequality put $w=E(t)$, so
+$t\le(e^w-1)^{-1}\le e^{-w}(1+1/w)$ since
+$E(t)\le\log(1+1/t)$. Expand $(1+1/w)^4$ and integrate the
+four correction terms with the leading term. Relative to the
+leading term the total factor is at most
+$(1+(7/2)/(j-4))^4<3$ since $j\ge60$.
+This proves $K_r\le2(8/21)^{j/2}$ and the first assertion of
+Theorem~\ref{result}.
+
+Finally use $I_r\le0.6015(8/9)^{j/2}$ from \cite{R}
+and $2\sum_{r\ge62,\ r\ {\rm even}}|J_r|<10^{-20}$ from
+\cite[Section 7]{A}. Sum over even $r>K$ first to a fixed
+limit, then pass to infinity using the absolute convergence
+estimate of \cite[Corollary 1]{A}. The two geometric series have
+leading constants $9\cdot(8/5)\cdot0.6015=8.6616$ and
+$12/(1-8/21)=252/13$, as required.
+
+\section{A second choice for nearly balanced semiprimes}
+Define $B=\sum_{p\in I,\ p+2=qr}2\log q/L$ with $p,q,r$ prime
+and $q<r$. We can also reduce the coefficient of a correction term
+in the earlier semiprime estimate.
+\begin{corollary}
+With the other estimates of \cite{S},
+\[
+ \boxed{\displaystyle B+\tfrac23 T\le (3.5741+o(1))N.}
+\]
+\end{corollary}
+\begin{proof}
+For $u=\log q/L$ in $[1/3,1/2)$ put
+\[
+ \theta(u)=\min(1-u,(2+3u)/5).
+\]
+On a compact subinterval away from $1/2$, repeat the box argument
+for $q,r$ with $q$ as the variable $v$. Take $u$ at the upper
+endpoint of its box. Use the \emph{third} modulus factor trivial
+in \cite[Proposition 4.4]{P}, taking levels
+\[
+ D_1=x^{u-2\eps},\qquad
+ D_2=x^{\min(1-2u,(2-2u)/5)-20\eps},\qquad D_3=1.
+\]
+For sufficiently small $\eps$ these levels are at least one. With
+$V\asymp x^u$, $V\le x^u$, we have $D_1\le Vx^{-\eps}$,
+$V^2 D_2\le x^{1-20\eps}$ and $V^2 D_2^5\le x^{2-100\eps}$.
+The prime indicator satisfies the same hypotheses as in Lemma~\ref{conv}.
+That proof, with $\beta$ now just a prime indicator, gives the
+required error for each well-factorable remainder of level $D_1D_2$.
+Consequently the multiplier here tends to $2/\theta(u)$.
+On $1/2-\xi<u\le1/2$ use the ordinary multiplier $4$ as
+in \cite[Section 3]{S}, then send $\xi$ to zero. The resulting
+contribution of the endpoint vanishes.
+
+Thus the upper bound for the excess weight $(2u-2/3)_+$, normalized
+by $N$, can be replaced by
+\begin{align*}
+ \int_{1/3}^{1/2}\frac{2(2u-2/3)}{\theta(u)\,u(1-u)}\dd u
+ &=6\log\frac{25}{24}+\frac83\log\frac{16}{15}
+       -\frac{10}{3}\log\frac98+\frac{16}{15}+\frac43\log\frac35\\
+ &<0.409991.
+\end{align*}
+For the equality split at $3/8$ and integrate by partial fractions.
+For the inequality use $\log v=2\sum_{i=0}^5 t^{2i+1}/(2i+1)$
+up to error at most $2|t|^{13}/(13(1-t^2))$, with
+$t=(v-1)/(v+1)$. The sum of the truncated terms including the
+constant lies between $0.40999040$ and $0.40999042$ by rational
+arithmetic. The combined error is at most
+$14\cdot2\cdot4^{-13}/(13(1-1/16))<0.00000004$.
+All other terms are as in the integer bounds of \cite[Section 3]{S},
+giving $3.6171552619204-0.4530640981214+0.409991<3.5741$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{P} A. Pascadi, \emph{On the exponents of distribution of primes
+and smooth numbers}, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2},
+Definition 4.3 and Proposition 4.4.
+\bibitem{L} J.~D. Lichtman, \emph{A modification of the linear sieve,
+and the count of twin primes},
+\href{https://arxiv.org/abs/2109.02851v2}{arXiv:2109.02851v2},
+Theorem 2.10 (Iwaniec's sieve).
+\bibitem{A} Earlier research draft, \emph{An absolutely summable
+expansion for twin primes}, \texttt{absolute.pdf}.
+\bibitem{R} Earlier research draft, \emph{Sharpening the linear
+ramp test for twin primes}, \texttt{fourthlinear.pdf}.
+\bibitem{S} Earlier research draft, \emph{The semiprime term in
+the twin expansion}, \texttt{fourthsemi.pdf}.
+\end{thebibliography}
+\end{document}

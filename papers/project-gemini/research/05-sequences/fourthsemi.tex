@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.87in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{155F64}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Weighted semiprimes next to primes}}
+\fancyhead[R]{\small\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.3pt}
+\allowdisplaybreaks
+\begin{document}\fontsize{10.65}{12.75}\selectfont\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+{\color{navy}\LARGE\bfseries The semiprime term in the twin expansion\par}
+\medskip
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, with $C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$ over primes. Write $\omega$ and $\Omega$ for the number of prime factors without and with multiplicity. Sums on $n$ require $n=p+2$ for $p$ prime in $I$. Write $T$ for the count of prime $n$. In factorizations $n=qr$ or $n=qrs$ we list primes in strictly increasing order. Define
+\[
+ u_q=\frac{\log q}{L},\quad
+ B=\sum_{n=qr}2u_q,\qquad
+ C=\sum_{n=qrs}u_q u_r u_s.
+\]
+In the notation of the absolute expansion, $B/N=B_2(x)/(2C_2)$. The local-density prediction for $B/N$ is $2\log2$.
+
+\begin{theorem}\label{upper}
+Using the linear sieve and Bombieri--Friedlander--Iwaniec, we obtain
+\[
+ \boxed{\displaystyle \frac{B+\tfrac23 T}{N}\le 3.6172+o(1).}
+\]
+\end{theorem}
+Directly sieving $qr-2$ gives $B/N\le8\log2+o(1)=5.5451\ldots+o(1)$. We use this procedure only for an excess weight on nearly balanced products. Our main estimate uses a quadratic polynomial in prime-divisor indicators. It includes a positive term for twins and is still insufficient to prove their infinitude.
+
+The second result uses a restricted form of Conjecture 1. For odd $d$ let $E_d=\#\{p\in I\text{ prime}:d\mid p+2\}-P/\ph(d)$. Assume that for every fixed $\delta>0$,
+\begin{equation}\label{EH}
+ \sum_{\substack{d\le x^{1-\delta}\\ d\ {\rm odd,\ squarefree}}}|E_d|=o_\delta(N).
+\end{equation}
+\begin{theorem}\label{cond}
+Under \eqref{EH}, every subsequential limit $(t,b,c)$ of $(T,B,C)/N$ satisfies
+\[
+ \boxed{\displaystyle
+  0\le t\le2,\qquad
+  4\log\frac4{2+t}\le b\le4\log\frac{4-t}2,\qquad
+  t=12c .}
+\]
+In particular $T=o(N)$ forces $B/N\to4\log 2$. If $B/N\le 2\log 2+o(1)$ on an unbounded sequence, then $T/N\ge2\sqrt2-2-o(1)$ there.
+\end{theorem}
+Under the same hypothesis, a strict saving below twice the prediction on \emph{any one} fixed interval of semiprime sizes implies infinitely many twins. Section~\ref{deduce} gives the quantitative form. The prime distribution hypothesis and the required saving remain open here.
+
+\newpage
+\section{A polynomial and its two corrections}
+Set
+\[
+ a=3/40,\qquad b_0=6/25,\qquad A=2/3,\qquad \theta=4/7.
+\]
+Let $S_d$ count $n$ divisible by $d$ with no prime factor below $x^a$. For the prime divisors in $\mathcal Q(n)=\{q:q\mid n,\ a\le u_q<b_0\}$ use
+\[
+ h(s)=\max\bigg(0,\ \max_{2\le m\le13}
+               \left\{\frac{2A}m-\frac{2s}{m-1}\right\}\bigg),
+\qquad
+ H(n)=A-\sum_{q\in\mathcal Q(n)}(A-2u_q)
+       +\sum_{\substack{q<r\\q,r\in\mathcal Q(n)}}h(u_q+u_r).
+\]
+For $n\le x$ the number $m$ of selected primes is at most $13$. When $m\ge2$, the term indexed by this $m$ in $h$ gives
+\[
+ \sum_{q<r}h(u_q+u_r)\ge (m-1)A-2\sum_q u_q.
+\]
+Thus $H(n)\ge0$. When $m=0,1$ its values are $A,2u_q$, respectively. After discarding $n>x$ at cost $O(1)$, this proves
+\begin{align}
+ B+AT\ \le{}&\sum_{P^-(n)\ge x^a} H(n)
+   +\sum_{\substack{n=qr\\u_q<a}}2u_q
+   +\sum_{\substack{n=qr\\u_q>A/2}}(2u_q-A)+O(1).\label{poly}
+\end{align}
+Here $P^-$ is the least prime factor. The polynomial is applied only on the sifted set, and both correction terms are nonnegative. We do not need squarefreeness for this majorization.
+
+Write $U(s)=s e^{-\gamma_{\rm E}}F(s)$, $V(s)=s e^{-\gamma_{\rm E}}f(s)$ for the upper and lower linear sieve functions. Then
+\[
+ U(s)=2\ (1\le s\le3),\quad V(s)=0\ (1\le s\le2),\quad
+ U'(s)=\frac{V(s-1)}{s-1},\quad V'(s)=\frac{U(s-1)}{s-1}
+\]
+with derivatives beyond the respective initial ranges. Define for $a\le u\le v\le b_0$,
+\[
+ D(u,v)=
+ \begin{cases}
+ \theta-u-v& (2u+v<\theta),\\
+ 1/2-u-v& (2u+v\ge\theta).
+ \end{cases}
+\]
+The upper estimate for the first term of \eqref{poly}, divided by $N$, is
+\begin{align}
+ \frac{A U(\theta/a)}{\theta}
+ &-\int_a^{b_0}(A-2u)\frac{V((\theta-u)/a)}{u(\theta-u)}\dd u
+ \label{mainintegral}\\
+ &+\int_{a<u<v<b_0}
+ h(u+v)\frac{U(\max(1,D(u,v)/a))}{uvD(u,v)}\dd u\dd v+o(1).\notag
+\end{align}
+The coefficients $A-2u$ are positive on this interval. Thus we need a lower sieve for each single prime and an upper sieve for the pairs.
+
+\section{Choosing the sieve levels}
+For the term $S_1$ use level $x^{\theta-\eps}$. For the singles and pairs partition the logarithmic sizes into fixed narrow intervals. In the following description $u,v$ stand for the respective upper endpoints. Apply the sieve to the multiset of $n/q$ or $n/(qr)$ where the displayed divisors are present, summing over the full cell. The sieve weights on the remaining variable are common across a cell. The assigned mass for a fixed divisor $d=1,q,qr$ is $P/\ph(d)$, and for odd sieving primes $\ell<x^a$ the density is $1/(\ell-1)$. The total mass replacement error is negligible by Bombieri--Vinogradov since $2b_0<1/2$ and the divisors have bounded multiplicity. The density product up to $x^w$ is asymptotic to $2 C_2 e^{-\gamma_{\rm E}}/(wL)$ for fixed $w>0$ by Mertens' theorem.
+
+Use Iwaniec's well-factorable sieve and Bombieri--Friedlander--Iwaniec as in \cite[Theorems 2.10 and 2.2]{L}. Write $\tau=\theta-\eps$. For the singles use sieve level $x^{\tau-u}$, for pairs with $2u+v<\tau$ use $x^{\tau-u-v}$. We explain why the well-factorable remainders have arbitrary log savings after multiplication by the specified primes. For any factorization $X_1X_2=x^\tau$, $X_1\ge X_2$, the prime in the single case fits into $X_1$ since $b_0<\tau/2$. In the pair case either $X_1\ge x^{u+v}$, or $X_1\ge x^v$ and
+\[
+ X_2>x^{\tau-u-v}\ge x^u .
+\]
+In the first case place both primes in the first factor. In the second place $r$ in the first and $q$ in the second. Divide the two available levels by the upper bounds for the primes placed there and factor the original sieve sequence at the resulting levels. Convolving with the indicated prime weights reconstructs the desired weight with level $x^\tau$. The coefficients are bounded by one by uniqueness of the primes at least $x^a$ in each factor, since the sieve sequence can first be projected to odd numbers with prime factors below $x^a$. Use distinct cells for $q,r$, so their order is automatic. In equal cells use the level $x^{1/2-\eps}$ for the combined modulus and Bombieri--Vinogradov. This diagonal strip has vanishing mass on refinement.
+
+If a separate squarefree restriction on a sieve variable $m$ is needed, expand $\mu^2(m)=\sum_{h^2\mid m}\mu(h)$. For squarefree $h\le L^6$ express this divisibility test as a mixture of completely multiplicative twists of variation at most $3^{\omega(h)}$, by removing valuations 0 and 1 at each prime using Fourier inversion. Such twists preserve the factorizations before adjoining the large primes. For larger $h$ Brun--Titchmarsh gives a total
+\[
+ \ll PL(1+\log L)^2\sum_{h>L^6}1/\ph(h^2)=o(N),
+\]
+using $\ph(h^2)\gg h^{3/2}$ and $\ph(ab)\ge\ph(a)\ph(b)$.
+
+For remaining pairs $2u+v\ge\tau$ take ordinary level $x^{1/2-\eps-u-v}$ and use Bombieri--Vinogradov for the combined moduli. The pair is uniquely identified by the large prime factors. If this level is too small for sieving to $x^a$, sieve only to its power $1/(1+\eps)$. This is an upper estimate, and yields the argument $\max(1,D/a)$ in the limit. The level exponent stays positive since $2b_0<1/2$. Approximate all coefficients from the appropriate side by constants on cells. Taking $x$ large, then sending sieve losses, mesh size and $\eps$ to zero gives \eqref{mainintegral}, by Mertens' theorem. Boundary strips at the change of level have vanishing mass and bounded integrands.
+
+\section{The two ends and the numerical bound}
+For $q<x^a$ we must count $n/q$ prime. On a cell bounded above by $u$, sieve $n/q$ by odd primes up to $x^{(\tau-u)/2}$. Unlike the preceding case the divisor $q$ could also be a sieve prime. We give the details of this overlap.
+
+First omit $q\le L^{10}$. For each such odd $q$, a two-class upper sieve on $r$ and $qr-2$ gives $O(N/q)$ possibilities. Indeed the available interval has length comparable to $x/q$, with two classes removed at odd primes except $q$ and one class there. The singular factor $(q-1)/(q-2)$ is bounded. Weighting by $2u_q$ makes their total $o(N)$. For the others replacing $1/\ph(qm)$ by $1/((q-1)\ph(m))$ costs
+\[
+ \ll PL\sum_{q>L^{10}}1/(q-1)^2=o(N)
+\]
+over all sieve divisors $m$. The convolution argument for a single prime remains valid with overlapping supports by the following twist. Multiply both the sieve variable weight and the cell coefficient by $z^{\Omega(\cdot)}$ with $|z|=1/2$. The convolved factor is bounded by one since $\tau_2(h)2^{-\Omega(h)}\le1$, where $\tau_2$ counts divisors. The twisted weight is therefore well-factorable at level $x^\tau$. Extract the terms with $\Omega(qm)\le100\log L$ by Fourier inversion at cost $O(2^{100\log L})$, a fixed power of $L$. The remaining terms are bounded by
+\[
+ \ll P(3/2)^{-100\log L}
+     \sum_{h\le x^\tau}\frac{\tau_2(h)(3/2)^{\Omega(h)}}{\ph(h)}
+ \ll P(3/2)^{-100\log L}L^3=o(N).
+\]
+We used Brun--Titchmarsh and the Euler product, whose prime term is $3/p+O(p^{-2})$. The squarefree projection above works here as well, since its extra cost on the retained range is at most $\sum_{h\le L^6}3^{\omega(h)}\ll L^6(1+\log L)^2$, absorbed by the arbitrary log savings. This proves the required remainder estimate. Keep $2u_q$ inside the input coefficients to handle the first cell adjacent to zero. By partial summation $\sum_{q\le x^u}2u_q/(q-1)\to 2u$. The upper sieve at $s=2$ thus bounds the small end, after division by $N$, by
+\[
+ \int_0^a\frac{4}{\theta-u}\dd u+o(1)=4\log\frac\theta{\theta-a}+o(1).
+\]
+
+For $u_q>A/2$ sieve $qr-2$ in the switched sequence of products $qr\in I+2$, $q<r$. As in \cite[\S5]{S}, its level is $x^{1/2-\eps}$ for residue 2. To recall the argument, partition the factors into boxes of ratio $1+L^{-10}$, respecting the cutoff $x^{A/2}$. Enlarge to complete boxes that meet the requirements. Boundary products cost $O(xL^{-10}+1)$ by unique factorization and by counting pairs of integers with ratio $1+O(L^{-10})$ near the diagonal. Take the maximum weight on each box. For odd $d\le x^{1/2-\eps}$ the principal character gives the box mass divided by $\ph(d)$ with a total negligible error from factors dividing $d$. Indeed only $O(1)$ primes of either box can divide a fixed $d$, and the other factor is $O(x^{2/3})$.
+
+For a nonprincipal character write $d=fh$ with conductor $h$, imposing coprimality to $f$ in both prime sums. For $1<h\le L^{C_0}$ use Siegel--Walfisz, removing only boundedly many primes. For $h\asymp R>L^{C_0}/2$ apply Cauchy--Schwarz and the primitive character large sieve to the two sums at scales $M_1,M_2\gg x^{1/3}$, $M_1M_2\asymp x$. The contribution for fixed $f$ is at most
+\[
+ \ll\frac{\sqrt{x}}{R\ph(f)}
+  \sqrt{(M_1+R^2)(M_2+R^2)}
+ \ll\frac{x/R+x^{5/6}+\sqrt{x}R}{\ph(f)}.
+\]
+Sum over $f,R$ and the polynomially many boxes, taking $C_0$ large. The ordinary upper sieve at $s=2$ has limiting coefficient $4$ relative to $2C_2/L$. Summing over the larger prime by the prime number theorem and using harmonic mass on the smaller prime yields the upper coefficient
+\[
+ 4\int_{A/2}^{1/2}\frac{2u-A}{u(1-u)}\dd u
+   =4\big((2-A)\log(2-A)+A\log A\big).
+\]
+
+\paragraph{Certificate.}
+The script \texttt{fourthsemi\_check.py} uses mesh $1/28000$ for the sizes and mesh $1/2100$ for the arguments of $U,V$. Both functions are nondecreasing, so the derivative integrals admit enclosures by bounding the numerator and denominator separately at grid endpoints. The subtracted integrand in \eqref{mainintegral} decreases on the full range. For each ordered pair cell the code bounds $h$ from the left, $uvD$ from below by separate minima and $U$ from the largest argument. It uses the smaller level throughout cells that cross the change of level, which is allowed by the preceding argument. The diagonal half-cells have half area. For the logarithms use $2\sum_{j\ge1,\ j\ {\rm odd}}z^j/j$ with $z=(v-1)/(v+1)$ for $\log v$, keeping $j\le39$ and bounding the tail by a geometric series. With outward rounding the total upper bound is
+\[
+\begin{aligned}
+  &0.5627995284128+0.4530640981214+4.9916308878799\\
+  &\qquad -3.3312063138904+0.9408670613967
+ =3.6171552619204.
+\end{aligned}
+\]
+This proves Theorem~\ref{upper}.
+
+\section{A conditional identity for two and three factors}
+We give details of the degree two and three asymptotic sieve identities needed under \eqref{EH}. The endpoint can be treated by a multiplicative function bound. For $j=2,3$ we claim
+\begin{equation}\label{as}
+ \frac1N\sum_n\sum_{d\mid n}\mu(d)\left(1-\frac{\log d}L\right)^j=j+o(1).
+\end{equation}
+Fix a smooth compactly supported function $\psi$ equal to 1 on $[-1,1]$ and zero outside $[-2,2]$. For $0<h<1/4$, remove the contribution of $(1-v)^j\psi((1-v)/h)$ at $v=\log d/L$. What remains for $d\mid n$ is a fixed smooth weight $g(v)$ supported in $v\le1-h$ on the positive axis. The discrepancy from replacing the count of multiples by $P/\ph(d)$ for odd squarefree $d$ is $o_h(N)$ by \eqref{EH}.
+
+For completeness, the main term uses
+\[
+ \sum_{d\ {\rm odd}}\frac{\mu(d)}{\ph(d)}g(\log d/L)
+ =-2C_2g'(0)/L+o_h(1/L).
+\]
+Indeed the Dirichlet series on the left before testing is $\zeta(1+s)^{-1}H(s)$ with $H(0)=2C_2$. Its local correction is $(1-p^{-s}/(p-1))/(1-p^{-1-s})$ for $p>2$ and $(1-2^{-1-s})^{-1}$ for $2$. The series for $H$ converges absolutely for $\Re s>-1/2$. Consequently the partial sums of $\mu(d)\ind_{2\nmid d}/\ph(d)$ have arbitrary inverse logarithmic decay by convolution and the classical zero-free-region prime number theorem for $\mu$. Their logarithmic moment equals $-2C_2$ by differentiation at zero. Partial summation with the Taylor remainder at zero costs $O_h(L^{-2})$. Since $g'(0)=-j$ the required main term follows.
+
+To bound the removed weight, apply Pollack's Theorem 1.1 \cite{P} to nonnegative multiplicative functions satisfying $g_0(\ell^k)\le2$ for every prime power. The bound needed here is
+\[
+ \frac1N\sum_n g_0(n)\ll\exp\left(\sum_{\ell\le x+2}\frac{g_0(\ell)}{\ell}\right).
+\]
+Indeed remove the nonzero residue $2$ at all odd primes up to $x/2$ in the interval for $n$, giving the extra density $O(1/L)$. The divisor-function growth bound is uniform since $g_0\le\tau_2$. For real $\xi$, take
+\[
+ g_0(n)=\left|\sum_{d\mid n}\mu(d)d^{i\xi/L}\right|
+       =\prod_{\ell\mid n}2|\sin(\xi\log\ell/(2L))|.
+\]
+Its normalized sum is $O((1+|\xi|)^{4/\pi})$ for $|\xi|\le L^{1/3}$ and $O(L^2)$ globally. Indeed primes up to $\exp(L/(1+|\xi|))$ contribute $O(1)$ to the exponent by $|\sin t|\le |t|$. On larger primes use the prime number theorem with classical error by partial summation, which costs $O(1)$ uniformly since the argument of the sine varies by $O(L^{1/3})$ and the lower cutoff exceeds $\exp(L^{2/3}/2)$. The integral of $2|\sin t|/t$ up to $O(|\xi|)$ starting at $|\xi|/(2+2|\xi|)$ is bounded above by $(4/\pi)\log(1+|\xi|)+O(1)$ by periodicity. The global estimate follows from $g_0(\ell)\le2$.
+
+The Fourier transform of the removed test is $O_{j,B}(h^{j+1}(1+h|\xi|)^{-B})$ for every fixed $B$. Invert, using the preceding bound up to $L^{1/3}$ and the global bound above it. For fixed $h$ and then $x\to\infty$, this costs $O(h^{j-4/\pi})+o_h(1)$ after normalization. Sending $h$ to zero proves \eqref{as}.
+
+The contribution to \eqref{as} vanishes when $\omega(n)>j$ by repeated differences. Pollack with $g_0(n)=(1/2)^{\omega(n)}$ shows that only $O(N\sqrt L)$ terms have $\omega(n)\le3$. We may thus replace $1$ by $\log n/L$ inside the power with error $o(1)$ after normalization. Divisibility by a prime square with prime $>L^{10}$ costs $O(x/L^{10})$ terms. If a prime $\ell\le L^{10}$ divides $n$, pairing divisors with and without this prime gives a weight $O_j(\log L/L)$, also negligible on this support. This justifies using distinct primes throughout. The two formulas after expansion are
+\[
+ T+2\sum_{n=qr}u_q(1-u_q)=2N+o(N),\qquad
+ T+3\sum_{n=qr}u_q(1-u_q)+6C=3N+o(N).
+\]
+The error from replacing $u_q+u_r$ by $1$ is again negligible. Subtraction gives $T=12C+o(N)$.
+
+\section{How a deficit on one interval would force twins}\label{deduce}
+Define a nonnegative measure $\nu_x=N^{-1}\sum_{n=qr}2u_q(1-u_q)\delta_{u_q}$, dropping $n>x$ at negligible cost. Its total mass under \eqref{EH} is $2-T/N+o(1)$. Every weak limit on $[0,1/2]$ has density at most $4$. Indeed repeat the small-end sieve on each cell in $[0,1/2]$, with weight $2u_q(1-u_q)$ and total level $x^{1-\eps}$, taking $\eps$ small. Use \eqref{EH} on squarefree combined moduli $qm$, where the multiplicity for $q\ge x^\alpha$ is bounded for each fixed $\alpha>0$. For $q\mid m$ the non-squarefree errors are negligible by Brun--Titchmarsh and $\sum_{q\ge x^\alpha}1/(q-1)^2\ll x^{-\alpha}$. The limiting majorant as the mesh and $\eps$ go to zero is
+\[
+ \frac{2u(1-u)}{u}\frac{2}{1-u}\dd u=4\dd u.
+\]
+The unconditional small-end bound from Section 3 on $(0,\alpha)$ is $O(\alpha)$, so there is no atom at zero.
+
+On a convergent subsequence of Theorem~\ref{cond} pass to a further subsequence with limiting density $w(u)$. We have
+\[
+ 0\le w\le4,\qquad \int_0^{1/2}w=2-t,\qquad
+ b=\int_0^{1/2}\frac{w(u)}{1-u}\dd u .
+\]
+Since $1/(1-u)$ is increasing, the minimum and maximum are obtained by placing density $4$ on intervals of length $(2-t)/4$ at the left and right ends respectively. Indeed subtract the value of the integrand at the inner endpoint before comparing densities. Evaluating the integrals proves Theorem~\ref{cond}.
+
+For $0<\alpha<\beta\le1/2$ the unweighted semiprime count with $\alpha\le u_q\le\beta$, normalized by $N$, has subsequential limit $\int_\alpha^\beta w(u)/(2u(1-u))\dd u$. If on an unbounded sequence its normalized count is at most
+\[
+ 2\log\frac{\beta(1-\alpha)}{\alpha(1-\beta)}-\eta
+\]
+for some fixed $\eta>0$, then $T/N\ge2\alpha(1-\alpha)\eta-o(1)$ on that sequence under \eqref{EH}. Indeed the mass of $4-w$ on that interval alone is at least this quantity. For example, in $[1/3,1/2]$ a saving of just $0.01$ below $2\log 2$ would give $T/N\ge1/225-o(1)$ there. This is a conditional criterion. The unconditional bound of Theorem~\ref{upper} leaves a gap even to $4\log 2$.
+
+\paragraph{A weaker sufficient condition.}
+The triple identity needs only one signed discrepancy. Take $g(v)=(1-v)^3-\tfrac32(1-v)^2$. Assume along the sequence of interest that
+\[
+ \limsup_{h\downarrow0}\limsup_{x\to\infty}
+ \frac1N\sum_{\substack{d\le x^{1-h}\\d\ {\rm odd}}}
+ \mu(d)\,g(\log d/L)\left(1-\psi\left(\frac{1-\log d/L}{h}\right)\right) E_d
+ \le \rho .
+\]
+The proof of \eqref{as} for this combination has zero main term because $g'(0)=0$. Its endpoint error tends to zero independently of any progression hypothesis. Hence $T/N\ge12C/N-2\rho-o(1)$. In particular a positive lower bound for the triple count with this weight suffices if $\rho$ is small enough. We have no such joint estimate.
+
+\small\begin{thebibliography}{9}
+\bibitem{L} J. D. Lichtman, \href{https://arxiv.org/abs/2109.02851v2}{arXiv:2109.02851v2}, Theorems 2.2 and 2.10.
+\bibitem{P} P. Pollack, \href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Nonnegative multiplicative functions on sifted sets, and the square roots of $-1$ modulo shifted primes}, Glasgow Mathematical Journal 62 (2020), Theorem 1.1.
+\bibitem{S} Companion draft, \emph{A twin-prime test with two large factors}, Section 5.
+\end{thebibliography}
+\end{document}

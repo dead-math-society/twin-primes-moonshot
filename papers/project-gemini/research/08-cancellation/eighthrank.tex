@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{\color{navy}Cancellation across layers of a rank integral\\[3pt]
+\large An overlap estimate sensitive to the true size of the support}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\section{The result}
+Suppose $S\subseteq[-1,1]$ is symmetric, a finite union of intervals, and $f$ is even, real, bounded, measurable and zero off $S$. For $0<d\le1$ define
+\[
+ v=(1+|x-y|/2)^{-1},\qquad
+ K(x,y)=\frac{v}{(1+\max(|x|,|y|))^2},\qquad
+ q=\sqrt{\min(1/v,2d)} .
+\]
+Write $U=\{x\in S\text{ or }y\in S\}$ and $O=S\times S$. Integrals use $\dd x\,\dd y$ on $\mathbb R^2$.
+\begin{theorem}
+For $d>3/4$ set $\eta=\max(0.738,1/\sqrt{2d})$. Then
+\[
+ \left(\iint K|f(x)-f(y)|\right)^2
+ \le\iint \frac{K}{q}(\ind_U-\alpha\ind_O)
+       \iint K q(f(x)-f(y))^2
+\]
+with $\alpha=0.431+0.20(\eta-0.738)$. More generally, for all $0<d\le1$ and $|S|>0$ one can use entry $(\lceil20d\rceil,\lceil10|S|\rceil)$ of \texttt{eighthrank2.txt} divided by $1000$.
+\end{theorem}
+At $d=1$ the coefficient increases from $0.405$ in \cite{R} to $0.431$. The main gain comes from keeping both signs of a rank kernel when integrating over a cut in the position variable. Its contribution is a quadratic polynomial in three moments on the cut. We also allow different coefficients on a rank and its sign. For smaller $d$ we use the actual length of $S$ to count extra points where $f$ vanishes.
+
+Normalize $q$ by dividing by $\min(1,\sqrt{2d})$, which leaves the inequality unchanged. Henceforth $q$ is normalized. Put $k=\min(1,1/\sqrt{2d})$ and $\eta=\max(0.738,k)$ for all $d$. It suffices to prove
+\begin{equation}\label{def}
+ \iint_U\frac{K}q\left(q|f(x)-f(y)|-1\right)^2
+ \ \ge\ \alpha\iint_O K/q .
+\end{equation}
+Indeed minimize over nonnegative multiples of $f$. A null support or zero energy is immediate.
+
+\newpage
+\section{Folding and the reciprocal weight}
+We recall the decomposition proved in Sections 2--3 of \cite{R}. Put
+\[
+ w(a)=1-(1+a/2)^{-1/2},\qquad \omega=0.184,\qquad
+ g(a)=\min(w(a),1-k),\qquad z_x=g(|x|)/\omega.
+\]
+For $x\in S$ we have $0\le z_x\le1$. In \eqref{def} keep all of $O$ and for each $x\in S$ keep a fixed fraction of the $K(x,y)\dd y$ mass on $|y|>1$ equal in mass to $r_x\int_S K(x,y)\dd y$, where
+\[
+ r=0.445,\qquad r_x=r/(1-0.39z_x^2).
+\]
+Keep the exterior pairs in both orientations. This is possible because the interior mass is at most $0.8493(1-0.39(w(|x|)/\omega)^2)$ and the exterior mass exceeds $0.378$ by \cite{R}. The capped $z_x$ here only reduces the required mass.
+
+Fold to absolute values on $O$. The resulting $K$ measure is a positive mixture of independent pairs of a common nonatomic law $\mu$ on $S\cap[0,1]$. Indeed $v$ is a positive mixture of triangular kernels $(a-|x-y|)_+$, each an integral of products of two identical moving interval indicators. The other factor in $K$ is a positive mixture of centered interval restrictions. Restrict to $S$, fold, and normalize each component. Restore the two distances at folded radii $a\ge b$ with probabilities proportional to $v$ at $a\pm b$. Attach the exterior law proportional to $K(x,y)\dd y$ on $|y|>1$ to each marginal, with multiplier $r_x$.
+
+\paragraph{A bound using the smaller radius.}
+On $O$ let $W=1-\E(1/q\mid x,y)$ after folding. With $\kappa=\omega-(1-\eta)/3$,
+\begin{equation}\label{weights}
+ 0\le\omega\max(z_x,z_y)-W\le\kappa\min(z_x,z_y).
+\end{equation}
+In fact $W$ is the weighted mean of $g(a\pm b)$. The difference from $g(a)$ equals
+\[
+ \delta(b)=g(a)-\frac{g(a+b)+g(a-b)}2+
+ \frac{b}{2(2+a)}(g(a+b)-g(a-b)).
+\]
+The first two terms together form a convex function of $b$ vanishing at $0$, by concavity of $g$. Thus $\delta(b)/b$ increases for $0<b\le a$. Since $g(b)/b$ decreases, $\delta(b)/g(b)\le\delta(a)/g(a)$ when $g(b)>0$. For $b=a$ the mean is $g(2a)/(2+a)$, at least $(1-\eta)g(a)/(3\omega)$ by $w(2a)\ge1.5w(a)$ on $[0,1]$ (rationalize the square roots), $1-\eta\le1.5\omega$, and $1-\eta\le1-k$. The zero cases follow directly.
+
+\newpage
+\paragraph{Control at the exterior points.}
+For each exterior conditional law write $e_x=\E_e(1/q\mid x)$. We have
+\[
+ \eta\le e_x\le\eta+0.10.
+\]
+For the lower bound see \cite[Section 2]{R}, which pairs $y,-y$ and uses eight midpoint rectangles. For the upper bound $1/q=\max(k,\sqrt v)$. Bound the excess by $(\sqrt v-0.738)_+$. At $y>1$ use lower bounds $y-1,y$ for the two distances and put $v_a=(1+a/2)^{-1}$. Dividing by the mass lower bound gives
+\[
+ e_x-\eta\le\frac1{0.378}\int_1^3\sum_{a\in\{y-1,y\}}
+ \frac{v_a(\sqrt{v_a}-0.738)_+}{(1+y)^2}\dd y<0.10 .
+\]
+Beyond $3$ the numerator vanishes. The checker takes $200$ left rectangles for this decreasing integrand and rounds the roots up at $10^{-10}$.
+
+\section{Two independent rank coefficients}
+Fix a component. Use $\E$ for its independent points $x,y$ and the conditional distance. Order by $(f(x),x)$ lexicographically, and let $H(x,y)$ be $1$ if $x$ is larger in this order and $-1$ otherwise. Set $b_x=\E_y H(x,y)$, $s_x=1$ for $f(x)\ge0$ and $-1$ otherwise, $m=\E s_x$. Then $b_x$ is uniform on $[-1,1]$ by the nonatomic tie breaker and $s_x=1$ above the rank threshold $-m$. Write
+\[
+ R=0.377,\quad D=0.278,\quad
+ h_x=(1-R)b_x+D(s_x-m),\quad Z_x=D(s_x-m)-R b_x ,
+ \quad C=H-h_x+h_y.
+\]
+Since $\E_y C=-Z_x$ and $C$ is antisymmetric, we have
+\[
+ \E[C(f(x)-f(y))]+2\E[Z_x f(x)]=0.
+\]
+Put $F(t)=2t-t^2$, $\alpha_0=0.426$, $A=1-\alpha_0=0.574$, $G=A-(h_x-h_y)^2$, $Y=s_x Z_x$. Denote the component's retained contribution to \eqref{def} by $\mathcal D$. Dropping the squares with numerators
+\[
+ (H-q(f(x)-f(y))-C)^2,\qquad
+ (s_x-q f(x)-Z_x/r_x)^2
+\]
+and denominator $q$, the second with multiplier $2r_x$, gives
+\begin{equation}\label{drop}
+ \mathcal D-\alpha_0\E(1/q)\ge\E[(1-W)G]+2\E[e_xr_x F(Y/r_x)].
+\end{equation}
+The unweighted linear terms cancel by the preceding identity. This uses $F(HC)=1-(h_x-h_y)^2$ and $H(f(x)-f(y))=|f(x)-f(y)|$.
+
+\newpage
+\section{Cancellation at a fixed level}
+Write $V=\E h_x^2$, $N_x=\E_y[(-G)_+]$ and
+\[
+ L=A-2V+4\eta\E Y-\frac{2\eta}r\E Y^2
+        -0.10\,\E[2r(-F(Y/r))_+].
+\]
+Since $\E h_x=0$, and $2r_x F(Y/r_x)=2r F(Y/r)+0.78Y^2z_x^2/r$, the right side of \eqref{drop} is bounded below by
+\[
+ L-\E[WG]+\frac{0.78\eta}{r}\E[Y^2z_x^2].
+\]
+The next step preserves the cancellation in $G$ between ranks that are close and ranks that are far apart. By \eqref{weights} and $\min(z_x,z_y)\le z_x$,
+\[
+ \E[WG]\le\omega\E[\max(z_x,z_y)G]+\kappa\E[z_xN_x].
+\]
+For $0<t<1$ put $\chi_x=\ind_{z_x\ge t}$ and $p=\E\chi_x$. The maximum is the integral of $\chi_x+\chi_y-\chi_x\chi_y$. The signed contribution from the intersection has the exact formula
+\[
+ \E[\chi_x\chi_yG]=Ap^2-2p\,\E[\chi_x h_x^2]+2(\E[\chi_x h_x])^2 .
+\]
+Dropping the last nonnegative term and using $z_x^2=\int_0^1 2t\chi_x\dd t$ shows that the deficit in \eqref{drop} is at least $L-J$, where
+\begin{align*}
+ J&=\int_0^1\sup_{0\le\chi\le1}\E[\chi_x Q_x(\E\chi,t)]\dd t,\\
+ Q_x(p,t)&=\omega\left(2(A-V-h_x^2)+p(2h_x^2-A)\right)
+        +\kappa N_x-\frac{1.56\eta}{r}tY^2.
+\end{align*}
+Here the supremum allows all measurable weights. For a given $p$ and any real $\lambda$ a valid upper bound is
+\begin{equation}\label{dual}
+ \E[\chi_x Q_x(p,t)]\le\lambda p+\E[(Q_x(p,t)-\lambda)_+].
+\end{equation}
+This last expectation involves only one rank. The bound is convex in $p$ for fixed $\lambda$, so it suffices to evaluate the endpoints of each $p$ interval with a common $\lambda$. The supremum in $J$ is convex in $t$ and also convex in $\eta$, since the integrand for each choice of $\chi$ is affine in each separately. In particular $L-J$ is concave in $\eta$.
+
+\newpage
+\section{Rational bounds for the rank integral}
+We can reverse $s_x,b_x,m$ together without changing $G$ or $Y$, so take $m\ge0$. Use $s=s_x$, $u=s(b_x+m)$ with density $\dd u/2$ on $[0,1+sm]$ for each sign. Directly,
+\[
+ h_x=s(0.623u+0.278)-0.901m,\qquad
+ Y=0.278-0.377u+0.099sm.
+\]
+Since $\E b_x s_x=(1-m^2)/2$, the needed moments are
+\begin{align*}
+ V&=(1-R)^2/3+D(1-R+D)(1-m^2),\\
+ \E Y&=(D-R/2)(1-m^2),\qquad
+ \E Y^2=R^2/3-D(R-D)(1-m^2).
+\end{align*}
+As $Y<2r$ and its endpoints at $u=1+sm$ are $D-R-Dsm$, the negative part in $L$ is
+\[
+ \E[2r(-F(Y/r))_+]=\sum_{\pm}\frac{a_\pm^2+a_\pm^3/(3r)}R,
+ \qquad a_\pm=(R-D\pm Dm)_+ .
+\]
+For each of $M=600$ equal cells of $m$ take the smaller endpoint value for the affine function of $m^2$ in $L$, and the largest $a_\pm$ separately in each subtracted term.
+
+\paragraph{Bounding $Q$.}
+Use cells $[i,i+1]/M$ of $u$, extending the two lengths to the largest values on the $m$ cell. Thus if $m\in[j,j+1]/M$ use $M+sj+\ind_{s=1}$ cells for sign $s$. Round down $V$ and the minima of $h_x^2,Y^2$ at scale $10^7$. These squared terms have nonpositive coefficients in $Q$ for $0\le p\le1$. Take an upper bound for $N_x$ by using the greatest $|h_x-h_y|$ on each pair of cells. For indices $i,i'$ this is $0.623(|i-i'|+1)/M$ for like signs and $0.623(i+i'+2)/M+0.556$ for opposite signs. The program uses cumulative sums of the resulting positive parts, rounding up at the same scale, and the larger inner lengths just described.
+
+\paragraph{Bounding $J$.}
+Divide $p$ into $P=16$ cells. On cell $[a,a+1]/P$ choose $\lambda$ from the upper estimates of $Q$ at the left endpoint, at zero-based index $\lfloor(2a+1)M/P\rfloor$ in decreasing order. This choice is arbitrary for validity. Use this same number in \eqref{dual} at both endpoints, with the larger outer lengths for the positive part. Take the maximum of all bounds and zero. Integrate the bounds in $t$ by ten trapezoids. The checker scales $Q$ by $10^7\cdot1000P$, rounding the positive term in $N_x$ up and the subtracted $Y^2$ term down in magnitude.
+
+
+\newpage
+\paragraph{Conclusion for the largest $d$.}
+Run \texttt{eighthlayer\_check.py}, which compiles \texttt{eighthlayer.cpp} with signed overflow checks. Uniformly in $m$, the results are
+\[
+ \eta=0.738:\quad L-J>0.0059,\qquad
+ \eta=0.820:\quad L-J>0.0235.
+\]
+For $d>3/4$ the parameter $\eta$ belongs to this interval. By concavity, $L-J\ge0.005+0.20(\eta-0.738)$. Since $\E(1/q)\le1$, \eqref{drop} proves \eqref{def} on integrating over components, giving the first claim.
+
+\section{Using the actual support length}
+Let $a=\lceil20d\rceil/20$, $b=\lceil10|S|\rceil/20$, $k_0=\min(1,1/\sqrt{2a})$, $e=\max(0.738,k_0)$ and $c=\max(0.816,k_0)$. On interior folded pairs the average of $1/q$ is at least $c$ by $W\le0.184$. Keep exterior pairs from all $y\notin S$. The contribution to their $K$ mass from $[-1,1]\setminus S$ is at least $(1-b)/3$, since the average of $v$ at $y,-y$ is at least $2/3$. The resulting exterior reciprocal average is at least $e$ by symmetry.
+
+\paragraph{First bound.}
+By centered rearrangement as in \cite[Section 2]{P}, the interior mass at any $x$ is at most $M(b)=4(b/(1+b)+\log((1+b/2)/(1+b)))$. Set
+\[
+ r_0=\frac{0.378+(1-b)/3}{M(b)},\quad
+ \beta=1/(1+r_0),\quad z=\min(1,\sqrt{1-\alpha}/(2\beta)).
+\]
+One may decrease $r_0$ using an upper bound on $M$. With exterior ratio $r_0$, the proof in \cite{P} gives \eqref{def} whenever
+\begin{align*}
+ 1-2\beta/3-\alpha\ \ge\
+ &(1-c)\left[(1-\alpha)(2z-z^2)-8\beta^2(z^3/3-z^4/4)\right]\\
+ &+(1-e)2r_0(\beta-\beta^2/3).
+\end{align*}
+Indeed the two positive parts there use the interior and exterior reciprocal lower bounds separately. Each conditionally averaged square completion depends on the reciprocal only through terms with a coefficient fixed by the folded points. The checker uses the same logarithm and square-root enclosures as \cite{P}.
+
+\newpage
+\paragraph{Second bound.}
+We may also improve the exterior multiplier of \cite{R} to
+\[
+ \frac{r_1}{1-0.39\widetilde z_x^2},
+ \quad r_1=\frac{0.378+(1-b)/3}{0.8493},\qquad
+ \widetilde z_x=w(|x|)/0.184.
+\]
+Here the original uncapped position $\widetilde z_x$ is used. The mass comparisons above and the interior estimate in Section 2 justify the choice. The old proof only used the exterior reciprocal bounds $\eta\le e_x\le1$, still valid with the added pairs. In the notation of \cite{R}, write $\lambda=0.97$, $B=0.36$, and $Y_0=s_x(s_x-m-b_x)/(1+B)$. The unweighted exterior term after completing the square with exterior multiplier $r_x$ is
+\[
+ 2r_x F(\lambda B Y_0/r_x)
+   =4\lambda B Y_0-2(\lambda B Y_0)^2/r_x .
+\]
+Increasing the multiplier thus adds a nonnegative quadratic term. Its reciprocal-weighted contribution per unit component is bounded below by
+\[
+ 2e\cdot0.61\left(\frac{0.97\cdot0.36}{1.36}\right)^2
+   (1/0.445-1/r_1)/3
+\]
+because $\E Y_0^2=1/(3(1+B)^2)$, $1-0.39\widetilde z_x^2\ge0.61$, and $e_x\ge e$. Since $\E(1/q)\le1$, we may add this quantity to $0.405575+0.26(e-0.738)$ from the endpoint margins of \cite{R}.
+
+\paragraph{Reproducing the table.}
+The file \texttt{eighthrank\_check.py} takes the best certified entry from these two estimates and, when $\lceil20d\rceil\ge16$, the first part of the theorem evaluated at $\eta=e$. Monotonicity in $\eta$ permits this substitution. The program tests the first bound directly at the chosen integer coefficient per thousand whenever the other bounds do not suffice. It checks all $400$ entries of \texttt{eighthrank2.txt}. The earlier endpoint checks use \texttt{seventhrank\_check.py}. These finite inequalities establish the numerical inputs to the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{R}\emph{A weighted inequality for differences}, earlier research draft, \texttt{seventhrank.pdf}.
+\bibitem{P}\emph{A sharper absolute tail for the 100-factor test}, earlier research draft, \texttt{seventhmain.pdf}.
+\end{thebibliography}
+\end{document}
+

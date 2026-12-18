@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={A tighter bound on the twin prime sum}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{This is a research draft. The finite certificates check numerical steps. The analytic proofs await independent review.}
+\titleline{1}{A tighter bound on the twin prime sum}
+The new estimate brings the upper bound for $S_{100}$ down from $2.02999$ to $2.01073$. It works on every sufficiently large scale. The remaining difficulty is to get the sum far enough below $2$ on even one unbounded sequence. \textbf{The twin prime conjecture remains open.}
+
+\head{What the sum measures}
+Take $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$. Among the primes $p\in I$, let $T$ count those with $n=p+2$ prime. Put
+\[
+ C_2=\prod_{q>2,\ q\ \mathrm{prime}}\left(1-\frac1{(q-1)^2}\right),\qquad N=2 C_2P/L.
+\]
+Here $N$ is the Hardy--Littlewood prediction to leading order. With $\mu$ the M\"obius function, $\omega$ the number of distinct prime factors and $t_+=\max(t,0)$, write
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}} W(n).
+\]
+When $n=qr$ for primes $q<r$, the weight is $2\log q/L$. Some other terms are negative.
+
+\boxline{\centering For every fixed even $K\ge100$ the draft proves\par\smallskip
+$\displaystyle\limsup_{x\to\infty}|T/N+S_K-2|\le 3.873888(8/9)^{K/2}+\frac{252}{13}(8/21)^{K/2}+10^{-20}.$\par\smallskip
+At $K=100$ the right side is less than $0.01073$. Thus $S_{100}\le1.989$ along an unbounded sequence would give $T/N\ge0.00027-o(1)$ there.}
+
+\head{Where the improvement comes from}
+\sk The earlier expansion gives $\sum_{p\in I} W(p+2)=2N+o(N)$ over primes. The squarefree odd counts above one cancel exactly. It remains to bound the even counts starting at 102 and to use the earlier estimate for repeated factors.
+
+For each even count, integrate over the relative logarithms of the prime factors. Remove coordinates one at a time with probabilities proportional to their sizes. After $i$ steps, the signed difference can be nonzero only in $2^i$ intervals of radius equal to the mass remaining. A random walk gives the smallest total length of these covers. A separate calculation measures how much two translated copies overlap. The proof uses the small support on both sides of Cauchy--Schwarz by showing that the Fourier integral induces nearly the same laws for the removal ratios.
+
+A sieve using \href{https://arxiv.org/abs/2505.00653v2}{Pascadi, Proposition 4.4} improves the arithmetic multiplier from $4$ to $3.2$ plus a small correction. With the earlier multiplier alone the new support calculation gives error below $0.01342$.
+\newpage
+\where{The comparison sets test the strength of specified hypotheses. They give no lower bound on the sum over primes.}
+\titleline{2}{Can choosing the scales solve the problem?}
+Write $t^*=\limsup T/N$. Page 1 gives an unconditional relation between the two limits,
+\[
+ 2-t^*-0.01073\ \le\ \liminf S_{100}\ \le\ 2-t^*+0.01073 .
+\]
+Thus a small error makes this particular subsequence problem tightly linked to a positive proportion of the expected twins. The argument gives no positive lower bound on $t^*$.
+
+\head{A test of what divisor counts can prove}
+Replace the primes $p$ in $S_{100}$ by members $a$ of a fixed set of odd integers $\mathcal A$. Keep the same normalization. We constructed two such sets with $\#(\mathcal A\cap I)\sim P$, with every $a+2$ composite, and with limits on opposite sides of 2.
+\boxline{\centering
+$\displaystyle\lim_{x\to\infty}S_{100}(\mathcal A_+;x)>2+5\cdot10^{-42},\qquad
+\lim_{x\to\infty}S_{100}(\mathcal A_-;x)<2-5\cdot10^{-42}.$\par\smallskip
+The limits hold for real $x$. In particular no unbounded sequence for $\mathcal A_+$ can produce a saving below 2.}
+
+For every odd $d\le x^{0.65}$ both sets have
+\[
+ \#\{a\in\mathcal A\cap I:d\mid a+2\}
+   =P/\varphi(d)+O_A(P/(dL^A)) \qquad(A>0).
+\]
+They also satisfy strong versions of this estimate with the count weighted by the parity of the number of factors of $a+2$, subject to the factor restriction in the report. The positive margin is tiny. Its significance is the strict sign, which persists on all large scales.
+
+\sk Keep 98 small prime factors and choose two more groups of one or three prime factors each. A signed perturbation on these groups changes the contributions at 100, 102 and 104 factors. The prescribed divisor counts cancel under the perturbation. Only the first of the three counts is retained by $S_{100}$. Concentration and control of partial intervals produce two fixed sets.
+
+\head{A conditional way to remove the entire upper error}
+For the actual primes write $E_d=\#\{p\in I:p\ {\rm prime},\ d\mid p+2\}-P/\varphi(d)$. Suppose $\sum_d |E_d|=o(N)$ on a sequence for each fixed $\alpha,\delta>0$, over odd squarefree $d\le x^{1-\delta}$ with all prime factors below $\sqrt x$ and a divisor $m>\sqrt x$ composed of at least 101 primes above $x^\alpha$. Then
+\[
+ S_{100}\le 2-T/N+o(1)
+\]
+on that sequence. This estimate on the progressions remains open. Its consequence would still allow $T/N\to0$.
+
+\sk A marked sieve identity relates consecutive factor counts by merging two relative lengths. Iterating the relation is equivalent to deleting random cuts of a unit interval. The variance of any centered continuous test tends to zero. This fixes the shape of the omitted distributions wherever the weight is nonzero, up to one parity parameter.
+\newpage
+\where{Page ranges refer to the combined report. Each individual article has its own page numbers.}
+\titleline{3}{A narrower family of parity estimates}
+For the actual primes, define the signed sum
+\[
+ Q_d=\sum_{\substack{p\in I,\ p\ {\rm prime}\\d\mid p+2}}\lambda(p+2),\qquad
+ \lambda(n)=(-1)^{\Omega(n)},\qquad \ell=\log L .
+\]
+Here $\Omega$ counts prime factors with multiplicity. We can reduce the number of factors allowed in a sufficient family of moduli from about $2\ell$ to about $\ell$, assuming the prime comparison stated in Section 2 of the seventh article, drawn from \Hughes's Theorem 36.
+
+\boxline{Under that comparison, for any fixed $\eta>0$ it would suffice to have
+\[
+ \max_{\substack{d\le x^{1/2-1/(8\ell)},\ d\ {\rm odd\ squarefree}\\
+                  \omega(d)\le (1+\eta)\ell}}
+ \frac{\varphi(d)}P |Q_d|\ll L^{-3/2-\eta}
+\]
+along an unbounded sequence. This would give $T\sim N$ there. The displayed cancellation remains open. The estimate on page 1 does not use the Hughes comparison.}
+
+\sk Divide the small primes into intervals and reveal the number of factors in each interval. The comparison controls a sum of absolute errors when many intervals are occupied. On the remaining integers, a polynomial in divisibility indicators produces coefficients on fewer moduli at lower total cost. The last article specifies the coefficients and also gives a sufficient one-sided bound.
+
+\head{A second criterion independent of the comparison}
+With $Y=2$ in Appendix C, the explicit coefficients there give $T/N=1-\sum c_dQ_d/(2N)+o(1)$. Either $\sum c_d Q_d\le 1.956N$ or $\max_{d\in\mathcal Q}\varphi(d)|Q_d|/P\le20.65/L^2$ along an unbounded sequence would therefore give $T/N\ge0.022-o(1)$ and eventually $S_{100}<1.989$. Here $\mathcal Q$ is the larger family in Appendix C. Both estimates remain open.
+
+For the second implication use $\sum |c_d|/\varphi(d)\sim L/8$ and $20.65/(32C_2)<0.978$. Multiplying the factors of $C_2$ through 5001 and bounding the remaining product below by $1-1/5000$ gives $C_2>0.66$.
+\head{The two-factor contribution}
+For the unnormalized contribution $B$ from squarefree $p+2=qr$ with primes $q<r$, a second application of the distribution estimate to nearly equal factors gives
+\[
+ (B+\tfrac23 T)/N\le 3.5741+o(1).
+\]
+The previous upper bound was $3.6172$. The predicted value of $B/N$ alone is $2\log 2$.
+
+\head{Contents of the combined report}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+\toprule
+New calculations & Pages & Related results & Pages\\
+\midrule
+Main proof & 4--8 & Conditional rigidity & 22--28\\
+Random walk & 9--12 & Two fixed comparison sets & 29--35\\
+Interval overlaps & 13--16 & A reduced family of parity tests & 36--43\\
+Sieve improvement & 17--21 & &\\
+\midrule
+Earlier proofs & & &\\
+Absolute expansion & 44--51 & Earlier parity models & 56--66\\
+Fourier estimate & 52--55 & Semiprime contribution & 67--72\\
+\bottomrule
+\end{tabular*}
+\normalsize
+
+\end{document}

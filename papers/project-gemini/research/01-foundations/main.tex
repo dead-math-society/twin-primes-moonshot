@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cont}{\operatorname{cont}}
+\allowdisplaybreaks
+\title{\color{navy}Liouville at a shifted product\\[3pt]\large A proposed proof of the arbitrary-coefficient bilinear estimate}
+\author{Research draft for \emph{Four conjectures between us and twin primes}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a candidate proof of Conjecture 3 of the supplied note. It uses the marked-factor estimate of Hughes \cite{H} and modifies the determinant argument of \cite{PD,LWW,H}. We retain nonprimitive vectors in the determinant graph, with a bound on their common divisor. A change of lattice coordinates keeps the principal operator estimate independent of this bound. An energy decrement then reduces the remaining major arcs to the marked-factor estimate. This is a research argument for review. The extension and assembly have no formal verification.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let $x=AB$ with $A,B\ge x^\delta$ for a fixed $\delta>0$. For any $\eta>0$ and any complex coefficients bounded in modulus by one, the proposed bound is
+\[
+ \left|\sum_{m\le A}\sum_{k\le B}\alpha_m\beta_k\lambda(mk+2)\right|
+ \ll_{\delta,\eta} x(\log x)^{-1/2+\eta}.
+\]
+\end{theorem}
+Here $\lambda(n)=(-1)^{\Omega(n)}$ and $e(u)=\exp(2\pi i u)$. The bound is at the scale of dense rectangles. It gives no useful estimate by direct restriction to two prime variables.
+
+\paragraph{How to read the argument.}
+The first proposition compares two quadratic forms. Its proof occupies the determinant part of the paper. It is the part that needs the most scrutiny. The later analytic argument uses this proposition once, on a remainder with small correlations against $m^{it}$ in residue classes. The structured terms are treated by marking prime divisors of $m$. For the remainder we mark prime divisors of $mk+2$ instead. Hughes's Theorem 28 requires a special M\"obius-type coefficient and a sifted second variable. Applying that theorem directly would leave a gap.
+
+\section{The comparison to be proved}
+Throughout a rectangle let $X=MN$, $L=\log X$, $M,N\ge X^\delta$ and
+$m,r\in(M,2M]$, $k,s\in(N,2N]$. We may decrease $\delta$ in passing to rectangles. Write $\nu=2$. Fix $c\ge2$, $0<\vartheta<1/2$ and
+$0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$. Use any $K$ bands, relabelled in increasing order, with
+\[
+ \mathcal P_i=\{p\text{ prime}:\exp(w_i)<p\le\exp(cw_i)\},\quad
+ w_1\ge L^\kappa/2,\quad w_{i+1}\ge8cw_i,\quad cw_K\le L^\vartheta.
+\]
+Write $f=\exp(L^\kappa/2)$, $V_i=\sum_{p\in\mathcal P_i}1/p\asymp_c1$,
+$V=\prod V_i$, and $\mathcal A$ for products of one prime per band.
+Let $\psi_0$ be a real smooth dyadic partition function supported on $[1,4]$ and $\psi_1$ a real even smooth compactly supported function equal to 1 on $[-10,10]$. For dyadic $Y$ meeting the support in $a\in\mathcal A$ we have $Y\gg f$, $\log Y\ll_K L^\vartheta$.
+Set $A_0=100$ and
+\[
+ \mathfrak M=\bigcup_{q\le L^{A_0}}\ \bigcup_{(j,q)=1}
+ \{\theta\in\T:\|\theta-j/q\|\le 2L^{A_0}/Y\},\qquad \T=\R/\Z,
+\]
+where $j$ runs modulo $q$ and $\|\cdot\|$ denotes distance to the nearest integer. For $t=bmk-ars$ put
+\[
+ H(t;a,b)=\psi_1(t/Y)\int_{\mathfrak M}e\big(\theta(t-\nu(a-b))\big)\,d\theta .
+\]
+Define
+\[
+ Q_Y=\frac1{V^2}\sum_{a,b\in\mathcal A}\psi_0(a/Y)\psi_0(b/Y)
+ \sum_{m,k,r,s}\alpha_m\overline{\alpha_r}\beta_k\overline{\beta_s}
+ \ind_{(mk+\nu)/a=(rs+\nu)/b\in\mathbb N}.
+\]
+In $Q_Y^{\rm maj}$ replace the indicator by $H(t;a,b)$.
+\begin{proposition}\label{comparison}
+Suppose $\sum_m|\alpha_m|^2\le2M$, $|\alpha_m|\le L^C$ and $|\beta_k|\le1$ for a fixed $C\ge1$. For $K$ sufficiently large depending on $C,c,\kappa,\vartheta$,
+\[
+ |Q_Y-Q_Y^{\rm maj}|\ll XY L^{-20}.
+\]
+In particular $A_0$ is independent of $C$.
+\end{proposition}
+We prove the proposition over the next sections. We give the modifications to \cite[\S\S4--9]{H} explicitly. A quantity denoted by $O_{\rm rap}(1)$ is $O_D(L^{-D})$ for every fixed $D$. Set
+\[
+ J=\lfloor L^\kappa\rfloor,\quad R=\lceil L^{\vartheta+2\kappa}\rceil,\quad
+ U=L^{10C+2000}.
+\]
+
+\input{initial}
+\section{The model for vectors of bounded content}
+
+We give the local moment argument. The model is indexed by an integer $1\le l\le U$ and a real $r_0$. Write
+$\tau(z)=z_1+r_0z_2$ here for a linear form. Use any finite set of integral positions $z$ with
+\[
+ 1\le\cont(z)\le U,\qquad l/16\le\tau(z)\le16l,\qquad
+ \max_z\tau(z)/\min_z\tau(z)\le16,
+\]
+including $l e_1$, where $e_1=(1,0)^t$. For $u=\cont(z)$ put $z^\circ=z/u$, choose an integral mate $w$ with $\det(z^\circ,w)=1$, and set
+$\rho_z=\tau(w)/\tau(z^\circ)\bmod1$. This is independent of the mate. At an integer position $P$ the same definition uses the first coordinate in place of $\tau$. Each $z$ is nonzero modulo every band prime, with projective line denoted by $[z]_p$. For fixed $z$ and integer $j$,
+\begin{equation}\label{positions}
+ \#\{z':\det(z,z')=j\}\ll U .
+\end{equation}
+Indeed $u\mid j$ is necessary and $z'=h z^\circ+(j/u)w$, where $h+(j/u)\rho_z$ lies in $[u/16,16u]$ upon choosing the corresponding real lift.
+
+\paragraph{Tests for good states.}
+An omission product $D$ of $G$ drops one prime from each $G_i$. Call $(z,G)$ good if the following hold.
+\begin{enumerate}
+\item For each such $D\in[d_0,2d_0)$ and $1\le h\le Y^{0.2}$,
+$\|hD\rho_z\|>Y^{-0.7}$.
+\item For each nonempty $I\subseteq\{1,\ldots,K\}$ let $i_*=\max I$ and $T_f=\prod_{i\notin I}p_i$ with $p_i\in\mathcal P_i$. Except for choices of total probability at most $\exp(-w_{i_*}/4)$ under the product laws $1/(p_iV_i)$, require
+\begin{equation}\label{test}
+ \|\nu(DZ-D'Z')T_f\rho_z\|\ge 100 U^2\exp(-w_{i_*})
+\end{equation}
+for all omission products $D,D'$ of $G$ and all products $Z,Z'$ of one prime per band in $I\setminus\{i_*\}$, whenever $DZ\ne D'Z'$.
+\end{enumerate}
+For each fixed list, the measure of failing $\rho$ on $\T$ is $O_{\rm rap}(1)$. The first test costs $\ll (J+1)^K Y^{-1/2}$. For the second,
+$\log\#\{DZ\}\le K\log(J+1)+c\sum_{i<i_*}w_i\le w_{i_*}/6$
+for large $X$. For fixed $T_f$ the union bound costs $\ll U^2 e^{-2w_{i_*}/3}$ by invariance of uniform measure under integer multiplication. Average and apply Markov's inequality.
+
+\paragraph{Moment statement.}
+On all $(z,G)$ use the matrix $\mathcal K$ of the preceding section with $z,z'$ in place of $P,Q$ and no first-coordinate divisibility requirement. Restrict both endpoints to good states by multiplying by their indicators, giving $A$. Choose independent uniform $\ell_p\in\mathbb P^1(\mathbb F_p)$ over the band primes and let $\Pi_\ell$ retain the states with $[z]_p=\ell_p$ for all $p\mid G$. Set $A_\ell=\Pi_\ell A\Pi_\ell$.
+\begin{lemma}\label{model}
+For $K$ sufficiently large as in Proposition~\ref{comparison}, uniformly in the model,
+\[
+ C_*^2\sum_G\mathbb E_\ell
+ [(A_\ell A_\ell^*)^R]_{(le_1,G),(le_1,G)}
+ \le L^{-100R}.
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the tensor decomposition of \cite[\S5]{H}. Write $\mu_i(p)=1/((p+1)V_i)$ and $\mu(a)=\prod_i\mu_i(a_i)$ for $a=\prod a_i$. In each coordinate $p$ use the Hilbert space of functions on the $p+1$ lines with uniform measure, normalized point vectors $|\ell\rangle$ and constant unit vector $|0\rangle$. Thus $\langle 0|\ell\rangle=(p+1)^{-1/2}$. The space over a state after projection has the factors for $p\mid G$ fixed at $|[z]_p\rangle$ and all other factors free. In direct sum over states these realize the random matrix as one operator $\mathbf A$ on functions of $\ell$. On an edge from $(z',G')$ to $(z,G)$ the factors for $p\mid D$ agree because $D\mid\det(z,z')$ and $p>U$. The block multiplies by $A_{(z,G),(z',G')}$, evaluates the free factors at $b_i$ against $\langle[z]_{b_i}|$, creates factors $|[z']_{a_i}\rangle$ at $a_i$, and leaves the remaining free factors unchanged.
+
+Split each free space into constants and their orthogonal complement. Call the coordinates in the complement $E$. Each step changes $|E|$ by at most $K$. The projected starting vector for a given list, with factor $C_*$, is constant on the free coordinates and has squared norm $C_*^2\prod_{p\mid G}(p+1)^{-1}$. These sum to at most 1 over lists. The moment is the sum of squared norms after $R$ alternating steps, so we can compress at every stage to $|E|\le B_*=KR$. It suffices to bound the compressed operator norm by $L^{-50}$.
+
+Split the operator according to the sets $I,S$ of indices where respectively the evaluated $b_i$ and the created $a_i$ use the nonconstant space.
+
+\par\medskip\noindent\textbf{The term constant on exchanged coordinates}\par\smallskip
+For $I=S=\varnothing$ and fixed $E$ we can ignore the unchanged nonconstant factors. The matrix is a compression to lists avoiding $E$ of the scalar matrix with entries
+\[
+ (J+1)^{-K}\sqrt{\mu(a)\mu(b)}\,\Psi
+\]
+on joined good states. As in \cite[Lemma 26]{H}, order each list isometrically by assigning equal amplitudes divided by $((J+1)!)^{K/2}$ to all orderings. The scalar matrix is the compression of the operator retaining the first $J$ entries per band and exchanging the last, with entries $\sqrt{\mu(a)\mu(b)}\,\Psi$ on good states. Indeed each joined pair allows $(J!)^K$ common orderings. Fix those shared entries. Allow equal last entries as well. The added terms have norm $O_{\rm rap}(1)$ by the weighted Schur test with weights $\sqrt{\mu(b)}$ at rows and $\sqrt{\mu(a)}$ at columns. A specified equality costs $\ll1/f$ in harmonic mass, and \eqref{positions} costs $O(U)$ for the exact determinant and $O(UY)$ for the comparison, whose kernel is $\ll L^{3A_0}/Y$.
+
+Partition by intervals of length $d_0Y/l^2$ for $z_2/\tau(z)$. Each interval interacts with boundedly many others since differences equal determinants divided by $\tau(z)\tau(z')$ up to sign. Within a pair of interacting intervals partition further by the common lines at $p\mid D$. Take any good reference $z_*$ in a nonempty block, set $u=\cont(z_*)$, $v=z_*^\circ$, and choose a mate $w$ for $v$. All positions in the block have the form
+\[
+ z=h v+jD w,\qquad |j|\ll Y/u,\qquad
+ |h+jD\rho_{z_*}|\ll u .
+\]
+Indeed $\det(z_*,z)\ll d_0Y$ and the common lines force $D\mid\det(v,z)$. The change of scale in the lattice
+\[
+ \left(uj/Y,\ (h+jD\rho_{z_*})/u\right),\qquad j,h\in\Z ,
+\]
+is essential. Its covolume is $1/Y$, and its shortest nonzero length $\lambda_1$ lies between $Y^{-0.8}$ and $O(Y^{-1/2})$. For the lower bound a shorter vector would have $|j|\le Y^{0.2}$ and $|h+jD\rho_{z_*}|<uY^{-0.8}<Y^{-0.7}$, contradicting test 1 or integrality if $j=0$. The upper bound is Minkowski's theorem.
+
+A reduced basis (take a shortest vector and reduce a completing vector along it) therefore gives coordinates $z=B_D k$ with $\det B_D=D$, arranging the orientation, and $k$ in an integer box $\mathcal R$ of half-widths $A'\asymp1/\lambda_1$, $B'\asymp Y\lambda_1$. Thus $A'B'\asymp Y$ and both widths lie between $Y^{0.1}$ and $Y^{0.9}$. In particular this costs no factor of $U$ in the area. In these coordinates $t=\det(k,k')$.
+
+Absorb $\sqrt{Y\mu(b)}\psi_0(b/Y)$ and its analogue at $a$ as bounded multipliers. Embed the labels as integers $\nu b,\nu a$ and enlarge to all integer labels. The map $a\mapsto 2a$ is injective, so restricting back to these labels is a compression. The remaining convolution in these labels is obtained by integrating over $\T\setminus\mathfrak M$, since the raw indicator is the full Fourier integral and $\psi_1=1$ on its support. By Plancherel its norm is bounded by
+\[
+ \sup_{\theta\notin\mathfrak M}Y^{-1}
+ \left\|\left(\psi_1(\det(k,k')/Y)e(\theta\det(k,k'))\right)_{k,k'\in\mathcal R}\right\|.
+\]
+Fourier invert $\psi_1$, discarding frequencies $|v|>L^{A_0}/2$ at cost $O_{\rm rap}(1)$ by smoothness. For $\xi=\theta+v/Y$ choose a reduced approximation $h/d$ with $d\le Q=\lceil Y/L^{A_0}\rceil$, $|\xi-h/d|\le1/(dQ)$. Then $d>L^{A_0}$ by definition of the arcs. After permuting columns the exponential matrix is the tensor product of $(e(\xi ij))_{|i|\le A',|j|\le B'}$ with its adjoint. Its norm is at most
+\[
+ \ll \sum_{|i|\le 2A'}\min(B',\|i\xi\|^{-1})
+ \ll (1+A'/d)(B'+d\log(2d)),
+\]
+by the row sum bound on the Gram matrix and spacing in blocks of length $\lfloor d/2\rfloor$. Dividing by $Y$ bounds the norm by $\ll L^{\vartheta-A_0}+O_{\rm rap}(1)$. The bounded interval overlap preserves this estimate.
+
+\par\medskip\noindent\textbf{Terms involving nonconstant coordinates}\par\smallskip
+For $(I,S)\ne(\varnothing,\varnothing)$ use the line basis for every nonconstant coordinate, keeping the restriction $|E|\le B_*$. The orthogonal projection onto the nonconstant space at each such coordinate can be applied before and after the enlarged matrix, so its norm suffices. Explicitly a column has labels $(z',G',E',\lambda')$, with $\lambda'_p$ a line for each $p\in E'$ disjoint from $G'$ in the sense $E'\cap G'=\varnothing$. In a nonzero entry $b_i\in E'$ precisely for $i\in I$, with $\lambda'_{b_i}=[z]_{b_i}$ there. Remove these coordinates, add $a_i$ for $i\in S$ with lines $[z']_{a_i}$, and keep all other lines. The scalar multiplier on the original entry is
+$\prod_{i\notin I}(b_i+1)^{-1/2}\prod_{i\notin S}(a_i+1)^{-1/2}$.
+This follows by taking inner products with the constant vector on those coordinates. Equivalently this is the compression in \cite[(5.5)--(5.6)]{H}.
+
+Apply Schur’s test separately to the raw and comparison kernels. Use weights $\prod_{p\in G\cup E}(p+1)^{-1/2}$. For a fixed column, the absolute column sum with row-to-column weight ratio sums $|\Psi|$ with the measures below.
+\begin{itemize}
+\item average over the $(J+1)^K$ omissions $a$ from $G'$,
+\item sum $b_i$ with mass $\mu_i(b_i)$ for $i\notin I$, and with mass $1/V_i$ over $E'\cap\mathcal P_i$ for $i\in I$,
+\item count the allowable $z$ with their required lines.
+\end{itemize}
+This is obtained by cancelling the factors above. The reverse bound interchanges $I,S$. If $I=\varnothing$, the column bounds are $\ll U$ for the raw term and $\ll U L^{3A_0}$ for comparison by \eqref{positions}.
+
+Suppose $I\ne\varnothing$. Fix the free product $T_f=\prod_{i\notin I}b_i$ and $p_*=b_{i_*}\in E'$, and put $Z=\prod_{i\in I\setminus\{i_*\}}b_i$, $P'=Da=G'$. Write $u=\cont(z')$, $v=(z')^\circ$ and choose a mate $w$ of $v$. In the raw term
+\[
+ z=h v+jw,\qquad uj=\det(z',z)=\nu(Dp_*ZT_f-P').
+\]
+Modulo $p_*$, $j\equiv-\nu P'/u\ne0$ since $p_*>U$ and $p_*\notin G'$. Thus the required line fixes $h\bmod p_*$, say $h_*$, or is impossible. This residue is independent of the omission and $Z$. From $|h+j\rho_{z'}|\le16u$ we get
+\[
+ \left\|\nu DZ T_f\rho_{z'}+
+             \frac{u h_*-\nu P'\rho_{z'}}{p_*}\right\|
+ \le16U^2 e^{-w_{i_*}} .
+\]
+By \eqref{test} at most one integer $DZ$ works unless $T_f$ is exceptional. As primes of $D$ lie in $G'$ and those of $Z$ in $E'$, this fixes the omission and all remaining choices. Thus the raw column sum is
+\[
+ \ll_K U\big(B_*(J+1)^{-K}+ B_*^K f^{-1/4}\big),
+\]
+using \eqref{positions} and $\mu_i(p)\le1/(p V_i)$ for the exceptional choices.
+
+For comparison, fix all labels. Use the lattice above with reference $z'$ (the determinant and the ratio bounds already suffice). Since $p_*\nmid D$, the line at $p_*$ imposes a nontrivial linear congruence on $k\in\mathcal R$, leaving $\ll Y/f+Y^{0.9}$ points by counting in one coordinate. Thus the column bound is $\ll_K B_*^K L^{3A_0}(1/f+Y^{-0.1})$. In each pair of Schur bounds at least one side enjoys the saving. Taking geometric means and summing the fixed number of terms bounds the compressed operator norm by
+\[
+ \ll_K L^{\vartheta-A_0}+U\sqrt{B_*(J+1)^{-K}}+O_{\rm rap}(1).
+\]
+Take $\kappa K>2(10C+2000)+120$ to finish.
+\end{proof}
+
+\section{Transferring the moment to integer points}
+Let $A_{\rm int}$ be $\mathcal K$ with both endpoints restricted to good states. Put $W_1=d_0YM$, $W_2=N$, $W=W_1W_2$. We claim
+\begin{align}
+ C_*^2\operatorname{tr}\big((A_{\rm int}A_{\rm int}^*)^R\big)&\ll W L^{-100R},\label{trace}\\
+ C_*^2\sum_{i,j}|(\mathcal K-A_{\rm int})_{ij}|&=W O_{\rm rap}(1).\label{bad}
+\end{align}
+We detail the transfer because the integer root now has a variable common divisor. We use the primitive completion count of \cite[Lemma 35]{H}, a quantitative version of \cite[Lemma 3.3]{PD}.
+
+\paragraph{Coordinates.}
+At a root of content $l$ write $P=l(u,v)^t$ and complete the primitive vector to
+$g=\left(\begin{smallmatrix}u&c'\\v&d'\end{smallmatrix}\right)\in {\rm SL}_2(\Z)$ with $0\le c'<u$. Put $r_0=c'/u$. The real family with parameters $(s,t_0,r_0)\in[1,16]\times[1,2]\times[0,1)$ is
+\[
+ u=W_1s/l,\qquad v=W_2t_0/l,\qquad
+ g=\begin{pmatrix}u&ur_0\\ v&vr_0+1/u\end{pmatrix}.
+\]
+Use positions $z$ as in Lemma~\ref{model} satisfying $gz\in\mathcal W$ and $|z|\le C_0 R d_0 Y$, with $C_0$ large. The first coordinate constraint implies the required bounds on $\tau(z)$ and all ratios. For integral $g$ the positions preserve content, determinants and the goodness tests, since a mate of $z^\circ$ maps to one of $(gz)^\circ$. The first-coordinate divisibility test at $p$ is exactly $[z]_p=\ker((u,c')\bmod p)$. We use no congruence involving $\nu$ on the positions. Its effect is already in the kernel.
+
+In paths of length at most $2R$ starting at $le_1$, the bound on $|z|$ loses nothing. Consecutive positions satisfy $|\det(z,z')|\ll d_0Y$, hence
+\[
+ |z_2/\tau(z)-z'_2/\tau(z')|\ll d_0Y/l^2.
+\]
+Telescoping gives $|z_2|\ll R d_0Y/l$ and $|z_1|\le16l+|z_2|$. This also works for single edges when goodness is omitted.
+
+\paragraph{Counting a path.}
+Expand the trace as closed paths of length $2R$ with both position and list returning to the root. For fixed $l$, prescribe all integral $z_j$ and lists $G_j$ along the path. The entries, apart from position, divisibility and goodness restrictions, have weights independent of the real parameters. A prime appearing in several lists must see the same line at every occurrence. If this fails both counts vanish. Otherwise let $S$ be the product of the distinct primes appearing. In the random model the probability of the line constraints is $\prod_{p\mid S}(p+1)^{-1}$.
+
+For any box $I$ in the parameter region the number of primitive completions fulfilling the line constraints in $I$ is
+\begin{equation}\label{boxcount}
+ \frac{W}{l^2\zeta(2)}|I|\prod_{p\mid S}\frac1{p+1}
+ +O\left(\frac{W}{l^2} S^4\min(W_1/l,W_2/l)^{-1/100}\right).
+\end{equation}
+Indeed the cited lemma counts each residue matrix in $\mathrm{SL}_2(\Z/S\Z)$ with main density the reciprocal group order and error with factor $S^2$. For each prescribed line there are $p-1$ choices of nonzero first row and $p$ choices of second row. Sum over at most $S^2$ matrices.
+
+The accumulated error is small for the following reasons.
+\begin{enumerate}
+\item $\log S\ll_K(J+R)L^\vartheta=o(L)$. Even before imposing coherence, the sum of the absolute path weights including $C_*^2$ over all choices of positions and lists is $X^{o(1)}$. Indeed $\log(d_0Y)\ll_K(J+1)L^\vartheta$, every list has $K(J+1)$ entries bounded by $\exp(L^\vartheta)$ and each edge weight is bounded by a fixed constant. The logarithm of the crude bound is
+\[
+ O_K(R(J+1)L^\vartheta+R\log R+J\log(J+1))=o(L)
+\]
+by $2\vartheta+3\kappa<1$.
+\item The region for a prescribed path has boundaries from
+\[
+ s\tau(z)/l\in[1,16],\qquad
+ t_0\tau(z)/l+l z_2/(W s)\in[1,2]
+\]
+and from the tests. The position boundaries, on the relevant range $\tau(z)/l\in[1/16,16]$, are graphs in $s$ or $t_0$ with derivatives $X^{o(1)}$ (one may include the two endpoint planes for this range). The goodness boundaries lie on $X^{o(1)}$ planes of constant $r_0$. Indeed take a mate with size $O(1+|z|)$ by B\'ezout. The real ratio $\tau(w)/\tau(z^\circ)$ varies monotonically with derivative $1/\tau(z^\circ)^2$, of size $O(U^2)$ on the relevant range. There are $X^{o(1)}$ integer multipliers in the tests, each of size $X^{o(1)}$. The weighted exceptional mass is constant between the resulting boundaries.
+\item With $\xi=\delta/2000$, a mesh of side $\asymp X^{-\xi}$ has $O(X^{3\xi})$ boxes, and those meeting the boundaries have total volume $O(X^{-\xi+o(1)})$. This follows by covering each graph over the two base coordinates with the mesh and using the derivative bounds. Since $\min(W_1/l,W_2/l)\ge X^{\delta/2}$, applying \eqref{boxcount} on interior and boundary boxes gives the integral formula with total error $O(WX^{-\xi/2})$ even after summation over paths and $l$.
+\end{enumerate}
+
+Consequently the trace in \eqref{trace} equals the integral of the left side of Lemma~\ref{model}, summed over $l\le U$ with factor $W/(l^2\zeta(2))$, up to this error. Since $R\log L=o(L)$ this proves \eqref{trace}.
+
+For \eqref{bad} use the same count for paths of length one with absolute kernel, rooted at a bad state, reversing the edge if necessary. For any list $G$ the root ratio is $r_0$ modulo one, so its bad set has measure $O_{\rm rap}(1)$. The root mass is $C_*^2\prod_{p\mid G}(p+1)^{-1}$, summing to at most 1. Conditional on the root lines, omissions are averaged and the new primes have weights $\mu_i(a_i)$. The possible neighboring positions contribute $\ll U(1+L^{3A_0})$ by \eqref{positions} and the size of $H$. These polynomial losses preserve rapid decay. The same boundary argument applies to failure of a test. This proves \eqref{bad}.
+
+\paragraph{From trace to pairing.}
+Partition positions by intervals of length $1/(d_0YM^2)$ in $P_2/P_1$. The determinant support gives bounded overlap of neighboring intervals. In one interval there are $\ll d_0YU$ positions. Indeed, for any fixed $P$ in the interval, $\det(P,Q)=O(d_0Y)$ and each determinant allows $O(U)$ choices using a mate of $P^\circ$ and the first-coordinate bound. Since $P_1$ has $O(L)$ prime factors, the maximal number of states per interval is
+$H_*\ll d_0YU L^{O_K(J+1)}$, with $H_*^{1/(2R)}\ll1$ by the definitions of $J,R,d_0$.
+
+Use $f_0=\overline F$, and write $f_j$ for its restriction to interval $j$, $h_j$ for its restriction to the intervals that can interact with $j$. Set $T=A_{\rm int}A_{\rm int}^*$ and $t_j=\sum_{i\in j}(T^R)_{ii}$. Positivity of the compression bounds its largest eigenvalue by $t_j$. Interpolation of spectral moments gives
+\[
+ |\langle f_j,A_{\rm int}h_j\rangle_*|
+ \le \|h_j\|_*\,\|f_j\|_*^{1-1/R}
+ (C_*^2 t_j H_* L^{2C})^{1/(2R)},
+\]
+where the inner product uses the constant weight $C_*^2$. Summing by H\"older with exponents $2,2R/(R-1),2R$ and using \eqref{energy} and \eqref{trace} gives
+$|\mathcal B(A_{\rm int})|\ll W L^{-50}$. Crucially the pointwise bound $L^C$ here costs only $L^{C/R}$. By \eqref{bad} the discarded pairing costs $W L^{2C} O_{\rm rap}(1)$. This proves \eqref{pairinggoal} and hence Proposition~\ref{comparison}.\hfill$\square$
+
+\input{analytic}
+\begin{thebibliography}{9}
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}. Numbering throughout refers to this version.
+\bibitem{LWW} G. L\"u, Z. Wang and J. Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, \href{https://arxiv.org/abs/2610.20242v1}{arXiv:2610.20242v1}.
+\bibitem{PD} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf}{\emph{The Poisson--Dirichlet law for prime predecessors}}, September 24, 2026, result family 011.
+\end{thebibliography}
+\end{document}

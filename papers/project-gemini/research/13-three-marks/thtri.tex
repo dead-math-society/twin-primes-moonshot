@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Two successive least primes on the predecessor\\[3pt]
+\large Adaptive sieve levels for rough triples and the parity test}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.35em}
+Take $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$, with $C_2$ the twin prime constant. For primes $p\in I$ let $R_a$ count the successors $n=p+2$ having all prime factors at least $x^a$. Let $Q_a$ be the same sum weighted by $(-1)^{\Omega(n)}$, where $\Omega$ counts factors with multiplicity. Let $T$ count prime successors and $C_a$ count those in $R_a$ with three factors.
+
+\begin{theorem}
+With the distribution inputs of \cite{A}, the following are strict upper bounds on $\limsup C_a/N$.
+\[
+\begin{array}{c|ccccccc}
+ a & .260 & .265 & .267 & .270 & .276 & .281 & 2/7\\\hline
+ \text{bound}& .366526 & .316611 & .297772 & .270701 & .220749 & .183253 & .151259
+\end{array}
+\]
+For $B_a$ the semiprime count in $R_a$, we also obtain
+\[
+ T+B_{.300}\ge(.00359-o(1))N,\qquad T+B_{.3002}\ge(.00041-o(1))N .
+\]
+Combining with \cite{L} gives, uniformly on each interval $J$ below,
+\[
+ \boxed{2T+Q_a-cR_a\ge(h-o(1))N\qquad(a\in J).}
+\]
+Each numerical entry gives $c$ for the indicated choice of $h$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+$J$ & $h=.02636$ & $h=.00382$ & $h=.00010$\\\midrule
+$[.260,.274]$   & $.2188$ & $.2420$ & $.2458$\\
+$[.265,.268]$   & $.2342$ & $.2604$ & $.2647$\\
+$[.267,.269]$   & $.2382$ & $.2659$ & $.2704$\\
+$[.2675,.2685]$ & $.2391$ & $.2671$ & $.2717$\\
+$[.269,.271]$   & $.2408$ & $.2700$ & $.2749$\\
+$[.2695,.2705]$ & $.2412$ & $.2709$ & $.2758$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+A sufficient condition for $\limsup T/N\ge h/2$ is therefore
+\[
+ \liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le c.
+\]
+Indeed $R_a/N$ is bounded above by the ordinary upper sieve and bounded away from zero by \cite{L}. The first two columns would also give $\liminf S_{100}$ strictly below $1.98872886$ and $1.99999886$, respectively, by \cite{V}. The stated condition on the shifted primes remains open in every case.
+
+\newpage
+\section{Taking out two successive primes}
+Write $m$ for a product of three primes in $I+2$, $l=m-2$. Order their limiting logarithmic sizes $v\le u\le w$, where sizes are logarithms divided by $L$ and $v+u+w=1$. For $v\ge a$ use the mass
+\[
+ \dd\mu=\frac{\dd v\,\dd u}{vuw}.
+\]
+This is the limiting prime product count divided by $P$ before imposing primality of $l$ \cite{A}. The previous upper sieve in units of $N$ costs $2/D$ per unit of $\mu$, where $.600\le D\le.625$ is the level exponent from \cite[Section 3]{A}. We improve this cost by using a different level on each term of two least-prime decompositions.
+
+Put $U(s)=se^{-\gamma}F(s)$ and $V(s)=se^{-\gamma}f(s)$, using the classical upper and lower linear sieve functions. Write
+\[
+ \mathcal U(b,z)=\frac{U(b/z)}{b},\qquad
+ \mathcal L(b,z)=\frac{V(b/z)}{b}.
+\]
+These are the limiting multipliers at level $b$ and sifting exponent $z$ with odd prime density $1/(q-1)$. In particular $U=2$ through argument $3$, $V=0$ through $2$ and $V(s)=2\log(s-1)$ on $[2,4]$.
+
+\paragraph{First step.}
+Upper sieve $l$ to exponent $.125$ and subtract each term with a least prime of exponent $t\in[.125,.210)$. This bounds the prime count because the difference counts precisely the $.210$-rough integers in the sequence. With constant total level $D$, upper sieve the initial term and lower sieve the cofactor in the subtraction. For $3t\ge D$ simply use zero as lower bound. The linear sieve equations give
+\[
+ \mathcal U(D,.125)-\int_{.125}^{.210}
+       \mathcal L(D-t,t)\frac{\dd t}{t}=\mathcal U(D,.210)=2/D .
+\]
+Indeed $\partial_z\mathcal U(b,z)=-\mathcal L(b-z,z)/z$ for $z<b/2$. The density $\dd t/t$ is reciprocal prime summation for the removed prime.
+
+Raise the total level in the subtraction to $D_1(t)\ge D$ where certified in Section 3. This saves the integral of
+$\mathcal L(D_1-t,t)-\mathcal L(D-t,t)$ against $\dd t/t$. We still use zero if $3t\ge D_1$. The integrand is nonnegative by the derivative bound in Section 4.
+
+\newpage
+\section{Adapting to the second prime}
+Whenever $3t<D_1(t)$ put
+\[
+ \beta=(.625-t)/4\le t .
+\]
+In the lower estimate for the cofactor of the first prime, sift first to $\beta$, then subtract terms with least remaining prime of exponent $r\in[\beta,t)$. This is the exact least-prime identity with a smaller initial cutoff. The first part uses a lower sieve and the subtraction an upper sieve. For $D_1$ fixed at the chosen $t$ the corresponding multipliers obey
+\[
+ \mathcal L(D_1-t,\beta)-
+ \int_{\beta}^t\mathcal U(D_1-t-r,r)\frac{\dd r}{r}
+   =\mathcal L(D_1-t,t).
+\]
+Indeed the dual differential equation is
+$\partial_z\mathcal L(b,z)=-\mathcal U(b-z,z)/z$ for $z<b/2$. Thus there is no loss from this change of sifting limit.
+
+Now raise the total level for the doubly marked upper sieve to $D_2(t,r)\ge D_1$ where certified. Since $r\le t$ and $r\ge\beta$, we have
+\[
+ 1< \frac{D_1-t-r}{r}\le \frac{D_2-t-r}{r}\le 3 .
+\]
+Hence both upper multipliers have numerator two. In particular the upper sieve could always use the smaller of its assigned cutoff and half the remaining level exponent. This second improvement lowers the cost of sieving $l$ by a further
+\[
+ \int_{\substack{.125\le t<.210\\3t<D_1}}
+ \int_{\beta}^t
+ \frac{2(D_2-D_1)}{(D_1-t-r)(D_2-t-r)}
+ \frac{\dd r\,\dd t}{rt}.
+\]
+We use it only on subrectangles where all the conditions hold throughout.
+
+\paragraph{Direction of the bounds.}
+The two subtractions have opposite effects on the final upper estimate. The first mark has a negative sign. Improving its lower estimate helps. The second mark has a positive sign, so any decrease in the cost of the upper sieve helps. The initial cost used in each decomposition is unchanged. This explains why both savings can be subtracted even when they arise on the same triple and the same first mark.
+
+\paragraph{The semiprime implication.}
+For $a=.300,.3002$, start with $T+B_{.281}=R_{.281}-C_{.281}$. Subtract the semiprimes with smaller exponent $y\in[.281,a)$. The level $d_j=(609-\lfloor(j-280)/2\rfloor)/1000$ for $281\le j\le297$ is certified in \cite[Section 4]{A}. Beyond that range use $d_j=.600$ by the same paper. Thus
+\[
+ \liminf\frac{T+B_a}N\ge
+ 1.18884-2\log\frac{3\cdot .281}{2-5\cdot .281}-.183253-
+ \int_{.281}^a\frac{2\dd y}{d_{\lfloor1000y\rfloor}y(1-y)} .
+\]
+Here we use \cite{L} and the triple estimate proved below. The checker evaluates each interval by differences of log odds, with the log enclosure of Section 4.
+
+\newpage
+\section{Distribution and level certificates}
+Use \cite[Sections 1--2]{A} for the factorable linear sieve and its distribution estimate via \cite[Proposition 4.4]{P}. Include the marks at the start of the decreasing list $s_1,s_2,\ldots$ of large prime exponents in each convolution of modulus factors. At a total level exponent $d$ the support satisfies
+\[
+ \sum_{i<j}s_i+3s_j\le d\quad(j\text{ odd}),\qquad
+ \sum_{i<j}s_i+2s_j\le d\quad(\text{all }j).
+\]
+For the initial upper sieve this is the ordinary support. With one mark $3t\le d$, and the even cubic support of the lower sieve starts the next cubic condition at position three. With two marks $r\le t$, and the upper sieve has odd cubic support shifted by two. The square conditions follow from decreasing order. All remaining slots are at most the last marked exponent.
+
+\paragraph{Input tables.}
+In thousandths write $i=\lfloor1000v\rfloor$, $j=\lfloor1000u\rfloor$. Each row of \texttt{thtri.raw} begins with $i,j,d_0$. Use $D=\max(d_0/1000,\psi(u),\psi(w))$ as in \cite{A}, with $\psi(y)=\min(1-y,(2+3y)/5)$. The 83 letters after $d_0$ correspond to $1000t\in(b,b+1]$ for $b=125,\ldots,207$. A leaves $D$ unchanged and B through Y allow $D_1$ to be the larger of $D$ and the listed level $.601$ through $.624$. These entries use the three choices of distinguished prime in \cite{A}, allowing a different choice per modulus convolution.
+
+Each row of \texttt{thtri\_pair.raw} begins with $n,p$. It uses a distinguished prime of the triple with exponent in $[n,n+2]/1000$, first mark $1000t\in(p,p+5]$ and second mark $1000r\in(q,q+5]$ for $q=105,110,\ldots,p-5$. The entries are additional levels in thousandths. Take $D_2$ to be the maximum of $D_1$ and the applicable entries.
+
+\paragraph{Verification.}
+The routine \texttt{solve} in \texttt{thtri\_check.cpp} is the continuous interval check of \cite[Section 2]{A}, starting with the prescribed one or two marked slots for the new levels. Subsequent slots are capped by the last mark's upper endpoint. For each accepted box it certifies loads $X,Y,Z$ for some allowed prime exponent $\nu$ with
+\[
+ X\le\nu,\qquad 2\nu+Y+2Z\le1,\qquad 2\nu+5Y+2Z\le2.
+\]
+For $d_0=600$ use the basic level of \cite{A}. All choices improving the level have a certificate.
+
+\newpage
+As in \cite{A}, approach all levels from below. First discard narrow strips along marked-cell boundaries, equalities of primes and changes of regime, using unmodified levels where possible. A marked strip costs a vanishing amount by the two-class upper sieve in \cite[Section 3]{B} with fixed marked product $d$ on $l/d,l+2$, followed by reciprocal summation. For the double marks $d\le x^{.42}$ and the unused factors have exponents at least $.10$ up to vanishing errors. To implement the moving least-prime limits in fine cells, take the upper or lower endpoint as dictated by the sign and estimate the difference by this same strip bound with one extra prime. Even then $d\le x^{.63}$, leaving a fixed positive power for the sieve. The two-class argument works because away from $2d$ the two forbidden residues are distinct, and the prime factors of $d$ are large.
+
+Shrink total levels by a factor $1-2\eps$ and normalize the slots by dividing by $1-\eps$. In the retained interiors for sufficiently small $\eps$ the marks remain inside their intervals and satisfy $3t<d$ after normalization. Unmarked slots still satisfy decreasing order and the stated caps since they are below the last mark. Use sufficiently fine factorable sieve cells as in \cite{A}. Scaling back gives margins at least $\eps\min(\nu,1-2\nu)$, uniformly positive at fixed $\eps$. Take all mesh and small-prime losses smaller, then let them and $\eps$ tend to zero before removing the strips. The marks are recoverable as the largest slots. Thus the same distribution proof with residue two applies to every term.
+
+\section{Rational lower bounds on the savings}
+In this section sizes and levels are in thousandths. For $y=1000t\in[b,b+1]$, let $d$ denote the extra first level and $H$ an upper bound for the original level. Ignore $d\le H$ or $d\le3b$. Above the threshold $\lambda=3y$ the derivative in $\lambda$ of $\mathcal L((\lambda-y)/1000,y/1000)$ is
+\[
+ \frac{2000}{(\lambda-y)^2}\left(1+\frac1x-\log x\right),
+ \qquad x=\lambda/y-2\in[1,3].
+\]
+Here $1+1/x-\log x$ is positive and decreasing. Hence with $B=\min(b+1,d/3)$ the saving on this cell is at least
+\[
+ \frac{2000(1+1/x_0-\log x_0)}{B(d-b)^2}
+ \int_b^B (d-\max(H,3y))_+ \dd y,\qquad x_0=d/b-2 .
+\]
+Use the exact piecewise linear integral, and bound $\log x_0$ from above by the series for $2\operatorname{arctanh} z$ through degree 33 plus $2z^{35}/(35(1-z^2))$ with $z=(x_0-1)/(x_0+1)$.
+
+\newpage
+For $y\in[b,b+1]$ and $1000r\in[q,q+5]$ use a second entry $e$ only when $b+4q\ge625$ and the larger of $d_0,d$ is at least $3(b+1)$. Let $H_1=\max(H,d)$. For $e>H_1$ we save at least
+\[
+ \frac{10000(e-H_1)}{(e-b-q)^2(b+1)(q+5)}
+\]
+by using upper endpoints in the reciprocal measure and bounding both remaining denominators by $e-b-q$. For an absent first entry use $d=600$. Round each single and double saving down in units of $10^{-16}$.
+
+\paragraph{Product integration.}
+Use the original integral upper bound of \cite[Section 3]{A}, recomputed on the same grid of denominator $K=336000$. To deduct the new savings, partition the ordered triple simplex into cells indexed by $i\le j\le k$ with $i+j+k=998$ or $999$ on the grid of denominator 1000. Use
+\[
+ H=\max\big(d_0,\Psi(j),\Psi(k)\big),\qquad
+ \Psi(n)=\min(1000-n,(2000+3(n+1))/5).
+\]
+This dominates $1000D$. The mass per cell is at least
+\[
+ \frac{500}{(i+1)(j+1)(k+1)m},
+\]
+where $m$ is the product of factorials of index multiplicities. Indeed each labeled triangle has area $1/(2\cdot1000^2)$ and ties between indices divide this area by $m$. Count only full cells above the cutoff and round each deduction down at scale $10^{16}$.
+
+\paragraph{Final inequalities.}
+Write $C^+(a)$ for the resulting upper estimate. By \cite{L}, $R_a/N\ge R^-(a)-o(1)$ where $R^-(a)=1.18884-2\log(3a/(2-5a))$. On each grid cell $[i/K,(i+1)/K]$ of the indicated intervals the checker verifies
+\[
+ (1-c)R^-((i+1)/K)-2C^+(i/K)>h .
+\]
+Use the same log bound through degree 15 with the corresponding tail. Monotonicity of the counts and $2T+Q_a=R_a-2C_a$ for $a>1/4$ yield the uniform claim.\hfill$\square$
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{A}Project Gemini, \emph{Choosing the switched prime for each sieve remainder}, volume 10.
+\bibitem{B}Project Gemini, \emph{Five sifting limits and two marked prime factors}, volume 12.
+\bibitem{L}Project Gemini, \emph{Successive increases in the level and a third marked prime}, this volume.
+\bibitem{V}Project Gemini, \emph{The 100-factor error with a moving cutoff}, volume 9.
+\bibitem{P}A. Pascadi, \href{https://arxiv.org/abs/2505.00653v2}{On the exponents of distribution of primes and smooth numbers}.
+\end{thebibliography}
+\end{document}

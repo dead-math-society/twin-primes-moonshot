@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\title{\color{navy}Two refinements for signed progression errors\\[3pt]\large Marking the modulus and separating the large primes}
+\author{Supplement on Conjecture 1}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+For fixed nonzero $b$ write $E_d(x;b)=\pi(x;d,b)-\pi(x)/\varphi(d)$ for $(d,b)=1$. We give two independent deductions from recent preprints. The first uses Hughes and the second uses Li. We take their indicated estimates as inputs. Neither deduction gives the maximum over residues or the absolute values over moduli required by Elliott--Halberstam.
+
+\section{Another half power of a logarithm for multiplicative weights}
+\begin{theorem}\label{mult}
+Assume the prime comparison of Hughes \cite[Lemma 15, (2.2)]{H}. Fix $\delta,\eta>0$ and suppose $x^\delta\le Q$ and $2Q\le x^{1-\delta}$. For every multiplicative function $|g|\le1$ and interval $I\subset(Q,2Q]$,
+\[
+ \left|\sum_{\substack{d\in I\\(d,b)=1}}g(d)E_d(x;b)\right|
+ \ll_{\delta,\eta,b} x(\log x)^{-2+\eta}.
+\]
+The function $g$ may vary with $x$, for example $g(d)=\mu(d)d^{it}$ with arbitrary real $t$.
+\end{theorem}
+
+In particular, summing blocks and using Bombieri--Vinogradov for the smallest moduli gives an error $O_{\delta,\eta,b}(x(\log x)^{-1+\eta})$ for a signed sum up to $x^{1-\delta}$. An additional power of $\log x$ on that full range would be important for normalized divisor tests. The division into blocks matters.
+
+\begin{proof}
+First take $X<n\le2X$ with $L=\log X$ and $X^\sigma\le Q$, $2Q\le X^{1-\sigma}$, $\sigma>0$. Use the bands in \cite[Section 1]{E}, choosing $c,\vartheta,\kappa$ so that
+\[
+ \gamma=(\vartheta-\kappa)\log c/\log(8c)>1/2-\eta/8 .
+\]
+For reference, band $i$ consists of the primes with logarithms in $(w_i,cw_i]$, where $w_1=L^\kappa$, $w_{i+1}=8cw_i$, $cw_i\le L^\vartheta$ and $\kappa<\min(\vartheta,(1-2\vartheta)/3)$. Take the fixed number $K$ of bands in the input at sufficiently large fixed accuracy, say 40, and $w=L^B$ for sufficiently large fixed $B$. Define
+\[
+ D(n)=\Lambda(n)-\Lambda_w(n),\qquad
+ \Lambda_w(n)=\prod_{p\le w}\frac p{p-1}\ind_{p\nmid n}.
+\]
+We bound the sum over $n,d$ with $d\in I$, $(d,b)=1$, $d\mid n-b$ of $g(d)D(n)$.
+
+\paragraph{When the modulus supplies the factors.}
+If $d$ has prime factors from at least $K$ bands, let $T$ consist of the first $K$ such indices. Extract a product $a$ of one prime from each of these bands, ranging over $\calA_T$, and put $d=ar$. The compensating weight on $r$ is
+\[
+ \rho_T(r)=\prod_{i\in T}\frac1{1+\omega_i(r)}
+ \prod_{\substack{i<\max T\\i\notin T}}\ind_{\omega_i(r)=0}
+\]
+with $\omega_i$ counting distinct band primes dividing $r$. Away from squares of band primes this counts each modulus with weight one after summing the choices. There $g(d)=g(a)g(r)$. Repeated band primes cost $O_A(XL^{-A})$ for every fixed $A$ even after summing the choices and weights. For instance sum $O(X/d)$ over $d$ divisible by some $p^2$, $p>\exp(L^\kappa)$, and use the trivial $O(L^K)$ bound for choices times $O(L)$ for $D$.
+
+Write the interval indicator as $\ind_I(d)=\int F(t)d^{it}\,dt$ on the integers, with $\|F\|_1\ll L$. This follows by placing endpoints at half-integers, working in log coordinates, and smoothing with a probability bump of radius $1/(100Q)$ as in \cite[Section 4]{M}. For fixed $t$ use the prime weights $g(p)p^{it}$ on $a$ and the cofactor weight
+\[
+ G(h)=\sum_{\substack{r\mid h\\(r,b)=1}}\rho_T(r)g(r)r^{it},
+ \qquad n-b=ah .
+\]
+It is bounded by $\tau(h)$, and $(a,b)=1$ for large $X$. Hughes's comparison with shift $-b$ applies. Integration and summation over $O_K((\log L)^K)$ choices cost less than $L^2$ for large $X$. Thus this part contributes $O(XL^{-30})$.
+
+
+\paragraph{When the modulus supplies too few factors.}
+Let $\calD$ be the remaining moduli in the sum. Now the coefficients on $\calD$ may be arbitrary. The cofactor argument of \cite[Section 1]{E}, before removing the log weight, gives
+\begin{equation}\label{partial}
+ \left|\sum_{d\in\calD} g(d)
+  \sum_{\substack{X<n\le2X\\d\mid n-b}}D(n)\right|
+ \ll XL^{-20}+X L^{-\gamma}(\log L)^K\sum_{d\in\calD}1/\varphi(d).
+\end{equation}
+To recall the proof, mark the first $K$ occupied bands of $(n-b)/d$ instead. Then $G(h)=\sum_{d\mid h,\ d\in\calD}g(d)\rho_T(h/d)$ is admissible. For a remaining cofactor, exclude all band primes outside fewer than $K$ exceptional bands and sieve $dk+b$ as well. For $\Lambda$ use primes up to $X^{\sigma/100}$ and for the model use primes up to $w$. The two forbidden classes are distinct when both occur. The local product is
+$\ll L^{-\gamma}d/(\varphi(d)\log z)$ for the respective cutoff $z$, by Mertens. The upper sieve is uniform since the cofactor interval has length $X/d\ge X^\sigma$. Multiplication by $\log(2X)$ or $O(\log w)$ and summation over exceptional bands give \eqref{partial}. Higher prime powers in this bound cost $O(X^{1/2+o(1)})$ by the divisor bound.
+
+But the same avoidance sieve on $d$ alone shows
+\[
+ \#\calD\ll QL^{-\gamma}(\log L)^K,\qquad
+ \sum_{d\in\calD}\frac1{\varphi(d)}
+ \ll L^{-\gamma}(\log L)^{K+1}.
+\]
+For the first inequality all sieving primes are $Q^{o(1)}$, so the ordinary upper-bound sieve has an absolute constant. The second uses $d/\varphi(d)\ll\log L$. This yields the log-weighted error $O(X L^{-1+\eta/2})$.
+
+\paragraph{Removing the model.}
+In the progression $n=dk+b$ the model has sum
+\[
+ \frac Xd\prod_{\substack{p\le w\\p\mid d}}(1-1/p)^{-1}
+       +O_{\sigma,A}((X/d)L^{-A})
+\]
+for every fixed $A$. Indeed apply the dimension-one fundamental lemma with level $(X/d)^{1/2}$ and local densities $1/p$ at $p\nmid d$, then multiply by the model normalizer. The level parameter $\log(X/d)/(2\log w)$ exceeds any fixed multiple of $\log L$ eventually. Rounding errors sum to $O((X/d)^{1/2}\log w)$. The missing primes $p>w$ dividing $d$ change the product relatively by $O(L/w)$, negligible on summation for large $B$. Hence the aggregate main term is $\sum_{d\in I,(d,b)=1}g(d) X/\varphi(d)$.
+
+Finally take $X\ge x^{1-\delta/2}/2$ with $2X\le x$. The size conditions hold with $\sigma=\delta/4$. Summing consecutive dyadic estimates from any $v\in[x^{1-\delta/3},x]$ down to scale $x^{1-\delta/2}$ gives the cumulative log-weighted error $O(v(\log x)^{-1+\eta/2})$, since the initial segment costs at most $O((x^{1-\delta/2}+Q)\log x)$ by trivial counts. One can replace $v$ in the main term by $\sum_{p\le v}\log p$ by the prime number theorem, and discard higher powers. Partial summation removes the log weight at a gain of a factor $\log x$. The initial range below $x^{1-\delta/3}$ is negligible by trivial progression counts. This proves Theorem~\ref{mult}.
+\end{proof}
+
+
+\section{A further restriction on the large primes}
+This section is independent of Theorem~\ref{mult}. Use the notation of \cite{C} with $b$ now the exponent in that note. Fix
+\[
+ \theta=0.01,\qquad a=0.025,\qquad b=0.0855,\qquad
+ \mathcal V=(b,0.135]\cup[0.178,0.199]\cup[0.213,0.249].
+\]
+Let $\mathcal C'$ consist of the odd integers
+\[
+ d=spq,\quad x^{0.49}<d\le x^{0.51},\quad s\le x^a,\quad
+ x^b<p<q\ \mathrm{prime},\quad
+ \frac{\log p}{\log x},\,\frac{\log q}{\log x}\notin\mathcal V .
+\]
+\begin{theorem}\label{li}
+Assume Li \cite[Theorem 1.1, parts II and IV]{L} and the bilinear estimate in part III there. For $x/2\le y'\le x$, $1\le Z\le x^{0.51}$,
+\[
+ \sum_{\substack{d\le Z\\d\ {\rm odd}}}\mu(d)E_d(y';-2)
+ =2\sum_{\substack{d\le Z\\ d\in\mathcal C'}}\mu(s)E_d(y';-2)
+    +O_A(x(\log x)^{-A})
+\]
+for every fixed $A>0$. The corresponding replacement of $\mathcal C$ by $\mathcal C'$ is valid for the smooth tests in \cite{C} supported on $(-0.02,\infty)$.
+\end{theorem}
+
+\begin{proof}
+By \cite{C} we may start with moduli $d=s p_1\cdots p_j$ with $j=2$ or $4$ and all primes $p_i>x^b$. Temporarily use ordered tuples divided by $j!$ and allow equality between primes. The latter costs $O_A(x(\log x)^{-A})$ since the reciprocal mass of terms with a repeated large prime is $O(x^{-b}(\log x)^j)$ and $|E_d|\ll x/d$ in this range. In the four-prime case at least one prime has exponent $\le0.51/4<0.135$. In the two-prime case we need only handle the tuples with at least one prime in the displayed ranges. Select the first such coordinate, assigning earlier coordinates the complementary restriction.
+
+Call the selected prime $q_2$ and the product of the remaining factors $q_1$. The weights on $q_1$ are bounded by $\tau(q_1)^4$ by counting factorizations, and those on $q_2$ by 1. Split $q_1,q_2$ into dyadic intervals with upper bounds $Q_1,Q_2$. Write $\alpha_i=\log Q_i/\log x$. For a nonempty block $\alpha_1+\alpha_2\le0.51+o(1)$, and $\alpha_2$ lies in one of the three exponent intervals up to $o(1)$.
+\begin{itemize}
+ \item In the first, $2\alpha_1+\alpha_2\le1.02-b+o(1)<1$ and
+ $16\alpha_1+107\alpha_2\le16(0.51)+91(0.135)+o(1)<41/2$.
+ Also $0.51<8/15$. These are the inequalities in part II.
+ \item In the second, $\alpha_1\le0.332+o(1)<1/3$ and $\alpha_2<1/5$, with total below $473/896$, as needed for part III.
+ \item In the third, $\alpha_2<1/4$ and $6\alpha_1+\alpha_2\le6(0.51)-5(0.213)+o(1)<2$, as needed for part IV.
+\end{itemize}
+All inequalities have fixed slack also at height $y'$. The cutoff $x^{0.49}<q_1q_2\le Z$ separates by the same half-integer smoothing as before, taking radius $1/(100x)$ and bounding the Fourier transform by $O(\min(\log x,|t|^{-1})(1+|t|/x)^{-2})$. Its total cost is $O(\log x)$. The separated phases leave both weights divisor bounded, so the bilinear inputs give arbitrary logarithmic saving even after all these losses. Removing the artificial equalities proves the estimate. Partial summation in $d$ and then $y'$ as in \cite{C} gives the smooth version.
+\end{proof}
+The residual sum still contains an unknown signed error. The narrowing of its support depends on the stated preprint estimates. The preceding note gives a wider support reduction using established results.
+
+\begin{thebibliography}{9}
+\bibitem{E} \emph{Partial results on Elliott--Halberstam}, first collection, Section 1.
+\bibitem{C} \emph{Crossing the square root with M\"obius weights}, companion note.
+\bibitem{M} \emph{Prime pairs with a small multiplier}, companion note.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{L} R. Li, \emph{Primes in arithmetic progressions to large moduli with multilinear weights}, \href{https://arxiv.org/abs/2611.29075v2}{arXiv:2611.29075v2}, Theorem 1.1. We have used the statement and have not checked the full proof.
+\end{thebibliography}
+\end{document}

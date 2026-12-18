@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=.91in,top=.92in,bottom=.94in,headheight=16pt,footskip=31pt]{geometry}
+\definecolor{teal}{HTML}{006E67}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{muted}{HTML}{486073}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Twin primes and the finite composite sum}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}TWIN PRIMES \enspace / \enspace RESEARCH NOTES}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Research draft\quad\textbf{Guide \thepage\ / 3}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\where}[1]{\fancyfoot[L]{\sffamily\footnotesize\color{muted}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{page#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\sk}{\textbf{\color{teal}Proof sketch.}\enspace}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Hughes}{\href{https://arxiv.org/abs/2612.15815v1}{Hughes}}
+\newcommand{\Maynard}{\href{https://arxiv.org/abs/2006.06572v2}{Maynard}}
+\newcommand{\Pollack}{\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{Pollack}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\mathcal D_x}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\color{ink}
+\where{The estimates in the first two notes use classical inputs and the earlier expansion reprinted in the appendix.}
+\titleline{1}{A sharper target for the twin-prime sum}
+The estimated error in the original 100-factor test falls from $0.110$ to $0.02999$ in units of the Hardy--Littlewood prediction. The main obstacle is still an upper bound for the retained sum. \textbf{The twin-prime conjecture remains open.}
+
+\head{The original test}
+Let $I=(x/2,x]$, $L=\log x$ and $P=\pi(x)-\pi(x/2)$. Among the primes $p\in I$, let $T$ count those with $n=p+2$ prime. Write
+\[
+ C_2=\prod_{q>2,\ q\ \mathrm{prime}}\left(1-\frac1{(q-1)^2}\right),\qquad N=2 C_2P/L.
+\]
+With $\mu$ the M\"obius function and $t_+=\max(t,0)$, form
+\[
+ W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}L\right)_+,\qquad
+ S_K=\frac1N\sum_{\substack{p\in I,\ p\ {\rm prime}\\n=p+2\ {\rm squarefree}\\\omega(n)\in\{2,4,\ldots,K\}}} W(n).
+\]
+Here $\omega$ counts distinct prime factors. For $n=qr$ with primes $q<r$, $W(n)=2\log q/L$. Other terms can be negative.
+\boxline{\centering For every fixed even $K\ge60$ the new bound is\par\smallskip
+$\displaystyle\limsup_{x\to\infty}\left|T/N+S_K-2\right|\le 10.827(8/9)^{K/2}+10^{-20}.$\par\smallskip
+Hence $S_{100}\le1.96$ on an unbounded sequence would give $T/N\ge0.01001-o(1)$ there. The previous target $1.88$ would give $T/N\ge0.09001-o(1)$.}
+
+\head{Where the improvement comes from}
+Before any restriction on the factor count, $\sum_{p\in I} W(p+2)=2N+o(N)$ over primes. Pairing complementary divisors removes all odd squarefree factor counts except primes. For each remaining count a sieve bounds each sign separately by an integral over relative prime sizes.
+
+\sk Integrate the overall scale before applying Cauchy--Schwarz. The two largest remaining coordinates determine intervals on which the signed sum vanishes, since all the smaller changes stay on one side of the kink in $t_+$. Delete both intervals. Then distinguish the two smallest coordinates in the Fourier second moment. This retains a saving from both sine factors at low frequencies. Rational bounds on the resulting integrals give the constant above.
+
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Maximum count $K$ & 60 & 78 & 100 & 120 & 144\\
+\midrule
+Limiting error at most & 0.317 & 0.110 & 0.02999 & 0.00924 & 0.00225\\
+\bottomrule
+\end{tabular*}
+\normalsize
+\head{What remains}
+Using $T\ge0$ alone gives $\limsup S_{100}\le2.02999$. A positive lower bound on $T/N$ needs a saving that passes below $2$ and covers the truncation error. The comparison sets on page 2 explain why some estimates on divisibility and parity still allow a value close to $2$.
+\newpage
+\where{The comparison sets depend on the scale. They test which data can determine the composite sum.}
+\titleline{2}{How much parity information is enough?}
+Put $\lambda(n)=(-1)^{\Omega(n)}$, where $\Omega$ counts prime factors with multiplicity. For an odd modulus $d$, the signed sum
+\[
+ Q_d=\sum_{\substack{p\in I,\ p\ \mathrm{prime}\\d\mid p+2}}\lambda(p+2)
+\]
+measures a parity imbalance among the shifted primes divisible by $d$. Put $\ell=\log L$, $z=\exp(L/\ell^4)$ and $t=\sum_{2<q\le z,\ q\ \mathrm{prime}}1/(q-1)\sim\ell$.
+
+\head{A sufficient family of tests on actual primes}
+Use odd squarefree $d\le x^{1/2-1/(8\ell)}$ with $\omega(d)\le 2t+9\sqrt{t\log t}$. For explicit real coefficients $c_d$ supported on these moduli, we obtain
+\[
+ \frac TN=1-\frac1{2N}\sum_d c_d Q_d+o(1),
+ \qquad \sum_d\frac{|c_d|}{\varphi(d)}\sim \frac L8.
+\]
+\boxline{Either of the following estimates on an unbounded sequence would suffice for $S_{100}<1.88$ there eventually. Both remain open.
+\[
+ \sum_d c_d Q_d\le1.70N\qquad\text{or}\qquad
+ \max_d\frac{\varphi(d)|Q_d|}{P}\le\frac{15}{L^2}.
+\]}
+\sk The earlier absolute estimates allow discarding $n$ with a prime divisor up to $z$. Approximate the indicator of avoiding these primes by the square of a degree $t+O(\sqrt{t\log t})$ polynomial in divisibility indicators. Bombieri--Vinogradov controls the unsigned excess. Applying Cauchy's integral formula in two variables bounds the error from replacing the squared polynomial's coefficients by those of exact inclusion-exclusion in the weighted norm.
+
+\head{Two constructions that miss all twins}
+In the definitions of $Q_d$ and $S_{100}$ replace the primes in $I$ by a set of integers of size $\sim P$. We construct two such families in which every $a+2$ is composite and the limiting value of $S_{100}$ differs from $2$ by less than $10^{-20}$. Both match the ordinary counts $P/\varphi(d)$ to arbitrary logarithmic precision at residue $-2$ for all odd $d\le x^{1-\delta}$, for every fixed $\delta>0$. They also pass an average over all reduced classes up to $x^{1/2-\delta}$.
+
+\textbf{First construction.} The signed errors $\varphi(d)|Q_d|/P$ decay faster than every inverse power of $L$ if at most $2t-7\sqrt{t\log t}$ primes up to $z$ divide $d$. An interpolation polynomial cancels this many translates of a Poisson distribution while preserving the value at zero.
+
+\textbf{Second construction.} For unrestricted odd $d\le x^{1-\delta}$ the signed errors are $O_\delta(\ell^2/L^2)$. Local weights give equal and opposite biases according to whether a prime divisor is forced. Thus two powers of $L$ are necessary to leading order for this kind of uniform estimate.
+\newpage
+\where{Each note has local page numbers. The table uses combined PDF pages. Numerical checks cover arithmetic only.}
+\titleline{3}{Other ways to approach the missing bound}
+\head{A different test stops at eight factors}
+Replace the linear ramp by $g(u)=3u_+^5-2u_+^7$ and include all squarefree shifts with two through eight prime factors, including odd counts. Write $U_8$ for the resulting normalized sum. The power weights preserve $g(1)=g'(1)=1$ and give faster decay in the Fourier integral. The resulting estimate is
+\[
+ \limsup_{x\to\infty}|T/N+U_8-2|\le0.00566.
+\]
+Even $U_8\le1.99$ infinitely often would suffice. A separate nonnegative test with $u_+^3$ uses just two, three and four prime factors. Its sufficient bound is $1.182$ times the continuous model value. These are open estimates for different weights.
+
+\head{The semiprime part of the original sum}
+Let $B$ be the unnormalized contribution from $n=qr$ in $S_{100}$. A quadratic majorant in divisibility indicators combined with the well-factorable linear sieve yields
+\[
+ (B+\tfrac23T)/N\le3.6172+o(1),
+\]
+improving the direct switching bound $B/N\le8\log2+o(1)$. The predicted $B/N$ is $2\log2$. Under the additional hypothesis that the summed absolute progression errors at $-2$ are $o(N)$ for odd squarefree moduli up to $x^{1-\delta}$ for every fixed $\delta>0$, any strict saving below twice the semiprime prediction on any fixed interior interval of factor sizes would imply twins.
+
+\head{What parity prediction can miss}
+Assuming \Hughes's Theorem 36, a further draft bounds the advantage in predicting $\lambda(p+2)$ after revealing every prime power outside a suitable interval $(U,V]$. This advantage tends to zero as $\log V/\log U\to\infty$. Yet even deleting \emph{all} terms of $S_{100}$ with a factor at most $V$ changes it by $o(1)$ in this range. A small overall advantage can therefore coexist with complete knowledge of the sign on the surviving terms.
+
+\head{A proposed link to Conjecture 4}
+The last new note draws on \href{https://github.com/openai/math/blob/main/CONTENTS.md}{OpenAI result 007} and Pilatte. It proposes cancellation for short averages of $\lambda(n)\lambda(n+h)e(\alpha n)$ with a common frequency and fixed $h>0$, for lengths at least $\exp((\log X)^{4/5+\varepsilon})$. The transfer in Section 5 needs particular scrutiny. All new results are drafts awaiting independent review.
+
+\head{Contents of the full report}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rlr@{}}
+Original linear ramp & 4--7 & One parity estimate & 40--46\\
+Thresholds and models & 8--18 & Predicting parity & 47--56\\
+Power weights & 19--25 & Short correlations & 57--67\\
+Semiprime term & 26--31 & Earlier expansion & 68--75\\
+Signed progression error & 32--39 & & \\
+\end{tabular*}
+\end{document}

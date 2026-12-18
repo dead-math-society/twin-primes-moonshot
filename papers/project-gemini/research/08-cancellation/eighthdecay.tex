@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{navy}Sharp absolute decay and faster signed decay\\[3pt]
+\large A fourth moment at the scale of the smallest prime factor}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+The absolute simplex integral in the twin prime test has a sharp exponential rate. We give a lower bound of the same order as the known upper bound by controlling two resonances of a fourth moment. We also show how cancellation improves the rate when the arithmetic bias is regular along one-dimensional sections. This regularity is an additional hypothesis for primes.
+
+\section{Results}
+On $\Delta_r=\{x_i>0:\sum x_i=1\}$ put
+\[
+ W_r(x)=\sum_{\epsilon_i=\pm1}\Big(\prod_i\epsilon_i\Big)
+          \Big(\sum_i\epsilon_i x_i\Big)_+,\qquad
+ \dd\sigma_r=\frac{\dd x_1\cdots\dd x_{r-1}}{r!\prod_i x_i},
+ \quad I_r=\int_{\Delta_r}|W_r|\dd\sigma_r.
+\]
+We use $W_r$ on the positive orthant as well. Write
+$\rho_\alpha=\sqrt2/(3/2+\alpha)$.
+\begin{theorem}\label{abs}
+As $r$ tends to infinity through even integers,
+\[
+ I_r\asymp \rho_0^{\,r-2}=(8/9)^{(r-2)/2}.
+\]
+In particular the absolute tail $\sum_{r>K,\ r\ {\rm even}} I_r$ has order $(8/9)^{K/2}$ for even $K$. Nor can one gain a power of $K$ by using only the positive or only the negative part.
+\end{theorem}
+For $\alpha=m+\tau$, $m\ge0$ an integer and $0\le\tau<1$, define $M_\alpha(f)$ as the supremum, over all coordinates $i$ and all $y\in\Delta_{r-1}$, of the $C^{m,\tau}$ norm on $0<t<1$ of
+\[
+ t\ \longmapsto\ f\big(x_i=t,\ x_{\ne i}=(1-t)y\big).
+\]
+Use the suprema of the derivatives of orders $0,\ldots,m$ and, if $\tau>0$, the $\tau$-H\"older seminorm of the last derivative. At $\alpha=0$ use just the supremum of $|f|$.
+\begin{theorem}\label{smooth}
+For each fixed $\alpha\ge0$, every measurable $f$ of finite $M_\alpha(f)$ and even $r\ge m+4$ satisfy
+\[
+ \boxed{\displaystyle
+  \left|\int_{\Delta_r} W_r f\,\dd\sigma_r\right|
+       \ll_\alpha M_\alpha(f)\rho_\alpha^{\,r-2}.}
+\]
+\end{theorem}
+Taking $\operatorname{sgn}W_r$ gives the upper estimate of Theorem~\ref{abs}. The constant is independent of $r$. The point here is the dependence of the rate on $\alpha$, with no polynomial loss in $r$.
+
+\newpage
+\section{Taking derivatives in one coordinate}
+For the proof of Theorem~\ref{smooth} we can symmetrize $f$ by averaging over permutations. Its integral stays fixed and its norm does not increase. Set $M_\alpha(f)\le1$. By homogeneity, for any integrable test the simplex integral is unchanged on replacing $\sigma_r$ by
+\[
+ \frac1{r!}\exp(-\textstyle\sum x_i)\prod_i\frac{\dd x_i}{x_i}
+\]
+on the positive orthant, keeping $W_r$ as given and evaluating $f$ at $x/\sum x_i$. The radial factor is $\int_0^\infty e^{-u}\dd u=1$. Multiplication by $\sum x_i$ is also allowed since $\int_0^\infty u e^{-u}\dd u=1$. Start with the nonnegative absolute integrand when establishing convergence.
+
+Mark a coordinate $a$ and write $b$ for the remaining $r-1$ coordinates, $w=\sum b_i$, $B=\max b_i$. Define
+\[
+ G_b(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+                  (a+\textstyle\sum_i\epsilon_i b_i)_+ .
+\]
+It is odd since $r-1$ is odd and the signed sum kills affine functions. It vanishes off $[-w,w]$ and $W_r(a,b)=2G_b(a)$. For $0\le l\le m+1$ let $G_b^{[-l]}$ replace $v_+$ in this formula by $v_+^{l+1}/(l+1)!$. These primitives are compactly supported since $l+1<r-1$.
+
+After multiplying by the total mass, insert the partition of unity with terms $x_i^p/\sum x_k^p$, $p=m+2$. By symmetry the integral in Theorem~\ref{smooth} becomes
+\begin{equation}\label{partition}
+ \frac2{(r-1)!}\int_{b_i>0} e^{-w}\prod_i\frac{\dd b_i}{b_i}
+             \int_{\mathbb R} G_b(a) H_b(a)\dd a ,
+\end{equation}
+where $H_b$ vanishes for $a\le0$ and
+\[
+ H_b(a)=e^{-a}\frac{(a+w)a^{p-1}}{a^p+\sum b_i^p}\,
+          f\left(\frac a{a+w},\frac b{a+w}\right)\qquad(a>0).
+\]
+For $\alpha=0$ apply the following norm bounds to $\int |G_b H_b|$ first to get absolute convergence. This justifies the signed operations for all bounded $f$.
+
+\paragraph{Regularity after marking.}
+With $D=1+B^{-1}$, $V=(1+w)D^{1+\alpha}$, one has
+\begin{equation}\label{regular}
+ \norm{H_b^{(m)}}_2\ll_\alpha V,\qquad
+ \norm{H_b^{(m)}(\cdot+h)-H_b^{(m)}}_2\ll_\alpha V |h|^\tau \quad(h\ne0).
+\end{equation}
+For $\alpha=0$ this just uses boundedness. To verify the general case, set $Q=(\sum b_i^p)^{1/p}\ge B$. The rational prefactor is a sum of two terms
+\[
+ \frac{v^p}{1+v^p}+\frac wQ\frac{v^{p-1}}{1+v^p},\qquad v=a/Q .
+\]
+Its $k$th derivative is $O_m((1+w)D^{1+k})$ up to order $m+1$, while that of $a/(a+w)$ is $O_m(D^k)$ for $k\ge1$.
+
+\newpage
+By the chain and product rules, $H_b^{(m)}$ on the positive half-line is bounded by $C_m e^{-a}(1+w)D^{1+m}$. For $0<h<1/D$ its increment is bounded by the same expression times $C_m(Dh)^\tau$. Indeed each smooth factor incurs a relative scale $Dh$ in the derivative bounds, and the top derivative of the section of $f$ incurs $(Dh)^\tau$. For $\alpha>0$ all derivatives through order $m$ tend to zero at $0$ by the factor $a^{m+1}$, so the increment bound across zero follows by taking a limit from the right. Integrating the square, and using the norm bound for $|h|\ge1/D$, gives \eqref{regular}.
+
+For every $t>0$ we now have
+\begin{equation}\label{moll}
+ \left|\int G_b H_b\right|\ll_\alpha V
+   \left(t^\tau\norm{G_b^{[-m]}}_2+
+         t^{\tau-1}\norm{G_b^{[-m-1]}}_2\right).
+\end{equation}
+Integrate by parts $m$ times. Approximate $H_b^{(m)}$ by its convolution with a fixed smooth compactly supported kernel of integral one scaled to width $t$. The $L^2$ error is $O_\alpha(Vt^\tau)$ by \eqref{regular}. The derivative of the convolution has norm $O_\alpha(Vt^{\tau-1})$ since the derivative kernel has integral zero. On this term integrate by parts once more. For $\tau=0$ one can use only the first term in \eqref{moll}.
+
+\section{A bound for the primitives}
+Write $h_0=m+3$, $n=r-1-h_0$. In \eqref{moll} take $t$ to be the $h_0$th smallest coordinate of $b$. Let $P(b)$ denote the parenthesis in that formula. We prove
+\begin{equation}\label{fbound}
+ \frac1{(r-1)!}\int P(b)\prod_i \psi(b_i)\frac{\dd b_i}{b_i}
+    \ll_\alpha \rho_\alpha^n
+ \quad\text{for }\ \psi(u)=e^{-u/2}\ \text{or }\ \ind_{0<u\le1}.
+\end{equation}
+For $\ell(t)=\max(0,\log(1/t))$, both measures satisfy with an absolute $C$
+\[
+ \int_t^\infty\psi(u)\frac{\dd u}u\le\ell(t)+C,\qquad
+ \int_t^\infty 4\sin^2(u\xi)\psi(u)\frac{\dd u}u\le2(\ell(t)+C)
+\]
+uniformly in frequency $\xi$. Indeed expand $4\sin^2=2-2\cos(2u\xi)$. The cosine is nonnegative until $u|\xi|=1/2$, and the rest of its integral is bounded in modulus by a constant using monotonicity of $\psi(u)/u$ and integration by parts.
+
+Order the initial coordinates as $s_1<\cdots<s_{h_0-1}<t$, leaving $n$ unordered coordinates $\ge t$ with factor $1/n!$. For $l=m,m+1$, Plancherel after $l+2$ distributional derivatives gives
+\[
+ \norm{G_b^{[-l]}}_2^2=
+ \frac1{2\pi}\int_{\mathbb R}
+ \frac{\prod_i4\sin^2(b_i\xi)}{|\xi|^{2l+4}}\dd\xi .
+\]
+
+\newpage
+Integrate the norm over the $n$ remaining coordinates by Cauchy--Schwarz. Their masses and the last two oscillatory integral estimates give a combined factor $(\sqrt2(\ell(t)+C))^n$. In the remaining square integral put $u=t\xi$. Use $|\sin(s_i\xi)|\le(s_i/t)|u|$ on the first $m+1$ coordinates and $|\sin|\le\min(1,|u|)$ on the last two. The resulting integral in $u$ converges since the integrand after division by $|u|^{2l+4}$ is $O(1)$ near zero and $O(|u|^{-2})$ at infinity. The bound for the integrated norm is therefore
+\[
+ \ll_m (\sqrt2(\ell(t)+C))^n t^{l+3/2}\prod_{i=1}^{m+1}(s_i/t).
+\]
+The product is integrable against $\prod_i\dd s_i/s_i$ on the ordered domain below $t$, including the last unweighted $s_{m+2}$. Both terms in $P$ thus give
+\[
+ \ll_\alpha \frac{2^{n/2}}{n!}
+   \int_0^\infty \psi(t)t^{3/2+\alpha}(\ell(t)+C)^n\frac{\dd t}t
+ \ll_\alpha \rho_\alpha^n .
+\]
+For $t\le1$ use the gamma integral after the change $u=C+\log(1/t)$, and for $t>1$ use the factorial. This proves \eqref{fbound}.
+
+To finish Theorem~\ref{smooth}, for $B\ge1$ absorb $V e^{-w}$ into $O_\alpha(e^{-w/2})$. On $T/2<B\le T$ with $T=2^{-k}$, $k\ge0$, use $V e^{-w}\ll_\alpha T^{-1-\alpha}$. The bound \eqref{fbound} with the indicator applies after scaling $b$ by $T$, as $P$ is homogeneous of degree $3/2+\alpha$. The net factor $T^{1/2}$ is summable. This proves the claim since $n=r-m-4$.
+
+\paragraph{Consequence for arithmetic limits.}
+Suppose, for example, that on a common sequence the normalized contributions $Z_r$ in the 100-factor test have limits $\int W_r f_r\dd\sigma_r$ for each even $r>K$, and $M_\alpha(f_r)\le M$ uniformly. The absolute convergence result of \cite{A} then gives
+\[
+ \limsup |T/N+S_K-2|\ll_\alpha M\rho_\alpha^K\qquad(K\ge m+2,\ K\text{ even}).
+\]
+Here $T$ counts twins starting in $(x/2,x]$, $N$ is the predicted count, and $S_K=\sum_{2\le r\le K,\ r\ {\rm even}}Z_r$ in the normalization of \cite{R}. One may first truncate the omitted sum at an arbitrary fixed even count, then send that count to infinity. This implication would give $(1/2)^{K/2}$ for $\alpha=1/2$ or $(8/25)^{K/2}$ for $\alpha=1$, with unspecified constants. The assumed regularity does not follow from a uniform upper sieve.
+
+\newpage
+\section{A lower bound from a narrow range of frequencies}
+We turn to the lower estimate in Theorem~\ref{abs}. Write $j=r-2$. In the radial integral insert $\sum x_i$ as before, this time without the partition. By symmetry, oddness and support,
+\[
+ I_r=\frac1{(j+1)!}\int e^{-w}\prod_i\frac{\dd b_i}{b_i}
+            \int_{\mathbb R} e^{-|a|}|G_b(a)|\dd a
+ \ \ge\ \frac1{(j+1)!}\int e^{-2w}\norm{G_b}_1\prod_i\frac{\dd b_i}{b_i}.
+\]
+Mark the smallest of the $j+1$ coordinates as $s=e^{-L}$, and take the other $j$ coordinates to be $s e^{U_i}$ in $[s,1]$. With $U_i$ independent uniform on $[0,L]$ this becomes
+\begin{equation}\label{low}
+ I_r\ge\frac1{j!}\int_0^\infty L^j e^{-2L}\,
+        \E[e^{-2w}\norm{g}_1]\dd L,\qquad
+ g(y)=s^{-1}G_b(sy).
+\end{equation}
+We will show uniformly when $L$ is large and $1.48\le j/L\le1.52$ that
+\begin{equation}\label{goal}
+ \E[e^{-2w}\norm{g}_1]\gg 2^{j/2}e^{L/2}.
+\end{equation}
+
+Let $\chi$ be a fixed nonzero real even smooth function supported where $1\le|\xi|\le1.1$. Define $F$ by multiplying the Fourier transform of $g$ by $\chi$. Then $\norm{F}_1\ll\norm{g}_1$ by convolution with an integrable kernel, and
+\[
+ \widehat F(\xi)=-\frac{\chi(\xi)}{\xi^2}(2i\sin\xi)
+                 \prod_{i'=1}^j 2i\sin(e^{U_{i'}}\xi).
+\]
+Here $\widehat F(\xi)=\int F(y)e^{-iy\xi}\dd y$. We will condition on the bins containing the $U_i$. Conditional expectation will be denoted by $\E_c$. Our aim is to prove on an event of bin assignments of probability bounded below that $w\ll1$ and
+\begin{equation}\label{moments}
+ \E_c\norm{F}_2^2\gg 2^j,\qquad
+ \E_c\norm{F}_4^4\ll 4^j e^{-L}.
+\end{equation}
+H\"older on the product of the conditional probability space and Lebesgue measure gives
+\[
+ \E_c\norm{F}_1\ge
+ \frac{(\E_c\norm{F}_2^2)^{3/2}}{(\E_c\norm{F}_4^4)^{1/2}} .
+\]
+Thus \eqref{moments} will imply \eqref{goal}. The conditioning is important because the fourth moment is sensitive to unbalanced counts over intervals of logarithmic scales.
+
+\newpage
+\section{Regular configurations of logarithmic scales}
+Put $n=\lfloor L\rfloor$, $d=L/n\in[1,2]$, $R_k=kd$. Use bins $[R_k,R_{k+1})$, with counts $B_k$ for $0\le k<n$. For any integer $p\ge0$ define
+\[
+ N_p=\sum_{0\le k<\min(p,n)} B_k .
+\]
+Fix a sufficiently small absolute $\varepsilon>0$. For a large enough constant $A$ depending only on $\varepsilon$, the following event has probability at least $1/2$,
+\begin{align}
+ N_p&\le 2R_p+A,\quad
+ j-N_p\ge1.46(L-R_p)-A &&(0\le p\le n),\label{counts}\\
+ B_k&\le A+\varepsilon\min(k,n-1-k) &&(0\le k<n).\label{local}
+\end{align}
+Indeed a prefix or suffix of length $u$ in $[0,L]$ has binomial count $X$ of mean between $1.48u$ and $1.52u$. For fixed sufficiently small $\lambda>0$ the moment bound $\E e^{\pm\lambda X}\le\exp((e^{\pm\lambda}-1)\E X)$ yields
+\[
+ \Pr(X>2u+A)+\Pr(X<1.46u-A)\le 2e^{-\lambda A-cu}
+\]
+for some $c>0$. Sum over the lengths $0,d,\dots,nd$. Each $B_k$ has bounded exponential moment at $\lambda=1$, so the failure probabilities of \eqref{local} sum to $O_\varepsilon(e^{-A})$. This proves the claim. The inequalities \eqref{counts} continue to hold for $p>n$.
+
+From now on fix an assignment satisfying both bounds. Then
+\[
+ w\le e^{-L}+\sum_{k<n} B_k e^{R_{k+1}-L}\ll_A1.
+\]
+We will repeatedly use the estimate
+\begin{equation}\label{local2}
+ Y_p:=\sum_{p\le k<n} B_k e^{R_p-R_k}
+ \le C(A+1)+C\varepsilon\min\{R_p,(L-R_p)_+\}
+\end{equation}
+with an absolute $C$, by summing a geometric series using \eqref{local}. An empty sum is zero.
+
+Conditionally the $U_i$ are independent, each uniform in its assigned bin. For $U$ uniform on bin $k$ we have
+\begin{equation}\label{osc}
+ |\E_c\cos(2z e^U)|\le \min(1,C e^{-R_k}/|z|)\quad(z\ne0),
+\end{equation}
+by changing variables to $e^U$ and integrating by parts. Thus for $1\le|\xi|\le1.1$ the expectation of $4\sin^2(e^U\xi)$ is $2+O(e^{-R_k})$. It is also bounded below by a positive constant for the finitely many small $k$, by continuity over the compact parameter ranges $d\in[1,2]$, $|\xi|\in[1,1.1]$. The product of the $j$ expectations is $\gg_A 2^j$ using \eqref{local2} at $p=0$. Plancherel gives the first part of \eqref{moments}.
+
+\newpage
+\section{Two resonances in the fourth moment}
+By Fourier inversion $\int F^4$ is $(2\pi)^{-3}$ times the integral of $\prod_{\ell=1}^4\widehat F(\xi_\ell)$ in $\dd\xi_1\dd\xi_2\dd\xi_3$ with $\xi_4=-\xi_1-\xi_2-\xi_3$. Since $F$ is real and the support is narrow, only two positive and two negative frequencies occur. By symmetry suppose the first two are positive. Set
+\[
+ \delta=\xi_1+\xi_3,\qquad \zeta=\xi_1+\xi_4 .
+\]
+For a single coordinate with $U$ in bin $k$, expansion gives
+\begin{align*}
+ \prod_{\ell=1}^4 2\sin(e^U\xi_\ell)
+ &=2-2\sum_{\ell=1}^4\cos(2e^U\xi_\ell)
+   +2\sum_{\ell=2}^4\cos(2e^U(\xi_1+\xi_\ell)).
+\end{align*}
+Only the terms in $\delta,\zeta$ can have small frequency. Thus the modulus of the conditional expectation of this product is bounded by
+\[
+ 2\left(1+C e^{-R_k}+
+   \min(1,C e^{-R_k}/|\delta|)+
+   \min(1,C e^{-R_k}/|\zeta|)\right)
+\]
+by \eqref{osc}. Take $p,q\ge1$ with
+$e^{-R_p}<|\delta|\le e^{-R_{p-1}}$ and
+$e^{-R_q}<|\zeta|\le e^{-R_{q-1}}$, omitting null sets. By symmetry take $p\ge q$. Bound the minimum for $\delta$ by one at $k<p$ and by $Ce^{R_p-R_k}$ otherwise, and similarly for $\zeta$. The $j$ independent factors consequently give a product bounded by
+\[
+ 2^j 2^{N_p-N_q}3^{N_q}\exp(C(Y_0+Y_p+Y_q)).
+\]
+Indeed the factors inside parentheses have main terms $3,2,1$ in the three ranges split by $q,p$. The remaining Fourier prefactors are bounded. The variables $\xi_1,\delta,\zeta$ have absolute Jacobian one, so the volume for each $p,q$ is $O(e^{-R_p-R_q})$.
+
+Divide this contribution by $4^j e^{-L}$. Apart from a constant, its logarithm is at most
+\[
+ L-R_p-(j-N_p)\log 2 + N_q\log(3/2)-R_q + C(Y_0+Y_p+Y_q).
+\]
+By \eqref{counts} and \eqref{local2} this is at most
+\[
+ O_A(1)-c_1|L-R_p|-c_1R_q
+\]
+with $c_1>0$ if $\varepsilon$ is chosen sufficiently small. Here $1.46\log2>1$ and $2\log(3/2)<1$. For $p>n$ use $j-N_p=Y_p=0$ directly. Summing over $p,q$ proves the second bound in \eqref{moments}.
+
+\newpage
+\section{The two signs and the tail}
+By \eqref{low} and \eqref{goal} we get
+\[
+ I_r\gg \frac{2^{j/2}}{j!}
+   \int_{j/1.52}^{j/1.48} L^j e^{-3L/2}\dd L
+ \gg \left(\frac{2\sqrt2}{3}\right)^j .
+\]
+Indeed the indicated interval contains a proportion tending to one of the gamma integral, by the mean and variance of a gamma variable of shape $j+1$ and rate $3/2$. The argument proves an order of magnitude. The constants implicit in the event of Section 5 are not intended for computation at $j=100$.
+
+For completeness, let $J_r=\int W_r\dd\sigma_r$. The signed integral is much smaller. The calculation in \cite{A} gives
+\[
+ J_r=\frac{(-1)^{r/2+1}}{\pi r!}
+ \int_0^\infty (2\arctan u)^r\frac{\dd u}{u^2}.
+\]
+Indeed in the exponential radial integral replace the ramp by half the absolute value since the affine part cancels. Use
+$|t|=(2/\pi)\int_0^\infty(1-\cos(ut))\dd u/u^2$ and sum the signs before taking the coordinate integrals. The product of sine factors is absolutely integrable against the resulting measure, by
+\[
+ \int_0^\infty e^{-a}|\sin(ua)|\frac{\dd a}a
+ \ll\min(u,1+\log(1+u)).
+\]
+Without absolute values the coordinate integral is $\arctan u$ by differentiation. In fact
+\[
+ 1\le\frac{2(r+1)!|J_r|}{\pi^r}\le1+\frac{\pi^2}{2r(r-1)} .
+\]
+Substitute $u=\tan(\pi v/2)$ to see that this ratio equals
+$(r+1)\int_0^1 v^r(1+\cot^2(\pi v/2))\dd v$.
+Use $\cot(\pi v/2)\le\pi(1-v)/(2v)$ and integrate the resulting powers. For instance $\sum_{r\ge102,\ r\ {\rm even}}|J_r|<2.59\cdot10^{-114}$, using $\pi<3.141593$ in the bound and the ratio $\pi^2/(103\cdot104)$ for the remaining terms. Thus
+\[
+ \int (\pm W_r)_+\dd\sigma_r
+ =\tfrac12(I_r\pm J_r)\sim\tfrac12 I_r .
+\]
+This completes Theorem~\ref{abs}. In particular, any argument paying a fixed positive multiple of one of the two unsigned masses at every factor count is constrained by this exponential rate. A smaller constant at count $100$ remains possible.
+
+\paragraph{Interpretation.}
+The matching lower bound concerns the continuous simplex integrals only. It places no lower bound on the truncation error for primes. It is compatible with a factorially small signed error in a model with constant density. Theorem~\ref{smooth} quantifies how much cancellation is guaranteed under intermediate assumptions. Even in the absence of pointwise regularity, one can split a density into a regular function and a residual bounded by $\epsilon_r$ in sup norm. The latter then costs at most $\epsilon_r I_r$.
+
+\begin{thebibliography}{9}\small
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, earlier research draft, \texttt{absolute.pdf}.
+\bibitem{R}\emph{A sharper absolute tail for the 100-factor test}, earlier research draft, \texttt{seventhmain.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{navy}{HTML}{155F64}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calG}{\mathcal G}
+\allowdisplaybreaks
+\title{\color{navy}Almost-prime neighbours of primes\\[3pt]\large A proposed extension to arbitrarily slowly growing factor counts}
+\author{Research note on the sparse range for $p+2$}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+Set $L=\log x$, $y=\log L$ and
+\[
+ N_k(x)=\#\{p\le x:p\text{ prime},\ \Omega(p+2)=k\},\qquad
+ A_k(x)=\frac{L^2}{x}\frac{(k-1)!}{y^{k-1}}N_k(x).
+\]
+Thus $N_1(x)$ counts twin primes. For $|z|<3$ put
+\[
+ \calG(z)=\frac{2^{1-z}}{\Gamma(1+z)}
+ \prod_{q>2\text{ prime}}(1-1/q)^z(1-z/q)^{-1}
+               \left(1-\frac{1-z}{(q-1)^2}\right).
+\]
+In particular $\calG(0)=2C_2$, the conjectured twin-prime coefficient.
+Hughes \cite[Corollary 11]{H} gives $A_k(x)\sim\calG((k-1)/y)$ when
+$(k-1)/y$ stays in a compact subset of $(0,3)$. The following argument
+uses the marked-factor estimates of that preprint. We make no claim of priority
+or formal verification for this extension.
+
+\begin{theorem}\label{th}
+Assuming \cite[(2.2), (2.7), Lemma 20]{H}, for every $0<\epsilon<1/2$,
+uniformly for integers $1\le k\le y/2$,
+\[
+ A_k(x)=\calG((k-1)/y)+
+ O_\epsilon\!\left((1/2+\epsilon)^k+\frac{k}{y^2}+\frac{y}{L}\right).
+\]
+Consequently $N_k(x)\sim 2C_2(x/L^2)y^{k-1}/(k-1)!$ whenever
+$k\to\infty$ and $k=o(y)$. For all sufficiently large fixed $k$ this
+gives the right order with an exponentially small relative uncertainty
+as a function of $k$. At $k=1$ the error may be as large as the main term.
+\end{theorem}
+
+The main observation is to remove the largest prime factor before using
+an upper-bound sieve. The remaining $k-1$ factors have harmonic weights.
+Counting the number of occupied prime bands one factor at a time avoids a
+loss that grows with $y$ and would dominate the estimate for slow $k$.
+
+\section{Input on the integers with many marked bands}
+Put $\rho=1/2+\epsilon$, $\rho_0=1/2+\epsilon/3$ and
+$\rho_1=1/2+2\epsilon/3$. Choose $c\ge2$, $0<\vartheta<1/2$ and
+$0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$ so that
+\[
+ \gamma=(\vartheta-\kappa)\frac{\log c}{\log(8c)}>1-\rho_0 .
+\]
+Take $\vartheta$ close enough to $1/2$, then $\kappa$ small enough and $c$
+large enough. On each dyadic block $X<n\le2X$ with $x/(2L^4)\le X\le x$,
+write $\ell=\log X$, $N=n+2$. The bands of \cite[\S2]{H} are
+\[
+ \mathcal P_i=\{q\text{ prime}: e^{w_i}<q\le e^{cw_i}\},
+ \qquad w_1=\ell^\kappa,\quad w_{i+1}=8cw_i,\quad cw_i\le\ell^\vartheta.
+\]
+Let $\varpi(m)$ count the bands containing a prime divisor of $m$.
+Use a common $w=L^B$ with $B$ sufficiently large. Write
+\[
+ h(m)=\prod_{q\mid m,\ q>2}\frac{q-1}{q-2},
+ \quad v_w(m)=2\prod_{2<q\le w}\left(1-\frac1{(q-1)^2}\right)
+                \prod_{q\mid m,\ 2<q\le w}\frac{q-1}{q-2},
+\]
+where $q$ denotes a prime. In particular $v_w(m)\le2h(m)$.
+
+For a fixed sufficiently large $K$ chosen by the input, the estimate
+on p.~18 in the proof of \cite[Corollary 11]{H} is
+\begin{equation}\label{marked}
+ \sum_{X<n\le 2X}\Lambda(n)\one_{\Omega(N)=k}\one_{\varpi(N)\ge K}
+ =
+ \sum_{\substack{X+2<N\le 2X+2\\N\ \mathrm{odd}}}
+       v_w(N)\one_{\Omega(N)=k}\one_{\varpi(N)\ge K}
+       +O(XL^{-2}).
+\end{equation}
+This step is uniform in $k$. Indeed it precedes the use of the compact
+range for the saddle point. Apply (2.2) and (2.7) there with shift $2$,
+accuracy $3$, and $f(N)=z^{\Omega(N)}$, $|z|=1$, then extract the
+coefficient by integration. The standard start and $w$ lie in the
+allowed ranges since $\ell\sim L$ and $B$ can exceed the two required
+lower exponents. Here $K$ is fixed after $c,\vartheta,\kappa$.
+
+\section{Removing the largest prime}
+On the left of \eqref{marked}, higher prime powers in $n$ contribute
+$O(\sqrt X L^2)$ even without either indicator. For $n$ prime or $N$
+in the model, $N$ is odd. Write $N=mq$ with $q$ its largest prime
+factor, so $\Omega(m)=j:=k-1$. Put $R=3X/m$. Then
+$q\ge X^{1/k}$, $q\le R$, and $\log R\ge\ell/k$.
+If $\varpi(N)<K$, necessarily $\varpi(m)<K$.
+
+For fixed odd $m$ the upper-bound sieve gives
+\begin{equation}\label{sieve}
+ \#\{q\le R:q,\ mq-2\text{ prime}\}\ll h(m) R/(\log R)^2 .
+\end{equation}
+Here is a verification of uniformity. At a prime $r$ the forbidden
+residues for $q(mq-2)$ number $\nu(r)=1$ if $r\mid 2m$ and $2$ otherwise.
+Sieve by $r\le Z=R^{1/10}$. Cases where one prime is at most $Z$
+cost $O(Z+1)$. The large sieve for sifted sets \cite[Ch.~7]{IK}
+bounds the rest by $O(R/G)$, where
+\[
+ G=\sum_{\substack{d\le\sqrt R\\d\mid\prod_{r\le Z}r}}
+                   \prod_{r\mid d}\frac{\nu(r)}{r-\nu(r)} .
+\]
+Indeed the additive large sieve at denominators up to $\sqrt R$ has
+constant $O(R)$. For each squarefree $d$ in this sum the sum of squares
+over reduced frequencies modulo $d$ is at least the squared cardinality
+times the displayed weight. To see this, multiply the functions
+$1-r\one_{\rm forbidden}/\nu(r)$ over $r\mid d$. This product equals one
+on the sifted set, has Fourier support on the reduced frequencies, and
+has mean square $\prod_{r\mid d}(r-\nu(r))/\nu(r)$. Apply Cauchy's inequality.
+Without the cutoff on $d$ the sum equals
+$\prod_{r\le Z}(1-\nu(r)/r)^{-1}\gg(\log Z)^2/h(m)$ by Mertens'
+theorem. Under these normalized weights the mean of $\log d$ is at most
+$2\log Z+O(1)$, so at least half the mass survives the cutoff for large $R$.
+This proves \eqref{sieve}.
+
+Multiply \eqref{sieve} by $O(L)$ for the prime weight on the left.
+For the model use $v_w(mq)\le4h(m)$ and $\pi(R)\ll R/\log R$.
+The total omitted on either side of \eqref{marked}, apart from the
+negligible higher powers, is therefore
+\begin{equation}\label{omit}
+ \ll \frac{X k^2}{L}
+ \sum_{\substack{m\le 3X,\ m\ \mathrm{odd}\\
+          \Omega(m)=j,\ \varpi(m)<K}} \frac{h(m)}m .
+\end{equation}
+We enlarged the range of $m$ after estimating the prime variable.
+
+\section{The harmonic count}
+For odd primes $q\le3X$ let $t_q=h(q)/q$ and write $H=\sum_q t_q$.
+Mertens' theorem and $t_q=1/q+O(1/q^2)$ give
+\[
+ H=y+O(1),\qquad \sum_i\sum_{q\in\mathcal P_i}t_q=\gamma y+O(1),
+ \qquad \max_i\sum_{q\in\mathcal P_i}t_q=O_c(1).
+\]
+In fact there are $(\vartheta-\kappa)\log\ell/\log(8c)+O(1)$ bands
+and the mass in band $i$ is $\log c+O(1/w_i)$.
+
+Draw $a$ independent primes with probabilities $t_q/H$. Until $K$
+bands are occupied, the conditional probability that the next draw
+fails to occupy a new band is at most $1-\gamma+O_{K,c}(1/y)\le\rho_0$.
+Thus the probability that the final occupancy is less than $K$ is bounded by
+\[
+ \sum_{b=0}^{\min(K-1,a)}\binom ab\rho_0^{a-b}\ll_{K,\epsilon}\rho_1^a .
+\]
+For each choice of $b$ success positions we used the conditional bound
+at each failure and the trivial bound at each success.
+
+To allow repeated factors, introduce one formal variable $z_q$ per
+prime. We have $h(m)/m\le\prod_{q^b\parallel m}t_q^b$, and
+\[
+ \prod_q(1-t_q z_q)^{-1}
+ =\exp\left(\sum_q t_qz_q\right)
+  \exp\left(\sum_q\sum_{b\ge2}(t_qz_q)^b/b\right).
+\]
+Both factors have nonnegative coefficients. In the second factor set
+all variables equal to $z$ and call the coefficients $b_s$. Then
+$\sum_s b_s\ll1$ since $t_q\le 2/3$ and $\sum_q t_q^2\ll1$.
+A degree-$j$ monomial with fewer than $K$ occupied bands also has fewer
+than $K$ in the first factor alone. In degree $a$ that first factor
+has total mass $H^a/a!$ and exactly the law of the independent draws.
+It follows that the sum in \eqref{omit} is
+\[
+ \ll_\epsilon \sum_{s=0}^j b_s\frac{(\rho_1 H)^{j-s}}{(j-s)!}
+ \ll_\epsilon \frac{(\rho_1 H)^j}{j!}
+ \ll_\epsilon \rho_1^j\frac{y^j}{j!},
+\]
+since $j\le y/2<\rho_1 H$ for large $x$ and $(H/y)^j\ll1$.
+Now $k^2\rho_1^{k-1}\ll_\epsilon\rho^k$. This proves that dropping both
+marked-set restrictions in \eqref{marked} costs at most
+\[
+ O_\epsilon\left(\frac XL\frac{y^j}{j!}\rho^k+XL^{-2}\right).
+\]
+
+\section{Evaluation and the twin-prime endpoint}
+Sum the dyadic blocks from $x$ down to the first endpoint below $x/L^4$.
+The two initial segments cost $O(xL^{-3})$, using $v_w\le 2h$ and
+$\sum_{m\le u}h(m)\ll u$ by expanding the product defining $h$.
+The change from $x+2$ to $x$ costs $O(\log x)$ by the elementary
+bound $h(m)\ll\log(2m)$ from Mertens' theorem.
+For $2\le k\le y/2$, \cite[Lemma 20 and p.~18]{H} gives
+\[
+ \sum_{\substack{N\le x,\ N\ \mathrm{odd}\\\Omega(N)=k}} v_w(N)
+ =\frac{x}{L}\frac{y^j}{j!}
+    \left(\calG(j/y)+O(k/y^2+1/w)\right).
+\]
+The lemma is uniform down to $k=2$. The Euler factors for odd $q$ in the
+Dirichlet series after removing $\zeta(s)^z$ are
+$(1-q^{-s})^z(1+\one_{q\le w}zq^{-s}/(q-2))/(1-zq^{-s})$.
+For $|z|\le1$ these have absolutely summable nonconstant coefficients
+at $\Re s=3/4$, uniformly in $w$ after multiplying over $q$, since the
+linear term is $O(1/q)$ before the $q^{-s}$ factor and higher terms
+contribute $O(q^{-3/2})$. Restoring the prefactor in $v_w$ at $s=1$
+gives $\calG(z)$ after division by $\Gamma(1+z)$, up to a factor
+$1+O(1/w)$. For $k=1$ use $\pi(x)=x/L+O(x/L^2)$ and the fact that
+all primes above $w$ have model weight $2C_2+O(1/w)$.
+As $y^j/j!\ge1$, the $O(xL^{-2})$ error is absorbed. On the retained
+blocks $\log p=L+O(y)$, and all higher prime powers are negligible.
+Dividing through by $L$ with relative error $O(y/L)$ proves
+Theorem~\ref{th}.
+
+\paragraph{A way to record what is still missing.}
+Consider the entire polynomials
+\[
+ F_x(t)=\frac{L^2}{x}\sum_{p\le x,\ p\ \mathrm{prime}}(t/y)^{\Omega(p+2)-1}
+       =\sum_{j\ge0}A_{j+1}(x)\frac{t^j}{j!}.
+\]
+Every sequence $x\to\infty$ has a subsequence on which $F_x$ converges
+locally uniformly to $2C_2 e^t+E(t)$, where
+\[
+ |E(t)|\ll_\epsilon \exp((1/2+\epsilon)|t|)\qquad(0<\epsilon<1/2).
+\]
+Indeed the coefficients $A_{j+1}$ with $j+1\le y/2$ are uniformly bounded.
+Use diagonal extraction and the theorem at each fixed $j$. On $|t|\le T$
+the remaining terms have size at most $L^2(T/y)^{\lfloor y/2\rfloor}=o(1)$.
+The Hardy--Littlewood twin-prime asymptotic is equivalent to $E(0)=0$
+for every such limit. The growth estimate allows even a constant
+$E=-2C_2$, which would erase just the first coefficient. Hence this
+interpolation alone leaves the twin-prime count undecided.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes},
+\href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, 2026.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004.
+\end{thebibliography}
+\end{document}

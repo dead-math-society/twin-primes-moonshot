@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Two marks with a weighted semiprime successor\\[3pt]
+\large Combining the composite square with the five sifting limits}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Let $I=(x/2,x]$, $L=\log x$, $P=\pi(x)-\pi(x/2)$ and $N=2C_2P/L$ for the twin prime constant $C_2$. We combine the two-mark inequality of \cite{M} with the Selberg square of \cite{S}. This changes both the main terms and the positive correction.
+\begin{theorem}
+With the inputs of \cite{M,S} the two-factor contribution satisfies
+\[
+ \limsup_{x\to\infty}\frac1N
+ \sum_{\substack{p\in I\cap\PP,\ p+2=qr\\q,r\in\PP,\ q<r}}
+ \frac{2\log q}{L}<4.4360.
+\]
+\end{theorem}
+\section{Extending the signed estimate}
+Write $m=qr$, $l=m-2$ and $v=\log q/L$. As in \cite{S}, restrict to $v\ge\eps$ for fixed $\eps>0$ at cost $O(\eps)$ after normalization. Use the functions $H(l),G(l)$, $B=304$ and the inequality
+\[
+ \ind_{l\in\PP}\le(H(l)+G(l))/B
+\]
+from \cite[Section 2]{M}. Give each semiprime successor weight $2v$. The contribution of $H/B$, before raising the levels, is bounded above in the limit by
+\[
+ 3.0975287\int_0^{1/2}\frac{2\dd v}{1-v}=3.0975287\cdot 2\log2.
+\]
+Indeed, the proof in \cite[Section 3]{M} applies directly for $v\ge1/5$. On the remaining range use $q$ as the distinguished prime in each convolution estimate, of exponent $v\in[\eps,1/5]$. The modulus support is unchanged. In the endpoint argument of \cite{M} the two-dimensional sieve can now sift up to a smaller fixed power of $x$ below $x^\eps$, with constants depending on $\eps$. Take the strip widths to zero first. This proves the stated extension to the entire weighted range.
+
+\section{The composite correction}
+Take $b(l)=G(l)/B$ in place of the weight used in \cite[Section 2]{S}. Its second moment and small residual arguments still apply. Indeed $b$ is bounded, and apart from negligible repetitions it is a fixed function of prime exponent bands on products of four through nine primes, all at least $x^{0.11}$. Thus the progression estimate at limiting level $1/2$ for products applies as before. Since every predecessor is composite on the support of $b$, there is no use of the twin count.
+
+\newpage
+The square and the residual for $v<1/5$ together cost at most $3.46723$ times $\lim\sum_l b(l)/P$ by \cite[Section 2]{S}. The mass factor is below $0.3\cdot0.1349306$ by \cite{M}. To bound the other residual, the same profile obeys
+\[
+ 0.79 D(4v)^2\ge2v \qquad (1/5\le v\le5/24).
+\]
+This additional check in \texttt{twselgain\_check.py} uses the Bernstein test on all subcells intersecting the interior. Thus the remaining residual is bounded by $0.21$ times the indicator that $l+2$ has no prime factor below $x^{5/24}$, up to the uniform profile errors of \cite{S}.
+
+For the latter count with weight $b(l)$ apply \cite[Section 5]{P}, changing the sifting exponent from $0.276$ to $5/24$. Every total level $d$ used there has $0.6\le d\le0.625$, so $1<24d/5\le3$. The upper multiplier is still $2/d$, and reducing the sifting limit preserves the support constraints. Therefore this term costs at most $0.21\cdot0.131840$ in units of $N$ in the limit.
+
+\section{The reductions at fixed smaller prime}
+Use the level table of \cite{P} for $0.275<v\le0.400$ and its extension in \texttt{twselmore.raw} below $0.275$. Each row of the extension covers $i<1000v\le i+5$, $i=0,5,\ldots,270$. The entries after $i$ have precisely the same meaning and interval verification as in \cite[Sections 2--3]{P}. The proof for fixed $v\ge\eps$ applies unchanged below $0.276$ since the conditions $v>0$ and $v\le1-D$ at total level $D$ suffice for the contraction and placement arguments. Level 600 is a flag for retaining the old level. Endpoint conventions do not affect the limiting integrals.
+
+Let $K_i$ be the upper enclosure from \texttt{two\_cost} in \texttt{twpar\_check.py}. For each subinterval $(a,b]$ of a row the saving is at least
+\[
+ \big(3.0975287-K_i\big)_+\,2(b-a)/(1-a)
+\]
+by integrating $2/(1-v)$. The contribution below $\eps$ tends to zero. Splitting at $0.276$, the rational sums in \texttt{twselmore\_check.py} exceed $0.0148363$ below that point and $0.0112905$ above it. Hence the limit superior is at most
+\[
+ \begin{aligned}
+ &3.0975287\cdot2\log2+3.46723\cdot0.3\cdot0.1349306\\
+ &\qquad +0.21\cdot0.131840-0.0148363-0.0112905<4.4360 .
+ \end{aligned}
+\]
+Further improvements for $v>0.400$ can be deducted independently.
+\begin{thebibliography}{9}\small
+\bibitem{M} Five sifting limits and two marked prime factors, \texttt{twmarks.pdf}.
+\bibitem{S} A Selberg square on the composite correction, \texttt{twsel.pdf}.
+\bibitem{P} Choosing the modulus groups at each marked prime, \texttt{twpar.pdf}.
+\end{thebibliography}
+\end{document}

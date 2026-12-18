@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,mathtools}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\title{\color{navy}Superexponential cancellation from smooth sections\\[3pt]
+\large Varying the number of integrations by parts with the factor count}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+Fix an even integer $r$ and consider the signed simplex integral
+\[
+ B_r(f)=\int_{\Delta_r} W_r(x) f(x)\dd\sigma_r,\qquad
+ \dd\sigma_r=\frac{\dd x_1\cdots\dd x_{r-1}}{r!\prod_i x_i},
+\]
+\[
+ \Delta_r=\{x_i>0:\sum_i x_i=1\},\qquad
+ W_r(x)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+              (\sum_i\epsilon_i x_i)_+ .
+\]
+For each variable $i$ and $y\in\Delta_{r-1}$ write $f_{i,y}(t)$ for the section of $f$ given by $x_i=t,\ x_{\ne i}=(1-t)y$ for $0<t<1$. For an integer $m\ge1$ define
+\[
+ M_m(f)=\sup_{i,y}\max_{0\le k\le m}\sup_{0<t<1}|f_{i,y}^{(k)}(t)|.
+\]
+Assume the sections are $C^m$ and $M_m(f)<\infty$. Our first result uses no mixed derivative bound.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that for even $r\ge16$ and $m=\lfloor r/\log r\rfloor$,
+\[
+ \boxed{\displaystyle
+ |B_r(f)|\le M_m(f)\left(\frac{C\log r}{r}\right)^r .}
+\]
+In particular for a family $f_r$ satisfying $M_m(f_r)\le e^{Ar}$ the same bound holds without the prefactor and with a constant $C_A$.
+\end{theorem}
+This applies, for example, to sections with uniform bounds $A^{k+1}(k!)^\lambda$ on their $k$th derivatives for any fixed $A,\lambda\ge1$, since $m\log m\le r$. The case $\lambda=1$ includes functions bounded and holomorphic on a fixed complex neighborhood of each section, by Cauchy's estimates.
+
+The leading term in the logarithm of this worst-case bound is sharp. Indeed $f=1$ belongs to the unit ball and by the formula for $J_r$ in \cite[Section 7]{D},
+\[
+ B_r(1)=(-1)^{r/2+1}\frac{\pi^r}{2(r+1)!}\left(1+O(r^{-2})\right).
+\]
+Thus $\log\sup_{M_m(f)\le1}|B_r(f)|=-r\log r+O(r\log\log r)$. Without regularity, the absolute integral has only exponential decay by \cite[Theorem 1]{D}.
+In Section~\ref{joint} a different argument gives factorial decay for functions jointly analytic on a fixed neighborhood of the simplex.
+
+\newpage
+\section{Marking a coordinate}
+We track the dependence on $m$ in the argument of \cite[Sections 2--3]{D}. Write $C$ for varying absolute constants. Normalize $M_m(f)\le1$ and average over all permutations, preserving both the derivative bound and the signed integral. Use $a$ for the marked coordinate, $b$ for the other $r-1$ coordinates, and
+\[
+ w=\sum b_i,\quad B=\max b_i,\quad D=1+B^{-1},\quad
+ p=m+2,\quad Q=(\sum b_i^p)^{1/p}.
+\]
+By homogeneity and the partition of unity with terms $x_i^p/\sum x_j^p$ we have
+\[
+ B_r(f)=\frac2{(r-1)!}\int_{b_i>0} e^{-w}\prod_i\frac{\dd b_i}{b_i}
+                 \int_0^\infty G_b(a)H_b(a)\dd a ,
+\]
+\[
+ G_b(a)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+             (a+\sum_i\epsilon_i b_i)_+,\qquad
+ H_b(a)=e^{-a}\frac{(a+w)a^{p-1}}{a^p+Q^p}
+            f_{1,b/w}\left(\frac a{a+w}\right).
+\]
+Indeed $W_r(a,b)=2G_b(a)$ by oddness of $G_b$, and the inserted factor $a+w$ in the exponential integral gives the radial integral $\int_0^\infty u e^{-u}\dd u=1$. Absolute convergence follows from \cite{D}.
+
+We use
+\begin{equation}\label{H}
+ \norm{H_b^{(m)}}_{L^2(0,\infty)}
+ \le m!(Cp)^m(1+w)D^{m+1}.
+\end{equation}
+Fix $a>0$ and take the complex disk $|z-a|\le h=1/(16pD)$. Though the section need only be $C^m$, we may replace it by its Taylor polynomial of order $m$ around $a/(a+w)$ to evaluate the derivative at $a$. The resulting function is holomorphic in this disk. In fact,
+\[
+ |z^p-a^p|\le ph(a+h)^{p-1}
+ \le \tfrac1{16}e^{1/16}\max(a,Q)^p,
+ \qquad
+ \left|\frac z{z+w}-\frac a{a+w}\right|\le \frac{2h}{w}<1,
+\]
+since $h\le B/(16p)$ and $Q,w\ge B$. Hence the polynomial is bounded by $e$, and
+\[
+ \left|\frac{(z+w)z^{p-1}}{z^p+Q^p}\right|
+ \ll 1+\frac{w}{Q}\le(1+w)D .
+\]
+Cauchy's derivative estimate gives the claimed bound after integrating the square of $e^{-a}$. The first $m-1$ derivatives and the function itself vanish at zero by the factor $a^{m+1}$ and bounded section derivatives.
+
+\newpage
+\section{The cost of the primitives}
+Use the compactly supported $m$th primitive $P_b$ of $G_b$ formed by replacing $v_+$ by $v_+^{m+1}/(m+1)!$ in the signed sum. It vanishes outside $[-w,w]$ since $m+1<r-1$. Integrate by parts $m$ times and apply Cauchy--Schwarz and \eqref{H}. The result is
+\begin{equation}\label{after}
+ |B_r(f)|\le\frac{2m!(Cp)^m}{(r-1)!}
+ \int e^{-w}(1+w)D^{m+1}\norm{P_b}_2\prod_i\frac{\dd b_i}{b_i}.
+\end{equation}
+Consider either $\psi(t)=e^{-t/2}$ or $\psi(t)=\mathbf1_{0<t\le1}$ and put
+\[
+ U(\psi)=\frac1{(r-1)!}
+ \int\norm{P_b}_2\prod_i\psi(b_i)\frac{\dd b_i}{b_i}.
+\]
+Where $B\ge1$, use $D\le2$ and $(1+w)e^{-w}\ll e^{-w/2}$. Where $T/2<B\le T$, $T=2^{-k}$, $k\ge0$, use $D\le3/T$ and scale $b$ by $T$. Since $\norm{P_b}_2$ has degree $m+3/2$, the remaining dyadic sum costs at most $3^{m+1}\sum_{k\ge0}2^{-k/2}$. Hence \eqref{after} is bounded by $m!(Cp)^m$ times the larger of the two $U(\psi)$.
+
+Mark the $m+2$ smallest coordinates in order $s_1<\cdots<s_{m+1}<t$. The $n=r-m-3$ remaining coordinates have factor $1/n!$. Use
+\[
+ \norm{P_b}_2^2=\frac1{2\pi}\int_{\mathbb R}
+ \frac{\prod_i4\sin^2(b_i\xi)}{|\xi|^{2m+4}}\dd\xi,
+\]
+by Plancherel after $m+2$ distributional derivatives. For $\ell(t)=\max(0,\log(1/t))$, both $\int_t^\infty\psi(v)\dd v/v$ and $\int_t^\infty4\sin^2(v\xi)\psi(v)\dd v/v$ are bounded by $C(1+\ell(t))$. Apply Cauchy--Schwarz in the $n$ unmarked coordinates and change variables to $u=t\xi$. Use $|\sin(s_i\xi)|\le(s_i/t)|u|$ and $|\sin u|\le\min(1,|u|)$. The remaining squared frequency integral, apart from constant factors, is bounded by $\int_{\mathbb R}\min(1,|u|)^2\dd u/u^2=4$. Thus integration of the norm over the unmarked coordinates before applying their factorial costs at most
+\[
+ C^r(1+\ell(t))^n\,t^{m+3/2}\prod_{i=1}^{m+1}(s_i/t).
+\]
+Integrating that product against $\prod_i\dd s_i/s_i$ on the ordered region gives $1/(m+1)!$. Retaining this factorial cancels the derivative factorial in \eqref{after}.
+
+\newpage
+\section{Choosing the order of differentiation}
+We have proved
+\[
+ |B_r(f)|\le\frac{C^r p^m}{n!}
+ \int_0^\infty t^{m+3/2}(1+\ell(t))^n\psi(t)\frac{\dd t}t
+\]
+for the larger of these two integrals. The portion with $0<t\le1$ is estimated by setting $v=1+\log(1/t)$,
+\[
+ \frac1{n!}\int_0^1 t^{m+3/2}(1+\ell(t))^n\frac{\dd t}t
+ \le \frac{e^{m+3/2}}{(m+3/2)^{n+1}} .
+\]
+For $t\ge1$ and the exponential weight use
+\[
+ \frac1{n!}\int_1^\infty t^{m+1/2}e^{-t/2}\dd t
+ \le \frac{2^{m+2}(m+1)!}{n!}.
+\]
+Combining the bounds, using $p^m\le C^r$, $(m+1)!\le C^r$ and $n!\ge(n/e)^n$, gives
+\[
+ |B_r(f)|\le C^r\left(m^{-n}+n^{-n}\right)
+         \le C^r \left(\frac{\log r}{r}\right)^r.
+\]
+Indeed $n\ge m$, $m\ge r/(2\log r)$ and $m^{r-n}=m^{m+3}\le C^r$. This proves Theorem~\ref{main}.
+
+\paragraph{Application to the truncation problem.}
+In the notation of \cite{R} let $T$ count twins with smaller prime in $(x/2,x]$, $N$ be the predicted count and $S_K$ the normalized sum from the even factor counts through $K$. Suppose along a sequence tending to infinity each normalized term for even $r>K$ has limit $B_r(f_r)$, with
+\[
+ M_{\lfloor r/\log r\rfloor}(f_r)\le e^{Ar}
+\]
+for one fixed $A$. By the full expansion and absolute convergence in \cite{A}, on this sequence
+\[
+ \limsup |T/N+S_K-2|\ll_A (C_A\log K/K)^K
+\]
+for large even $K$. Indeed truncate at a further fixed count, take the limit, then let that count tend to infinity. The displayed majorants sum geometrically once $K$ is large because $\log r/r$ is decreasing. This implication is conditional. Bounds on the densities alone give no derivative estimates of the required kind.
+
+\newpage
+\section{A factorial bound by descent to faces}\label{joint}
+We can avoid the logarithmic loss under an additional analytic hypothesis. The key is to keep all boundary terms when integrating by parts. Each such term drops the dimension by one and raises the ramp degree. Once the degree is large enough, a positive convolution replaces the signed sum.
+
+\begin{theorem}\label{analytic}
+Suppose $f$ extends holomorphically to the complex $\ell^1$ neighborhood of radius $\rho>0$ of $\overline{\Delta}_r$ in the hyperplane $\sum z_i=1$, with modulus at most $M$. For all even $r\ge2$,
+\[
+ \boxed{\displaystyle |B_r(f)|\le M\,\frac{C_\rho^r}{r!}.}
+\]
+Consequently the logarithm of the supremum for $M=1$ is $-r\log r+O_\rho(r)$, by the constant example on the first page.
+\end{theorem}
+
+Write $T(z)=\sum_i z_i$. Symmetrize $f$ and put $H(z)=f(z/T(z))/T(z)^2$. For $1\le h<d$ let
+\[
+ P_{d,h}(t;y)=\sum_{\epsilon_i=\pm1}(\prod_i\epsilon_i)
+       \frac{(t+\sum_i\epsilon_i y_i)_+^h}{h!}.
+\]
+This vanishes outside $[-T(y),T(y)]$ for real $y_i>0$, since the differences kill polynomials of degree $<d$. At the top degree,
+\begin{equation}\label{box}
+ P_{d,d-1}(t;y)=
+ \left(\mathbf1_{[-y_1,y_1]}*\cdots *\mathbf1_{[-y_d,y_d]}\right)(t).
+\end{equation}
+Indeed $d$ distributional derivatives of $t_+^{d-1}/(d-1)!$ give $\delta_0$, and each difference is a derivative followed by convolution with the corresponding interval indicator.
+
+For $n+h$ odd, $1\le h<n$, and symmetric $H$ homogeneous of degree $-h-1$ under positive dilation, use
+\[
+ \mathcal B_{n,h}(H)=\int_{\Delta_n}P_{n,h}(0;x)H(x)\dd\sigma_n .
+\]
+At the root $\mathcal B_{r,1}(H)=B_r(f)$. These integrals converge absolutely for $H$ bounded on $\Delta_n$, since $P_{n,h}(0;x)\ll_n\min x_i$ by taking one difference first. The last majorant is integrable against $\dd\sigma_n$ by eliminating the largest coordinate and integrating the smallest $v$ against $O_n((1+|\log v|)^{n-2})\dd v$.
+
+\newpage
+\subsection*{The recurrence}
+When $h<n-1$, mark one coordinate by $1=\sum x_i$ and set $x=(t,y)/(1+t)$ with $y\in\Delta_{n-1}$. The Jacobian is $(1+t)^{-n}$. Since $n+h$ is odd, $P_{n-1,h}(-t;y)=-P_{n-1,h}(t;y)$ by sign reversal and annihilation of degree $h$. Thus
+\[
+ \mathcal B_{n,h}(H)=2\int_{\Delta_{n-1}}\dd\sigma_{n-1}(y)
+             \int_0^\infty P_{n-1,h}(t;y)H(t,y)\dd t .
+\]
+Integrate by parts $q=n-2-h$ times, using the primitives $P_{n-1,h+k}$, $1\le k\le q$. At zero only odd $k$ survive by the same parity identity. Define
+\[
+ H_k(z)=T(z)^{-1}(\partial_t^{k-1}H)(0,z),\quad
+ \mathcal R_{n,h}(H)=\int_{\Delta_{n-1}}\dd\sigma_{n-1}(y)
+ \int_0^\infty P_{n-1,n-2}(t;y)(\partial_t^q H)(t,y)\dd t .
+\]
+The inserted $T(z)^{-1}$ leaves the boundary value unchanged on the simplex and gives $H_k$ degree $-(h+k)-1$. Therefore
+\[
+ \mathcal B_{n,h}(H)=
+ 2\sum_{\substack{1\le k\le q\\ k\ {\rm odd}}}(-1)^k
+ \mathcal B_{n-1,h+k}(H_k)+2(-1)^q\mathcal R_{n,h}(H).
+\]
+The recurrence stops at a remainder or at $h=n-1$. By \eqref{box},
+\begin{align*}
+ |\mathcal R_{n,h}(H)|&\le
+ \frac{2^{n-1}}{(n-1)!(n-2)!}
+ \sup_{t\ge0,\,y\in\Delta_{n-1}}|(\partial_t^q H)(t,y)|,\\
+ |\mathcal B_{n,n-1}(H)|&\le
+ \frac{n2^{n-1}}{n!(n-1)!}\sup_{\Delta_n}|H|.
+\end{align*}
+Indeed the integral of the convolution is $2^d\prod y_i$. For the second bound put the longest interval indicator in $L^\infty$ and all others in $L^1$, using $\max x_i\ge1/n$. The reciprocal weights then cancel and the remaining simplex volume in dimension $d-1$ is $1/(d-1)!$. These estimates also justify integrability of the remainders.
+
+\newpage
+\subsection*{Derivative accounting}
+Let $U_b(n)$ be the complex $\ell^1$ neighborhood of radius $b$ of the real set $\{x_i\ge0:T(x)\ge1\}$ in $n$ variables. Put $a=\min(1/4,\rho/4)$. At the root $|H|\le4M$ on $U_a(r)$, since if $\|z-x\|_1<a$ for such an $x$, then
+\[
+ |T(z)|\ge 1-a,\qquad
+ \left\|\frac z{T(z)}-\frac x{T(x)}\right\|_1\le\frac{2a}{1-a}<\rho .
+\]
+Every differentiation costs at most $2r/a$ in supremum norm by Cauchy's estimate, shrinking the neighborhood by $a/(2r)$. Restriction to a face preserves the bound and each additional factor $T^{-1}$ costs at most two.
+
+After $j=r-n$ face restrictions the number of differentiations is $h-1-j$ since each degree increase $k$ costs $k-1$. Including the last $q$ differentiations for a remainder, the total $m'$ at either kind of endpoint is
+\[
+ m'=\begin{cases}
+     2n-r-3 &\text{for }\mathcal R_{n,h},\\
+     2n-r-2 &\text{for }\mathcal B_{n,n-1}.
+     \end{cases}
+\]
+In particular $0\le m'<r$, so the neighborhoods suffice along every path. Each endpoint supremum above is bounded by
+\[
+ 4M\,2^j(2r/a)^{m'}\le M C_\rho^r m'!,
+\]
+using $r^{m'}/m'!\le e^r$. Write $b!c!$ for the two factorials in the respective denominator of the endpoint bound. Since $r+m'\le b+c\le 2r$,
+\[
+ \frac{r!m'!}{b!c!}\le\frac{(b+c)!}{b!c!}\le4^r.
+\]
+Finally each path has coefficient at most $2^r$, and the ordered positive increments $k$ have sum $h-1\le r-2$. There are at most $2^r$ such compositions including the empty one, and each specifies at most one endpoint. Summing proves Theorem~\ref{analytic}. As before, applying this estimate to prime densities would require a regularity input beyond the known sieve bounds.
+
+\begin{thebibliography}{9}\small
+\bibitem{D}\emph{Sharp absolute decay and faster signed decay}, companion draft, \texttt{eighthdecay.pdf}.
+\bibitem{R}\emph{A sharper absolute tail for the 100-factor test}, earlier research draft, \texttt{seventhmain.pdf}.
+\bibitem{A}\emph{An absolutely summable expansion for twin primes}, earlier research draft, \texttt{absolute.pdf}.
+\end{thebibliography}
+\end{document}

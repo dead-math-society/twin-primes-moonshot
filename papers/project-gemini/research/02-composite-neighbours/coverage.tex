@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\definecolor{navy}{HTML}{154963}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\calA}{\mathcal A}
+\allowdisplaybreaks
+\title{\color{navy}Explicit bounds at fixed factor counts\\[3pt]\large Using several choices of the number of small factors}
+\author{Supplement to \emph{Eight small prime factors and a prime cofactor}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+We quantify how much of the predicted mass the preceding determinant argument can reach. The result is a proposed extension of \cite{G}, with the same preprint dependency and the same need for independent checking. All limits in $x$ here keep the number of prime factors \emph{fixed}.
+
+\section{A region in the space of factor sizes}
+Write $L=\log x$, $y=\log L$, and $C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$ over primes. Set
+\[
+ N_k=\#\{x<p\le2x:p\text{ prime},\ \Omega(p+2)=k\},\qquad
+ H_k=\frac{2C_2 x}{L^2}\frac{y^{k-1}}{(k-1)!}.
+\]
+For $j=k-1$ list the smallest $j$ prime factors of $p+2$ with multiplicity as $\ell_1\le\cdots\le\ell_j$. Define
+\[
+ t_i=\frac{\log\log\ell_i}{y},\qquad
+ \theta_i=\frac{\max(i-7,0)}{2i+3}.
+\]
+Let $N_k^*$ count those primes in $N_k$ for which $t_i<\theta_i$ for at least one $8\le i\le j$. Put
+\[
+ b_j=\Pr(U_{(i)}\ge\theta_i\text{ for every }1\le i\le j)
+\]
+where $U_{(i)}$ are the order statistics of $j$ independent uniform points on $[0,1]$.
+\begin{theorem}\label{fixed}
+For every fixed $k\ge9$, the proposed estimates are
+\[
+ \frac{N_k^*}{H_k}\longrightarrow 1-b_{k-1},\qquad
+ 1-b_{k-1}\le\liminf_{x\to\infty}\frac{N_k}{H_k}
+ \le\limsup_{x\to\infty}\frac{N_k}{H_k}\le 1+3b_{k-1}.
+\]
+\end{theorem}
+For $k=9$ the lower constant is $19^{-8}$. The same proof gives the formula in \cite{G} for every fixed $0<\beta<1/19$. In particular the argument starts with a very small fraction of the conjectured count. For $k=100$ it would confine the limiting ratios to the interval $[0.99825,1.00524]$. Section~\ref{numbers} gives exact rational checks. No inequality here improves the zero lower bound at $k=1$.
+
+\section{Varying the number of selected primes}
+\begin{lemma}\label{bands}
+Fix integers $K\ge8$, $l\ge1$ and $0<\theta<\theta_K$. Take $K$ prime bands $e^{w_i}<p\le e^{2w_i}$ with $w_1\ge y^2$, $w_{i+1}\ge16w_i$ and $2w_K\le L^\theta$. Let $\calA$ be the products of a prime from each band. There are constants $\eta>0$ and $B$ such that, for $w=L^B$ and $\Lambda_w$ as in \cite{G},
+\[
+ \left|\sum_{x<n\le2x}(\Lambda(n)-\Lambda_w(n))
+             \sum_{ah=n+2,\ a\in\calA}\gamma(h)\right|
+ \ll_{K,l,\theta} xL^{-1-\eta}
+ \qquad (|\gamma(h)|\le\ind_{\Omega(h)=l}).
+\]
+\end{lemma}
+\begin{proof}
+We give the parameter changes to the proof of Lemma 2 of \cite{G}. Choose $\epsilon>0$ small and take
+\[
+ R=\lceil L^r\rceil,\quad J=\lfloor L^v\rfloor,\qquad
+ r=1-\theta-\epsilon,\qquad v=1-2\theta-2\epsilon .
+\]
+Choose $\kappa>0$ sufficiently small, in particular below $\min(\theta,(1-2\theta)/3)$. We require
+\begin{equation}\label{choose}
+ Kv-r>6+4\theta+4\kappa+12\eta
+\end{equation}
+for some small $\eta>0$. This is possible precisely because $K-7>(2K+3)\theta$. Use $f=e^{y^2}$, $Z=\exp(L^{1-\kappa})$ and arc parameter $A_0=100$. The Type I argument in \cite{G} needs only bounded $\gamma$, and the implied constants in the transfer can depend on the fixed $K$. In particular $f\le e^{L^\kappa}$ eventually, and the lower cutoff exceeds every fixed power of $L$.
+
+
+The mesh count for the logarithm of path mass becomes $O_K((R+J)(L^\theta+\log L))=o(L)$. Also $\log(d_0 Y)\ll_K (J+1)L^\theta=o(R)$, since $v+\theta<r$. These two inequalities give both the summability of the completion errors and the bounded cost of $H_*^{1/(2R)}$. Theorem 24 of \cite{H} with $C=1$ bounds the model moment root by
+\[
+ \ll L^{\theta-100}+L^{-(Kv-r)/2}+L^{K+301}f^{-1/20}
+ \ll L^{-3-2\theta-2\kappa-5\eta}.
+\]
+The same estimate applies to the sum of the individual moments before taking the root, as explained in \cite{G}. Take $0<\eta<1/100$. The normalized padding masses still have bounded sum, since the factorial normalization sums exactly over distinct unordered lists, and their repeated-prime loss is $O_K((J+1)^2/f)$. The energy and trace calculation of \cite{G} therefore gives
+\[
+ |Q_Y-Q_Y^{\rm maj}|\ll XY L^{-3-2\theta-4\eta}.
+\]
+Here $L^{2\kappa}$ comes from the norms of the rough coefficients, and the constant factors raised to the moment length are absorbed by the slack in $\eta$. The major arc estimate $Q_Y^{\rm maj}\ll XY L^{-10}$ is unchanged, using Lemmas 30 and 34 of \cite{H} for fixed $\theta<1/2$ and the lower bound $f$.
+
+For each $Y$ the number of possible $h$ is now
+$O_l((X/Y)L^{-1}y^{l-1})$. Indeed $h\asymp X/Y$ with $\log(X/Y)\sim L$ and has a prime factor at least $h^{1/l}$. Sum the prime upper bound for this factor over the remaining $l-1$ factors with harmonic weights. Cauchy in $h$ therefore costs $O(X L^{-2-\theta-2\eta} y^{(l-1)/2})$ for the sum itself. The costs $O_K(L^\theta)$ for $Y$, $O(L)$ for the dyadic factor pairs and $O(\log L)$ for Mellin inversion give the claimed estimate. The endpoint errors from smoothing use $|F(N)|\le\tau(N)$ as before.
+\end{proof}
+
+\section{Proof of Theorem~\ref{fixed}}
+Write $p+2=mq$ with $q=P^+(p+2)$ prime and $\Omega(m)=j$. We first restrict to factors of $m$ in bins with logarithms
+\[
+ (2^i y^2,2^{i+1}y^2],\qquad i\ge0,\qquad 2^{i+1} y^2\le L/y,
+\]
+whose indices have pairwise gaps at least four. Here $m\le\exp(jL/y)=x^{o(1)}$, and $q>x^{2/3}$ for large $x$.
+
+The discarded tuples have reciprocal mass $O_j(y^{j-1}\log y)$. Indeed each bin has bounded reciprocal prime mass and the primes up to $3x$ outside the bins have mass $O(\log y)$ by Mertens. A close pair of indices costs $O(y)$ instead of $O(y^2)$ in the ordered-tuple sum. For every odd $m$ which can actually occur we have $3x/m\ge x^{1/k}$, so the upper sieve of \cite{G} gives $O_k(x/(mL^2))$ for the count of prime pairs at $m$. This makes the discarded counts $o_k(H_k)$. Even $m$ cannot occur.
+
+Normalize the remaining reciprocal masses by $y^j/j!$. The vector $(t_i)_{1\le i\le j}$ then has limiting law $(U_{(i)})_{1\le i\le j}$. Indeed the reciprocal prime mass up to $\exp(L^u)$ for fixed $0<u<1$ is $uy+O(1)$, so the ordered draws converge to independent uniforms before sorting. The exclusions just proved have negligible mass, and the $j!$ permutations of every retained product give the stated normalization. Replacing each $t_i$ by the value at its bin's upper endpoint changes it by at most $(\log 2)/y$.
+
+Take a small fixed $\xi>0$ below $\theta_8$. For each bin pattern with some upper endpoint satisfying $t_K<\theta_K-\xi$ for $8\le K\le j$, take the first such $K$. Apply Lemma~\ref{bands} with $\theta=\theta_K-\xi$, using the first $K$ bins. In $\gamma(h)$ require that $h$ consist of a prime $q>x^{2/3}$ and one prime from each remaining bin. This factorization is unique, and $\Omega(h)=k-K$. Thus the comparison counts exactly the specified pattern. The $O_j(y^j)$ patterns are harmless in the power saving, taking the minimum of the finitely many positive $\eta$ and a common sufficiently large $B$. Higher prime powers of $n$ contribute $O(\sqrt x L^2)$ in all, by uniqueness.
+
+
+In the model all prime factors of $m$ exceed $w$. The sieve evaluation for each $m$ in \cite{G} applies unchanged because $\log(x/m)\sim L$ uniformly. Hence each pattern contributes, apart from the summed comparison errors, $(2C_2+o(1))x/L^2$ times its reciprocal mass, after removing the log weight on actual primes. Letting $\xi\downarrow0$ gives the first conclusion, since the boundary strips have vanishing limiting mass and their prime counts are bounded by the preceding upper sieve. For the variant with eight small factors and product cutoff $\exp(L^\beta)$, use the proof of \cite{G} with $K=8$ and $\beta<\theta<1/19$. This proves the asserted extension in $\beta$.
+
+For the second conclusion we need an upper bound with a specified constant. On the retained range, fix $m$ and put $W=x/m$. Sieve the primes $q$ in $x<mq-2\le2x$ against divisibility of $mq-2$ by odd primes $\ell\nmid m$ up to $z=W^{1/2-\epsilon}$, where $\epsilon>0$ is small and fixed. Bombieri--Vinogradov supplies the remainders at level $z$ uniformly in $m$ since one reduced residue class is removed. The local product satisfies
+\[
+ \prod_{\substack{2<\ell\le z\\\ell\nmid m}}\left(1-\frac1{\ell-1}\right)
+ \sim \frac{2C_2 e^{-\gamma_{\rm E}}}{\log z},
+\]
+where $\gamma_{\rm E}$ is Euler's constant. This uses the lower cutoff on factors of $m$. The upper linear sieve at $s=1$ has factor $2e^{\gamma_{\rm E}}$ \cite{FI}. Equivalently one may sieve to $z^{1/(1+\epsilon)}$ and use the factor $2e^{\gamma_{\rm E}}/(1+\epsilon)$ at $s=1+\epsilon$. Thus
+\[
+ \#\{q\text{ prime}:x<mq-2\le2x,\ mq-2\text{ prime}\}
+ \le \left(\frac{4}{1-2\epsilon}+o(1)\right)\frac{2C_2 x}{m L^2}.
+\]
+Here one may apply the linear sieve to each $m$ separately, using weights bounded by one. The product condition for dimension one follows uniformly from the usual Mertens bounds since omitting sieving primes only decreases the reciprocal density product on each subinterval. Summing on the complement of the selected patterns and taking $\epsilon\downarrow0$ gives $1-b_j+4b_j=1+3b_j$. This finishes the proof.
+
+\section{Computing the constants}\label{numbers}
+Let $g_k$ be the probability that the sorted $j-k$ independent uniforms meet the thresholds $\theta_{k+1},\ldots,\theta_j$ in that order. Then $g_j=1$ and
+\[
+ g_k=1-\sum_{r=k+1}^j\binom{j-k}{r-k}\theta_r^{\,r-k}\,g_r,\qquad b_j=g_0 .
+\]
+Indeed if the last violated threshold is $\theta_r$, exactly $r-k$ points fall below it. The larger points meet all subsequent thresholds, each at least $\theta_r$. This event has precisely the displayed summand as its probability. The script \texttt{mass\_check.py} evaluates the recurrence with rational arithmetic. Here are outward-rounded bounds.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$k$ & Lower bound for $\liminf N_k/H_k$ & Upper bound for $\limsup N_k/H_k$\\
+\midrule
+25 & 0.00124 & 3.99627\\
+48 & 0.25708 & 3.22876\\
+64 & 0.72767 & 1.81697\\
+80 & 0.95560 & 1.13320\\
+100 & 0.99825 & 1.00524\\
+120 & 0.9999709 & 1.0000872\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As a check on the rate, take $r=\lceil\sqrt{j/\log j}\rceil$ for large $j$. If no threshold is violated then fewer than $r$ points fall below $\theta_r$. The binomial tail is at most $(1-\theta_r)^j\sum_{h<r}\binom jh$, since $\theta_r\le1/2$. Hence
+\[
+ b_j\le 2^{-j}\exp\big(O(\sqrt{j\log j})\big).
+\]
+This is an estimate for the sequence of limiting bounds. Varying $k$ with $x$ requires separate uniformity, treated in the companion note on growing factor counts.
+
+\begin{thebibliography}{9}
+\bibitem{G} \emph{Eight small prime factors and a prime cofactor}, companion research draft.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010, Chapter 12.
+\end{thebibliography}
+\end{document}
